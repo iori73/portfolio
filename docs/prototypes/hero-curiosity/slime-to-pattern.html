@@ -697,6 +697,8 @@ details.group summary { cursor: pointer; }
   document.getElementById('skip').onclick = function () { sim.skip(); };
   // review hooks
   window.__template = function (id, w, h) { return template(id, w, h); };
+  window.__dots = function (id, w, h) { var sm = createSim(w, h, id, { allOn: true }); var d = sm.dotsFor(); return { dots: Array.from(d || []), r: sm.dotR || 0, cs: CS }; };
+  window.__patterns = function () { return PATTERNS.map(function (p) { return { id: p.id, jp: p.jp, en: p.en, g: p.g }; }); };
   window.__run = function (steps) { reduce = true; for (var k = 0; k < steps; k++) sim.tick(); sim.draw(g); return { n: sim.x.length, phase: sim.phase, morph: +sim.morph.toFixed(2), step: sim.step }; };
   window.__gallery = function () { reduce = true; galleryOn = true; var t0 = performance.now(); while ((queue.length || job) && performance.now() - t0 < 120000) work(1000); return { left: queue.length + (job ? 1 : 0), ms: Math.round(performance.now() - t0) }; };
 })();
