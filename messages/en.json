@@ -13,6 +13,106 @@
     "description1": "Curiosity drives my work and life.",
     "description2": "I explore what makes design meaningful today, when anyone can create."
   },
+  "heroPatterns": {
+    "canvasLabel": "Particles that move like a slime mold spread across this area, then settle into a Japanese pattern. Click or press Enter for another pattern.",
+    "label": "What's this?",
+    "title": "What you're seeing",
+    "body": "Particles that move like a slime mold. They spread, join into a network that fills the space, then settle into a Japanese pattern.",
+    "step1": "Spread",
+    "step2": "Fill",
+    "step3": "Pattern",
+    "now": "Now: {name}",
+    "act": "Click the area to see another pattern.",
+    "seen": "{n} of {total} patterns seen. Keep clicking.",
+    "foot": "Movement: the Physarum agent model of Jones (2010). The patterns come from Japanese textiles.",
+    "close": "Close",
+    "patterns": {
+      "asanoha": {
+        "name": "Asanoha",
+        "desc": "A geometric pattern built on hexagons. Hemp grows straight and fast, so it was often used for babies’ clothes."
+      },
+      "ichimatsu": {
+        "name": "Ichimatsu",
+        "desc": "Squares of two colours laid in turn. Once called ishidatami (paving); it took the name of the kabuki actor Sanogawa Ichimatsu, who favoured it."
+      },
+      "seigaiha": {
+        "name": "Seigaiha",
+        "desc": "Fans of concentric arcs, overlapped like calm waves that go on and on."
+      },
+      "kikko": {
+        "name": "Kikkō",
+        "desc": "Hexagons joined edge to edge, seen as the shell of a tortoise."
+      },
+      "komochi": {
+        "name": "Komochi kikkō",
+        "desc": "A tortoise-shell hexagon with a smaller one inside."
+      },
+      "shippo": {
+        "name": "Shippō",
+        "desc": "Circles of one size, overlapped and linked without end."
+      },
+      "saiwaibishi": {
+        "name": "Saiwai-bishi",
+        "desc": "A court pattern of nested diamonds, used on the robes of the nobility."
+      },
+      "samekomon": {
+        "name": "Same-komon",
+        "desc": "An Edo komon of tiny drilled dots laid in overlapping fans. The finest has over 900 holes per square sun (about 3 cm), and reads as plain from afar."
+      },
+      "miru": {
+        "name": "Miru-maru",
+        "desc": "Miru, a branching seaweed, drawn into a round motif."
+      },
+      "hanabishi": {
+        "name": "Saiwai-bishi, rounded",
+        "desc": "Four petals that make a diamond (hanabishi). Linked together they become saiwai-bishi."
+      },
+      "kuruwa": {
+        "name": "Kuruwa tsunagi",
+        "desc": "Rings overlapped and linked; also called wachigai."
+      },
+      "komochigoshi": {
+        "name": "Komochi gōshi",
+        "desc": "A check of thick lines, each with a thin line beside it."
+      },
+      "sankuzushi": {
+        "name": "San-kuzushi",
+        "desc": "Groups of three bars laid alternately upright and flat."
+      },
+      "kasumi": {
+        "name": "Kasumi",
+        "desc": "Drifting mist drawn like the letter エ. It suggests depth and the passing of time, and divides a design into parts."
+      },
+      "mandala": {
+        "name": "Mandala grid",
+        "desc": "The Diamond Realm mandala has nine sections, with buddhas set in circles. Only the cross of circles is kept here."
+      },
+      "karakusa": {
+        "name": "Karakusa",
+        "desc": "Vines that fill the space as they grow. One account traces it to Greek and Roman scroll patterns."
+      },
+      "jukou": {
+        "name": "Jukō donsu",
+        "desc": "A meibutsu-gire linked to Murata Jukō: peony scrolls, dragons and flames on navy. The dragons and flames are left out here."
+      },
+      "jouou": {
+        "name": "Jōō donsu",
+        "desc": "A meibutsu-gire linked to Takeno Jōō: peony scrolls like Jukō’s, but more flowing and continuous."
+      },
+      "rikyu": {
+        "name": "Rikyū donsu",
+        "desc": "A meibutsu-gire linked to Sen no Rikyū: five-petal plum roundels that just touch one another."
+      },
+      "oribe": {
+        "name": "Oribe donsu",
+        "desc": "A meibutsu-gire linked to Furuta Oribe: plum blossoms over waves, free and bright."
+      },
+      "enshu": {
+        "name": "Enshū donsu",
+        "desc": "A meibutsu-gire linked to Kobori Enshū: peony, chrysanthemum and shippō set neatly in a paving grid."
+      }
+    }
+  },
   "projects": {
     "gymDashboard": {
       "title": "Gym Crowd Status Dashboard",

@@ -4,13 +4,12 @@ import { useTranslations, useLocale } from 'next-intl';
 import WorkCard, { WorkCardImage } from '@/src/components/work/WorkCard';
 import { useWorkCardLink } from '@/src/hooks/useWorkCardLink';
 import PluginCardDeckThumb, { PLUGIN_DECK_HERO_MAX_SCALE } from '@/components/work/figma-plugins/PluginCardDeckThumb';
-// The hero pairs both languages on screen at the same time, so it cannot go
-// through useTranslations — that resolves to the active locale only.
+import HeroPatterns from '@/src/components/home/HeroPatterns';
+// The hero headline is English on both locales, so it reads the EN messages directly
+// instead of useTranslations (which resolves to the active locale).
 import enMessages from '@/messages/en.json';
-import jpMessages from '@/messages/jp.json';
 
 const enHero = enMessages.hero;
-const jpHero = jpMessages.hero;
 
 export default function Home() {
   const t = useTranslations();
@@ -35,14 +34,13 @@ export default function Home() {
             <p className="text-body-lg font-helvetica-neue mb-1">{enHero.description1}</p>
             <p className="text-body-lg font-helvetica-neue">{enHero.description2}</p>
           </div>
+          {/* The Japanese column (jpHero.description1/2) was removed for the hero-patterns prototype
+              at the owner's request (2026-11-28). The copy stays in messages/jp.json. */}
+        </div>
 
-          {/* Right Column - Japanese. Same reason, from the JP messages.
-              text-body-lg-jp, not text-body-lg: at the same px the Japanese
-              outweighs the English optically. See the token in tailwind.config.js. */}
-          <div className="flex-1">
-            <p className="text-body-lg-jp font-noto-sans-jp font-light mb-1">{jpHero.description1}</p>
-            <p className="text-body-lg-jp font-noto-sans-jp font-light">{jpHero.description2}</p>
-          </div>
+        {/* Below the headline, an invisible area where particles spread and settle into a Japanese pattern (prototype) */}
+        <div className="mt-10 md:mt-14">
+          <HeroPatterns />
         </div>
       </section>
 
