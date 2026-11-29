@@ -56,7 +56,11 @@ let INK = '#0A0A0A', MIRU = '#596327';
 
   // each pattern is drawn as lines on the lattice, then blurred into a soft attractant field
   function template(name, GW, GH) {
-    var oc = document.createElement('canvas'); oc.width = GW; oc.height = GH; var c = oc.getContext('2d');
+    var oc = document.createElement('canvas'); oc.width = GW; oc.height = GH;
+    drawPattern(oc.getContext('2d'), name, GW, GH);
+    return blurToField(oc, GW, GH);
+  }
+  function drawPattern(c, name, GW, GH) {
     c.strokeStyle = '#000'; c.lineWidth = 1.3; c.lineJoin = 'round'; c.lineCap = 'round';
     var s = GH / 2.3, D = Math.hypot(GW, GH), i, j, k;
     function seg(a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
@@ -298,6 +302,8 @@ let INK = '#0A0A0A', MIRU = '#596327';
       }
       case 'shokko': { var a8 = s * .62, r8 = a8 / (2 * Math.cos(Math.PI / 8)); for (j = -1; j < GH / a8 + 2; j++) for (i = -1; i < GW / a8 + 2; i++) { var o = []; for (k = 0; k < 8; k++) { var an = Math.PI / 8 + k * Math.PI / 4; o.push([i * a8 + r8 * Math.cos(an), j * a8 + r8 * Math.sin(an)]); } poly(o, true); } break; }
     }
+  }
+  function blurToField(oc, GW, GH) {
     var oc2 = document.createElement('canvas'); oc2.width = GW; oc2.height = GH; var c2 = oc2.getContext('2d');
     c2.filter = 'blur(1.6px)'; c2.drawImage(oc, 0, 0);
     var dd = c2.getImageData(0, 0, GW, GH).data, out = new Float32Array(GW * GH), mx2 = 0;
@@ -538,4 +544,42 @@ export function mountHeroPatterns(canvas, opts) {
     next: next,
     destroy: function () { alive = false; cancelAnimationFrame(raf); if (io) io.disconnect(); if (ro) ro.disconnect(); }
   };
+}
+
+
+/**
+ * A small specimen of a pattern, drawn as a cut stencil (katagami): the pattern in white on black,
+ * from the same lines the particles follow. size is in CSS px; the canvas is sized for the screen.
+ */
+export function drawSpecimen(canvas, id, size) {
+  var dpr = Math.min(3, window.devicePixelRatio || 1), px = Math.round(size * dpr);
+  canvas.width = px; canvas.height = px;
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, px, px);
+  // a stage of 560 x 228 cells, shown at 0.24 px per cell so a few repeats fit in the square
+  var GW = 560, GH = 228, k = 0.24 * dpr, lineK = (0.7 * dpr) / (1.3 * k);
+  ctx.save(); ctx.translate(-6 * dpr, -6 * dpr); ctx.scale(k, k);
+  if (id === 'ichimatsu') {   // two-colour squares: fill every other one
+    var q = GH / 2.3 * 0.42; ctx.fillStyle = '#fff';
+    for (var j = 0; j < 6; j++) for (var i = 0; i < 6; i++) if ((i + j) % 2 === 0) ctx.fillRect(i * q, j * q, q, q);
+  } else {
+    // white lines; widths kept fine at this scale; erasing (seigaiha, oribe) still erases
+    var proxy = new Proxy(ctx, {
+      get: function (t, key) { var v = t[key]; return typeof v === 'function' ? v.bind(t) : v; },
+      set: function (t, key, v) {
+        if (key === 'lineWidth') t.lineWidth = v * lineK;
+        else if (key === 'strokeStyle' || key === 'fillStyle') t[key] = '#fff';
+        else t[key] = v;
+        return true;
+      },
+    });
+    drawPattern(proxy, id, GW, GH);
+  }
+  ctx.restore();
+  // the black stencil paper under the cut-out
+  ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = INK; ctx.fillRect(0, 0, px, px);
+  ctx.globalCompositeOperation = 'source-over';
+  // register holes (hoshi) in the four corners
+  ctx.fillStyle = '#fff'; var r = 1.1 * dpr, m = 5 * dpr;
+  [[m, m], [px - m, m], [m, px - m], [px - m, px - m]].forEach(function (pt) { ctx.beginPath(); ctx.arc(pt[0], pt[1], r, 0, Math.PI * 2); ctx.fill(); });
 }

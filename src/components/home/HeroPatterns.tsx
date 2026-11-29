@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
-import { mountHeroPatterns, HERO_PATTERN_IDS } from './heroPatterns/engine';
+import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
 
 /**
  * The home hero's moving area: slime-mold particles spread under the headline, fill the area,
@@ -16,6 +16,13 @@ import { mountHeroPatterns, HERO_PATTERN_IDS } from './heroPatterns/engine';
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
+
+/** The current pattern as a small cut stencil (katagami): white pattern on black, register holes in the corners. */
+function Specimen({ id }: { id: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { if (ref.current) drawSpecimen(ref.current, id, 40); }, [id]);
+  return <canvas ref={ref} aria-hidden="true" className="h-10 w-10 flex-none rounded-[1px]" />;
+}
 
 function Glyph() {
   return (
@@ -148,10 +155,10 @@ export default function HeroPatterns() {
             aria-label={t('label')}
             title={t('label')}
             onClick={() => morphTo(true)}
-            className="grid h-10 w-10 place-items-center rounded-full hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+            className="grid h-10 w-10 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
           >
-            {/* closed: the mark alone, no words (the name is still read out) */}
-            <Glyph />
+            {/* closed: the ? alone, no ring (the round button is already the frame) and no words (the name is still read out) */}
+            <span aria-hidden="true">?</span>
           </button>
         )}
         {open && (
@@ -176,24 +183,31 @@ export default function HeroPatterns() {
               </button>
             </div>
             <p>{t('body')}</p>
+            {/* type: body 15 / pattern name 24 / captions and notes in Fira Mono 13 */}
             <div className="grid grid-cols-3 gap-2">
               {[t('step1'), t('step2'), t('step3')].map((label, i) => (
                 <figure key={label} className={`m-0 grid justify-items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
                   {/* the current stage is shown by fading the others, not by a border: a border reads as a pressable, selected button */}
-                  <span className={`w-full rounded-lg bg-surface ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
-                  <figcaption>{label}</figcaption>
+                  <span className={`w-full ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
+                  <figcaption className="font-fira-mono text-caption">{label}</figcaption>
                 </figure>
               ))}
             </div>
-            <p
+            <div
               aria-live="polite"
-              className={`-mx-2.5 grid gap-1 rounded-lg px-2.5 py-2 ${flash ? 'bg-surface-muted' : 'bg-transparent transition-colors duration-700'}`}
+              className={`-mx-2.5 grid gap-2 rounded-lg px-2.5 py-2 ${flash ? 'bg-surface-muted' : 'bg-transparent transition-colors duration-700'}`}
             >
-              <b className="font-medium">{t('now', { name })}</b>
-              <span>{t(`patterns.${patternId}.desc`)}</span>
-              <span className="text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</span>
-            </p>
-            <p className="border-t border-line-subtle pt-2.5 text-ink-tertiary">{t('foot')}</p>
+              <div className="flex items-center gap-3">
+                <Specimen id={patternId} />
+                <div className="grid">
+                  <span className="font-fira-mono text-caption text-ink-tertiary">{t('nowLabel')}</span>
+                  <b className="text-title font-medium">{name}</b>
+                </div>
+              </div>
+              <p>{t(`patterns.${patternId}.desc`)}</p>
+              <p className="font-fira-mono text-caption leading-relaxed text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</p>
+            </div>
+            <p className="border-t border-line-subtle pt-2.5 font-fira-mono text-caption leading-relaxed text-ink-tertiary">{t('foot')}</p>
           </div>
         )}
       </div>

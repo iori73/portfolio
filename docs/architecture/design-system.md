@@ -18,6 +18,7 @@
 | Noto Sans JP | `font-noto-sans-jp` | 見出し（JP）、本文（JP） | Google Fonts |
 | Space Grotesk | `font-space-grotesk` | タグ、キャプション、メタラベル | Google Fonts |
 | Merriweather Sans | `font-merriweather` | GymDashboardHero 内見出し、モバイルナビ | Google Fonts / ローカル |
+| Fira Mono | `font-fira-mono` | ホームのヒーロー説明窓のキャプション・注記（試作、2026-11-29）。日本語は Noto Sans JP に落ちる | next/font/google（`--font-fira-mono`） |
 
 ### 1.2 Font Weight
 

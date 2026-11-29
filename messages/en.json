@@ -22,6 +22,7 @@
     "step2": "Fill",
     "step3": "Pattern",
     "now": "Now: {name}",
+    "nowLabel": "Now",
     "act": "Click the area to see another pattern.",
     "seen": "{n} of {total} patterns seen.",
     "foot": "Movement: the Physarum agent model of Jones (2010). The patterns come from Japanese textiles.",
