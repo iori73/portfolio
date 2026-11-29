@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
@@ -12,8 +12,7 @@ import { mountHeroPatterns, HERO_PATTERN_IDS } from './heroPatterns/engine';
  * "What's this?" is one pill that grows into a card where it stands. The card closes only with
  * the close button (or Esc), so people can keep clicking the area while they read; the pattern's
  * name, its one-line note and the count update as they do. The pill belongs to the hero: it sits
- * at the area's lower-right, never below the bottom of the screen, and hides when the hero is
- * out of view.
+ * in the area's lower-right corner and scrolls with the page, like any other part of it.
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
@@ -64,7 +63,6 @@ export default function HeroPatterns() {
   const [seen, setSeen] = useState<Set<string>>(() => new Set(['asanoha']));
   const [open, setOpen] = useState(false);
   const [flash, setFlash] = useState(false);
-  const [place, setPlace] = useState({ right: 16, bottom: 16, inView: false });
 
   // the particles
   useEffect(() => {
@@ -81,34 +79,6 @@ export default function HeroPatterns() {
     engineRef.current = engine;
     return () => engine.destroy();
   }, []);
-
-  // the pill stays with the hero's lower-right corner, but never below the bottom of the screen.
-  // When the card is open and there is not enough room above that corner, the card moves down to make room.
-  const openRef = useRef(false);
-  const updatePlaceRef = useRef<() => void>(() => {});
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      const c = canvasRef.current;
-      if (!c) return;
-      const r = c.getBoundingClientRect();
-      const vh = window.innerHeight, vw = window.innerWidth, header = 80;
-      let bottom = Math.max(16, vh - Math.min(r.bottom - 8, vh - 16));
-      if (openRef.current && cardRef.current) {
-        const need = Math.min(cardRef.current.scrollHeight + 2, vh - header - 24);
-        if (vh - bottom - header < need) bottom = Math.max(16, vh - header - 8 - need);
-      }
-      setPlace({ right: Math.max(16, vw - r.right), bottom, inView: r.top < vh - 80 && r.bottom > 120 });
-    };
-    updatePlaceRef.current = update;
-    const onMove = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onMove, { passive: true });
-    window.addEventListener('resize', onMove);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); };
-  }, []);
-  // runs inside the commit, so the open/close animation measures the card where it will settle
-  useLayoutEffect(() => { openRef.current = open; updatePlaceRef.current(); }, [open]);
 
   // the pill grows into the card where it stands, and folds back
   const morphTo = useCallback((next: boolean) => {
@@ -147,11 +117,11 @@ export default function HeroPatterns() {
   }, [patternId]);
 
   const name = t(`patterns.${patternId}.name`);
-  // hidden (state kept) whenever the hero is out of view; the pill arrives once the pattern begins
-  const shown = place.inView && (phase >= 3 || open);
+  // the pill arrives once the pattern begins
+  const shown = phase >= 3 || open;
 
   return (
-    <>
+    <div className="relative">
       <canvas
         ref={canvasRef}
         role="button"
@@ -166,16 +136,8 @@ export default function HeroPatterns() {
 
       <div
         ref={morphRef}
-        style={{
-          right: place.right,
-          bottom: place.bottom,
-          borderRadius: open ? 16 : 999,
-          width: open ? 'min(340px, calc(100vw - 32px))' : undefined,
-          // keep the card below the site header; it scrolls inside when the screen is short
-          maxHeight: open ? `calc(100dvh - ${place.bottom}px - var(--site-header-height, 88px) - 8px)` : undefined,
-          overflowY: open ? 'auto' : undefined,
-        }}
-        className={`fixed z-30 overflow-hidden border border-line-subtle bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] transition-opacity duration-200 motion-reduce:transition-none ${getBodyFontClass()} ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
+        className={`absolute bottom-2 right-0 z-20 overflow-hidden border border-line-subtle bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] transition-opacity duration-200 motion-reduce:transition-none ${getBodyFontClass()} ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       >
         {!open && (
           <button
@@ -232,6 +194,6 @@ export default function HeroPatterns() {
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }
