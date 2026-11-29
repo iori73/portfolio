@@ -24,15 +24,13 @@ export default function Home() {
       {/* Hero Section - Bilingual Layout */}
       <section className="py-16 md:py-24">
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 md:items-end">
-          {/* Left Column - English.
-              Read straight from the EN messages rather than through t(), because
-              this block is bilingual by design: both languages show side by side
-              at once. Going through t() made the left column follow the locale,
-              so /jp rendered Japanese twice. */}
+          {/* Headline (English on both locales, read straight from the EN messages).
+              Proximity: the two subtitle lines sit closer to each other than to the name,
+              so they read as one group under it (tighter leading, no gap between them; more room below the name). */}
           <div className="flex-1">
-            <h1 className="text-display mb-2">{enHero.name}</h1>
-            <p className="text-body-lg font-helvetica-neue mb-1">{enHero.description1}</p>
-            <p className="text-body-lg font-helvetica-neue">{enHero.description2}</p>
+            <h1 className="text-display mb-4">{enHero.name}</h1>
+            <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description1}</p>
+            <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description2}</p>
           </div>
           {/* The Japanese column (jpHero.description1/2) was removed for the hero-patterns prototype
               at the owner's request (2026-11-28). The copy stays in messages/jp.json. */}
