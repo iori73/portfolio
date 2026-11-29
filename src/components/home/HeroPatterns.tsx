@@ -33,14 +33,14 @@ function Glyph() {
 }
 
 const STEP_ICONS = [
-  <svg key="spread" viewBox="0 0 60 44" aria-hidden="true" className="h-11 w-full">
+  <svg key="spread" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
     <g className="fill-ink">
       {[[12, 30], [18, 22], [24, 27], [30, 18], [22, 14], [34, 26], [40, 20], [28, 33], [46, 28], [15, 15]].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} />
       ))}
     </g>
   </svg>,
-  <svg key="fill" viewBox="0 0 60 44" aria-hidden="true" className="h-11 w-full">
+  <svg key="fill" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
     <g fill="none" className="stroke-ink" strokeWidth={1}>
       <path d="M10 12 L22 18 L34 10 L48 16 M22 18 L20 30 L32 34 L34 22 L48 16 L50 30 L32 34 M34 22 L22 18 M10 12 L8 26 L20 30 M50 30 L44 38" />
     </g>
@@ -50,7 +50,7 @@ const STEP_ICONS = [
       ))}
     </g>
   </svg>,
-  <svg key="pattern" viewBox="0 0 60 44" aria-hidden="true" className="h-11 w-full">
+  <svg key="pattern" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
     <path fill="none" className="stroke-ink" strokeWidth={1.1} d="M30 6 L30 38 M16 14 L44 30 M44 14 L16 30 M16 14 L30 6 L44 14 L44 30 L30 38 L16 30 Z" />
   </svg>,
 ];
@@ -159,7 +159,7 @@ export default function HeroPatterns() {
       role="region"
       aria-labelledby="hero-patterns-title"
       tabIndex={-1}
-      className="grid scroll-mb-4 scroll-mt-24 gap-3 p-4 text-body-sm outline-none"
+      className="grid scroll-mb-4 scroll-mt-24 gap-2.5 p-4 text-body-sm outline-none"
     >
       <div className="flex items-center gap-[9px]">
         <Glyph />
@@ -174,16 +174,21 @@ export default function HeroPatterns() {
         </button>
       </div>
       <p>{t('body')}</p>
-      {/* type: body 15 / pattern name 24 / captions and notes in Fira Mono 13 */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* Type, by role: pattern name 24 > title 18 > body 15 > mono labels 12 > note 11.
+          Fira Mono looks larger than its size (wide letters, tall x-height), so it is set a step smaller than the sans. */}
+      {/* the three stages as one line (the sentence above already explains them) */}
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-fira-mono text-[12px] leading-5">
         {[t('step1'), t('step2'), t('step3')].map((label, i) => (
-          <figure key={label} className={`m-0 grid justify-items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
-            {/* the current stage is shown by fading the others, not by a border: a border reads as a pressable, selected button */}
-            <span className={`w-full ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
-            <figcaption className="font-fira-mono text-caption">{label}</figcaption>
-          </figure>
+          <li key={label} className="contents">
+            {i > 0 && <span aria-hidden="true" className="text-ink-tertiary opacity-60">→</span>}
+            {/* the current stage is shown by fading the others, not by a border (a border reads as a button) */}
+            <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-1.5 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
+              <span className={`inline-block h-5 w-7 ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
+              {label}
+            </span>
+          </li>
         ))}
-      </div>
+      </ol>
       <div
         aria-live="polite"
         className={`-mx-2.5 grid gap-2 rounded-lg px-2.5 py-2 ${flash ? 'bg-surface-muted' : 'bg-transparent transition-colors duration-700'}`}
@@ -191,14 +196,14 @@ export default function HeroPatterns() {
         <div className="flex items-center gap-3">
           <Specimen id={patternId} />
           <div className="grid min-w-0">
-            <span className="font-fira-mono text-caption text-ink-tertiary">{t('nowLabel')}</span>
+            <span className="font-fira-mono text-[12px] leading-4 text-ink-tertiary">{t('nowLabel')}</span>
             <b className="text-title font-medium [overflow-wrap:anywhere]">{name}</b>
           </div>
         </div>
         <p>{t(`patterns.${patternId}.desc`)}</p>
-        <p className="font-fira-mono text-caption leading-relaxed text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</p>
+        <p className="font-fira-mono text-[12px] leading-5 text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</p>
       </div>
-      <p className="border-t border-line-subtle pt-2.5 font-fira-mono text-caption leading-relaxed text-ink-tertiary">{t('foot')}</p>
+      <p className="border-t border-line-subtle pt-2 font-fira-mono text-[11px] leading-[1.6] text-ink-tertiary">{t('foot')}</p>
     </div>
   );
 
