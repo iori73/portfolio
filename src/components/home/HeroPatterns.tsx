@@ -177,13 +177,13 @@ export default function HeroPatterns() {
       {/* Type, by role: pattern name 24 > title 18 > body 15 > mono labels 12 > note 11.
           Fira Mono looks larger than its size (wide letters, tall x-height), so it is set a step smaller than the sans. */}
       {/* the three stages as one line (the sentence above already explains them) */}
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-fira-mono text-[12px] leading-5">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-fira-mono text-[11px] leading-4">
         {[t('step1'), t('step2'), t('step3')].map((label, i) => (
           <li key={label} className="contents">
             {i > 0 && <span aria-hidden="true" className="text-ink-tertiary opacity-60">→</span>}
             {/* the current stage is shown by fading the others, not by a border (a border reads as a button) */}
-            <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-1.5 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
-              <span className={`inline-block h-5 w-7 ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
+            <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
+              <span className={`inline-block h-3.5 w-5 ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
               {label}
             </span>
           </li>
