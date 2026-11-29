@@ -177,7 +177,8 @@ export default function HeroPatterns() {
             <div className="grid grid-cols-3 gap-2">
               {[t('step1'), t('step2'), t('step3')].map((label, i) => (
                 <figure key={label} className={`m-0 grid justify-items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
-                  <span className={`w-full rounded-lg bg-surface ${phase === i + 1 ? 'outline outline-1 outline-ink' : ''}`}>{STEP_ICONS[i]}</span>
+                  {/* the current stage is shown by fading the others, not by a border: a border reads as a pressable, selected button */}
+                  <span className={`w-full rounded-lg bg-surface ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
                   <figcaption>{label}</figcaption>
                 </figure>
               ))}
