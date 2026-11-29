@@ -87,8 +87,31 @@ export default function HeroPatterns() {
     return () => engine.destroy();
   }, []);
 
+  // Phones, and screens too short for a floating card (landscape): the card opens in the page,
+  // under the area, so the area stays in view above it. Elsewhere it grows from the button in place.
+  const [inline, setInline] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px), (max-height: 640px)');
+    const on = () => setInline(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+
   // the pill grows into the card where it stands, and folds back
   const morphTo = useCallback((next: boolean) => {
+    if (inline) {
+      flushSync(() => setOpen(next));
+      if (next) {
+        const card = cardRef.current;
+        if (card) {
+          if (!reduceRef.current) card.animate?.([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+          card.focus({ preventScroll: true });
+          card.scrollIntoView({ block: 'nearest', behavior: reduceRef.current ? 'auto' : 'smooth' });
+        }
+      } else pillRef.current?.focus({ preventScroll: true });
+      return;
+    }
     const el = morphRef.current;
     if (!el) return;
     const first = el.getBoundingClientRect();
@@ -105,7 +128,7 @@ export default function HeroPatterns() {
       if (next) cardRef.current?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }], { duration: 300 });
     }
     (next ? cardRef.current : pillRef.current)?.focus({ preventScroll: true });
-  }, []);
+  }, [inline]);
 
   useEffect(() => {
     if (!open) return;
@@ -126,91 +149,104 @@ export default function HeroPatterns() {
   const name = t(`patterns.${patternId}.name`);
   // the pill arrives once the pattern begins
   const shown = phase >= 3 || open;
+  const surface = 'border border-line-subtle bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)]';
+
+  // the card's content: the same on every screen
+  const card = (
+    <div
+      ref={cardRef}
+      id="hero-patterns-card"
+      role="region"
+      aria-labelledby="hero-patterns-title"
+      tabIndex={-1}
+      className="grid scroll-mb-4 scroll-mt-24 gap-3 p-4 text-body-sm outline-none"
+    >
+      <div className="flex items-center gap-[9px]">
+        <Glyph />
+        <h2 id="hero-patterns-title" className="flex-1 text-body font-medium">{t('title')}</h2>
+        <button
+          type="button"
+          aria-label={t('close')}
+          onClick={() => morphTo(false)}
+          className="-my-2.5 -mr-3 grid h-11 w-11 place-items-center rounded-full text-lg text-ink-tertiary hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+        >
+          ×
+        </button>
+      </div>
+      <p>{t('body')}</p>
+      {/* type: body 15 / pattern name 24 / captions and notes in Fira Mono 13 */}
+      <div className="grid grid-cols-3 gap-2">
+        {[t('step1'), t('step2'), t('step3')].map((label, i) => (
+          <figure key={label} className={`m-0 grid justify-items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
+            {/* the current stage is shown by fading the others, not by a border: a border reads as a pressable, selected button */}
+            <span className={`w-full ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
+            <figcaption className="font-fira-mono text-caption">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div
+        aria-live="polite"
+        className={`-mx-2.5 grid gap-2 rounded-lg px-2.5 py-2 ${flash ? 'bg-surface-muted' : 'bg-transparent transition-colors duration-700'}`}
+      >
+        <div className="flex items-center gap-3">
+          <Specimen id={patternId} />
+          <div className="grid min-w-0">
+            <span className="font-fira-mono text-caption text-ink-tertiary">{t('nowLabel')}</span>
+            <b className="text-title font-medium [overflow-wrap:anywhere]">{name}</b>
+          </div>
+        </div>
+        <p>{t(`patterns.${patternId}.desc`)}</p>
+        <p className="font-fira-mono text-caption leading-relaxed text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</p>
+      </div>
+      <p className="border-t border-line-subtle pt-2.5 font-fira-mono text-caption leading-relaxed text-ink-tertiary">{t('foot')}</p>
+    </div>
+  );
 
   return (
-    <div className="relative">
-      <canvas
-        ref={canvasRef}
-        role="button"
-        tabIndex={0}
-        aria-label={t('canvasLabel')}
-        onClick={() => engineRef.current?.next()}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); engineRef.current?.next(); }
-        }}
-        className="block aspect-square md:aspect-[16/6.5] w-full max-w-full cursor-pointer rounded-media focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-      />
+    <div className={getBodyFontClass()}>
+      <div className="relative">
+        <canvas
+          ref={canvasRef}
+          role="button"
+          tabIndex={0}
+          aria-label={t('canvasLabel')}
+          onClick={() => engineRef.current?.next()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); engineRef.current?.next(); }
+          }}
+          // touch: no tap highlight, no text selection on a long press, no double-tap zoom delay
+          className="block aspect-square md:aspect-[16/6.5] w-full max-w-full cursor-pointer touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        />
 
-      <div
-        ref={morphRef}
-        style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
-        className={`absolute bottom-2 right-0 z-20 overflow-hidden border border-line-subtle bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] transition-opacity duration-200 motion-reduce:transition-none ${getBodyFontClass()} ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-      >
-        {!open && (
-          <button
-            ref={pillRef}
-            type="button"
-            aria-expanded={false}
-            aria-controls="hero-patterns-card"
-            aria-label={t('label')}
-            title={t('label')}
-            onClick={() => morphTo(true)}
-            className="grid h-10 w-10 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
-          >
-            {/* closed: the ? alone, no ring (the round button is already the frame) and no words (the name is still read out) */}
-            <span aria-hidden="true">?</span>
-          </button>
-        )}
-        {open && (
+        {/* the button in the area's corner; on a large screen it is also the card, grown in place */}
+        {!(inline && open) && (
           <div
-            ref={cardRef}
-            id="hero-patterns-card"
-            role="region"
-            aria-labelledby="hero-patterns-title"
-            tabIndex={-1}
-            className="grid gap-3 p-4 text-body-sm outline-none"
+            ref={morphRef}
+            style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
+            className={`absolute bottom-2 right-0 z-20 overflow-hidden ${surface} transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
-            <div className="flex items-center gap-[9px]">
-              <Glyph />
-              <h2 id="hero-patterns-title" className="flex-1 text-body font-medium">{t('title')}</h2>
+            {!open && (
               <button
+                ref={pillRef}
                 type="button"
-                aria-label={t('close')}
-                onClick={() => morphTo(false)}
-                className="-my-1.5 -mr-2 grid h-9 w-9 place-items-center rounded-full text-lg text-ink-tertiary hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+                aria-expanded={false}
+                aria-controls="hero-patterns-card"
+                aria-label={t('label')}
+                title={t('label')}
+                onClick={() => morphTo(true)}
+                className="grid h-11 w-11 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
               >
-                ×
+                {/* closed: the ? alone, no ring (the round button is already the frame) and no words (the name is still read out) */}
+                <span aria-hidden="true">?</span>
               </button>
-            </div>
-            <p>{t('body')}</p>
-            {/* type: body 15 / pattern name 24 / captions and notes in Fira Mono 13 */}
-            <div className="grid grid-cols-3 gap-2">
-              {[t('step1'), t('step2'), t('step3')].map((label, i) => (
-                <figure key={label} className={`m-0 grid justify-items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
-                  {/* the current stage is shown by fading the others, not by a border: a border reads as a pressable, selected button */}
-                  <span className={`w-full ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
-                  <figcaption className="font-fira-mono text-caption">{label}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <div
-              aria-live="polite"
-              className={`-mx-2.5 grid gap-2 rounded-lg px-2.5 py-2 ${flash ? 'bg-surface-muted' : 'bg-transparent transition-colors duration-700'}`}
-            >
-              <div className="flex items-center gap-3">
-                <Specimen id={patternId} />
-                <div className="grid">
-                  <span className="font-fira-mono text-caption text-ink-tertiary">{t('nowLabel')}</span>
-                  <b className="text-title font-medium">{name}</b>
-                </div>
-              </div>
-              <p>{t(`patterns.${patternId}.desc`)}</p>
-              <p className="font-fira-mono text-caption leading-relaxed text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</p>
-            </div>
-            <p className="border-t border-line-subtle pt-2.5 font-fira-mono text-caption leading-relaxed text-ink-tertiary">{t('foot')}</p>
+            )}
+            {open && card}
           </div>
         )}
       </div>
+
+      {/* phones and short screens: the card in the page under the area, so the area stays in view */}
+      {inline && open && <div className={`ml-auto mt-3 max-w-[560px] rounded-2xl ${surface}`}>{card}</div>}
     </div>
   );
 }
