@@ -138,7 +138,7 @@ export default function HeroPatterns() {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); engineRef.current?.next(); }
         }}
-        className="block aspect-[16/6.5] w-full max-w-full cursor-pointer rounded-media focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        className="block aspect-square md:aspect-[16/6.5] w-full max-w-full cursor-pointer rounded-media focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       />
 
       <div

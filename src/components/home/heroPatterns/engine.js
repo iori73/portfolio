@@ -55,6 +55,8 @@ let INK = '#0A0A0A', MIRU = '#596327';
   function byId(id) { return PATTERNS.filter(function (p) { return p.id === id; })[0]; }
 
   // each pattern is drawn as lines on the lattice, then blurred into a soft attractant field
+  // the size of one pattern repeat: from the height, but never so large that fewer than ~3.5 repeats fit across (phones)
+  function patternScale(GW, GH) { return Math.min(GH / 2.3, GW / 3.5); }
   function template(name, GW, GH) {
     var oc = document.createElement('canvas'); oc.width = GW; oc.height = GH;
     drawPattern(oc.getContext('2d'), name, GW, GH);
@@ -62,7 +64,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
   }
   function drawPattern(c, name, GW, GH) {
     c.strokeStyle = '#000'; c.lineWidth = 1.3; c.lineJoin = 'round'; c.lineCap = 'round';
-    var s = GH / 2.3, D = Math.hypot(GW, GH), i, j, k;
+    var s = patternScale(GW, GH), D = Math.hypot(GW, GH), i, j, k;
     function seg(a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
     function poly(pts, close) { c.beginPath(); pts.forEach(function (p, n) { if (n) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); if (close) c.closePath(); c.stroke(); }
     function circle(x, y, r, a0, a1) { c.beginPath(); c.arc(x, y, r, a0 || 0, a1 === undefined ? TAU : a1); c.stroke(); }
@@ -361,7 +363,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
     // as many as there are particles, so each particle settles into one dot; the light squares stay open.
     function checkDots() {
       var nA = 0; for (var a0 = 0; a0 < S.x.length; a0++) if (!(S.free && S.free[a0])) nA++;
-      var q = GH / 2.3 * .42, pch = Math.max(2.4, Math.sqrt((GW - 3) * (GH - 3) * .5 / Math.max(1, nA)) * 1.04), out = [];
+      var q = patternScale(GW, GH) * .42, pch = Math.max(2.4, Math.sqrt((GW - 3) * (GH - 3) * .5 / Math.max(1, nA)) * 1.04), out = [];
       var seedC = 13, rc = function () { seedC = (seedC * 16807) % 2147483647; return seedC / 2147483647; };
       for (var j = 0; j < GH / q + 1; j++) for (var i = 0; i < GW / q + 1; i++) {
         if ((i + j) % 2) continue;
