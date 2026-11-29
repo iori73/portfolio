@@ -145,11 +145,13 @@ export default function HeroPatterns() {
             type="button"
             aria-expanded={false}
             aria-controls="hero-patterns-card"
+            aria-label={t('label')}
+            title={t('label')}
             onClick={() => morphTo(true)}
-            className="inline-flex items-center gap-[9px] whitespace-nowrap rounded-full py-2 pl-[9px] pr-[15px] text-body-sm hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+            className="grid h-10 w-10 place-items-center rounded-full hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
           >
+            {/* closed: the mark alone, no words (the name is still read out) */}
             <Glyph />
-            {t('label')}
           </button>
         )}
         {open && (
