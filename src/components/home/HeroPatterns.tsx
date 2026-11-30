@@ -364,12 +364,12 @@ export default function HeroPatterns() {
           maxHeight: geo.maxH,
           transform: geo.side ? 'translateY(-50%)' : undefined,
           // beside the window, the dimmed particles would sit behind the words as a busy texture
-          // (dense patterns like same-komon); a soft blurred backing turns them into an even grey
+          // (dense patterns like same-komon). The screen is already dark, so no extra fill:
+          // a blur alone turns the dots behind the text into an even grey.
           ...(geo.side ? {
             padding: 24,
             marginLeft: -24,
             borderRadius: 16,
-            background: 'rgba(10,10,10,0.55)',
             backdropFilter: 'blur(10px)',
             WebkitBackdropFilter: 'blur(10px)',
           } : {
