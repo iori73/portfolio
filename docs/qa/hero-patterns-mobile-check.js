@@ -18,15 +18,22 @@ async () => {
   // the particles run only while the area is on screen: if it starts below the fold, scroll to it as a person would
   if (R(cv).top > vh - 120) { cv.scrollIntoView({ block: 'center' }); await w(6500); }
   const pb = pillBtn();
+  const c2 = R(cv);
   check('the ? button appears once the pattern begins', pb && getComputedStyle(pb.parentElement).opacity === '1');
   const p = R(pb);
   check('the ? button is a 44px target', p.width >= 44 && p.height >= 44, { w: Math.round(p.width), h: Math.round(p.height) });
   check('the ? button sits inside the area', p.right <= c.right + 1 && p.bottom <= c.bottom + 1 && p.left >= c.left, { p: [p.left, p.top, p.right, p.bottom].map(Math.round), c: [c.left, c.top, c.right, c.bottom].map(Math.round) });
   check('the ? button has a name for screen readers', !!pb.getAttribute('aria-label'), pb.getAttribute('aria-label'));
   // open
-  pb.click(); await w(600);
+  check('the ? button sits in the top-right corner', Math.abs(p.top - c2.top) < 16 && Math.abs(c2.right - p.right) < 16, { dTop: Math.round(p.top - c2.top), dRight: Math.round(c2.right - p.right) });
+  pb.click(); await w(900);
   const card = cardEl();
   check('the card opens', !!card);
+  // people open the card to read about the pattern while looking at it
+  const a2 = R(cv);
+  check('after opening, the whole pattern is still on screen (not under the header)', a2.top >= headerH - 1 && a2.bottom <= vh + 1, { top: Math.round(a2.top), bottom: Math.round(a2.bottom), headerH: Math.round(headerH), vh });
+  const nm = R(card.querySelector('b'));
+  check('after opening, the pattern name on the card is visible with it (when the screen allows)', nm.bottom <= vh || a2.bottom + 120 > vh, { nameBottom: Math.round(nm.bottom), vh });
   const k = R(card.parentElement);
   check('the card fits the screen width', k.left >= 0 && k.right <= vw, { left: Math.round(k.left), right: Math.round(k.right) });
   check('the card is not under the header', k.top >= headerH - 1 || k.bottom <= vh, { top: Math.round(k.top), headerH: Math.round(headerH) });

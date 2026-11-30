@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div className="mt-24 md:mt-28 md:mb-16">
       {/* Hero Section - Bilingual Layout */}
-      <section className="py-16 md:py-24">
+      <section className="pb-16 md:py-24">
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 md:items-end">
           {/* Headline (English on both locales, read straight from the EN messages).
               Proximity: the two subtitle lines sit closer to each other than to the name,

@@ -12,7 +12,7 @@ import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPattern
  * "What's this?" is one pill that grows into a card where it stands. The card closes only with
  * the close button (or Esc), so people can keep clicking the area while they read; the pattern's
  * name, its one-line note and the count update as they do. The pill belongs to the hero: it sits
- * in the area's lower-right corner and scrolls with the page, like any other part of it.
+ * in the area's top-right corner (where an info mark sits on images and maps) and scrolls with the page.
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
@@ -107,7 +107,17 @@ export default function HeroPatterns() {
         if (card) {
           if (!reduceRef.current) card.animate?.([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
           card.focus({ preventScroll: true });
-          card.scrollIntoView({ block: 'nearest', behavior: reduceRef.current ? 'auto' : 'smooth' });
+          // People open this to read about the pattern while looking at it, so the pattern stays whole on screen:
+          // the area's top goes just under the header (only as far as needed), the card below it shows what fits.
+          const area = canvasRef.current?.getBoundingClientRect();
+          const header = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+          if (area) {
+            const toTop = area.top - header - 8;                       // > 0: room above the area that could show more card
+            const cardBottom = card.getBoundingClientRect().bottom;
+            const needed = Math.min(toTop, Math.max(0, cardBottom - window.innerHeight + 16));
+            const delta = toTop < 0 ? toTop : needed;                    // area partly under the header: bring it fully into view
+            if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: reduceRef.current ? 'auto' : 'smooth' });
+          }
         }
       } else pillRef.current?.focus({ preventScroll: true });
       return;
@@ -220,7 +230,7 @@ export default function HeroPatterns() {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); engineRef.current?.next(); }
           }}
           // touch: no tap highlight, no text selection on a long press, no double-tap zoom delay
-          className="block aspect-square md:aspect-[16/6.5] w-full max-w-full cursor-pointer touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          className="block aspect-square md:aspect-[16/6.5] max-h-[calc(100dvh-var(--site-header-height,4.5rem)-1.5rem)] w-full max-w-full cursor-pointer touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         />
 
         {/* the button in the area's corner; on a large screen it is also the card, grown in place */}
@@ -228,7 +238,7 @@ export default function HeroPatterns() {
           <div
             ref={morphRef}
             style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
-            className={`absolute bottom-2 right-0 z-20 overflow-hidden ${surface} transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`absolute right-2 top-2 z-20 overflow-hidden ${surface} transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             {!open && (
               <button
