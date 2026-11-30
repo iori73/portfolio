@@ -22,6 +22,8 @@ import HeroStory from './HeroStory';
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
+// a soft edge on all four sides (two gradients, intersected): solid inside, clear at the border, over 56px
+const FEATHER = 'linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent), linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent)';
 
 /** The current pattern as a small cut stencil (katagami): white pattern on black, register holes in the corners. */
 function Specimen({ id, onDark = false }: { id: string; onDark?: boolean }) {
@@ -231,7 +233,12 @@ export default function HeroPatterns() {
   const geoReady = geo !== null;
   useEffect(() => {
     if (!windowMode || !open || !geoReady) return;
-    if (!reduceRef.current) overlayRef.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    // Fade the dim and the text box each on its own, never their shared parent: while a parent is semi-transparent,
+    // Chrome lets the blur see only the dim (not the page), so the box showed as a darker card until the fade ended.
+    if (!reduceRef.current) {
+      const fade = { duration: 240, easing: 'ease-out' } as const;
+      overlayRef.current?.querySelectorAll<HTMLElement | SVGElement>('[data-hero-fade]').forEach((el) => el.animate?.([{ opacity: 0 }, { opacity: 1 }], fade));
+    }
     cardRef.current?.focus({ preventScroll: true });
   }, [windowMode, open, geoReady]);
 
@@ -372,9 +379,10 @@ export default function HeroPatterns() {
               {i > 0 && <span aria-hidden="true" className={`font-fira-mono leading-none text-white/70 ${side ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
               {/* the current stage is full white; the others fade */}
               <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-2 transition-opacity duration-300 motion-reduce:transition-none ${phase === i + 1 ? 'opacity-100' : 'opacity-60'}`}>
-                <span className="text-[12px] leading-[1.2]">{label}</span>
-                <span className={`grid place-items-center rounded-full bg-white/10 ${side ? 'h-12 w-12' : 'h-10 w-10'}`}>
-                  <span className={`block text-white ${side ? 'h-[22px] w-[30px]' : 'h-[18px] w-6'}`}>{STEP_ICONS[i]}</span>
+                {/* readable at a glance: labels 15px (13 on phones); the drawings larger, with heavier lines and dots */}
+                <span className={`leading-[1.2] ${side ? 'text-[15px]' : 'text-[13px]'}`}>{label}</span>
+                <span className={`grid place-items-center rounded-full bg-white/10 ${side ? 'h-14 w-14' : 'h-11 w-11'}`}>
+                  <span className={`block text-white [&_circle]:[r:2.6px] [&_g]:[stroke-width:1.9px] [&_path]:[stroke-width:2px] ${side ? 'h-[29px] w-10' : 'h-[23px] w-8'}`}>{STEP_ICONS[i]}</span>
                 </span>
               </span>
             </li>
@@ -416,7 +424,7 @@ export default function HeroPatterns() {
   // White on the dim (#0A0A0A at 78% over the page = about #3C3D3D): body about 11:1, the 70% labels about 6:1, the 65% note about 5.3:1.
   const windowLayer = windowMode && open && geo && typeof document !== 'undefined' && createPortal(
     <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
-      <svg data-hero-window aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+      <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
         <path
           fillRule="evenodd"
           fill="rgba(10,10,10,0.78)"
@@ -435,17 +443,26 @@ export default function HeroPatterns() {
         style={{ pointerEvents: 'auto', left: geo.left, top: geo.top, width: geo.width }}
       >
         <div
+          data-hero-fade
           className="overflow-y-auto overscroll-contain"
           style={{
             maxHeight: geo.maxH,
             // beside the window, the dimmed particles would sit behind the words as a busy texture
             // (dense patterns like same-komon). The screen is already dark, so no extra fill:
             // a blur alone turns the dots behind the text into an even grey.
+            // No edge: the blur reaches 32px past the text on every side and fades out over 56px,
+            // so it melts into the dim instead of reading as a card (the text stays where it was)
             ...(geo.side ? {
-              padding: 24,
-              borderRadius: 16,
+              padding: 56,
+              margin: -32,
+              width: 'calc(100% + 64px)',
+              maxHeight: geo.maxH + 64,
               backdropFilter: 'blur(10px)',
               WebkitBackdropFilter: 'blur(10px)',
+              maskImage: FEATHER,
+              WebkitMaskImage: FEATHER,
+              maskComposite: 'intersect',
+              WebkitMaskComposite: 'source-in',
             } : {
               height: geo.maxH,
               padding: `16px ${geo.pad}px 16px`,
@@ -461,6 +478,7 @@ export default function HeroPatterns() {
           type="button"
           aria-label={t('close')}
           onClick={() => openWindow(false)}
+          data-hero-fade
           className="absolute grid h-11 w-11 place-items-center rounded-full bg-white/[0.12] text-2xl leading-none text-white/90 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           style={geo.side ? { top: -16, right: 0 } : { top: 8, right: geo.pad - 8 }}
         >
@@ -492,7 +510,8 @@ export default function HeroPatterns() {
           <div
             ref={morphRef}
             style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
-            className={`absolute right-2 top-2 z-20 overflow-hidden ${surface} transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            // phones: inside the area's top-right corner. Large screens: just above that corner, so it never sits on the pattern
+            className={`absolute right-2 top-2 z-20 overflow-hidden md:right-0 md:top-[-52px] ${surface} transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             {!open && (
               <button

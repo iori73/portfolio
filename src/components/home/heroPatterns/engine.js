@@ -573,9 +573,11 @@ export function drawSpecimen(canvas, id, size) {
   canvas.width = px; canvas.height = px;
   var ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, px, px);
-  // a stage of 560 x 228 cells, shown at 0.24 px per cell so a few repeats fit in the square
-  var GW = 560, GH = 228, k = 0.24 * dpr, lineK = (0.7 * dpr) / (1.3 * k);
-  ctx.save(); ctx.translate(-6 * dpr, -6 * dpr); ctx.scale(k, k);
+  // a stage of 560 x 228 cells, shown at 0.24 px per cell at 40px, so a few repeats fit in the square.
+  // The scale grows with the size: the drawing (about 55px tall at 40px) must cover the whole square at any size,
+  // or a large specimen shows only its top-left part.
+  var s = size / 40, GW = 560, GH = 228, k = 0.24 * s * dpr, lineK = (0.7 * dpr * Math.sqrt(s)) / (1.3 * k);
+  ctx.save(); ctx.translate(-6 * s * dpr, -6 * s * dpr); ctx.scale(k, k);
   if (id === 'ichimatsu') {   // two-colour squares: fill every other one
     var q = GH / 2.3 * 0.42; ctx.fillStyle = '#fff';
     for (var j = 0; j < 6; j++) for (var i = 0; i < 6; i++) if ((i + j) % 2 === 0) ctx.fillRect(i * q, j * q, q, q);
