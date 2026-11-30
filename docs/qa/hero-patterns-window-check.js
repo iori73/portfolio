@@ -52,7 +52,7 @@ async () => {
   check('"Another pattern" has a 44px tap area', tapH >= 44, { drawn: Math.round(ar.height), tap: Math.round(tapH) });
   const b2 = name(); another.click(); await w(350);
   check('"Another pattern" changes the pattern', name() !== b2, { before: b2, after: name() });
-  check('the count goes up', /\d+ of|つ目/.test(dialog().querySelector('[data-hero-seen]').textContent), dialog().querySelector('[data-hero-seen]').textContent);
+  check('the count goes up', /\d+ of|種を見ました/.test(dialog().querySelector('[data-hero-seen]').textContent), dialog().querySelector('[data-hero-seen]').textContent);
   // Tab stays inside
   const btns = [...dialog().querySelectorAll('button')];
   btns[btns.length - 1].focus();
