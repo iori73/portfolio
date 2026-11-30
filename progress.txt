@@ -2295,3 +2295,7 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - PC の 518:54（閉）/ 518:69（開）は前回で最新。Site — EN/JP ページは試作のため未反映。
 - 案: 説明を「項目ごとのピル」に分ける（Copilot の提案ピルを参考）。Page 16 に SP 535:407 / PC 535:442 を作成（未採用・比較用）。
   所見: ピルは「押せる候補」の形なので、情報のピルが押せそうに見える。説明文は1行に縮める必要あり（21種すべて）。動作は「↻ Another pattern」だけ。
+- 決定（河野さん）: 「項目ごとのピル」は不採用。Figma の 535:407 / 535:442 は「not adopted, kept for reference」として残す。
+- 採用: カード内の唯一の操作「↻ Another pattern」を黒塗りのピルボタン（44px）に。横に「Or click the area.」→ 2つ目からは「n of 21 patterns seen.」。
+  サイト（HeroPatterns.tsx、messages の another / orArea を追加。act は残置）と Figma（Hero explainer の Open 518:5 に Action row）を同時に更新。
+  docs/qa/hero-patterns-mobile-check.js に2項目追加（44px・押すと文様が変わりカードは開いたまま）→ 390×844 で 25/25 合格。

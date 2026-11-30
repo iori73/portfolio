@@ -47,7 +47,14 @@ async () => {
   const card2 = cardEl();
   check('tapping the area keeps the card open', !!card2);
   check('tapping the area changes the pattern and the card follows', card2 && card2.querySelector('b').textContent !== nameBefore, { before: nameBefore, after: card2 && card2.querySelector('b').textContent });
-  check('the count goes up', /2/.test(card2.querySelector('[aria-live] p:last-child').textContent), card2.querySelector('[aria-live] p:last-child').textContent);
+  check('the count goes up', /2/.test(card2.querySelector('[data-hero-seen]').textContent), card2.querySelector('[data-hero-seen]').textContent);
+  // the "Another pattern" button does the same as tapping the area
+  const anotherBtn = [...card2.querySelectorAll('button')].find((b) => !b.getAttribute('aria-label'));
+  const ab = R(anotherBtn);
+  check('"Another pattern" is a 44px target', ab.height >= 44, { h: Math.round(ab.height) });
+  const nameMid = card2.querySelector('b').textContent;
+  anotherBtn.click(); await w(350);
+  check('"Another pattern" changes the pattern and keeps the card open', cardEl() && cardEl().querySelector('b').textContent !== nameMid, { before: nameMid, after: cardEl() && cardEl().querySelector('b').textContent });
   // long names fit
   let longest = 0;
   for (let i = 0; i < 40; i++) { cv.click(); await w(40); const b = cardEl().querySelector('b'); longest = Math.max(longest, b.scrollWidth - b.clientWidth); }

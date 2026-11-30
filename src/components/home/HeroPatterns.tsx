@@ -211,7 +211,22 @@ export default function HeroPatterns() {
           </div>
         </div>
         <p>{t(`patterns.${patternId}.desc`)}</p>
-        <p className="font-fira-mono text-[12px] leading-5 text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('act')}</p>
+        {/* the one action on the card, set apart from the information around it (filled, not outlined).
+            Tapping the area does the same; the note beside it says so until the count takes over. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <button
+            type="button"
+            onClick={() => engineRef.current?.next()}
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink pl-4 pr-5 text-body-sm font-medium text-surface-raised hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink touch-manipulation [-webkit-tap-highlight-color:transparent]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M12.5 1.8v2.9H9.6" />
+            </svg>
+            {t('another')}
+          </button>
+          <p data-hero-seen className="font-fira-mono text-[12px] leading-5 text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('orArea')}</p>
+        </div>
       </div>
       <p className="border-t border-line-subtle pt-2 font-fira-mono text-[11px] leading-[1.6] text-ink-tertiary">{t('foot')}</p>
     </div>
