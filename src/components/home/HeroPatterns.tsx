@@ -30,6 +30,13 @@ function Specimen({ id, onDark = false }: { id: string; onDark?: boolean }) {
   return <canvas ref={ref} aria-hidden="true" className={`h-10 w-10 flex-none rounded-[1px] ${onDark ? 'ring-1 ring-white/30' : ''}`} />;
 }
 
+/** The stencil at a given size (the window's text uses it larger). */
+function BigSpecimen({ id, size }: { id: string; size: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { if (ref.current) drawSpecimen(ref.current, id, size); }, [id, size]);
+  return <canvas ref={ref} aria-hidden="true" style={{ width: size, height: size }} className="flex-none rounded-[1px] ring-1 ring-white/30" />;
+}
+
 function Glyph() {
   return (
     <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-current text-[12px] font-medium leading-none">
@@ -171,11 +178,13 @@ export default function HeroPatterns() {
     const vw = window.innerWidth, vh = window.innerHeight;
     const header = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
     // wide areas: the window at the area's left end, the text in the room to its right
+    // (layout from the owner's Figma 542:2870: the text block starts 65px right of the window,
+    // its top on the area's top, up to 670px wide, and may run a little past the area's right edge)
     const dSide = a.height - 32;
-    const leftSide = a.left + dSide + 88;
-    const widthSide = Math.min(440, a.right - leftSide);
-    if (a.width > a.height * 1.6 && widthSide >= 300) {
-      setGeo({ vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: a.top + a.height / 2, width: widthSide, maxH: vh - header - 16, pad: 0 });
+    const leftSide = a.left + dSide + 65;
+    const widthSide = Math.min(670, vw - leftSide - 24);
+    if (a.width > a.height * 1.6 && widthSide >= 340) {
+      setGeo({ vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: Math.max(header + 24, a.top), width: widthSide, maxH: vh - Math.max(header + 24, a.top) - 16, pad: 0 });
     } else {
       // phones: the window in the area, the text below it
       const d = Math.min(a.width, a.height) - 32;
@@ -344,6 +353,64 @@ export default function HeroPatterns() {
   };
   const card = renderCard('light');
 
+  // The text beside the round window (owner's Figma 542:2870): title and one sentence; the three stages as
+  // labelled round icons; the stencil large with the name and the note beside it; a quiet pill button; the source.
+  // Contrast on the dim (about #3C3D3D): white 92% body about 10:1; 70% labels about 6:1; the button's white text on
+  // its 22% white fill about 5.6:1 (the Figma's 50% fill gave about 2.7:1, too low for text).
+  const renderWindowText = (side: boolean) => (
+    <div ref={cardRef} id="hero-patterns-card" tabIndex={-1} className="grid gap-6 text-white outline-none">
+      <div className="grid gap-2">
+        <div className={`flex items-center gap-2.5 ${side ? '' : 'pr-12'}`}>
+          <Glyph />
+          <h2 id="hero-patterns-title" className="text-[20px] font-medium leading-[1.5]">{t('title')}</h2>
+        </div>
+        <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92]`}>{t('body')}</p>
+        {/* phones: 40px icons and smaller arrows, so the three stages stay on one line */}
+        <ol className={`flex flex-wrap items-center ${side ? 'gap-2' : 'gap-1.5'}`}>
+          {[t('step1'), t('step2'), t('step3')].map((label, i) => (
+            <li key={label} className="contents">
+              {i > 0 && <span aria-hidden="true" className={`font-fira-mono leading-none text-white/70 ${side ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
+              {/* the current stage is full white; the others fade */}
+              <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-2 transition-opacity duration-300 motion-reduce:transition-none ${phase === i + 1 ? 'opacity-100' : 'opacity-60'}`}>
+                <span className="text-[12px] leading-[1.2]">{label}</span>
+                <span className={`grid place-items-center rounded-full bg-white/10 ${side ? 'h-12 w-12' : 'h-10 w-10'}`}>
+                  <span className={`block text-white ${side ? 'h-[22px] w-[30px]' : 'h-[18px] w-6'}`}>{STEP_ICONS[i]}</span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div aria-live="polite" className={`-mx-2 grid gap-6 rounded-lg px-2 py-1 ${flash ? 'bg-white/10' : 'bg-transparent transition-colors duration-700'}`}>
+        <div className="flex items-start gap-3">
+          <BigSpecimen id={patternId} size={side ? 92 : 72} />
+          <div className="grid min-w-0">
+            <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${side ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
+            <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92]`}>{t(`patterns.${patternId}.desc`)}</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+          {/* looks 32px tall; the tap area is 44px (the ::after reaches 6px above and below) */}
+          <button
+            type="button"
+            onClick={() => engineRef.current?.next()}
+            className="relative inline-flex h-8 items-center gap-1 rounded-full bg-white/[0.22] pl-3 pr-4 text-[15px] font-medium text-white after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M12.5 1.8v2.9H9.6" />
+            </svg>
+            {t('another')}
+          </button>
+          <p data-hero-seen className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('orCircle')}</p>
+        </div>
+      </div>
+      <div className="grid gap-2 border-t border-white/20 pt-2">
+        <p className="font-fira-mono text-[11px] leading-[1.5] text-white/65">{t('foot')}</p>
+      </div>
+    </div>
+  );
+
   // Proposal: the dimmed screen with a round window over the pattern, and the text in white beside it.
   // The dim is an SVG path with a hole (even-odd), so clicks inside the window reach the area underneath.
   // White on the dim (#0A0A0A at 78% over the page = about #3C3D3D): body about 11:1, the 70% labels about 6:1, the 65% note about 5.3:1.
@@ -364,33 +431,41 @@ export default function HeroPatterns() {
         aria-modal="true"
         aria-labelledby="hero-patterns-title"
         onKeyDown={trapTab}
-        className="absolute overflow-y-auto overscroll-contain"
-        style={{
-          pointerEvents: 'auto',
-          left: geo.left,
-          top: geo.top,
-          width: geo.width,
-          maxHeight: geo.maxH,
-          transform: geo.side ? 'translateY(-50%)' : undefined,
-          // beside the window, the dimmed particles would sit behind the words as a busy texture
-          // (dense patterns like same-komon). The screen is already dark, so no extra fill:
-          // a blur alone turns the dots behind the text into an even grey.
-          ...(geo.side ? {
-            padding: 24,
-            marginLeft: -24,
-            borderRadius: 16,
-            backdropFilter: 'blur(10px)',
-            WebkitBackdropFilter: 'blur(10px)',
-          } : {
-            height: geo.maxH,
-            padding: `8px ${geo.pad}px 16px`,
-            background: 'rgba(10,10,10,0.7)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-          }),
-        }}
+        className="absolute"
+        style={{ pointerEvents: 'auto', left: geo.left, top: geo.top, width: geo.width }}
       >
-        {renderCard('dark', geo.side)}
+        <div
+          className="overflow-y-auto overscroll-contain"
+          style={{
+            maxHeight: geo.maxH,
+            // beside the window, the dimmed particles would sit behind the words as a busy texture
+            // (dense patterns like same-komon). The screen is already dark, so no extra fill:
+            // a blur alone turns the dots behind the text into an even grey.
+            ...(geo.side ? {
+              padding: 24,
+              borderRadius: 16,
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+            } : {
+              height: geo.maxH,
+              padding: `16px ${geo.pad}px 16px`,
+              background: 'rgba(10,10,10,0.7)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+            }),
+          }}
+        >
+          {renderWindowText(geo.side)}
+        </div>
+        <button
+          type="button"
+          aria-label={t('close')}
+          onClick={() => openWindow(false)}
+          className="absolute grid h-11 w-11 place-items-center rounded-full bg-white/[0.12] text-2xl leading-none text-white/90 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          style={geo.side ? { top: -16, right: 0 } : { top: 8, right: geo.pad - 8 }}
+        >
+          ×
+        </button>
       </div>
     </div>,
     document.body,

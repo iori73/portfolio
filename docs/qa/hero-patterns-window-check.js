@@ -46,7 +46,10 @@ async () => {
   check('clicking the dim does not close the window', !!dialog());
   // the button
   const another = [...dialog().querySelectorAll('button')].find((b) => !b.getAttribute('aria-label'));
-  check('"Another pattern" is a 44px target', R(another).height >= 44);
+  // the pill may look smaller; its tap area must reach 44px (checked by hitting just outside its drawn edges)
+  const ar = R(another), mid = ar.left + ar.width / 2;
+  const tapH = ar.height + (document.elementFromPoint(mid, ar.top - 5)?.closest('button') === another ? 6 : 0) + (document.elementFromPoint(mid, ar.bottom + 5)?.closest('button') === another ? 6 : 0);
+  check('"Another pattern" has a 44px tap area', tapH >= 44, { drawn: Math.round(ar.height), tap: Math.round(tapH) });
   const b2 = name(); another.click(); await w(350);
   check('"Another pattern" changes the pattern', name() !== b2, { before: b2, after: name() });
   check('the count goes up', /\d+ of|つ目/.test(dialog().querySelector('[data-hero-seen]').textContent), dialog().querySelector('[data-hero-seen]').textContent);
