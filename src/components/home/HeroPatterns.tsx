@@ -4,6 +4,7 @@ import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
 import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
+import HeroStory from './HeroStory';
 
 /**
  * The home hero's moving area: slime-mold particles spread under the headline, fill the area,
@@ -146,9 +147,17 @@ export default function HeroPatterns() {
   }, [inline]);
 
   // Proposal: the round window (?explainer=window). Read once on the client, so the default stays the card.
+  // Second proposal: a product-page sheet (?explainer=apple), see HeroStory.
   const [windowMode, setWindowMode] = useState(false);
+  const [storyMode, setStoryMode] = useState(false);
   useEffect(() => {
-    setWindowMode(new URLSearchParams(window.location.search).get('explainer') === 'window');
+    const v = new URLSearchParams(window.location.search).get('explainer');
+    setWindowMode(v === 'window');
+    setStoryMode(v === 'apple');
+  }, []);
+  const closeStory = useCallback(() => {
+    setOpen(false);
+    requestAnimationFrame(() => pillRef.current?.focus({ preventScroll: true }));
   }, []);
   type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number };
   const [geo, setGeo] = useState<Geo | null>(null);
@@ -231,11 +240,11 @@ export default function HeroPatterns() {
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || storyMode) return;   // the sheet handles its own Esc
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') (windowMode ? openWindow : morphTo)(false); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, morphTo, windowMode, openWindow]);
+  }, [open, morphTo, windowMode, openWindow, storyMode]);
 
   // a short, soft highlight when the pattern changes while the card is open
   useEffect(() => {
@@ -404,7 +413,7 @@ export default function HeroPatterns() {
         />
 
         {/* the button in the area's corner; on a large screen it is also the card, grown in place */}
-        {!(open && (inline || windowMode)) && (
+        {!(open && (inline || windowMode || storyMode)) && (
           <div
             ref={morphRef}
             style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
@@ -418,21 +427,29 @@ export default function HeroPatterns() {
                 aria-controls="hero-patterns-card"
                 aria-label={t('label')}
                 title={t('label')}
-                onClick={() => (windowMode ? openWindow : morphTo)(true)}
+                onClick={() => (storyMode ? setOpen(true) : (windowMode ? openWindow : morphTo)(true))}
                 className="grid h-11 w-11 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
               >
                 {/* closed: the ? alone, no ring (the round button is already the frame) and no words (the name is still read out) */}
                 <span aria-hidden="true">?</span>
               </button>
             )}
-            {open && !windowMode && card}
+            {open && !windowMode && !storyMode && card}
           </div>
         )}
       </div>
 
       {/* phones and short screens: the card in the page under the area, so the area stays in view */}
-      {inline && open && !windowMode && <div className={`ml-auto mt-3 max-w-[560px] rounded-2xl ${surface}`}>{card}</div>}
+      {inline && open && !windowMode && !storyMode && <div className={`ml-auto mt-3 max-w-[560px] rounded-2xl ${surface}`}>{card}</div>}
       {windowLayer}
+      <HeroStory
+        open={storyMode && open}
+        patternId={patternId}
+        seen={seen.size}
+        onNext={() => engineRef.current?.next()}
+        onClose={closeStory}
+        bodyFontClass={getBodyFontClass()}
+      />
     </div>
   );
 }

@@ -318,7 +318,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
   function createSim(w, h, patternId, opts) {
     opts = opts || {};
     var GW = Math.floor(w / CS), GH = Math.floor(h / CS), N = GW * GH;
-    var S = { w: w, h: h, GW: GW, GH: GH, occ: new Int32Array(N), T: new Float32Array(N), T2: new Float32Array(N), x: [], y: [], d: [], c: [], on: [], r: [], step: 0, phase: 1, morph: 0, fullAt: null, pattern: patternId, onPhase: opts.onPhase || function () {} };
+    var S = { w: w, h: h, GW: GW, GH: GH, occ: new Int32Array(N), T: new Float32Array(N), T2: new Float32Array(N), x: [], y: [], d: [], c: [], on: [], r: [], step: 0, phase: 1, morph: 0, fullAt: null, pattern: patternId, ink: opts.ink || null, onPhase: opts.onPhase || function () {} };
     // the edge fade and the corner softening (they keep the network from tracing a frame) are sized for the desktop area;
     // on a small area (phones) they shrink, so the pattern reaches the edges
     S.edgeK = Math.max(0.05, Math.min(1, (Math.min(GW, GH) - 160) / 64));
@@ -476,7 +476,8 @@ let INK = '#0A0A0A', MIRU = '#596327';
     };
     S.draw = function (g, scale) {
       scale = scale || 1; var k2 = CS * scale, W = S.w * scale, H = S.h * scale;
-      g.clearRect(0, 0, W, H); g.fillStyle = INK;
+      var ink = S.ink || INK;   // one ink per sim, so a second copy can draw in white
+      g.clearRect(0, 0, W, H); g.fillStyle = ink;
       var EB = 16 * scale * S.edgeK, bands = [[], [], [], []];
       for (var i = 0; i < S.x.length; i++) {
         if (!S.on[i]) continue;
@@ -489,7 +490,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
       if (DOTP[S.pattern] && S.morph > 0 && S.dots) {   // each particle that has reached its hole becomes the hole
         var D2 = S.dots, nd2 = D2.length / 2, cnt = new Uint8Array(nd2), lim = Math.max(4, S.pch * S.pch * .8);
         for (var a4 = 0; a4 < S.x.length; a4++) { var tg2 = S.target[a4]; if (tg2 === undefined || (S.free && S.free[a4])) continue; var ddx = S.x[a4] - D2[tg2], ddy = S.y[a4] - D2[tg2 + 1]; if (ddx * ddx + ddy * ddy < lim) cnt[tg2 / 2] = 1; }
-        g.fillStyle = INK;
+        g.fillStyle = ink;
         var NB = 4, paths = []; for (var bq = 0; bq < NB; bq++) paths.push(new Path2D());
         var edge = 14 * scale * S.edgeK, rad = S.dotR * k2;
         for (var q3 = 0; q3 < nd2; q3++) { if (!cnt[q3]) continue; var dxp = D2[2 * q3] * k2, dyp = D2[2 * q3 + 1] * k2, ee = Math.min(dxp, dyp, W - dxp, H - dyp), bi = Math.min(NB - 1, Math.floor(NB * ee / edge)); var rq = rad * S.dotJ[q3]; paths[bi].moveTo(dxp + rq, dyp); paths[bi].arc(dxp, dyp, rq, 0, TAU); }
@@ -506,8 +507,10 @@ let INK = '#0A0A0A', MIRU = '#596327';
 export const HERO_PATTERN_IDS = PATTERNS.filter(function (q) { return q.g === 'liked' || q.g === 'chajin'; }).map(function (q) { return q.id; });
 
 /**
- * Start the hero on a canvas. Returns { next, destroy }.
+ * Start the hero on a canvas. Returns { next, show, destroy }.
  * onPhase(p): 1 spread, 2 fill, 3 pattern. onPattern(id): the pattern now forming.
+ * opts.initial: the first pattern. opts.ink: the particle colour (default: the page's ink).
+ * opts.formed: start with the space already filled, so the pattern forms at once (for a second view).
  */
 export function mountHeroPatterns(canvas, opts) {
   opts = opts || {};
@@ -520,8 +523,9 @@ export function mountHeroPatterns(canvas, opts) {
     var dpr = Math.min(2, window.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
     if (w < 10 || h < 10) return;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sim = createSim(w, h, current, { onPhase: onPhase });
+    sim = createSim(w, h, current, { onPhase: onPhase, ink: opts.ink });
     onPhase(1); opts.onPattern && opts.onPattern(current);
+    if (opts.formed) sim.skip();
     if (reduce) { for (var k = 0; k < 1400; k++) sim.tick(); sim.draw(g); }
   }
   // another pattern, at random, never the same twice in a row; the particles stay and re-form in about 3-4 s
@@ -531,6 +535,13 @@ export function mountHeroPatterns(canvas, opts) {
     current = id; sim.setPattern(id);
     if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
     opts.onPattern && opts.onPattern(id);
+    if (reduce) { for (var k = 0; k < 600; k++) sim.tick(); sim.draw(g); }
+  }
+  // a given pattern (to follow another view); nothing if it is already the one forming
+  function show(id) {
+    if (!sim || id === current) return;
+    current = id; sim.setPattern(id);
+    if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
     if (reduce) { for (var k = 0; k < 600; k++) sim.tick(); sim.draw(g); }
   }
   function loop() {
@@ -547,6 +558,7 @@ export function mountHeroPatterns(canvas, opts) {
   if (ro) ro.observe(canvas);
   return {
     next: next,
+    show: show,
     destroy: function () { alive = false; cancelAnimationFrame(raf); if (io) io.disconnect(); if (ro) ro.disconnect(); }
   };
 }
