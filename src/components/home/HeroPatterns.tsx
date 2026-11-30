@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
 import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
@@ -13,20 +13,25 @@ import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPattern
  * the close button (or Esc), so people can keep clicking the area while they read; the pattern's
  * name, its one-line note and the count update as they do. The pill belongs to the hero: it sits
  * in the area's top-right corner (where an info mark sits on images and maps) and scrolls with the page.
+ *
+ * Proposal under review (open the page with ?explainer=window): the "?" dims the whole screen like an
+ * onboarding spotlight, leaving a round window (marumado) over the pattern, and the same text is set in
+ * white on the dimmed screen beside the window (below it on phones). Clicking inside the window still
+ * changes the pattern; × or Esc closes it.
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
 
 /** The current pattern as a small cut stencil (katagami): white pattern on black, register holes in the corners. */
-function Specimen({ id }: { id: string }) {
+function Specimen({ id, onDark = false }: { id: string; onDark?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => { if (ref.current) drawSpecimen(ref.current, id, 40); }, [id]);
-  return <canvas ref={ref} aria-hidden="true" className="h-10 w-10 flex-none rounded-[1px]" />;
+  return <canvas ref={ref} aria-hidden="true" className={`h-10 w-10 flex-none rounded-[1px] ${onDark ? 'ring-1 ring-white/30' : ''}`} />;
 }
 
 function Glyph() {
   return (
-    <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-ink text-[12px] font-medium leading-none">
+    <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-current text-[12px] font-medium leading-none">
       ?
     </span>
   );
@@ -34,24 +39,24 @@ function Glyph() {
 
 const STEP_ICONS = [
   <svg key="spread" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
-    <g className="fill-ink">
+    <g className="fill-current">
       {[[12, 30], [18, 22], [24, 27], [30, 18], [22, 14], [34, 26], [40, 20], [28, 33], [46, 28], [15, 15]].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} />
       ))}
     </g>
   </svg>,
   <svg key="fill" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
-    <g fill="none" className="stroke-ink" strokeWidth={1}>
+    <g fill="none" className="stroke-current" strokeWidth={1}>
       <path d="M10 12 L22 18 L34 10 L48 16 M22 18 L20 30 L32 34 L34 22 L48 16 L50 30 L32 34 M34 22 L22 18 M10 12 L8 26 L20 30 M50 30 L44 38" />
     </g>
-    <g className="fill-ink">
+    <g className="fill-current">
       {[[22, 18], [34, 22], [48, 16], [20, 30], [32, 34], [50, 30], [10, 12], [34, 10]].map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r={1.8} />
       ))}
     </g>
   </svg>,
   <svg key="pattern" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
-    <path fill="none" className="stroke-ink" strokeWidth={1.1} d="M30 6 L30 38 M16 14 L44 30 M44 14 L16 30 M16 14 L30 6 L44 14 L44 30 L30 38 L16 30 Z" />
+    <path fill="none" className="stroke-current" strokeWidth={1.1} d="M30 6 L30 38 M16 14 L44 30 M44 14 L16 30 M16 14 L30 6 L44 14 L44 30 L30 38 L16 30 Z" />
   </svg>,
 ];
 
@@ -140,12 +145,97 @@ export default function HeroPatterns() {
     (next ? cardRef.current : pillRef.current)?.focus({ preventScroll: true });
   }, [inline]);
 
+  // Proposal: the round window (?explainer=window). Read once on the client, so the default stays the card.
+  const [windowMode, setWindowMode] = useState(false);
+  useEffect(() => {
+    setWindowMode(new URLSearchParams(window.location.search).get('explainer') === 'window');
+  }, []);
+  type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number };
+  const [geo, setGeo] = useState<Geo | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  // where the window and the text go, from where the area is on screen
+  const measure = useCallback(() => {
+    const a = canvasRef.current?.getBoundingClientRect();
+    if (!a) return;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const header = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+    // wide areas: the window at the area's left end, the text in the room to its right
+    const dSide = a.height - 32;
+    const leftSide = a.left + dSide + 88;
+    const widthSide = Math.min(440, a.right - leftSide);
+    if (a.width > a.height * 1.6 && widthSide >= 300) {
+      setGeo({ vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: a.top + a.height / 2, width: widthSide, maxH: vh - header - 16, pad: 0 });
+    } else {
+      // phones: the window in the area, the text below it
+      const d = Math.min(a.width, a.height) - 32;
+      // the text sits on its own darker, blurred band (full width, to the bottom), because the page below the area
+      // (the Work heading, thumbnails) would otherwise show through the dim behind the white text
+      const top = a.bottom;
+      setGeo({ vw, vh, cx: a.left + a.width / 2, cy: a.top + a.height / 2, r: d / 2, side: false, left: 0, top, width: vw, maxH: vh - top, pad: a.left });
+    }
+  }, []);
+
+  const openWindow = useCallback((next: boolean) => {
+    const root = document.documentElement;
+    if (!next) {
+      setOpen(false);
+      setGeo(null);
+      root.style.overflow = '';
+      requestAnimationFrame(() => pillRef.current?.focus({ preventScroll: true }));
+      return;
+    }
+    // bring the whole area into view first (under the header), then hold the page still while the window is open
+    const a = canvasRef.current?.getBoundingClientRect();
+    const header = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+    if (a) {
+      const wide = a.width > a.height * 1.6;
+      const target = wide ? header + Math.max(8, (window.innerHeight - header - a.height) / 2) : header + 8;
+      const delta = a.top - target;
+      if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'auto' });
+    }
+    root.style.overflow = 'hidden';
+    flushSync(() => setOpen(true));
+    measure();
+  }, [measure]);
+
+  useEffect(() => {
+    if (!windowMode || !open) return;
+    // the page is held still, but if anything still moves it (a script, the phone's toolbar), the window follows the area
+    const on = () => measure();
+    window.addEventListener('resize', on);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => { window.removeEventListener('resize', on); window.removeEventListener('scroll', on); };
+  }, [windowMode, open, measure]);
+
+  // when the window opens: fade in (unless motion is reduced) and move focus to the text
+  const geoReady = geo !== null;
+  useEffect(() => {
+    if (!windowMode || !open || !geoReady) return;
+    if (!reduceRef.current) overlayRef.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+    cardRef.current?.focus({ preventScroll: true });
+  }, [windowMode, open, geoReady]);
+
+  // never leave the page locked if the component goes away while open
+  useEffect(() => () => { document.documentElement.style.overflow = ''; }, []);
+
+  // keep Tab inside the text while the window is open (it is a modal dialog)
+  const trapTab = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Tab' || !dialogRef.current) return;
+    const items = [...dialogRef.current.querySelectorAll<HTMLElement>('button')];
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === cardRef.current)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') morphTo(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') (windowMode ? openWindow : morphTo)(false); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, morphTo]);
+  }, [open, morphTo, windowMode, openWindow]);
 
   // a short, soft highlight when the pattern changes while the card is open
   useEffect(() => {
@@ -161,75 +251,140 @@ export default function HeroPatterns() {
   const shown = phase >= 3 || open;
   const surface = 'border border-line-subtle bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)]';
 
-  // the card's content: the same on every screen
-  const card = (
-    <div
-      ref={cardRef}
-      id="hero-patterns-card"
-      role="region"
-      aria-labelledby="hero-patterns-title"
-      tabIndex={-1}
-      className="grid scroll-mb-4 scroll-mt-24 gap-2.5 p-4 text-body-sm outline-none"
-    >
-      <div className="flex items-center gap-[9px]">
-        <Glyph />
-        <h2 id="hero-patterns-title" className="flex-1 text-body font-medium">{t('title')}</h2>
-        <button
-          type="button"
-          aria-label={t('close')}
-          onClick={() => morphTo(false)}
-          className="-my-2.5 -mr-3 grid h-11 w-11 place-items-center rounded-full text-lg text-ink-tertiary hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
-        >
-          ×
-        </button>
-      </div>
-      <p>{t('body')}</p>
-      {/* Type, by role: pattern name 24 > title 18 > body 15 > mono labels 12 > note 11.
-          Fira Mono looks larger than its size (wide letters, tall x-height), so it is set a step smaller than the sans. */}
-      {/* the three stages as one line (the sentence above already explains them) */}
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-fira-mono text-[11px] leading-4">
-        {[t('step1'), t('step2'), t('step3')].map((label, i) => (
-          <li key={label} className="contents">
-            {i > 0 && <span aria-hidden="true" className="text-ink-tertiary opacity-60">→</span>}
-            {/* the current stage is shown by fading the others, not by a border (a border reads as a button) */}
-            <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-1 ${phase === i + 1 ? 'text-ink' : 'text-ink-tertiary'}`}>
-              <span className={`inline-block h-3.5 w-5 ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
-              {label}
-            </span>
-          </li>
-        ))}
-      </ol>
+  // the card's content: the same on every screen. "light" is the card; "dark" is white text on the dimmed screen.
+  const renderCard = (tone: 'light' | 'dark', big = false) => {
+    const d = tone === 'dark';
+    const c = {
+      ink: d ? 'text-white' : 'text-ink',
+      muted: d ? 'text-white/70' : 'text-ink-tertiary',
+      note: d ? 'text-white/65' : 'text-ink-tertiary',
+      rule: d ? 'border-white/20' : 'border-line-subtle',
+      focus: d ? 'focus-visible:outline-white' : 'focus-visible:outline-ink',
+    };
+    return (
       <div
-        aria-live="polite"
-        className={`-mx-2.5 grid gap-2 rounded-lg px-2.5 py-2 ${flash ? 'bg-surface-muted' : 'bg-transparent transition-colors duration-700'}`}
+        ref={cardRef}
+        id="hero-patterns-card"
+        role={d ? undefined : 'region'}
+        aria-labelledby={d ? undefined : 'hero-patterns-title'}
+        tabIndex={-1}
+        className={`grid scroll-mb-4 scroll-mt-24 outline-none ${d ? `gap-3 ${big ? 'text-body' : 'text-body-sm'} text-white` : 'gap-2.5 p-4 text-body-sm'}`}
       >
-        <div className="flex items-center gap-3">
-          <Specimen id={patternId} />
-          <div className="grid min-w-0">
-            <span className="font-fira-mono text-[12px] leading-4 text-ink-tertiary">{t('nowLabel')}</span>
-            <b className="text-title font-medium [overflow-wrap:anywhere]">{name}</b>
-          </div>
-        </div>
-        <p>{t(`patterns.${patternId}.desc`)}</p>
-        {/* the one action on the card, set apart from the information around it (filled, not outlined).
-            Tapping the area does the same; the note beside it says so until the count takes over. */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex items-center gap-[9px]">
+          <Glyph />
+          <h2 id="hero-patterns-title" className={`flex-1 font-medium ${big ? 'text-[20px] leading-7' : 'text-body'}`}>{t('title')}</h2>
           <button
             type="button"
-            onClick={() => engineRef.current?.next()}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink pl-4 pr-5 text-body-sm font-medium text-surface-raised hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink touch-manipulation [-webkit-tap-highlight-color:transparent]"
+            aria-label={t('close')}
+            onClick={() => (d ? openWindow : morphTo)(false)}
+            className={d
+              ? `grid h-11 w-11 place-items-center rounded-full bg-white/[0.12] text-xl text-white/90 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 ${c.focus}`
+              : `-my-2.5 -mr-3 grid h-11 w-11 place-items-center rounded-full text-lg text-ink-tertiary hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 ${c.focus}`}
           >
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
-              <path d="M12.5 1.8v2.9H9.6" />
-            </svg>
-            {t('another')}
+            ×
           </button>
-          <p data-hero-seen className="font-fira-mono text-[12px] leading-5 text-ink-tertiary">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('orArea')}</p>
         </div>
+        <p className={d ? 'text-white/[0.92]' : ''}>{t('body')}</p>
+        {/* Type, by role: pattern name 24 > title 18 > body 15 > mono labels 12 > note 11.
+            Fira Mono looks larger than its size (wide letters, tall x-height), so it is set a step smaller than the sans. */}
+        {/* the three stages as one line (the sentence above already explains them) */}
+        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-fira-mono text-[11px] leading-4">
+          {[t('step1'), t('step2'), t('step3')].map((label, i) => (
+            <li key={label} className="contents">
+              {i > 0 && <span aria-hidden="true" className={`${c.muted} opacity-60`}>→</span>}
+              {/* the current stage is shown by fading the others, not by a border (a border reads as a button) */}
+              <span aria-current={phase === i + 1 ? 'step' : undefined} className={`inline-flex items-center gap-1 ${phase === i + 1 ? c.ink : c.muted}`}>
+                <span className={`inline-block h-3.5 w-5 ${c.ink} ${phase === i + 1 ? '' : 'opacity-40'}`}>{STEP_ICONS[i]}</span>
+                {label}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div
+          aria-live="polite"
+          className={`-mx-2.5 grid gap-2 rounded-lg px-2.5 py-2 ${flash ? (d ? 'bg-white/10' : 'bg-surface-muted') : 'bg-transparent transition-colors duration-700'}`}
+        >
+          <div className="flex items-center gap-3">
+            <Specimen id={patternId} onDark={d} />
+            <div className="grid min-w-0">
+              <span className={`font-fira-mono text-[12px] leading-4 ${c.muted}`}>{t('nowLabel')}</span>
+              <b className={`font-medium [overflow-wrap:anywhere] ${big ? 'text-[28px] leading-9' : 'text-title'}`}>{name}</b>
+            </div>
+          </div>
+          <p className={d ? 'text-white/[0.92]' : ''}>{t(`patterns.${patternId}.desc`)}</p>
+          {/* the one action on the card, set apart from the information around it (filled, not outlined).
+              Tapping the area does the same; the note beside it says so until the count takes over. */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <button
+              type="button"
+              onClick={() => engineRef.current?.next()}
+              className={`inline-flex h-11 items-center gap-2 rounded-full pl-4 pr-5 text-body-sm font-medium hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${c.focus} touch-manipulation [-webkit-tap-highlight-color:transparent] ${d ? 'bg-white text-ink' : 'bg-ink text-surface-raised'}`}
+            >
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+                <path d="M12.5 1.8v2.9H9.6" />
+              </svg>
+              {t('another')}
+            </button>
+            <p data-hero-seen className={`font-fira-mono text-[12px] leading-5 ${c.muted}`}>{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t(d ? 'orCircle' : 'orArea')}</p>
+          </div>
+        </div>
+        <p className={`border-t ${c.rule} pt-2 font-fira-mono text-[11px] leading-[1.6] ${c.note}`}>{t('foot')}</p>
       </div>
-      <p className="border-t border-line-subtle pt-2 font-fira-mono text-[11px] leading-[1.6] text-ink-tertiary">{t('foot')}</p>
-    </div>
+    );
+  };
+  const card = renderCard('light');
+
+  // Proposal: the dimmed screen with a round window over the pattern, and the text in white beside it.
+  // The dim is an SVG path with a hole (even-odd), so clicks inside the window reach the area underneath.
+  // White on the dim (#0A0A0A at 78% over the page = about #3C3D3D): body about 11:1, the 70% labels about 6:1, the 65% note about 5.3:1.
+  const windowLayer = windowMode && open && geo && typeof document !== 'undefined' && createPortal(
+    <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
+      <svg data-hero-window aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+        <path
+          fillRule="evenodd"
+          fill="rgba(10,10,10,0.78)"
+          style={{ pointerEvents: 'auto' }}
+          d={`M0 0H${geo.vw}V${geo.vh}H0Z M${geo.cx - geo.r} ${geo.cy} a${geo.r} ${geo.r} 0 1 0 ${geo.r * 2} 0 a${geo.r} ${geo.r} 0 1 0 ${-geo.r * 2} 0Z`}
+        />
+        <circle cx={geo.cx} cy={geo.cy} r={geo.r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={1} />
+      </svg>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hero-patterns-title"
+        onKeyDown={trapTab}
+        className="absolute overflow-y-auto overscroll-contain"
+        style={{
+          pointerEvents: 'auto',
+          left: geo.left,
+          top: geo.top,
+          width: geo.width,
+          maxHeight: geo.maxH,
+          transform: geo.side ? 'translateY(-50%)' : undefined,
+          // beside the window, the dimmed particles would sit behind the words as a busy texture
+          // (dense patterns like same-komon); a soft blurred backing turns them into an even grey
+          ...(geo.side ? {
+            padding: 24,
+            marginLeft: -24,
+            borderRadius: 16,
+            background: 'rgba(10,10,10,0.55)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+          } : {
+            height: geo.maxH,
+            padding: `8px ${geo.pad}px 16px`,
+            background: 'rgba(10,10,10,0.7)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+          }),
+        }}
+      >
+        {renderCard('dark', geo.side)}
+      </div>
+    </div>,
+    document.body,
   );
 
   return (
@@ -249,7 +404,7 @@ export default function HeroPatterns() {
         />
 
         {/* the button in the area's corner; on a large screen it is also the card, grown in place */}
-        {!(inline && open) && (
+        {!(open && (inline || windowMode)) && (
           <div
             ref={morphRef}
             style={{ borderRadius: open ? 16 : 999, width: open ? 'min(340px, calc(100vw - 32px))' : undefined }}
@@ -263,20 +418,21 @@ export default function HeroPatterns() {
                 aria-controls="hero-patterns-card"
                 aria-label={t('label')}
                 title={t('label')}
-                onClick={() => morphTo(true)}
+                onClick={() => (windowMode ? openWindow : morphTo)(true)}
                 className="grid h-11 w-11 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
               >
                 {/* closed: the ? alone, no ring (the round button is already the frame) and no words (the name is still read out) */}
                 <span aria-hidden="true">?</span>
               </button>
             )}
-            {open && card}
+            {open && !windowMode && card}
           </div>
         )}
       </div>
 
       {/* phones and short screens: the card in the page under the area, so the area stays in view */}
-      {inline && open && <div className={`ml-auto mt-3 max-w-[560px] rounded-2xl ${surface}`}>{card}</div>}
+      {inline && open && !windowMode && <div className={`ml-auto mt-3 max-w-[560px] rounded-2xl ${surface}`}>{card}</div>}
+      {windowLayer}
     </div>
   );
 }

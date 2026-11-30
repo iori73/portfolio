@@ -2299,3 +2299,13 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 採用: カード内の唯一の操作「↻ Another pattern」を黒塗りのピルボタン（44px）に。横に「Or click the area.」→ 2つ目からは「n of 21 patterns seen.」。
   サイト（HeroPatterns.tsx、messages の another / orArea を追加。act は残置）と Figma（Hero explainer の Open 518:5 に Action row）を同時に更新。
   docs/qa/hero-patterns-mobile-check.js に2項目追加（44px・押すと文様が変わりカードは開いたまま）→ 390×844 で 25/25 合格。
+
+## 2026-11-30 新案: 丸窓（スポットライト）の説明 — ?explainer=window で試せる
+- 河野さんの案: オンボーディングのスポットライトのように画面全体を暗くし、文様の上に丸い窓（丸窓）を抜く。右（スマホは下）に白文字で説明。
+- Figma: Page 16 に PC 538:313 / SP 538:429（河野さんのスケッチ「Frame 2」530:2794 を基に）。
+- サイト: HeroPatterns.tsx に試作を追加。URL に ?explainer=window を付けたときだけ有効（既定はカードのまま）。
+  - 暗幕は SVG の穴あきパス（even-odd）。窓の中のクリックは区画に届き文様が変わる。暗幕のクリックでは閉じない（×・Esc だけ）。
+  - role=dialog aria-modal、Tab は中で循環、開くと区画を画面に収めてからページを固定、閉じると ? にフォーカスを戻す。
+  - 読みやすさ: 白文字の背後に、PC はぼかしの暗い下地（角丸16）、スマホは全幅の暗い帯（下の Work 見出しや作品の画像が透けて文字とぶつかったため）。
+  - docs/qa/hero-patterns-window-check.js（22項目）: 390×844・1440×900・844×390 で全て合格。既定のカードの 25 項目も合格のまま。
+- 残り: 横向きの短い画面では、文字が箱の中でスクロール（ボタンまでスクロールが要る）。採用するかは河野さんの判断待ち。
