@@ -2353,3 +2353,4 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Figma: 542:2870（PC）・538:429（SP）・518:54・532:88 に反映。
 - 確認: hero-patterns-window-check.js 27項目を 390（EN/JP）・320・844×390・640×450・820・1366×768・1440 で全て合格。動きを減らす設定で長いタスクなし（読み込み 256ms は dev の起動）。
 - 河野さんに残っていること: ① 実機（iPhone Safari・iPad）で確認 ② HeroStory.tsx などの削除の承認 ③ merge（＝公開）。
+- 状態ページ: https://claude.ai/artifact/1V7XXS8P57TTMJV5kZK2e6 ／ プレビュー（b8f4d0a、Vercel 本番ビルド成功）: https://portfolio-p73q0sygg-yoriss67s-projects.vercel.app/en
