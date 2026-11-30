@@ -185,7 +185,9 @@ export default function HeroPatterns() {
     const dSide = a.height - 32;
     const leftSide = a.left + dSide + 65;
     const widthSide = Math.min(670, vw - leftSide - 24);
-    if (a.width > a.height * 1.6 && widthSide >= 340) {
+    // side by side only with room for the text at its full width (the three stages on one line) and its height
+    // within the screen; otherwise (tablets) the phone layout: the text on a band below the area
+    if (a.width > a.height * 1.6 && widthSide >= 520 && vh - Math.max(header + 24, a.top) >= 460) {
       setGeo({ vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: Math.max(header + 24, a.top), width: widthSide, maxH: vh - Math.max(header + 24, a.top) - 16, pad: 0 });
     } else {
       // phones: the window in the area, the text below it
@@ -210,7 +212,9 @@ export default function HeroPatterns() {
     const a = canvasRef.current?.getBoundingClientRect();
     const header = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
     if (a) {
-      const wide = a.width > a.height * 1.6;
+      // the same test as measure(): side by side keeps the area centred; the band layout brings it up under the header
+      const wTop = Math.max(header + 24, header + Math.max(8, (window.innerHeight - header - a.height) / 2));
+      const wide = a.width > a.height * 1.6 && Math.min(670, window.innerWidth - (a.left + a.height - 32 + 65) - 24) >= 520 && window.innerHeight - wTop >= 460;
       const target = wide ? header + Math.max(8, (window.innerHeight - header - a.height) / 2) : header + 8;
       const delta = a.top - target;
       if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'auto' });
@@ -371,7 +375,7 @@ export default function HeroPatterns() {
           <Glyph />
           <h2 id="hero-patterns-title" className="text-[20px] font-medium leading-[1.5]">{t('title')}</h2>
         </div>
-        <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92]`}>{t('body')}</p>
+        <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92] [word-break:auto-phrase]`}>{t('body')}</p>
         {/* phones: 40px icons and smaller arrows, so the three stages stay on one line */}
         <ol className={`flex flex-wrap items-center ${side ? 'gap-2' : 'gap-1.5'}`}>
           {[t('step1'), t('step2'), t('step3')].map((label, i) => (
@@ -394,7 +398,7 @@ export default function HeroPatterns() {
           <BigSpecimen id={patternId} size={side ? 92 : 72} />
           <div className="grid min-w-0">
             <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${side ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
-            <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92]`}>{t(`patterns.${patternId}.desc`)}</p>
+            <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
