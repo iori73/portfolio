@@ -518,48 +518,82 @@ export function mountHeroPatterns(canvas, opts) {
   INK = css.getPropertyValue('--ink').trim() || INK;
   var g = canvas.getContext('2d'), sim = null, current = opts.initial || 'asanoha', raf = 0, visible = true, alive = true;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reduced motion: the steps still run (the still frame must show the pattern), but a few at a time across frames,
+  // never in one block (1400 steps at once froze the page for ~2 s). The frame is drawn once, when they are done.
+  var pending = 0, CHUNK = 24;   // ~24 steps take ~35 ms: each frame stays under the 50 ms long-task line
+  // Rest: once the pattern has settled, stop computing a moment later (saves battery; the motion ends), until it changes.
+  var settledFrames = 0, resting = false, paused = false, REST_AFTER = 180;
+  var seen = {};
+  seen[current] = true;
   function onPhase(p) { opts.onPhase && opts.onPhase(p); }
+  function wake() { settledFrames = 0; resting = false; }
   function start() {
     var dpr = Math.min(2, window.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
     if (w < 10 || h < 10) return;
+    var wasFormed = sim && sim.phase >= 3;   // a resize keeps a formed pattern formed (no 7 s spread again)
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     sim = createSim(w, h, current, { onPhase: onPhase, ink: opts.ink });
     onPhase(1); opts.onPattern && opts.onPattern(current);
-    if (opts.formed) sim.skip();
-    if (reduce) { for (var k = 0; k < 1400; k++) sim.tick(); sim.draw(g); }
+    if (opts.formed || wasFormed) sim.skip();
+    wake();
+    if (reduce) pending = 1400;
   }
-  // another pattern, at random, never the same twice in a row; the particles stay and re-form in about 3-4 s
+  // another pattern: one not seen yet, at random, until all have been seen (then any but the current one);
+  // the particles stay and re-form in a few seconds
   function next() {
     if (!sim) return;
-    var pool = HERO_PATTERN_IDS.filter(function (id) { return id !== current; }), id = pool[(Math.random() * pool.length) | 0];
+    var unseen = HERO_PATTERN_IDS.filter(function (id) { return !seen[id]; });
+    var pool = unseen.length ? unseen : HERO_PATTERN_IDS.filter(function (id) { return id !== current; });
+    var id = pool[(Math.random() * pool.length) | 0];
+    if (!unseen.length) { seen = {}; }
+    seen[id] = true;
     current = id; sim.setPattern(id);
     if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
     opts.onPattern && opts.onPattern(id);
-    if (reduce) { for (var k = 0; k < 600; k++) sim.tick(); sim.draw(g); }
+    wake();
+    if (reduce) pending = 1000;
   }
   // a given pattern (to follow another view); nothing if it is already the one forming
   function show(id) {
     if (!sim || id === current) return;
+    seen[id] = true;
     current = id; sim.setPattern(id);
     if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
-    if (reduce) { for (var k = 0; k < 600; k++) sim.tick(); sim.draw(g); }
+    wake();
+    if (reduce) pending = 1000;
   }
   function loop() {
     if (!alive) return;
-    if (sim && visible && !reduce) { sim.tick(); sim.tick(); sim.draw(g); }   // two steps a frame: the pattern reads by about 6 s
+    if (sim && visible && !paused) {
+      if (reduce) {
+        if (pending > 0) { var n = Math.min(CHUNK, pending); for (var k = 0; k < n; k++) sim.tick(); pending -= n; if (pending === 0) sim.draw(g); }
+      } else if (!resting) {
+        sim.tick(); sim.tick(); sim.draw(g);   // two steps a frame: the pattern reads by about 6 s
+        if (sim.phase >= 3 && sim.morph >= 1) { if (++settledFrames > REST_AFTER) resting = true; }
+      }
+    }
     raf = requestAnimationFrame(loop);
   }
   start(); raf = requestAnimationFrame(loop);
   // run only while the hero is on screen
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }) : null;
   if (io) io.observe(canvas);
-  var lastW = canvas.clientWidth;
-  var ro = 'ResizeObserver' in window ? new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - lastW) > 2) { lastW = canvas.clientWidth; start(); } }) : null;
+  // restart when the drawn size changes: width, height (the area has a max height in dvh, so phone toolbars and
+  // short windows change only the height) or pixel ratio; once the resizing has stopped, not on every frame of it
+  var lastW = canvas.clientWidth, lastH = canvas.clientHeight, lastD = window.devicePixelRatio || 1, rt = 0;
+  var ro = 'ResizeObserver' in window ? new ResizeObserver(function () {
+    var w = canvas.clientWidth, h = canvas.clientHeight, d = window.devicePixelRatio || 1;
+    if (Math.abs(w - lastW) <= 2 && Math.abs(h - lastH) <= 2 && d === lastD) return;
+    clearTimeout(rt);
+    rt = setTimeout(function () { lastW = canvas.clientWidth; lastH = canvas.clientHeight; lastD = window.devicePixelRatio || 1; if (alive) start(); }, 150);
+  }) : null;
   if (ro) ro.observe(canvas);
   return {
     next: next,
     show: show,
-    destroy: function () { alive = false; cancelAnimationFrame(raf); if (io) io.disconnect(); if (ro) ro.disconnect(); }
+    // stop and resume the motion (a visible control lets people pause it: WCAG 2.2.2)
+    setPaused: function (p) { paused = !!p; if (!paused) wake(); },
+    destroy: function () { alive = false; clearTimeout(rt); cancelAnimationFrame(raf); if (io) io.disconnect(); if (ro) ro.disconnect(); }
   };
 }
 

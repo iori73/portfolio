@@ -1,3 +1,5 @@
+// OBSOLETE (2026-11-30): this variant was removed after the pre-launch review; the round window is the only explainer.
+// Use docs/qa/hero-patterns-window-check.js. Kept until the owner approves deleting it.
 // Interaction check for the product-page sheet proposal (open the page with ?explainer=apple).
 // Run in the page via DevTools / chrome-devtools MCP (evaluate_script sourcePath). Returns pass/fail per step.
 async () => {

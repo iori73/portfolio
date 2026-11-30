@@ -1,3 +1,5 @@
+// OBSOLETE (2026-11-30): this variant was removed after the pre-launch review; the round window is the only explainer.
+// Use docs/qa/hero-patterns-window-check.js. Kept until the owner approves deleting it.
 // Interaction check for the home hero's explainer on phones (run in the page via DevTools / chrome-devtools MCP).
 // It walks through what a first-time visitor does and returns a report of pass/fail per step.
 async () => {

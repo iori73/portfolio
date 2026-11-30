@@ -14,7 +14,7 @@
     "description2": "I explore what makes design meaningful today, when anyone can create."
   },
   "heroPatterns": {
-    "canvasLabel": "Particles that move like a slime mold spread across this area, then settle into a Japanese pattern. Click or press Enter for another pattern.",
+    "canvasLabel": "Japanese pattern: {name}. Tap, click or press Enter for another pattern.",
     "label": "What's this?",
     "title": "What you're seeing",
     "body": "Particles that move like a slime mold. They spread, join into a network that fills the space, then settle into a Japanese pattern.",
@@ -26,7 +26,10 @@
     "act": "Click the area to see another pattern.",
     "another": "Another pattern",
     "orArea": "Or click the area.",
-    "orCircle": "Or click inside the circle.",
+    "orCircle": "Or tap or click inside the circle.",
+    "hint": "Tap or click the pattern for another one.",
+    "pause": "Pause the motion",
+    "current": "current",
     "story": {
       "eyebrow": "Slime to Pattern",
       "headline": "Particles become a pattern.",
@@ -41,16 +44,16 @@
       "orPattern": "Or click the pattern."
     },
     "seen": "{n} of {total} patterns seen.",
-    "foot": "Movement: the Physarum agent model of Jones (2010). The patterns come from Japanese textiles.",
+    "foot": "Movement: the Physarum agent model of Jones (2010). A drawn template guides where the particles gather. The patterns come from Japanese textiles and design.",
     "close": "Close",
     "patterns": {
       "asanoha": {
         "name": "Asanoha",
-        "desc": "A geometric pattern built on hexagons. Hemp grows straight and fast, so it was often used for babies’ clothes."
+        "desc": "A geometric pattern built on hexagons. Hemp grows straight and fast, so it went on babies’ clothes as a wish for healthy growth."
       },
       "ichimatsu": {
         "name": "Ichimatsu",
-        "desc": "Squares of two colours laid in turn. Once called ishidatami (paving); it took the name of the kabuki actor Sanogawa Ichimatsu, who favoured it."
+        "desc": "Squares of two colors laid in turn. Once called ishidatami (paving); it took the name of the kabuki actor Sanogawa Ichimatsu, who wore it on stage."
       },
       "seigaiha": {
         "name": "Seigaiha",
@@ -70,19 +73,19 @@
       },
       "saiwaibishi": {
         "name": "Saiwai-bishi",
-        "desc": "A court pattern of nested diamonds, used on the robes of the nobility."
+        "desc": "A court pattern: four flower-diamonds (hanabishi) set in a larger diamond, used on the robes of the nobility."
       },
       "samekomon": {
         "name": "Same-komon",
-        "desc": "An Edo komon of tiny drilled dots laid in overlapping fans. The finest has over 900 holes per square sun (about 3 cm), and reads as plain from afar."
+        "desc": "An Edo komon of tiny drilled dots laid in overlapping fans. The finest is said to have over 900 holes in a square about 3 cm across, and reads as plain from a distance."
       },
       "miru": {
         "name": "Miru-maru",
         "desc": "Miru, a branching seaweed, drawn into a round motif."
       },
       "hanabishi": {
-        "name": "Saiwai-bishi, rounded",
-        "desc": "Four petals that make a diamond (hanabishi). Linked together they become saiwai-bishi."
+        "name": "Hanabishi",
+        "desc": "Four petals that make a diamond. Four hanabishi arranged in a larger diamond make saiwai-bishi."
       },
       "kuruwa": {
         "name": "Kuruwa tsunagi",
@@ -110,11 +113,11 @@
       },
       "jukou": {
         "name": "Jukō donsu",
-        "desc": "A meibutsu-gire linked to Murata Jukō: peony scrolls, dragons and flames on navy. The dragons and flames are left out here."
+        "desc": "A meibutsu-gire (a fabric prized by tea masters) linked to Murata Jukō; drawn here as peony scrolls."
       },
       "jouou": {
         "name": "Jōō donsu",
-        "desc": "A meibutsu-gire linked to Takeno Jōō: peony scrolls like Jukō’s, but more flowing and continuous."
+        "desc": "A meibutsu-gire linked to Takeno Jōō; drawn here as flowing peony scrolls."
       },
       "rikyu": {
         "name": "Rikyū donsu",
@@ -122,7 +125,7 @@
       },
       "oribe": {
         "name": "Oribe donsu",
-        "desc": "A meibutsu-gire linked to Furuta Oribe: plum blossoms over waves, free and bright."
+        "desc": "A meibutsu-gire linked to Furuta Oribe; drawn here as plum blossoms over waves."
       },
       "enshu": {
         "name": "Enshū donsu",

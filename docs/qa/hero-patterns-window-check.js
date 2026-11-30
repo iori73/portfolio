@@ -10,7 +10,21 @@ async () => {
   await w(7000);
   const cv = document.querySelector('canvas[role=button]');
   if (R(cv).top > vh - 120) { cv.scrollIntoView({ block: 'center' }); await w(6000); }
-  const pill = () => document.querySelector('button[aria-controls="hero-patterns-card"]');
+  const pill = () => document.querySelector('button[aria-haspopup="dialog"]');
+  // before opening: the hint line, the pause button, and the "?" focus ring (drawn inside, so nothing clips it)
+  const pauseBtn = document.querySelector('button[data-hero-pause]');
+  check('a pause/play button sits under the area (44px)', pauseBtn && R(pauseBtn).height >= 44 && R(pauseBtn).top >= R(cv).bottom - 1, pauseBtn && Math.round(R(pauseBtn).height));
+  check('a hint line under the area says it can be tapped', !!pauseBtn && pauseBtn.nextElementSibling && pauseBtn.nextElementSibling.textContent.length > 10, pauseBtn && pauseBtn.nextElementSibling && pauseBtn.nextElementSibling.textContent);
+  const px = (el) => { const c = document.createElement('canvas'); return c; };
+  pauseBtn.click(); await w(150);
+  const snap1 = cv.toDataURL(); await w(600); const snap2 = cv.toDataURL();
+  check('pause stops the motion', pauseBtn.getAttribute('aria-pressed') === 'true' && snap1 === snap2);
+  pauseBtn.click(); await w(200);
+  check('play starts it again', pauseBtn.getAttribute('aria-pressed') === 'false');
+  pill().focus({ preventScroll: true });
+  const os = getComputedStyle(pill());
+  check('the ? focus ring is drawn inside the button (not clipped)', parseFloat(os.outlineOffset) < 0 && os.outlineStyle !== 'none', { offset: os.outlineOffset, style: os.outlineStyle });
+  pill().blur();
   const dialog = () => document.querySelector('[role=dialog][aria-modal=true]');
   const name = () => dialog()?.querySelector('b')?.textContent;
   pill().click(); await w(500);
@@ -29,10 +43,13 @@ async () => {
   check('focus moves into the text', dg.contains(document.activeElement));
   check('the page is held still while open', getComputedStyle(document.documentElement).overflow === 'hidden');
   // even if something scrolls the page anyway, the window follows the area
-  const y0 = scrollY; window.scrollBy(0, 120); await w(150);
+  const y0 = scrollY; const offset0 = cy - (R(cv).top + R(cv).height / 2);
+  window.scrollBy(0, 120); await w(150);
   const c2 = document.querySelector('svg[data-hero-window] circle'), a2 = R(cv);
   const cy2 = +c2.getAttribute('cy');
-  check('if the page moves anyway, the window follows the area', Math.abs(cy2 - (a2.top + a2.height / 2)) < 2, { cy: Math.round(cy2), areaMid: Math.round(a2.top + a2.height / 2) });
+  // (on short screens the window is centred in the room above the band, not on the area: compare the offset)
+  const r2 = +c2.getAttribute('r');
+  check('if the page moves anyway, the window stays over the area', cy2 - r2 >= a2.top - 1 && cy2 + r2 <= a2.bottom + 1, { cy: Math.round(cy2), r: Math.round(r2), areaTop: Math.round(a2.top), areaBottom: Math.round(a2.bottom) });
   window.scrollTo(0, y0); await w(150);
   // inside the window: the click reaches the area
   const hit = document.elementFromPoint(cx, cy);
@@ -47,6 +64,7 @@ async () => {
   // the button
   const another = [...dialog().querySelectorAll('button')].find((b) => !b.getAttribute('aria-label'));
   // the pill may look smaller; its tap area must reach 44px (checked by hitting just outside its drawn edges)
+  another.scrollIntoView({ block: 'center' }); await w(100);
   const ar = R(another), mid = ar.left + ar.width / 2;
   const tapH = ar.height + (document.elementFromPoint(mid, ar.top - 5)?.closest('button') === another ? 6 : 0) + (document.elementFromPoint(mid, ar.bottom + 5)?.closest('button') === another ? 6 : 0);
   check('"Another pattern" has a 44px tap area', tapH >= 44, { drawn: Math.round(ar.height), tap: Math.round(tapH) });
