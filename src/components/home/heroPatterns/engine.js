@@ -319,6 +319,9 @@ let INK = '#0A0A0A', MIRU = '#596327';
     opts = opts || {};
     var GW = Math.floor(w / CS), GH = Math.floor(h / CS), N = GW * GH;
     var S = { w: w, h: h, GW: GW, GH: GH, occ: new Int32Array(N), T: new Float32Array(N), T2: new Float32Array(N), x: [], y: [], d: [], c: [], on: [], r: [], step: 0, phase: 1, morph: 0, fullAt: null, pattern: patternId, onPhase: opts.onPhase || function () {} };
+    // the edge fade and the corner softening (they keep the network from tracing a frame) are sized for the desktop area;
+    // on a small area (phones) they shrink, so the pattern reaches the edges
+    S.edgeK = Math.max(0.05, Math.min(1, (Math.min(GW, GH) - 160) / 64));
     S.pat = template(patternId, GW, GH);
     function indexPat() { var idx = [], val = []; for (var q = 0; q < N; q++) if (S.pat[q] > .02) { idx.push(q); val.push(S.pat[q]); } S.patIdx = Int32Array.from(idx); S.patVal = Float32Array.from(val); }
     indexPat();
@@ -450,8 +453,8 @@ let INK = '#0A0A0A', MIRU = '#596327';
       for (var y3 = 1; y3 < GH - 1; y3++) { var o2 = y3 * GW; for (var x4 = 0; x4 < GW; x4++) T2[o2 + x4] = (TH[o2 + x4 - GW] + TH[o2 + x4] + TH[o2 + x4 + GW]) * (decay / 3); }
       var oL = (GH - 1) * GW; for (var x5 = 0; x5 < GW; x5++) T2[oL + x5] = (TH[oL + x5 - GW] + TH[oL + x5]) * .5 * decay;
       // the walls hold little chemical, and the corners even less, so the network does not trace a frame
-      for (var e = 0; e < 4; e++) { var f = .55 + e * .12; for (var xe = 0; xe < GW; xe++) { T2[e * GW + xe] *= f; T2[(GH - 1 - e) * GW + xe] *= f; } for (var ye = 0; ye < GH; ye++) { T2[ye * GW + e] *= f; T2[ye * GW + GW - 1 - e] *= f; } }
-      var CR = 14; for (var cy2 = 0; cy2 < CR; cy2++) for (var cx2 = 0; cx2 < CR; cx2++) { if (cx2 + cy2 >= CR) continue; var fc = .5 + .5 * (cx2 + cy2) / CR; T2[cy2 * GW + cx2] *= fc; T2[cy2 * GW + GW - 1 - cx2] *= fc; T2[(GH - 1 - cy2) * GW + cx2] *= fc; T2[(GH - 1 - cy2) * GW + GW - 1 - cx2] *= fc; }
+      for (var e = 0, eN = Math.max(1, Math.round(4 * S.edgeK)); e < eN; e++) { var f = 1 - (1 - .55) * (eN - e) / 4; for (var xe = 0; xe < GW; xe++) { T2[e * GW + xe] *= f; T2[(GH - 1 - e) * GW + xe] *= f; } for (var ye = 0; ye < GH; ye++) { T2[ye * GW + e] *= f; T2[ye * GW + GW - 1 - e] *= f; } }
+      var CR = Math.max(4, Math.round(14 * S.edgeK)); for (var cy2 = 0; cy2 < CR; cy2++) for (var cx2 = 0; cx2 < CR; cx2++) { if (cx2 + cy2 >= CR) continue; var fc = .5 + .5 * (cx2 + cy2) / CR; T2[cy2 * GW + cx2] *= fc; T2[cy2 * GW + GW - 1 - cx2] *= fc; T2[(GH - 1 - cy2) * GW + cx2] *= fc; T2[(GH - 1 - cy2) * GW + GW - 1 - cx2] *= fc; }
       S.T = T2; S.T2 = T;
       S.step++;
       if (S.phase === 1 && S.step > 250) { S.fullAt = S.step; S.setPhase(2); }
@@ -474,11 +477,11 @@ let INK = '#0A0A0A', MIRU = '#596327';
     S.draw = function (g, scale) {
       scale = scale || 1; var k2 = CS * scale, W = S.w * scale, H = S.h * scale;
       g.clearRect(0, 0, W, H); g.fillStyle = INK;
-      var EB = 16 * scale, bands = [[], [], [], []];
+      var EB = 16 * scale * S.edgeK, bands = [[], [], [], []];
       for (var i = 0; i < S.x.length; i++) {
         if (!S.on[i]) continue;
         var px = S.x[i] * k2, py = S.y[i] * k2, ex = Math.min(px, W - px), ey = Math.min(py, H - py), e = Math.min(ex, ey, Math.hypot(ex, ey) * .55);
-        bands[e >= EB ? 3 : (e / EB * 3) | 0].push(i);
+        bands[e >= EB ? 3 : Math.max(0, (e / EB * 3) | 0)].push(i);   // e can be a hair below 0 at the very edge
       }
       var dot = Math.max(.9, 1.2 * scale);
       var PM = DOTP[S.pattern] ? Math.pow(1 - S.morph, 2.2) * .85 + .15 * (1 - S.morph) : 1;   // the loose particles fade quickly as the holes fill
@@ -488,7 +491,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
         for (var a4 = 0; a4 < S.x.length; a4++) { var tg2 = S.target[a4]; if (tg2 === undefined || (S.free && S.free[a4])) continue; var ddx = S.x[a4] - D2[tg2], ddy = S.y[a4] - D2[tg2 + 1]; if (ddx * ddx + ddy * ddy < lim) cnt[tg2 / 2] = 1; }
         g.fillStyle = INK;
         var NB = 4, paths = []; for (var bq = 0; bq < NB; bq++) paths.push(new Path2D());
-        var edge = 14 * scale, rad = S.dotR * k2;
+        var edge = 14 * scale * S.edgeK, rad = S.dotR * k2;
         for (var q3 = 0; q3 < nd2; q3++) { if (!cnt[q3]) continue; var dxp = D2[2 * q3] * k2, dyp = D2[2 * q3 + 1] * k2, ee = Math.min(dxp, dyp, W - dxp, H - dyp), bi = Math.min(NB - 1, Math.floor(NB * ee / edge)); var rq = rad * S.dotJ[q3]; paths[bi].moveTo(dxp + rq, dyp); paths[bi].arc(dxp, dyp, rq, 0, TAU); }
         for (var bq2 = 0; bq2 < NB; bq2++) { g.globalAlpha = Math.min(1, S.morph * 1.3) * .9 * ((bq2 + 1) / NB); g.fill(paths[bq2]); }
       }
