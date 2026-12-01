@@ -332,7 +332,7 @@ export default function HeroPatterns() {
         </div>
         {/* All the patterns, like a colour palette (owner, 12-01: someone who opened this is curious and will want
             to see the rest). Seen ones show their stencil, the rest are faint; the current one has a white ring.
-            A tap shows that pattern. 36px targets with a 4px gap. */}
+            A tap shows that pattern. Large enough to see each stencil (owner, 12-01: older eyes): 44px on phones (7 a row), 52px beside the window on large screens; 4px gap. */}
         <div className="grid gap-2">
           <p data-hero-seen id="hero-palette-label" className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
           <ul aria-labelledby="hero-palette-label" className="flex flex-wrap gap-1">
@@ -349,10 +349,10 @@ export default function HeroPatterns() {
                     aria-current={isCurrent ? 'true' : undefined}
                     title={t(`patterns.${id}.name`)}
                     onClick={() => engineRef.current?.show(id)}
-                    className={`grid h-9 w-9 place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white transition-shadow duration-500 motion-reduce:transition-none ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+                    className={`grid ${side ? "h-[52px] w-[52px]" : "h-11 w-11"} place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white transition-shadow duration-500 motion-reduce:transition-none ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
                   >
                     <span className={`block transition-opacity duration-500 motion-reduce:transition-none ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
-                      <Swatch id={id} size={28} />
+                      <Swatch id={id} size={side ? 44 : 36} />
                     </span>
                   </button>
                 </li>
