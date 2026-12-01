@@ -28,7 +28,6 @@
 | tailwind-merge | ^2.5.5 | Tailwind クラスのマージ・競合解決 |
 | lucide-react | ^0.454.0 | アイコン |
 | cmdk | 1.0.4 | コマンドパレット |
-| sonner | ^1.7.1 | トースト通知 |
 | vaul | ^0.9.6 | ドロワー |
 | embla-carousel-react | 8.5.1 | カルーセル |
 | input-otp | 1.4.1 | OTP 入力 |
@@ -71,9 +70,7 @@
 | パッケージ | バージョン | 用途 |
 |---|---|---|
 | react-hook-form | ^7.54.1 | フォーム状態管理 |
-| @hookform/resolvers | ^3.9.1 | バリデーションリゾルバ |
 | zod | ^3.24.1 | スキーマバリデーション |
-| react-day-picker | 8.10.1 | 日付ピッカー |
 
 ---
 
