@@ -26,8 +26,10 @@
     "act": "Click the area to see another pattern.",
     "another": "Another pattern",
     "orArea": "Or click the area.",
-    "orCircle": "Or tap or click inside the circle.",
-    "hint": "Tap or click the pattern for another one.",
+    "orCircle": "Or click inside the circle.",
+    "orCircleTap": "Or tap inside the circle.",
+    "hint": "Click the pattern for another one.",
+    "hintTap": "Tap the pattern for another one.",
     "pause": "Pause the motion",
     "current": "current",
     "story": {

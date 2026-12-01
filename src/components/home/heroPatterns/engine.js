@@ -484,9 +484,27 @@ let INK = '#0A0A0A', MIRU = '#596327';
         var px = S.x[i] * k2, py = S.y[i] * k2, ex = Math.min(px, W - px), ey = Math.min(py, H - py), e = Math.min(ex, ey, Math.hypot(ex, ey) * .55);
         bands[e >= EB ? 3 : Math.max(0, (e / EB * 3) | 0)].push(i);   // e can be a hair below 0 at the very edge
       }
-      var dot = Math.max(.9, 1.2 * scale);
+      // What is drawn is lighter than what is simulated (owner, 12-01: thousands of tiny dots in clumps looked like a
+      // swarm of insects, unsettling for people with trypophobia). The simulation keeps every particle, so the network
+      // and the patterns form exactly as before; only one in SHOW is drawn, as a round dot in one of three sizes
+      // (about 2 to 5px across), so the clumps read as a soft stipple rather than a crowd.
+      var SHOW = 3;
+      if (!S.sz || S.sz.length !== S.x.length) {
+        var seedS = 11, rs = function () { seedS = (seedS * 16807) % 2147483647; return seedS / 2147483647; };
+        S.sz = new Float32Array(S.x.length);
+        for (var q0 = 0; q0 < S.sz.length; q0++) { var u = rs(); S.sz[q0] = u < .62 ? 0 : u < .9 ? 1 : 2; }
+      }
+      // three sizes; the larger a dot, the paler it is (as in a stipple, the big ones sit back)
+      var SZ = [1, 1.4, 1.95], TONE = [1, .72, .45], dotR = Math.max(.85, .95 * scale);
       var PM = DOTP[S.pattern] ? Math.pow(1 - S.morph, 2.2) * .85 + .15 * (1 - S.morph) : 1;   // the loose particles fade quickly as the holes fill
-      [.08, .2, .36, .55].forEach(function (al, b) { g.globalAlpha = al * PM; var L = bands[b]; for (var q = 0; q < L.length; q++) { var j = L[q]; g.fillRect(S.x[j] * k2 - dot / 2, S.y[j] * k2 - dot / 2, dot, dot); } });
+      [.08, .2, .36, .55].forEach(function (al, b) {
+        var L = bands[b];
+        for (var sg = 0; sg < 3; sg++) {
+          g.globalAlpha = al * PM * TONE[sg]; g.beginPath(); var rr = dotR * SZ[sg];
+          for (var q = 0; q < L.length; q++) { var j = L[q]; if (j % SHOW || S.sz[j] !== sg) continue; var cx = S.x[j] * k2, cy = S.y[j] * k2; g.moveTo(cx + rr, cy); g.arc(cx, cy, rr, 0, TAU); }
+          g.fill();
+        }
+      });
       if (DOTP[S.pattern] && S.morph > 0 && S.dots) {   // each particle that has reached its hole becomes the hole
         var D2 = S.dots, nd2 = D2.length / 2, cnt = new Uint8Array(nd2), lim = Math.max(4, S.pch * S.pch * .8);
         for (var a4 = 0; a4 < S.x.length; a4++) { var tg2 = S.target[a4]; if (tg2 === undefined || (S.free && S.free[a4])) continue; var ddx = S.x[a4] - D2[tg2], ddy = S.y[a4] - D2[tg2 + 1]; if (ddx * ddx + ddy * ddy < lim) cnt[tg2 / 2] = 1; }

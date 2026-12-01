@@ -315,7 +315,11 @@ export default function HeroPatterns() {
             </svg>
             {t('another')}
           </button>
-          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('orCircle')}</p>
+          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">
+            {/* one verb per device (owner, 12-01): "click" with a mouse, "tap" on a touch screen */}
+            <span className="[@media(hover:none)]:hidden">{t('orCircle')}</span>
+            <span className="hidden [@media(hover:none)]:inline">{t('orCircleTap')}</span>
+          </p>
         </div>
         {/* All the patterns, like a colour palette (owner, 12-01: someone who opened this is curious and will want
             to see the rest). Seen ones show their stencil, the rest are faint; the current one has a white ring.
@@ -448,13 +452,13 @@ export default function HeroPatterns() {
           className="block aspect-square md:aspect-[16/6.5] max-h-[calc(100dvh-var(--site-header-height,4.5rem)-1.5rem)] w-full max-w-full cursor-pointer touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         />
 
-        {/* The "?": phones, flush with the area's right edge and centred on its top edge (owner, 12-01, Figma 532:93); large screens, just above that corner (off the
+        {/* The "?": phones, flush with the area's right edge, mostly above its top edge (8px overlap; owner, 12-01); large screens, just above that corner (off the
             pattern). Hidden (and out of the Tab order) until the pattern begins. The focus ring is drawn inside
             the button, so the round frame cannot clip it. */}
         {!open && (
           <div
             aria-hidden={!shown}
-            className={`absolute right-0 top-[-22px] z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`absolute right-0 top-[-36px] z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <button
               ref={pillRef}
@@ -488,7 +492,10 @@ export default function HeroPatterns() {
             <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
           )}
         </button>
-        <p className="font-fira-mono text-[12px] leading-[1.5] text-ink-tertiary">{t('hint')}</p>
+        <p className="font-fira-mono text-[12px] leading-[1.5] text-ink-tertiary">
+          <span className="[@media(hover:none)]:hidden">{t('hint')}</span>
+          <span className="hidden [@media(hover:none)]:inline">{t('hintTap')}</span>
+        </p>
       </div>
 
       {/* one short announcement per pattern change (the visible text is not a live region: too long to hear each time) */}

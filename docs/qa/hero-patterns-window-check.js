@@ -14,7 +14,8 @@ async () => {
   // before opening: the hint line, the pause button, and the "?" focus ring (drawn inside, so nothing clips it)
   const pauseBtn = document.querySelector('button[data-hero-pause]');
   check('a pause/play button sits under the area (44px)', pauseBtn && R(pauseBtn).height >= 44 && R(pauseBtn).top >= R(cv).bottom - 1, pauseBtn && Math.round(R(pauseBtn).height));
-  check('a hint line under the area says it can be tapped', !!pauseBtn && pauseBtn.nextElementSibling && pauseBtn.nextElementSibling.textContent.length > 10, pauseBtn && pauseBtn.nextElementSibling && pauseBtn.nextElementSibling.textContent);
+  const hintText = pauseBtn && pauseBtn.nextElementSibling ? pauseBtn.nextElementSibling.innerText.trim() : '';
+  check('a hint line under the area says it can be tapped (one verb: tap on touch, click with a mouse)', hintText.length > 10 && !(/タップ/.test(hintText) && /クリック/.test(hintText)) && !(/[Tt]ap/.test(hintText) && /[Cc]lick/.test(hintText)), hintText);
   const px = (el) => { const c = document.createElement('canvas'); return c; };
   pauseBtn.click(); await w(150);
   const snap1 = cv.toDataURL(); await w(600); const snap2 = cv.toDataURL();
