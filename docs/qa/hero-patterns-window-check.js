@@ -81,13 +81,15 @@ async () => {
   for (let i = 0; i < 30; i++) { cv.click(); await w(40); const b = dialog().querySelector('b'); over = Math.max(over, b.scrollWidth - b.clientWidth); }
   check('every pattern name fits (30 changes)', over <= 1, { overflowPx: over });
   // close with ×
-  dialog().querySelector('button[aria-label]').click(); await w(300);
+  dialog().querySelector('button[aria-label]').click(); await w(150);
+  check('closing fades out softly (still there just after ×)', !!dialog() || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  await w(700);
   check('× closes the window', !dialog());
   check('the page scrolls again after closing', getComputedStyle(document.documentElement).overflow !== 'hidden');
   check('focus returns to the ? button', document.activeElement === pill());
   // Esc
-  pill().click(); await w(400);
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await w(300);
+  pill().click(); await w(700);
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await w(900);
   check('Esc closes the window', !dialog() && getComputedStyle(document.documentElement).overflow !== 'hidden');
   return { vw, vh, failed: report.filter((x) => !x.ok).length, report };
 }

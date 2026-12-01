@@ -49,86 +49,107 @@
     "patterns": {
       "asanoha": {
         "name": "Asanoha",
+        "gloss": "麻の葉 · hemp leaf",
         "desc": "A geometric pattern built on hexagons. Hemp grows straight and fast, so it went on babies’ clothes as a wish for healthy growth."
       },
       "ichimatsu": {
         "name": "Ichimatsu",
+        "gloss": "市松 · a name: the actor Sanogawa Ichimatsu",
         "desc": "Squares of two colors laid in turn. Once called ishidatami (paving); it took the name of the kabuki actor Sanogawa Ichimatsu, who wore it on stage."
       },
       "seigaiha": {
         "name": "Seigaiha",
+        "gloss": "青海波 · blue sea waves",
         "desc": "Fans of concentric arcs, overlapped like calm waves that go on and on."
       },
       "kikko": {
         "name": "Kikkō",
+        "gloss": "亀甲 · tortoise shell",
         "desc": "Hexagons joined edge to edge, seen as the shell of a tortoise."
       },
       "komochi": {
         "name": "Komochi kikkō",
+        "gloss": "子持亀甲 · tortoise shell carrying a smaller one",
         "desc": "A tortoise-shell hexagon with a smaller one inside."
       },
       "shippo": {
         "name": "Shippō",
-        "desc": "Circles of one size, overlapped and linked without end."
+        "gloss": "七宝 · seven treasures",
+        "desc": "Circles of one size, overlapped and linked without end. The name likens them to the seven treasures of Buddhist texts."
       },
       "saiwaibishi": {
         "name": "Saiwai-bishi",
+        "gloss": "幸菱 · diamonds of good fortune",
         "desc": "A court pattern: four flower-diamonds (hanabishi) set in a larger diamond, used on the robes of the nobility."
       },
       "samekomon": {
         "name": "Same-komon",
+        "gloss": "鮫小紋 · shark-skin fine pattern",
         "desc": "An Edo komon of tiny drilled dots laid in overlapping fans. The finest is said to have over 900 holes in a square about 3 cm across, and reads as plain from a distance."
       },
       "miru": {
         "name": "Miru-maru",
+        "gloss": "海松丸 · miru seaweed, in a circle",
         "desc": "Miru, a branching seaweed, drawn into a round motif."
       },
       "hanabishi": {
         "name": "Hanabishi",
+        "gloss": "花菱 · flower diamond",
         "desc": "Four petals that make a diamond. Four hanabishi arranged in a larger diamond make saiwai-bishi."
       },
       "kuruwa": {
         "name": "Kuruwa tsunagi",
+        "gloss": "曲輪繋ぎ · linked rings",
         "desc": "Rings overlapped and linked; also called wachigai."
       },
       "komochigoshi": {
         "name": "Komochi gōshi",
+        "gloss": "子持格子 · lattice with a thin line beside each thick one",
         "desc": "A check of thick lines, each with a thin line beside it."
       },
       "sankuzushi": {
         "name": "San-kuzushi",
+        "gloss": "三崩し · threes, rearranged",
         "desc": "Groups of three bars laid alternately upright and flat."
       },
       "kasumi": {
         "name": "Kasumi",
+        "gloss": "霞 · mist",
         "desc": "Drifting mist drawn like the letter エ. It suggests depth and the passing of time, and divides a design into parts."
       },
       "mandala": {
         "name": "Mandala grid",
+        "gloss": "曼荼羅 · mandala (Diamond Realm)",
         "desc": "The Diamond Realm mandala has nine sections, with buddhas set in circles. Only the cross of circles is kept here."
       },
       "karakusa": {
         "name": "Karakusa",
+        "gloss": "唐草 · “Tang grass”: a plant from abroad",
         "desc": "Vines that fill the space as they grow. One account traces it to Greek and Roman scroll patterns."
       },
       "jukou": {
         "name": "Jukō donsu",
+        "gloss": "珠光緞子 · Jukō’s damask",
         "desc": "A meibutsu-gire (a fabric prized by tea masters) linked to Murata Jukō; drawn here as peony scrolls."
       },
       "jouou": {
         "name": "Jōō donsu",
+        "gloss": "紹鷗緞子 · Jōō’s damask",
         "desc": "A meibutsu-gire linked to Takeno Jōō; drawn here as flowing peony scrolls."
       },
       "rikyu": {
         "name": "Rikyū donsu",
+        "gloss": "利休緞子 · Rikyū’s damask",
         "desc": "A meibutsu-gire linked to Sen no Rikyū: five-petal plum roundels that just touch one another."
       },
       "oribe": {
         "name": "Oribe donsu",
+        "gloss": "織部緞子 · Oribe’s damask",
         "desc": "A meibutsu-gire linked to Furuta Oribe; drawn here as plum blossoms over waves."
       },
       "enshu": {
         "name": "Enshū donsu",
+        "gloss": "遠州緞子 · Enshū’s damask",
         "desc": "A meibutsu-gire linked to Kobori Enshū: peony, chrysanthemum and shippō set neatly in a paving grid."
       }
     }

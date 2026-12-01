@@ -20,6 +20,9 @@ import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPattern
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
+// Opening and closing are slow and soft, in the spirit of a tea room: nothing snaps in or out.
+const FADE_IN_MS = 450;
+const FADE_OUT_MS = 600;
 // a soft edge on all four sides (two gradients, intersected): solid inside, clear at the border, over 56px
 const FEATHER = 'linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent), linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent)';
 
@@ -104,6 +107,7 @@ export default function HeroPatterns() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
   const reduceRef = useRef(false);
+  const closingRef = useRef(false);
 
   const [phase, setPhase] = useState(1);
   const [patternId, setPatternId] = useState('asanoha');
@@ -153,10 +157,21 @@ export default function HeroPatterns() {
   const openWindow = useCallback(async (next: boolean) => {
     const root = document.documentElement;
     if (!next) {
-      setOpen(false);
-      setGeo(null);
+      // Close softly: the dim, the blur and the text fade out together over 0.6 s, then the window goes.
+      // (Instant with reduced motion.) A second close while it is fading does nothing.
+      if (closingRef.current) return;
+      const els = overlayRef.current ? [...overlayRef.current.querySelectorAll<HTMLElement | SVGElement>('[data-hero-fade]')] : [];
+      if (!reduceRef.current && els.length) {
+        closingRef.current = true;
+        if (overlayRef.current) overlayRef.current.style.pointerEvents = 'none';
+        const anims = els.map((el) => el.animate?.([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: FADE_OUT_MS, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }));
+        await Promise.all(anims.map((a) => a?.finished.catch(() => undefined)));
+        closingRef.current = false;
+      }
+      // apply the close now (the "?" comes back in the same render), then give it focus
+      flushSync(() => { setOpen(false); setGeo(null); });
       root.style.overflow = '';
-      requestAnimationFrame(() => pillRef.current?.focus({ preventScroll: true }));
+      pillRef.current?.focus({ preventScroll: true });
       return;
     }
     // bring the area into place first (side by side: centred; band layout: just under the header), smoothly
@@ -219,7 +234,7 @@ export default function HeroPatterns() {
     // Fade the dim, the blur and the text each on its own, never their shared parent: while a parent is
     // semi-transparent, Chrome lets the blur see only the dim (not the page), so a dark box showed until the fade ended.
     if (!reduceRef.current) {
-      const fade = { duration: 240, easing: 'ease-out' } as const;
+      const fade = { duration: FADE_IN_MS, easing: 'cubic-bezier(.25,.1,.25,1)' } as const;
       overlayRef.current?.querySelectorAll<HTMLElement | SVGElement>('[data-hero-fade]').forEach((el) => el.animate?.([{ opacity: 0 }, { opacity: 1 }], fade));
     }
     cardRef.current?.focus({ preventScroll: true });
@@ -277,15 +292,18 @@ export default function HeroPatterns() {
           <Specimen id={patternId} size={side ? 92 : 72} />
           <div className="grid min-w-0">
             <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${side ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
+            {/* without this, a visitor who doesn't read Japanese only hears the name as a sound (Shippō = 七宝, seven treasures) */}
+            <span className="mb-1 text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
             <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          {/* the one action, set apart: solid white, black text. Looks 32px tall; the tap area is 44px (::after) */}
+          {/* the one action, quiet (it must not look like the most important thing on the card): a translucent pill
+              with a thin outline; white text on ~18% white is about 6:1. Looks 32px tall; the tap area is 44px (::after) */}
           <button
             type="button"
             onClick={() => engineRef.current?.next()}
-            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-white pl-3 pr-4 text-[15px] font-medium text-ink after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3 pr-4 text-[15px] font-medium text-white ring-1 ring-inset ring-white/35 after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/[0.26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
