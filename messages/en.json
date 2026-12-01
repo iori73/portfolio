@@ -43,6 +43,7 @@
       "tile3Line": "Each particle only follows the trail the others leave.",
       "orPattern": "Or click the pattern."
     },
+    "unseen": "not seen yet",
     "seen": "{n} of {total} patterns seen.",
     "foot": "Movement: the Physarum agent model of Jones (2010). A drawn template guides where the particles gather. The patterns come from Japanese textiles and design.",
     "close": "Close",

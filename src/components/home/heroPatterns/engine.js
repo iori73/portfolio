@@ -558,6 +558,7 @@ export function mountHeroPatterns(canvas, opts) {
     if (!sim || id === current) return;
     seen[id] = true;
     current = id; sim.setPattern(id);
+    opts.onPattern && opts.onPattern(id);
     if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
     wake();
     if (reduce) pending = 1000;

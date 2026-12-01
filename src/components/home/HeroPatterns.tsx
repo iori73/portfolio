@@ -35,6 +35,13 @@ function Specimen({ id, size }: { id: string; size: number }) {
   return <canvas ref={ref} aria-hidden="true" style={{ width: size, height: size }} className="flex-none rounded-[1px] ring-1 ring-white/30" />;
 }
 
+// One pattern in the palette: its stencil, cropped to a circle (like the round window).
+function Swatch({ id, size }: { id: string; size: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { if (ref.current) drawSpecimen(ref.current, id, size); }, [id, size]);
+  return <canvas ref={ref} aria-hidden="true" style={{ width: size, height: size }} className="block rounded-full" />;
+}
+
 function Glyph() {
   return (
     <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-current text-[12px] font-medium leading-none">
@@ -66,7 +73,7 @@ const STEP_ICONS = [
   </svg>,
 ];
 
-type Engine = { next: () => void; setPaused: (p: boolean) => void; destroy: () => void };
+type Engine = { next: () => void; show: (id: string) => void; setPaused: (p: boolean) => void; destroy: () => void };
 type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number };
 
 const headerHeight = () => document.querySelector('header')?.getBoundingClientRect().height ?? 72;
@@ -308,7 +315,37 @@ export default function HeroPatterns() {
             </svg>
             {t('another')}
           </button>
-          <p data-hero-seen className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{seen.size > 1 ? t('seen', { n: seen.size, total: TOTAL }) : t('orCircle')}</p>
+          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('orCircle')}</p>
+        </div>
+        {/* All the patterns, like a colour palette (owner, 12-01: someone who opened this is curious and will want
+            to see the rest). Seen ones show their stencil, the rest are faint; the current one has a white ring.
+            A tap shows that pattern. 36px targets with a 4px gap. */}
+        <div className="grid gap-2">
+          <p data-hero-seen id="hero-palette-label" className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
+          <ul aria-labelledby="hero-palette-label" className="flex flex-wrap gap-1">
+            {HERO_PATTERN_IDS.map((id: string) => {
+              const isCurrent = id === patternId;
+              const wasSeen = seen.has(id);
+              const label = t(`patterns.${id}.name`) + (wasSeen ? '' : ` (${t('unseen')})`);
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    data-hero-swatch={id}
+                    aria-label={label}
+                    aria-current={isCurrent ? 'true' : undefined}
+                    title={t(`patterns.${id}.name`)}
+                    onClick={() => engineRef.current?.show(id)}
+                    className={`grid h-9 w-9 place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+                  >
+                    <span className={`block transition-opacity duration-500 motion-reduce:transition-none ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
+                      <Swatch id={id} size={28} />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
       <p className="border-t border-white/20 pt-2 font-fira-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
