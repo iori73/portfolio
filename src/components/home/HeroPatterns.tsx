@@ -146,10 +146,19 @@ export default function HeroPatterns() {
 
   // one short, polite announcement per change, not the whole text block (screen readers)
   const firstPattern = useRef(true);
+  const nowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (firstPattern.current) { firstPattern.current = false; return; }
     // (no highlight behind the text when the pattern changes: owner, 12-01. The new name and specimen are enough.)
     setAnnounce(t('now', { name: t(`patterns.${patternId}.name`) }));
+    // The new name, reading, description and stencil come in softly (owner, 12-01: an instant swap felt undesigned):
+    // they rise 4px out of a slight blur over 0.5 s. Nothing moves with reduced motion.
+    if (open && !reduceRef.current) {
+      nowRef.current?.animate?.(
+        [{ opacity: 0, transform: 'translateY(4px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+        { duration: 500, easing: 'cubic-bezier(.25,.1,.25,1)' },
+      );
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patternId]);
 
@@ -292,7 +301,7 @@ export default function HeroPatterns() {
         </ol>
       </div>
       <div className={`grid ${side ? 'gap-6' : 'gap-4'}`}>
-        <div className="flex items-start gap-3">
+        <div ref={nowRef} className="flex items-start gap-3">
           <Specimen id={patternId} size={side ? 92 : 72} />
           <div className="grid min-w-0">
             <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${side ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
@@ -340,7 +349,7 @@ export default function HeroPatterns() {
                     aria-current={isCurrent ? 'true' : undefined}
                     title={t(`patterns.${id}.name`)}
                     onClick={() => engineRef.current?.show(id)}
-                    className={`grid h-9 w-9 place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+                    className={`grid h-9 w-9 place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white transition-shadow duration-500 motion-reduce:transition-none ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
                   >
                     <span className={`block transition-opacity duration-500 motion-reduce:transition-none ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
                       <Swatch id={id} size={28} />
