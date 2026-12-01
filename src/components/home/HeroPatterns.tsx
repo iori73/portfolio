@@ -117,7 +117,6 @@ export default function HeroPatterns() {
   const [open, setOpen] = useState(false);
   const [geo, setGeo] = useState<Geo | null>(null);
   const [paused, setPaused] = useState(false);
-  const [flash, setFlash] = useState(false);
   const [announce, setAnnounce] = useState('');
 
   // the particles
@@ -142,12 +141,8 @@ export default function HeroPatterns() {
   const firstPattern = useRef(true);
   useEffect(() => {
     if (firstPattern.current) { firstPattern.current = false; return; }
+    // (no highlight behind the text when the pattern changes: owner, 12-01. The new name and specimen are enough.)
     setAnnounce(t('now', { name: t(`patterns.${patternId}.name`) }));
-    if (open && !reduceRef.current) {
-      setFlash(true);
-      const id = requestAnimationFrame(() => requestAnimationFrame(() => setFlash(false)));
-      return () => cancelAnimationFrame(id);
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patternId]);
 
@@ -289,7 +284,7 @@ export default function HeroPatterns() {
           ))}
         </ol>
       </div>
-      <div className={`-mx-2 grid rounded-lg px-2 py-1 ${side ? 'gap-6' : 'gap-4'} ${flash ? 'bg-white/10' : 'bg-transparent transition-colors duration-700'}`}>
+      <div className={`grid ${side ? 'gap-6' : 'gap-4'}`}>
         <div className="flex items-start gap-3">
           <Specimen id={patternId} size={side ? 92 : 72} />
           <div className="grid min-w-0">
@@ -420,7 +415,7 @@ export default function HeroPatterns() {
         {!open && (
           <div
             aria-hidden={!shown}
-            className={`absolute right-2 top-2 z-20 overflow-hidden rounded-full border border-line-subtle bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`absolute right-2 top-2 z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <button
               ref={pillRef}
