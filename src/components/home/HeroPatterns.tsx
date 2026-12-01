@@ -1,0 +1,516 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal, flushSync } from 'react-dom';
+import { useTranslations } from 'next-intl';
+import { useBodyFont } from '@/src/hooks/useFonts';
+import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
+
+/**
+ * The home hero's moving area: slime-mold particles spread under the headline, fill the area,
+ * then settle into a Japanese pattern. Tapping or clicking the area changes the pattern.
+ *
+ * Under the area: a pause/play button (the motion can be stopped: WCAG 2.2.2) and a one-line hint.
+ * The "?" (top-right of the area) opens the explainer: the screen dims like an onboarding spotlight,
+ * leaving a round window (marumado) over the pattern, with the text in white beside it (below it on
+ * phones and tablets). Clicks inside the window still change the pattern. It closes only with × or Esc,
+ * never by clicking the dim, so people can keep changing the pattern while they read.
+ *
+ * Decided in the pre-launch review (2026-11-30, five reviewers, all voted for this variant). The two
+ * other variants (a card, and a product-page sheet in HeroStory.tsx) are no longer used.
+ */
+
+const TOTAL = HERO_PATTERN_IDS.length;
+// Opening and closing are slow and soft, in the spirit of a tea room: nothing snaps in or out.
+const FADE_IN_MS = 450;
+// phones and tablets: the blur under the text band fades in over its top 48px (no hard edge against the dim)
+const BAND_FEATHER = 'linear-gradient(to bottom, transparent, #000 48px)';
+const FADE_OUT_MS = 600;
+// a soft edge on all four sides (two gradients, intersected): solid inside, clear at the border, over 56px
+const FEATHER = 'linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent), linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent)';
+
+/** The current pattern as a cut stencil (katagami): white pattern on black, register holes in the corners. */
+function Specimen({ id, size }: { id: string; size: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { if (ref.current) drawSpecimen(ref.current, id, size); }, [id, size]);
+  return <canvas ref={ref} aria-hidden="true" style={{ width: size, height: size }} className="flex-none rounded-[1px] ring-1 ring-white/30" />;
+}
+
+// One pattern in the palette: its stencil, cropped to a circle (like the round window).
+function Swatch({ id, size }: { id: string; size: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { if (ref.current) drawSpecimen(ref.current, id, size); }, [id, size]);
+  return <canvas ref={ref} aria-hidden="true" style={{ width: size, height: size }} className="block rounded-full" />;
+}
+
+function Glyph() {
+  return (
+    <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-current text-[12px] font-medium leading-none">
+      ?
+    </span>
+  );
+}
+
+const STEP_ICONS = [
+  <svg key="spread" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
+    <g className="fill-current">
+      {[[12, 30], [18, 22], [24, 27], [30, 18], [22, 14], [34, 26], [40, 20], [28, 33], [46, 28], [15, 15]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={1.6} />
+      ))}
+    </g>
+  </svg>,
+  <svg key="fill" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
+    <g fill="none" className="stroke-current" strokeWidth={1}>
+      <path d="M10 12 L22 18 L34 10 L48 16 M22 18 L20 30 L32 34 L34 22 L48 16 L50 30 L32 34 M34 22 L22 18 M10 12 L8 26 L20 30 M50 30 L44 38" />
+    </g>
+    <g className="fill-current">
+      {[[22, 18], [34, 22], [48, 16], [20, 30], [32, 34], [50, 30], [10, 12], [34, 10]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={1.8} />
+      ))}
+    </g>
+  </svg>,
+  <svg key="pattern" viewBox="0 0 60 44" aria-hidden="true" className="h-full w-full">
+    <path fill="none" className="stroke-current" strokeWidth={1.1} d="M30 6 L30 38 M16 14 L44 30 M44 14 L16 30 M16 14 L30 6 L44 14 L44 30 L30 38 L16 30 Z" />
+  </svg>,
+];
+
+type Engine = { next: () => void; show: (id: string) => void; setPaused: (p: boolean) => void; destroy: () => void };
+type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number; areaRight: number; areaBottom: number };
+
+const headerHeight = () => document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+
+/**
+ * Where the window and the text go, from where the area is on screen.
+ * Side by side (desktop): the window at the area's left end, the text to its right (owner's Figma 542:2870:
+ * starts 65px right of the window, top on the area's top, up to 670px wide). Only when the text fits at full
+ * width and height; otherwise the band layout: the text on a dark band under the area. The band always keeps
+ * at least max(240px, 40% of the screen); on short screens (landscape, 200% zoom) the band rises over the
+ * area's lower part and the window shrinks to fit above it, so the text and × are always reachable.
+ */
+function layout(a: DOMRect, vw: number, vh: number, header: number): Geo {
+  const dSide = a.height - 32;
+  const leftSide = a.left + dSide + 65;
+  const widthSide = Math.min(670, vw - leftSide - 24);
+  const topSide = Math.max(header + 24, a.top);
+  if (a.width > a.height * 1.6 && widthSide >= 520 && vh - topSide >= 460) {
+    return { vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: topSide, width: widthSide, maxH: vh - topSide - 16, pad: 0, areaRight: a.right, areaBottom: a.bottom };
+  }
+  const minBand = Math.max(240, vh * 0.4);
+  const top = Math.max(a.top, header + 8);
+  let bandTop = a.bottom;
+  let cy = a.top + a.height / 2, d = Math.min(a.width, a.height) - 32;
+  if (vh - bandTop < minBand) {
+    bandTop = Math.max(top + 96, vh - minBand);
+    cy = top + (bandTop - top) / 2;
+    d = Math.max(72, Math.min(a.width - 32, bandTop - top - 16));
+  }
+  return { vw, vh, cx: a.left + a.width / 2, cy, r: d / 2, side: false, left: 0, top: bandTop, width: vw, maxH: vh - bandTop, pad: a.left, areaRight: a.right, areaBottom: a.bottom };
+}
+
+export default function HeroPatterns() {
+  const t = useTranslations('heroPatterns');
+  const { getBodyFontClass } = useBodyFont();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const engineRef = useRef<Engine | null>(null);
+  const reduceRef = useRef(false);
+  const closingRef = useRef(false);
+
+  const [phase, setPhase] = useState(1);
+  const [patternId, setPatternId] = useState('asanoha');
+  const [seen, setSeen] = useState<Set<string>>(() => new Set(['asanoha']));
+  const [open, setOpen] = useState(false);
+  const [geo, setGeo] = useState<Geo | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [announce, setAnnounce] = useState('');
+
+  // the particles
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    reduceRef.current = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const engine = mountHeroPatterns(canvas, {
+      onPhase: (p: number) => setPhase(p),
+      onPattern: (id: string) => {
+        setPatternId(id);
+        setSeen((s) => (s.has(id) ? s : new Set(s).add(id)));
+      },
+    });
+    engineRef.current = engine;
+    return () => engine.destroy();
+  }, []);
+
+  useEffect(() => { engineRef.current?.setPaused(paused); }, [paused]);
+
+  // one short, polite announcement per change, not the whole text block (screen readers)
+  const firstPattern = useRef(true);
+  const nowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (firstPattern.current) { firstPattern.current = false; return; }
+    // (no highlight behind the text when the pattern changes: owner, 12-01. The new name and specimen are enough.)
+    setAnnounce(t('now', { name: t(`patterns.${patternId}.name`) }));
+    // The new name, reading, description and stencil come in softly (owner, 12-01: an instant swap felt undesigned):
+    // they rise 4px out of a slight blur over 0.5 s. Nothing moves with reduced motion.
+    if (open && !reduceRef.current) {
+      nowRef.current?.animate?.(
+        [{ opacity: 0, transform: 'translateY(4px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+        { duration: 500, easing: 'cubic-bezier(.25,.1,.25,1)' },
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [patternId]);
+
+  const measure = useCallback(() => {
+    const a = canvasRef.current?.getBoundingClientRect();
+    if (a) setGeo(layout(a, window.innerWidth, window.innerHeight, headerHeight()));
+  }, []);
+
+  const openWindow = useCallback(async (next: boolean) => {
+    const root = document.documentElement;
+    if (!next) {
+      // Close softly: the dim, the blur and the text fade out together over 0.6 s, then the window goes.
+      // (Instant with reduced motion.) A second close while it is fading does nothing.
+      if (closingRef.current) return;
+      const els = overlayRef.current ? [...overlayRef.current.querySelectorAll<HTMLElement | SVGElement>('[data-hero-fade]')] : [];
+      if (!reduceRef.current && els.length) {
+        closingRef.current = true;
+        if (overlayRef.current) overlayRef.current.style.pointerEvents = 'none';
+        const anims = els.map((el) => el.animate?.([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: FADE_OUT_MS, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }));
+        await Promise.all(anims.map((a) => a?.finished.catch(() => undefined)));
+        closingRef.current = false;
+      }
+      // apply the close now (the "?" comes back in the same render), then give it focus
+      flushSync(() => { setOpen(false); setGeo(null); });
+      root.style.overflow = '';
+      pillRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    // bring the area into place first (side by side: centred; band layout: just under the header), smoothly
+    // unless motion is reduced, then hold the page still while the window is open
+    const a = canvasRef.current?.getBoundingClientRect();
+    if (a) {
+      const header = headerHeight(), vh = window.innerHeight;
+      const side = layout(a, window.innerWidth, vh, header).side;
+      const target = side ? header + Math.max(8, (vh - header - a.height) / 2) : header + 8;
+      const delta = a.top - target;
+      if (Math.abs(delta) > 2) {
+        if (reduceRef.current) window.scrollBy({ top: delta, behavior: 'auto' });
+        else {
+          window.scrollBy({ top: delta, behavior: 'smooth' });
+          await new Promise<void>((res) => {
+            const done = () => { window.removeEventListener('scrollend', done); res(); };
+            window.addEventListener('scrollend', done, { once: true });
+            setTimeout(done, 500);
+          });
+        }
+      }
+    }
+    root.style.overflow = 'hidden';
+    flushSync(() => setOpen(true));
+    measure();
+  }, [measure]);
+
+  // while open: follow resizes (and any scroll that still happens); Esc closes; focus stays in the dialog
+  useEffect(() => {
+    if (!open) return;
+    // the page is held where it was when the window opened: anything that still scrolls it (focus moving to a
+    // link behind the dim, a script) is put back, so the window always stays over the pattern
+    const heldY = window.scrollY;
+    const on = () => {
+      if (Math.abs(window.scrollY - heldY) > 1) window.scrollTo(0, heldY);
+      measure();
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') openWindow(false); };
+    // focus that lands outside (a click on the dim, a script) comes back to the text
+    const onFocusIn = (e: FocusEvent) => {
+      const d = dialogRef.current;
+      if (d && e.target instanceof Node && !d.contains(e.target)) cardRef.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener('resize', on);
+    window.addEventListener('scroll', on, { passive: true });
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('focusin', onFocusIn);
+    return () => {
+      window.removeEventListener('resize', on);
+      window.removeEventListener('scroll', on);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocusIn);
+    };
+  }, [open, measure, openWindow]);
+
+  // when the window opens: fade in (unless motion is reduced) and move focus to the text
+  const geoReady = geo !== null;
+  useEffect(() => {
+    if (!open || !geoReady) return;
+    // Fade the dim, the blur and the text each on its own, never their shared parent: while a parent is
+    // semi-transparent, Chrome lets the blur see only the dim (not the page), so a dark box showed until the fade ended.
+    if (!reduceRef.current) {
+      const fade = { duration: FADE_IN_MS, easing: 'cubic-bezier(.25,.1,.25,1)' } as const;
+      overlayRef.current?.querySelectorAll<HTMLElement | SVGElement>('[data-hero-fade]').forEach((el) => el.animate?.([{ opacity: 0 }, { opacity: 1 }], fade));
+    }
+    cardRef.current?.focus({ preventScroll: true });
+  }, [open, geoReady]);
+
+  // never leave the page locked if the component goes away while open
+  useEffect(() => () => { document.documentElement.style.overflow = ''; }, []);
+
+  // keep Tab inside the dialog
+  const trapTab = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Tab' || !dialogRef.current) return;
+    const items = [...dialogRef.current.querySelectorAll<HTMLElement>('button')];
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === cardRef.current)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+
+  const name = t(`patterns.${patternId}.name`);
+  // the "?" arrives once the pattern begins
+  const shown = phase >= 3;
+
+  // The text in the window (owner's Figma 542:2870): title and one sentence; the three stages as labelled round
+  // icons; the stencil with the name and the note beside it; the one action, set apart; the source.
+  // Contrast on the dim (about #3C3D3D at its lightest): white 92% about 10:1; 70% about 6:1; the button is
+  // black on white (about 16:1). Japanese text on dark is weight 400 (the light weight looked thin).
+  const renderWindowText = (side: boolean) => (
+    <div ref={cardRef} id="hero-patterns-card" tabIndex={-1} className={`grid font-normal text-white outline-none ${side ? 'gap-6' : 'gap-4'}`}>
+      <div className="grid gap-2">
+        <div className="flex items-center gap-2.5 pr-12">
+          <Glyph />
+          <h2 id="hero-patterns-title" className="text-[20px] font-medium leading-[1.5]">{t('title')}</h2>
+        </div>
+        <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92] [word-break:auto-phrase]`}>{t('body')}</p>
+        <ol className={`flex flex-wrap items-center ${side ? 'gap-2' : 'gap-1.5'}`}>
+          {[t('step1'), t('step2'), t('step3')].map((label, i) => (
+            <li key={label} className="contents">
+              {i > 0 && <span aria-hidden="true" className={`font-fira-mono leading-none text-white/70 ${side ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
+              {/* the current stage is full white; the others fade (and screen readers hear which is current) */}
+              <span className={`inline-flex items-center gap-2 transition-opacity duration-300 motion-reduce:transition-none ${phase === i + 1 ? 'opacity-100' : 'opacity-60'}`}>
+                <span className={`leading-[1.2] ${side ? 'text-[15px]' : 'text-[13px]'}`}>
+                  {label}
+                  {phase === i + 1 && <span className="sr-only"> ({t('current')})</span>}
+                </span>
+                <span aria-hidden="true" className={`grid place-items-center rounded-full bg-white/10 ${side ? 'h-14 w-14' : 'h-11 w-11'}`}>
+                  <span className={`block text-white [&_circle]:[r:2.6px] [&_g]:[stroke-width:1.9px] [&_path]:[stroke-width:2px] ${side ? 'h-[29px] w-10' : 'h-[23px] w-8'}`}>{STEP_ICONS[i]}</span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className={`grid ${side ? 'gap-6' : 'gap-4'}`}>
+        <div ref={nowRef} className="flex items-start gap-3">
+          <Specimen id={patternId} size={side ? 92 : 72} />
+          <div className="grid min-w-0">
+            <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${side ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
+            {/* without this, a visitor who doesn't read Japanese only hears the name as a sound (Shippō = 七宝, seven treasures) */}
+            <span className="mb-1 text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
+            <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          {/* the one action, quiet (it must not look like the most important thing on the card): a translucent pill
+              with a thin outline; white text on ~18% white is about 6:1. Looks 32px tall; the tap area is 44px (::after) */}
+          <button
+            type="button"
+            onClick={() => engineRef.current?.next()}
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3 pr-4 text-[15px] font-medium text-white ring-1 ring-inset ring-white/35 after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/[0.26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M12.5 1.8v2.9H9.6" />
+            </svg>
+            {t('another')}
+          </button>
+          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">
+            {/* one verb per device (owner, 12-01): "click" with a mouse, "tap" on a touch screen */}
+            <span className="[@media(hover:none)]:hidden">{t('orCircle')}</span>
+            <span className="hidden [@media(hover:none)]:inline">{t('orCircleTap')}</span>
+          </p>
+        </div>
+        {/* All the patterns, like a colour palette (owner, 12-01: someone who opened this is curious and will want
+            to see the rest). Seen ones show their stencil, the rest are faint; the current one has a white ring.
+            A tap shows that pattern. Large enough to see each stencil (owner, 12-01: older eyes): 44px on phones (7 a row), 52px beside the window on large screens; 4px gap. */}
+        <div className="grid gap-2">
+          <p data-hero-seen id="hero-palette-label" className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
+          <ul aria-labelledby="hero-palette-label" className="flex flex-wrap gap-1">
+            {HERO_PATTERN_IDS.map((id: string) => {
+              const isCurrent = id === patternId;
+              const wasSeen = seen.has(id);
+              const label = t(`patterns.${id}.name`) + (wasSeen ? '' : ` (${t('unseen')})`);
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    data-hero-swatch={id}
+                    aria-label={label}
+                    aria-current={isCurrent ? 'true' : undefined}
+                    title={t(`patterns.${id}.name`)}
+                    onClick={() => engineRef.current?.show(id)}
+                    className={`grid ${side ? "h-[52px] w-[52px]" : "h-11 w-11"} place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white transition-shadow duration-500 motion-reduce:transition-none ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+                  >
+                    <span className={`block transition-opacity duration-500 motion-reduce:transition-none ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
+                      <Swatch id={id} size={side ? 44 : 36} />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+      <p className="border-t border-white/20 pt-2 font-fira-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
+    </div>
+  );
+
+  // The dimmed screen with a round window over the pattern. The dim is an SVG path with a hole (even-odd),
+  // so clicks inside the window reach the area underneath; clicks on the dim do nothing (owner's rule).
+  const windowLayer = open && geo && typeof document !== 'undefined' && createPortal(
+    <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
+      <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+        <path
+          fillRule="evenodd"
+          fill="rgba(10,10,10,0.78)"
+          style={{ pointerEvents: 'auto' }}
+          d={`M0 0H${geo.vw}V${geo.vh}H0Z M${geo.cx - geo.r} ${geo.cy} a${geo.r} ${geo.r} 0 1 0 ${geo.r * 2} 0 a${geo.r} ${geo.r} 0 1 0 ${-geo.r * 2} 0Z`}
+        />
+        <circle cx={geo.cx} cy={geo.cy} r={geo.r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={1} />
+      </svg>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hero-patterns-title"
+        onKeyDown={trapTab}
+        className="absolute"
+        style={{ pointerEvents: 'auto', left: geo.left, top: geo.top, width: geo.width }}
+      >
+        {/* × first in the Tab order. Desktop: above the text's top-right. Phones and tablets: in the bottom-right
+            corner of the area (owner, 12-01, Figma 577:417), so it never covers the text while it scrolls; when the
+            band rises over the area (short screens) it stops just above the band. */}
+        <button
+          type="button"
+          aria-label={t('close')}
+          onClick={() => openWindow(false)}
+          data-hero-fade
+          className="absolute z-10 grid h-11 w-11 place-items-center rounded-full bg-white/[0.12] text-2xl leading-none text-white/90 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          style={geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }}
+        >
+          ×
+        </button>
+        {/* The same treatment on every screen (owner: no dark fill behind the text, only a blur that melts in).
+            Desktop: beside the window the dimmed particles would sit behind the words as a busy texture; the blur
+            evens them out, reaches 32px past the text and fades out over 56px. Phones and tablets: the text sits
+            over the page below (the Work heading, thumbnails), so the blur is a little stronger and covers the band
+            to the screen's edges, fading in at its top so it melts into the dim. It lives on its own layer that
+            does not scroll (blur + mask on a scrolling box is fragile in Safari). */}
+        <div
+          aria-hidden="true"
+          data-hero-fade
+          className="pointer-events-none absolute"
+          style={geo.side ? {
+            inset: -32,
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            maskImage: FEATHER,
+            WebkitMaskImage: FEATHER,
+            maskComposite: 'intersect',
+            WebkitMaskComposite: 'source-in',
+          } : {
+            left: 0,
+            right: 0,
+            top: -24,
+            height: geo.maxH + 24,
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            maskImage: BAND_FEATHER,
+            WebkitMaskImage: BAND_FEATHER,
+          }}
+        />
+        <div
+          data-hero-fade
+          className="relative overflow-y-auto overscroll-contain"
+          style={geo.side
+            ? { maxHeight: geo.maxH, padding: 24 }
+            : { height: geo.maxH, padding: `16px ${geo.pad}px 16px` }}
+        >
+          {renderWindowText(geo.side)}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+
+  return (
+    <div className={getBodyFontClass()}>
+      <div className="relative">
+        <canvas
+          ref={canvasRef}
+          role="button"
+          tabIndex={0}
+          aria-label={t('canvasLabel', { name })}
+          onClick={() => engineRef.current?.next()}
+          // while the window is open, a click inside it changes the pattern without taking focus out of the dialog
+          onMouseDown={(e) => { if (open) e.preventDefault(); }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); engineRef.current?.next(); }
+          }}
+          // touch: no tap highlight, no text selection on a long press, no double-tap zoom delay
+          className="block aspect-square md:aspect-[16/6.5] max-h-[calc(100dvh-var(--site-header-height,4.5rem)-1.5rem)] w-full max-w-full cursor-pointer touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        />
+
+        {/* The "?": phones, flush with the area's right edge, mostly above its top edge (8px overlap; owner, 12-01); large screens, just above that corner (off the
+            pattern). Hidden (and out of the Tab order) until the pattern begins. The focus ring is drawn inside
+            the button, so the round frame cannot clip it. */}
+        {!open && (
+          <div
+            aria-hidden={!shown}
+            className={`absolute right-0 top-[-36px] z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+          >
+            <button
+              ref={pillRef}
+              type="button"
+              tabIndex={shown ? 0 : -1}
+              aria-haspopup="dialog"
+              aria-label={t('label')}
+              onClick={() => openWindow(true)}
+              className="grid h-11 w-11 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
+            >
+              <span aria-hidden="true">?</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Under the area: pause/play (the motion can be stopped, WCAG 2.2.2) and a one-line hint that the area
+          can be tapped. Quiet: icon only, caption size, the site's grey. */}
+      <div className="mt-2 flex items-center gap-1">
+        <button
+          type="button"
+          data-hero-pause
+          aria-pressed={paused}
+          aria-label={t('pause')}
+          onClick={() => setPaused((p) => !p)}
+          className="-ml-2.5 grid h-11 w-11 flex-none place-items-center rounded-full text-ink-tertiary hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
+        >
+          {paused ? (
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor"><path d="M4.5 3v10l8-5z" /></svg>
+          ) : (
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
+          )}
+        </button>
+        <p className="font-fira-mono text-[12px] leading-[1.5] text-ink-tertiary">
+          <span className="[@media(hover:none)]:hidden">{t('hint')}</span>
+          <span className="hidden [@media(hover:none)]:inline">{t('hintTap')}</span>
+        </p>
+      </div>
+
+      {/* one short announcement per pattern change (the visible text is not a live region: too long to hear each time) */}
+      <p className="sr-only" aria-live="polite" aria-atomic="true">{announce}</p>
+
+      {windowLayer}
+    </div>
+  );
+}

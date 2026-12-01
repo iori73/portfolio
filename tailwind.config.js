@@ -118,6 +118,8 @@ module.exports = {
         ],
         merriweather: ['Merriweather Sans', 'system-ui', 'sans-serif'],
         'space-grotesk': ['Space Grotesk', 'system-ui', 'sans-serif'],
+        // captions / notes in the home hero explainer; Japanese falls back to Noto Sans JP
+        'fira-mono': ['var(--font-fira-mono)', 'Fira Mono', 'ui-monospace', 'Noto Sans JP', 'monospace'],
         'noto-sans-jp': ['Noto Sans JP', 'sans-serif'],
       },
       fontSize: {
