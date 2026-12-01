@@ -192,8 +192,10 @@ function TopIterFigure({ f }: { f: IterFig }) {
 /** 製法へのこだわりの変遷（5 場面）。「醸造家として」の没案の図（RejectedFigure）の置き換え。RejectedFigure と同じ作り。人物が写る部分は灰色に置き換えてある */
 function ProcessIterationsFigure({ f, lang, pauseLabel, playLabel }: { f: IterProcFig & { videoAlts: string[] }; lang: string; pauseLabel: string; playLabel: string }) {
   // 3. は、選ばれなかった2つ（円・一直線）。流れが伝わるよう、2つともアニメーション（動画。'va' 円・'vb' 一直線）で見せる（2026-11-06 河野の指示で、旧4を3に統合）。円は点の軌道を、環に沿って各円の出現に合わせ、搾りの手前で止まるように直した。
-  const sets: (number | 'va' | 'vb')[][] = [[1], [2], ['va', 'vb'], [9]];
-  const videos = { va: { name: 'ring-a', alt: f.videoAlts[0], height: 800 }, vb: { name: 'ring-b', alt: f.videoAlts[1], height: 676 } } as const;
+  // 4. の最終案も、文に「アニメーションつき」とあるので動画で見せる（2026-12-02 河野さん「アニメーションと書いてあるのに動画じゃないのはおかしい」）。
+  // 'vc' は、ストアのサイトの実際の動きを録画したもの（1440 幅、環と文の部分だけを切り出し、中心の点から5つの丸がそろうまでの5秒）。
+  const sets: (number | 'va' | 'vb' | 'vc')[][] = [[1], [2], ['va', 'vb'], ['vc']];
+  const videos = { va: { name: 'ring-a', alt: f.videoAlts[0], height: 800 }, vb: { name: 'ring-b', alt: f.videoAlts[1], height: 676 }, vc: { name: 'ring-c', alt: f.videoAlts[2], height: 640 } } as const;
   const ratio: Record<number, number> = { 1: 583, 2: 630, 3: 750, 4: 633, 5: 750, 6: 750, 7: 750, 8: 750, 9: 750 };
   return (
     <figure aria-label={f.lead} className="flex w-full flex-col gap-6 rounded-media border border-[var(--nk-border)] bg-white p-4 md:gap-7 md:p-8">
