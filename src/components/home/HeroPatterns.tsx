@@ -74,7 +74,7 @@ const STEP_ICONS = [
 ];
 
 type Engine = { next: () => void; show: (id: string) => void; setPaused: (p: boolean) => void; destroy: () => void };
-type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number };
+type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number; areaRight: number; areaBottom: number };
 
 const headerHeight = () => document.querySelector('header')?.getBoundingClientRect().height ?? 72;
 
@@ -92,7 +92,7 @@ function layout(a: DOMRect, vw: number, vh: number, header: number): Geo {
   const widthSide = Math.min(670, vw - leftSide - 24);
   const topSide = Math.max(header + 24, a.top);
   if (a.width > a.height * 1.6 && widthSide >= 520 && vh - topSide >= 460) {
-    return { vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: topSide, width: widthSide, maxH: vh - topSide - 16, pad: 0 };
+    return { vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: topSide, width: widthSide, maxH: vh - topSide - 16, pad: 0, areaRight: a.right, areaBottom: a.bottom };
   }
   const minBand = Math.max(240, vh * 0.4);
   const top = Math.max(a.top, header + 8);
@@ -103,7 +103,7 @@ function layout(a: DOMRect, vw: number, vh: number, header: number): Geo {
     cy = top + (bandTop - top) / 2;
     d = Math.max(72, Math.min(a.width - 32, bandTop - top - 16));
   }
-  return { vw, vh, cx: a.left + a.width / 2, cy, r: d / 2, side: false, left: 0, top: bandTop, width: vw, maxH: vh - bandTop, pad: a.left };
+  return { vw, vh, cx: a.left + a.width / 2, cy, r: d / 2, side: false, left: 0, top: bandTop, width: vw, maxH: vh - bandTop, pad: a.left, areaRight: a.right, areaBottom: a.bottom };
 }
 
 export default function HeroPatterns() {
@@ -374,14 +374,16 @@ export default function HeroPatterns() {
         className="absolute"
         style={{ pointerEvents: 'auto', left: geo.left, top: geo.top, width: geo.width }}
       >
-        {/* × first in the Tab order (it is first on screen too) */}
+        {/* × first in the Tab order. Desktop: above the text's top-right. Phones and tablets: in the bottom-right
+            corner of the area (owner, 12-01, Figma 577:417), so it never covers the text while it scrolls; when the
+            band rises over the area (short screens) it stops just above the band. */}
         <button
           type="button"
           aria-label={t('close')}
           onClick={() => openWindow(false)}
           data-hero-fade
           className="absolute z-10 grid h-11 w-11 place-items-center rounded-full bg-white/[0.12] text-2xl leading-none text-white/90 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          style={geo.side ? { top: -16, right: 24 } : { top: 8, right: geo.pad - 8 }}
+          style={geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }}
         >
           ×
         </button>
@@ -446,13 +448,13 @@ export default function HeroPatterns() {
           className="block aspect-square md:aspect-[16/6.5] max-h-[calc(100dvh-var(--site-header-height,4.5rem)-1.5rem)] w-full max-w-full cursor-pointer touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         />
 
-        {/* The "?": phones, inside the area's top-right corner; large screens, just above that corner (off the
+        {/* The "?": phones, flush with the area's right edge and centred on its top edge (owner, 12-01, Figma 532:93); large screens, just above that corner (off the
             pattern). Hidden (and out of the Tab order) until the pattern begins. The focus ring is drawn inside
             the button, so the round frame cannot clip it. */}
         {!open && (
           <div
             aria-hidden={!shown}
-            className={`absolute right-2 top-2 z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            className={`absolute right-0 top-[-22px] z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <button
               ref={pillRef}
