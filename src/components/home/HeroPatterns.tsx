@@ -22,6 +22,8 @@ import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPattern
 const TOTAL = HERO_PATTERN_IDS.length;
 // Opening and closing are slow and soft, in the spirit of a tea room: nothing snaps in or out.
 const FADE_IN_MS = 450;
+// phones and tablets: the blur under the text band fades in over its top 48px (no hard edge against the dim)
+const BAND_FEATHER = 'linear-gradient(to bottom, transparent, #000 48px)';
 const FADE_OUT_MS = 600;
 // a soft edge on all four sides (two gradients, intersected): solid inside, clear at the border, over 56px
 const FEATHER = 'linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent), linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent)';
@@ -351,34 +353,41 @@ export default function HeroPatterns() {
         >
           ×
         </button>
-        {geo.side && (
-          // Desktop: beside the window the dimmed particles would sit behind the words as a busy texture. The
-          // screen is already dark, so no fill: a blur alone evens them out. It lives on its own layer that does
-          // not scroll (blur + mask on a scrolling box is fragile in Safari), reaches 32px past the text and
-          // fades out over 56px, so it melts into the dim instead of reading as a card.
-          <div
-            aria-hidden="true"
-            data-hero-fade
-            className="pointer-events-none absolute"
-            style={{
-              inset: -32,
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              maskImage: FEATHER,
-              WebkitMaskImage: FEATHER,
-              maskComposite: 'intersect',
-              WebkitMaskComposite: 'source-in',
-            }}
-          />
-        )}
+        {/* The same treatment on every screen (owner: no dark fill behind the text, only a blur that melts in).
+            Desktop: beside the window the dimmed particles would sit behind the words as a busy texture; the blur
+            evens them out, reaches 32px past the text and fades out over 56px. Phones and tablets: the text sits
+            over the page below (the Work heading, thumbnails), so the blur is a little stronger and covers the band
+            to the screen's edges, fading in at its top so it melts into the dim. It lives on its own layer that
+            does not scroll (blur + mask on a scrolling box is fragile in Safari). */}
+        <div
+          aria-hidden="true"
+          data-hero-fade
+          className="pointer-events-none absolute"
+          style={geo.side ? {
+            inset: -32,
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            maskImage: FEATHER,
+            WebkitMaskImage: FEATHER,
+            maskComposite: 'intersect',
+            WebkitMaskComposite: 'source-in',
+          } : {
+            left: 0,
+            right: 0,
+            top: -24,
+            height: geo.maxH + 24,
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            maskImage: BAND_FEATHER,
+            WebkitMaskImage: BAND_FEATHER,
+          }}
+        />
         <div
           data-hero-fade
           className="relative overflow-y-auto overscroll-contain"
           style={geo.side
             ? { maxHeight: geo.maxH, padding: 24 }
-            // Phones and tablets: a solid band, full width to the bottom (the page below would show through a blur
-            // as blobs behind the white text). It reaches the screen's edges, so it does not read as a card.
-            : { height: geo.maxH, padding: `16px ${geo.pad}px 16px`, background: 'rgba(10,10,10,0.96)' }}
+            : { height: geo.maxH, padding: `16px ${geo.pad}px 16px` }}
         >
           {renderWindowText(geo.side)}
         </div>
