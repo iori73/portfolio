@@ -130,8 +130,8 @@ export const cvData: CVData = {
           label: { en: 'Transportation', jp: '交通' },
           period: { start: '2026-08', end: '2026-08' },
           summary: {
-            en: "Supported an RFP proposal for a transport operator's app redesign: VoC and analytics review, as-is/to-be information architecture, and concept direction.",
-            jp: '交通事業者のアプリ刷新に向けたRFP提案を支援。VoC・アナリティクスの分析、現状／将来の情報設計（IA）、コンセプト方向性の検討を担当。',
+            en: "Supported an RFP response for a transport operator's app redesign: VoC and analytics review, as-is/to-be information architecture, and concept direction.",
+            jp: '交通事業者のアプリ刷新に向けたRFPへの提案を支援。VoC・アナリティクスの分析、現状／将来の情報設計（IA）、コンセプト方向性の検討を担当。',
           },
         },
         {
@@ -566,14 +566,13 @@ export const cvData: CVData = {
       items: [
         { en: 'Figma', jp: 'Figma' },
         { en: 'Claude Code', jp: 'Claude Code' },
-        { en: 'Cursor', jp: 'Cursor' },
       ],
     },
     {
       category: { en: 'Languages', jp: '語学' },
       items: [
         { en: 'Japanese (native)', jp: '日本語（ネイティブ）' },
-        { en: 'English (bilingual)', jp: '英語（バイリンガル）' },
+        { en: 'English (business level)', jp: '英語（ビジネスレベル）' },
       ],
     },
   ],
