@@ -566,7 +566,6 @@ export const cvData: CVData = {
       items: [
         { en: 'Figma', jp: 'Figma' },
         { en: 'Claude Code', jp: 'Claude Code' },
-        { en: 'Cursor', jp: 'Cursor' },
       ],
     },
     {
