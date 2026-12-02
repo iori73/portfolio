@@ -573,7 +573,7 @@ export const cvData: CVData = {
       category: { en: 'Languages', jp: '語学' },
       items: [
         { en: 'Japanese (native)', jp: '日本語（ネイティブ）' },
-        { en: 'English (bilingual)', jp: '英語（バイリンガル）' },
+        { en: 'English (business level)', jp: '英語（ビジネスレベル）' },
       ],
     },
   ],
