@@ -61,6 +61,8 @@ export default async function PrintResumePage({
     certifications: t('cv.certifications'),
     caseContext: t('cv.caseContext'),
     caseGoal: t('cv.caseGoal'),
+    caseRole: t('cv.caseRole'),
+    caseDecisions: t('cv.caseDecisions'),
     caseDeliverables: t('cv.caseDeliverables'),
     caseOutcome: t('cv.caseOutcome'),
   };
@@ -92,17 +94,30 @@ export default async function PrintResumePage({
           lang={lang}
           labels={labels}
           variant="detailed"
-          ids={['work-accenture-song', 'work-yumemi']}
+          ids={['work-accenture-song']}
+          projectIds={['acn-entertainment-electronics', 'acn-transportation']}
         />
       </PdfPage>
 
+      {/* Recent work carries the role / decisions detail; the internships before
+          it are condensed to one line per project so the weight sits where the
+          reader looks first. */}
       <PdfPage n={2} total={3} lang={lang} kicker="職務経歴書" docName="職務経歴書">
         <ResumeExperience
           lang={lang}
           labels={labels}
           variant="detailed"
-          ids={['work-yumemi-intern']}
+          ids={['work-accenture-song']}
           heading={false}
+          showEntryHeader={false}
+          projectIds={[
+            'acn-finance',
+            'acn-finance-proposal',
+            'acn-retail',
+            'acn-retail-ec',
+            'acn-university',
+            'acn-airline',
+          ]}
         />
       </PdfPage>
 
@@ -110,8 +125,8 @@ export default async function PrintResumePage({
         <ResumeExperience
           lang={lang}
           labels={labels}
-          variant="detailed"
-          ids={['work-kibidango']}
+          variant="compact"
+          ids={['work-yumemi', 'work-yumemi-intern', 'work-kibidango']}
           heading={false}
         />
         <ResumeSelectedWork lang={lang} labels={labels} />

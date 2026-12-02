@@ -555,6 +555,8 @@
     "present": "現在",
     "caseContext": "背景・課題",
     "caseGoal": "プロジェクトゴール",
+    "caseRole": "役割",
+    "caseDecisions": "判断",
     "caseDeliverables": "成果物",
     "caseOutcome": "アウトカム",
     "showDetail": "詳細を見る",

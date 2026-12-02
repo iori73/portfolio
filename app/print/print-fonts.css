@@ -54,8 +54,11 @@
 
 /* Point these at the next/font variables — build-time self-hosted, so the print
    tree needs no network and matches the site's typefaces exactly. */
+/* Space Grotesk has no CJK glyphs. Without Noto Sans JP next in line, labels and
+   dates such as 金融 or 12月 fell back to a system font whose PDF text layer
+   maps them to Kangxi radicals (⾦, ⽉), so a search for 金融 found nothing. */
 .pdf-doc .font-space-grotesk {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-space-grotesk), var(--font-noto-sans-jp), sans-serif;
 }
 
 .pdf-doc .font-noto-sans-jp {

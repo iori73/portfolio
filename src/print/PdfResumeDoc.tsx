@@ -20,7 +20,9 @@ type Labels = Record<string, string>;
 type Variant = 'compact' | 'detailed';
 
 /** Detail blocks the résumé keeps. See DetailedEntry for why the other two go. */
-const RESUME_BLOCKS = ['caseContext', 'caseOutcome'];
+// Role and decisions sit between the problem and the result: a reader screens
+// for what this person owned and how they chose, not only for what came of it.
+const RESUME_BLOCKS = ['caseContext', 'caseRole', 'caseDecisions', 'caseOutcome'];
 
 /**
  * First sentence of the summary, used when a project has no explicit
@@ -100,23 +102,32 @@ function DetailedEntry({
   work,
   lang,
   labels,
+  projectIds,
+  showEntryHeader = true,
 }: {
   work: WorkExperience;
   lang: 'en' | 'jp';
   labels: Labels;
+  projectIds?: string[];
+  showEntryHeader?: boolean;
 }) {
   const body = bodyFontClass(lang);
+  const projects = projectIds
+    ? work.projects?.filter((p) => projectIds.includes(p.id))
+    : work.projects;
 
   return (
     <div className="mb-3">
-      <div className="pdf-block mb-1.5">
-        <EntryHeader work={work} lang={lang} />
-        <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5] mt-0.5`}>
-          {work.summary[lang]}
-        </p>
-      </div>
+      {showEntryHeader && (
+        <div className="pdf-block mb-1.5">
+          <EntryHeader work={work} lang={lang} />
+          <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5] mt-0.5`}>
+            {work.summary[lang]}
+          </p>
+        </div>
+      )}
 
-      {work.projects?.map((project) => {
+      {projects?.map((project) => {
         // 課題 and 成果 only. Goal and deliverables belong in the portfolio deck;
         // a 職務経歴書 is screened on what the problem was and what came of it.
         const blocks = buildProjectBlocks(project, lang).filter((b) =>
@@ -201,6 +212,8 @@ export function ResumeExperience({
   variant,
   ids,
   heading = true,
+  projectIds,
+  showEntryHeader = true,
 }: {
   lang: 'en' | 'jp';
   labels: Labels;
@@ -208,6 +221,10 @@ export function ResumeExperience({
   /** Render only these workExperience ids, in cvData order. Omit for all. */
   ids?: string[];
   heading?: boolean;
+  /** Detailed only: render just these projects, so one employer can span pages. */
+  projectIds?: string[];
+  /** Detailed only: false on the continuation page of a split employer. */
+  showEntryHeader?: boolean;
 }) {
   const entries = ids
     ? cvData.workExperience.filter((w) => ids.includes(w.id))
@@ -220,7 +237,14 @@ export function ResumeExperience({
         variant === 'compact' ? (
           <CompactEntry key={work.id} work={work} lang={lang} />
         ) : (
-          <DetailedEntry key={work.id} work={work} lang={lang} labels={labels} />
+          <DetailedEntry
+            key={work.id}
+            work={work}
+            lang={lang}
+            labels={labels}
+            projectIds={projectIds}
+            showEntryHeader={showEntryHeader}
+          />
         ),
       )}
     </section>

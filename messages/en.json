@@ -544,6 +544,8 @@
     "present": "Present",
     "caseContext": "Context & Challenge",
     "caseGoal": "Goal",
+    "caseRole": "Role",
+    "caseDecisions": "Key decisions",
     "caseDeliverables": "Deliverables",
     "caseOutcome": "Outcome",
     "showDetail": "Show detail",

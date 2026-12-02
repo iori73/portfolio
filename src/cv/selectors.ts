@@ -8,6 +8,8 @@ import type { WorkProject } from '@/src/data/cvData';
 export const DETAIL_BLOCKS = [
   { key: 'context', labelKey: 'caseContext' },
   { key: 'goal', labelKey: 'caseGoal' },
+  { key: 'role', labelKey: 'caseRole' },
+  { key: 'decisions', labelKey: 'caseDecisions' },
   { key: 'deliverables', labelKey: 'caseDeliverables' },
   { key: 'outcome', labelKey: 'caseOutcome' },
 ] as const;
