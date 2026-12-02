@@ -90,6 +90,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
     function kikuAt(x, y, r) { circle(x, y, r); circle(x, y, r * .28); for (var q = 0; q < 12; q++) { var an = q * TAU / 12; seg([x + r * .34 * Math.cos(an), y + r * .34 * Math.sin(an)], [x + r * .92 * Math.cos(an), y + r * .92 * Math.sin(an)]); } }
     function flowerAt(x, y, r, n) { circle(x, y, r * .3); for (var q = 0; q < (n || 6); q++) { var an = q * TAU / (n || 6); circle(x + r * .62 * Math.cos(an), y + r * .62 * Math.sin(an), r * .4); } }
     function plumAt(x, y, r) { for (var q = 0; q < 5; q++) { var an = -Math.PI / 2 + q * TAU / 5; circle(x + r * .6 * Math.cos(an), y + r * .6 * Math.sin(an), r * .4); } circle(x, y, r * .16); }
+    function rikyuAt(x, y, r) { var rd = r * .36; for (var q = 0; q < 5; q++) { var an = -Math.PI / 2 + q * TAU / 5, ca = Math.cos(an), sa = Math.sin(an); seg([x, y], [x + (r - rd) * ca, y + (r - rd) * sa]); circle(x + r * ca, y + r * sa, rd); } }
     function clearDisc(x, y, r) { c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.restore(); }
     // karakusa, from the pattern dictionary (p.90, 唐草(1)): S-curved stems in nested rows; at every bend a tendril curls
     // into the open bay (warabite), turning alternately left and right, and a small counter-curl springs from its rim.
@@ -145,9 +146,10 @@ let INK = '#0A0A0A', MIRU = '#596327';
       // the tea masters' fabrics (名物裂茶人図鑑 p.128-129). Dragons and flames are left out: the slime cannot draw figures.
       case 'jukou': karaVine({ A: s * .3, rowK: 2.8, lamK: 6.4, curlK: .92, turns: 1.3, sub: true, skip: .15, flowerEvery: 2, flowerK: 1, seed: 11 }); break;   // 珠光: peony scrolls, sparse
       case 'jouou': karaVine({ A: s * .3, rowK: 2.4, lamK: 5.6, curlK: .92, turns: 1.3, sub: true, flowerEvery: 3, flowerK: .9, seed: 5 }); break;   // 紹鷗: peony scrolls, more flowing and continuous
-      case 'rikyu': {       // 利休: plum-blossom roundels (umebachi) in diagonal rows, each just touching the next
-        var rf = s * .42, dU = rf * 2.1;
-        for (j = -1; j < GH / (dU * .866) + 1; j++) for (i = -1; i < GW / dU + 1; i++) plumAt(i * dU + (j & 1 ? dU / 2 : 0), j * dU * .866, rf);
+      case 'rikyu': {       // 利休: plum blossoms of five round dots, each dot joined to the centre by a thin line (Tatsumura: "five dots
+        // and a lineal construction to combine these dots"); the dots stand apart, and the blossoms are spread on a staggered grid, not touching.
+        var rf = s * .2, dxR = rf * 6, dyR = rf * 3;
+        for (j = -1; j < GH / dyR + 1; j++) for (i = -1; i < GW / dxR + 1; i++) rikyuAt(i * dxR + (j & 1 ? dxR / 2 : 0), j * dyR, rf);
         break;
       }
       case 'oribe': {       // 織部: running waves, with plum blossoms floating over them

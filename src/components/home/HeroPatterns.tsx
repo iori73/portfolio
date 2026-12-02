@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
@@ -125,6 +125,21 @@ export default function HeroPatterns() {
   const [geo, setGeo] = useState<Geo | null>(null);
   const [paused, setPaused] = useState(false);
   const [announce, setAnnounce] = useState('');
+  // Beside the window on a short laptop screen the text was taller than the screen and scrolled (owner, 12-02: "scrolling here is odd").
+  // Measured, not guessed: if the text overflows at full size, draw it compact (tighter gaps, smaller step icons, specimen and swatches).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // If even the compact text is taller, it starts higher than the area's top (never above the header), by just what is missing.
+  const [dense, setDense] = useState(false);
+  const [lift, setLift] = useState(0);
+  useLayoutEffect(() => { setDense(false); setLift(0); }, [geo]);
+  useLayoutEffect(() => {
+    const box = scrollRef.current;
+    if (!geo?.side || !box || lift) return;
+    const over = box.scrollHeight - box.clientHeight;
+    if (over <= 1) return;
+    if (!dense) setDense(true);
+    else setLift(Math.max(0, Math.min(over, geo.top - headerHeight() - 16)));
+  });
 
   // the particles
   useEffect(() => {
@@ -274,40 +289,40 @@ export default function HeroPatterns() {
   // icons; the stencil with the name and the note beside it; the one action, set apart; the source.
   // Contrast on the dim (about #3C3D3D at its lightest): white 92% about 10:1; 70% about 6:1; the button is
   // black on white (about 16:1). Japanese text on dark is weight 400 (the light weight looked thin).
-  const renderWindowText = (side: boolean) => (
-    <div ref={cardRef} id="hero-patterns-card" tabIndex={-1} className={`grid font-normal text-white outline-none ${side ? 'gap-6' : 'gap-4'}`}>
+  const renderWindowText = (side: boolean, big = side && !dense) => (
+    <div ref={cardRef} id="hero-patterns-card" tabIndex={-1} className={`grid font-normal text-white outline-none ${big ? 'gap-6' : 'gap-4'}`}>
       <div className="grid gap-2">
         <div className="flex items-center gap-2.5 pr-12">
           <Glyph />
           <h2 id="hero-patterns-title" className="text-[20px] font-medium leading-[1.5]">{t('title')}</h2>
         </div>
-        <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92] [word-break:auto-phrase]`}>{t('body')}</p>
-        <ol className={`flex flex-wrap items-center ${side ? 'gap-2' : 'gap-1.5'}`}>
+        <p className={`${big ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92] [word-break:auto-phrase]`}>{t('body')}</p>
+        <ol className={`flex flex-wrap items-center ${big ? 'gap-2' : 'gap-1.5'}`}>
           {[t('step1'), t('step2'), t('step3')].map((label, i) => (
             <li key={label} className="contents">
-              {i > 0 && <span aria-hidden="true" className={`font-fira-mono leading-none text-white/70 ${side ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
+              {i > 0 && <span aria-hidden="true" className={`font-fira-mono leading-none text-white/70 ${big ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
               {/* the current stage is full white; the others fade (and screen readers hear which is current) */}
               <span className={`inline-flex items-center gap-2 transition-opacity duration-300 motion-reduce:transition-none ${phase === i + 1 ? 'opacity-100' : 'opacity-60'}`}>
-                <span className={`leading-[1.2] ${side ? 'text-[15px]' : 'text-[13px]'}`}>
+                <span className={`leading-[1.2] ${big ? 'text-[15px]' : 'text-[13px]'}`}>
                   {label}
                   {phase === i + 1 && <span className="sr-only"> ({t('current')})</span>}
                 </span>
-                <span aria-hidden="true" className={`grid place-items-center rounded-full bg-white/10 ${side ? 'h-14 w-14' : 'h-11 w-11'}`}>
-                  <span className={`block text-white [&_circle]:[r:2.6px] [&_g]:[stroke-width:1.9px] [&_path]:[stroke-width:2px] ${side ? 'h-[29px] w-10' : 'h-[23px] w-8'}`}>{STEP_ICONS[i]}</span>
+                <span aria-hidden="true" className={`grid place-items-center rounded-full bg-white/10 ${big ? 'h-14 w-14' : 'h-11 w-11'}`}>
+                  <span className={`block text-white [&_circle]:[r:2.6px] [&_g]:[stroke-width:1.9px] [&_path]:[stroke-width:2px] ${big ? 'h-[29px] w-10' : 'h-[23px] w-8'}`}>{STEP_ICONS[i]}</span>
                 </span>
               </span>
             </li>
           ))}
         </ol>
       </div>
-      <div className={`grid ${side ? 'gap-6' : 'gap-4'}`}>
+      <div className={`grid ${big ? 'gap-6' : 'gap-4'}`}>
         <div ref={nowRef} className="flex items-start gap-3">
-          <Specimen id={patternId} size={side ? 92 : 72} />
+          <Specimen id={patternId} size={big ? 92 : 72} />
           <div className="grid min-w-0">
-            <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${side ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
+            <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${big ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
             {/* without this, a visitor who doesn't read Japanese only hears the name as a sound (Shippō = 七宝, seven treasures) */}
             <span className="mb-1 text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
-            <p className={`${side ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
+            <p className={`${big ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -349,10 +364,10 @@ export default function HeroPatterns() {
                     aria-current={isCurrent ? 'true' : undefined}
                     title={t(`patterns.${id}.name`)}
                     onClick={() => engineRef.current?.show(id)}
-                    className={`grid ${side ? "h-[52px] w-[52px]" : "h-11 w-11"} place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white transition-shadow duration-500 motion-reduce:transition-none ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+                    className={`grid ${big ? "h-[52px] w-[52px]" : "h-11 w-11"} place-items-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white transition-shadow duration-500 motion-reduce:transition-none ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
                   >
                     <span className={`block transition-opacity duration-500 motion-reduce:transition-none ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
-                      <Swatch id={id} size={side ? 44 : 36} />
+                      <Swatch id={id} size={big ? 44 : 36} />
                     </span>
                   </button>
                 </li>
@@ -385,7 +400,7 @@ export default function HeroPatterns() {
         aria-labelledby="hero-patterns-title"
         onKeyDown={trapTab}
         className="absolute"
-        style={{ pointerEvents: 'auto', left: geo.left, top: geo.top, width: geo.width }}
+        style={{ pointerEvents: 'auto', left: geo.left, top: geo.top - lift, width: geo.width }}
       >
         {/* × first in the Tab order. Desktop: above the text's top-right. Phones and tablets: in the bottom-right
             corner of the area (owner, 12-01, Figma 577:417), so it never covers the text while it scrolls; when the
@@ -431,9 +446,10 @@ export default function HeroPatterns() {
         />
         <div
           data-hero-fade
+          ref={scrollRef}
           className="relative overflow-y-auto overscroll-contain"
           style={geo.side
-            ? { maxHeight: geo.maxH, padding: 24 }
+            ? { maxHeight: geo.maxH + lift, padding: dense ? 16 : 24 }
             : { height: geo.maxH, padding: `16px ${geo.pad}px 16px` }}
         >
           {renderWindowText(geo.side)}
@@ -467,7 +483,10 @@ export default function HeroPatterns() {
         {!open && (
           <div
             aria-hidden={!shown}
-            className={`absolute right-0 top-[-36px] z-20 overflow-hidden rounded-full bg-surface-raised text-ink shadow-[0_10px_30px_rgba(17,20,22,0.10),0_1px_2px_rgba(17,20,22,0.06)] md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            // same family as the back-to-top button (owner, 12-02: "make it look like the same design system"):
+            // translucent grey #d2d2d7 at 50% with an 8px blur, no shadow, and a line icon in #0000008f, stroke 3, round caps
+            style={{ background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+            className={`absolute right-0 top-[-36px] z-20 overflow-hidden rounded-full md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <button
               ref={pillRef}
@@ -476,9 +495,12 @@ export default function HeroPatterns() {
               aria-haspopup="dialog"
               aria-label={t('label')}
               onClick={() => openWindow(true)}
-              className="grid h-11 w-11 place-items-center rounded-full text-[16px] font-medium leading-none hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
+              className="grid h-11 w-11 place-items-center rounded-full hover:bg-black/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
             >
-              <span aria-hidden="true">?</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[26px] w-[26px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8.6 8.6a3.5 3.5 0 0 1 6.8 1.1c0 2.3-3.4 2.9-3.4 5.1" />
+                <path d="M12 19.2v.01" />
+              </svg>
             </button>
           </div>
         )}
