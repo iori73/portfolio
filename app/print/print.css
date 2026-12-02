@@ -101,14 +101,6 @@
   height: auto;
 }
 
-/* Banded excerpt of a very tall screenshot — same idea as ClampedImage on the
-   airline case-study page. */
-.pdf-figure--band img {
-  height: var(--band-h, 42mm);
-  object-fit: cover;
-  object-position: top;
-}
-
 /* Screen preview only: a grey desk so page edges are visible while iterating. */
 @media screen {
   .pdf-doc {
