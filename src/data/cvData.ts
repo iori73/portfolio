@@ -368,14 +368,15 @@ export const cvData: CVData = {
       startDate: '2025-04',
       endDate: '2025-11',
       summary: {
-        en: 'Joined full-time after graduating.',
-        jp: '大学卒業後、正社員として参画。',
+        en: 'Joined full-time after graduating; moved to Accenture Song in the December 2025 merger.',
+        jp: '大学卒業後、正社員として参画。2025年12月、アクセンチュアとの統合に伴いアクセンチュア・ソングへ移り、継続中の案件はそのまま担当。',
       },
       projects: [
         {
           id: 'yumemi-voice-push-2',
           label: { en: 'Consumer Electronics', jp: '大手電機' },
-          period: { start: '2025-06', end: '2025-10' },
+          // Continued past the December 2025 merger into Accenture Song.
+          period: { start: '2025-06', end: '2026-01' },
           summary: {
             en: 'Designed the UI for a smart-home voice push-notification service across two tracks (in-house hub + third-party speaker setup). Validated a character-count-aware responsive text system with HTML prototypes.',
             jp: 'スマートホーム音声プッシュ通知のUIを2トラック（自社ハブ＋他社スピーカー設定）で設計。文字数対応のレスポンシブ設計をHTMLプロトで検証。',
