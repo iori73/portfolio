@@ -49,13 +49,13 @@ function Arrow() {
 
 /*
  * Both rows share one grid (5 steps with arrows between), so the rebuild row lines up under the first:
- * the four features span steps 1-3, the mark and the favicon sit under steps 4 and 5 (owner, 12-02: the lower
+ * the four features span steps 1-2 (as wide as the list needs; owner, 12-02: spanning 1-3 left a wide empty strip on the right), the mark and the favicon sit under steps 3 and 4 (owner, 12-02: the lower
  * left was "not designed at all" — a raw screenshot whose text could not be read, floating apart from the marks).
  * The list is text in code, not a screenshot (CLAUDE.md: figures whose content is text are built in code).
  * Phones: one column with down arrows.
  */
 const GRID =
-  'flex flex-col items-center gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-start sm:gap-x-1 sm:gap-y-0';
+  'flex flex-col items-center gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)] sm:items-start sm:gap-x-1 sm:gap-y-0';
 
 export default function LogoProcessFigure({ locale }: { locale: string }) {
   const jp = locale === 'jp';
@@ -75,7 +75,7 @@ export default function LogoProcessFigure({ locale }: { locale: string }) {
 
       <p className="mb-4 text-body font-bold text-ink">{jp ? '作り直し' : 'The rebuild'}</p>
       <div className={GRID}>
-        <div className="w-full max-w-[360px] rounded-md bg-white/70 p-4 ring-1 ring-inset ring-black/10 sm:col-span-5 sm:max-w-none">
+        <div className="w-full max-w-[360px] rounded-md bg-white/70 p-4 ring-1 ring-inset ring-black/10 sm:col-span-3 sm:max-w-none">
           <p className="text-body-sm font-bold leading-snug text-ink">
             {jp ? '浮世絵の構図の特徴を、改めて整理' : 'What defines ukiyo-e composition, sorted out again'}
           </p>
