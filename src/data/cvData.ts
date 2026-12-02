@@ -104,8 +104,8 @@ export const cvData: CVData = {
       jp: 'AIによって反復は速くなりました。一方で、何をつくる価値があるのかを決める最初の部分と、それが本当に成立するかを決める最後のクラフトは簡単にはなっていません。この両端と、それを人がどう体験するかに最もエネルギーを注いでいます。現在は様々な領域のデジタルサービスのデザインと、その運用を支えるツールを設計しています。',
     },
     resumeSummary: {
-      en: 'UI/UX designer designing digital services across a range of industries, along with the tooling that supports how they are run. Works from information design through to how the finished product is actually experienced. Bilingual Japanese/English.',
-      jp: '様々な業界のデジタルサービスのデザインと、その運用を支えるツールを設計する UI/UX デザイナー。情報設計から、実際に人がどう体験するかまでを担当領域とする。日英バイリンガル。',
+      en: 'UI/UX designer who reads the unspoken context behind user behavior and the environment of use, and designs down to the detail. Bilingual in Japanese and English.',
+      jp: 'ユーザーの行動や関心が無意識に生まれる背景と、使う環境を読み取り、細部まで設計する UI/UX デザイナー。日英バイリンガル。',
     },
   },
   workExperience: [
@@ -132,7 +132,7 @@ export const cvData: CVData = {
           label: { en: 'Entertainment / Electronics', jp: 'エンターテインメント・電機' },
           period: { start: '2026-11', end: '2026-11' },
           summary: {
-            en: "Supported user research for a staged renewal of a global entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board and an anonymization workflow that replaces names before anyone reads a log.",
+            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board and an anonymization workflow that replaces names before anyone reads a log.",
             jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化と、氏名をログの段階で置換する匿名化の手順を整えた。',
           },
           resumeLine: {
