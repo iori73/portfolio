@@ -132,12 +132,12 @@ export const cvData: CVData = {
           label: { en: 'Entertainment / Electronics', jp: 'エンターテインメント・電機' },
           period: { start: '2026-11', end: '2026-11' },
           summary: {
-            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board and an anonymization workflow that replaces names before anyone reads a log.",
-            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化と、氏名をログの段階で置換する匿名化の手順を整えた。',
+            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board. On my own initiative, also proposed an anonymization workflow that replaces names before anyone reads a log.",
+            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化を担当。個人の発案として、氏名をログの段階で置換する匿名化の手順も提案した。',
           },
           resumeLine: {
             en: 'Took notes and wrote bilingual summaries for six remote depth interviews.',
-            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当し、インタビューボードと匿名化の手順を標準化。',
+            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当し、インタビューボードを標準化し、個人の発案として匿名化の手順を提案。',
           },
           detail: {
             context: {
@@ -158,12 +158,12 @@ export const cvData: CVData = {
               en: [
                 'Wrote each note so it makes sense on its own, rather than logging every small action: in synthesis, notes are moved away from where they were written.',
                 'In the summaries, rewrote a scripted question to what was actually asked when the script did not apply, and struck through questions not asked, so each summary matches the real conversation.',
-                'Replaced participant names with codes before reading any log, and read it only after confirming none remained.',
+                'On my own initiative, proposed replacing participant names with codes before anyone reads a log, and reading it only after confirming none remained.',
               ],
               jp: [
                 '細かい振る舞いの逐次記録をやめ、付箋1枚で意味が通る単位で書いた。シンセサイズでは、付箋が書いた場所から離れて動くため。',
                 '要旨の設問文は、台本の条件が当てはまらないときは実際に聞いた文に直し、聞かなかった設問は取り消し線にした。要旨を実際のやり取りと対応させるため。',
-                'ログを読む前に氏名をコードに置換し、残りが0件になったことを確かめてから読む順にした。',
+                '個人の発案として、ログを読む前に氏名をコードに置換し、残りが0件になったことを確かめてから読む手順を提案した。',
               ],
             },
             outcome: {
