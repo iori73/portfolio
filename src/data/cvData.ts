@@ -121,10 +121,23 @@ export const cvData: CVData = {
       startDate: '2025-12',
       endDate: 'Present',
       summary: {
-        en: 'Design system, proposal, and mockup work across aviation, education, retail, finance, and transportation.',
-        jp: '航空、教育、小売、金融、交通の各領域で、デザインシステム、提案、モック制作に従事。',
+        en: 'Design system, proposal, and mockup work across aviation, education, retail, finance, and transportation, plus user research support.',
+        jp: '航空、教育、小売、金融、交通の各領域で、デザインシステム、提案、モック制作、ユーザー調査の支援に従事。',
       },
       projects: [
+        {
+          id: 'acn-entertainment-electronics',
+          label: { en: 'Entertainment / Electronics', jp: 'エンターテインメント・電機' },
+          period: { start: '2026-11', end: '2026-11' },
+          summary: {
+            en: "Supported user research for a staged renewal of a global entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board and an anonymization workflow that replaces names before anyone reads a log.",
+            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化と、氏名をログの段階で置換する匿名化の手順を整えた。',
+          },
+          resumeLine: {
+            en: 'Supported user research for a corporate-site renewal: led note-taking and wrote bilingual (JA/EN) summaries for six remote depth interviews, and standardized the interview board and anonymization workflow.',
+            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当し、インタビューボードと匿名化の手順を標準化。',
+          },
+        },
         {
           id: 'acn-transportation',
           label: { en: 'Transportation', jp: '交通' },
@@ -559,12 +572,17 @@ export const cvData: CVData = {
         { en: 'Information Architecture', jp: '情報設計' },
         { en: 'Prototyping', jp: 'プロトタイピング' },
         { en: 'Data Visualization', jp: 'データ可視化' },
+        {
+          en: 'User Research Support (Interview Note-taking, Synthesis)',
+          jp: 'ユーザー調査の支援（インタビューのノートテイク、シンセサイズ）',
+        },
       ],
     },
     {
       category: { en: 'Tools', jp: 'ツール' },
       items: [
         { en: 'Figma', jp: 'Figma' },
+        { en: 'FigJam', jp: 'FigJam' },
         { en: 'Claude Code', jp: 'Claude Code' },
       ],
     },
