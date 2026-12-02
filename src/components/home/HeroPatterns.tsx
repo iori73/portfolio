@@ -410,10 +410,16 @@ export default function HeroPatterns() {
           aria-label={t('close')}
           onClick={() => openWindow(false)}
           data-hero-fade
-          className="absolute z-10 grid h-11 w-11 place-items-center rounded-full bg-white/[0.12] text-2xl leading-none text-white/90 hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          style={geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }}
+          className="absolute z-10 grid h-11 w-11 place-items-center rounded-full hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          // the same family as the back-to-top button and the "?" (owner, 12-02): translucent grey + blur, a dark round-capped stroke
+          style={{
+            background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+            ...(geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }),
+          }}
         >
-          ×
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round">
+            <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+          </svg>
         </button>
         {/* The same treatment on every screen (owner: no dark fill behind the text, only a blur that melts in).
             Desktop: beside the window the dimmed particles would sit behind the words as a busy texture; the blur
