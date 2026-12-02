@@ -581,8 +581,8 @@ export const cvData: CVData = {
       // 個人で受託。/cv ではクライアント実名を使わず業界ラベルで書く（実名を出す案件ページは /work/nakahatsu）
       id: 'project-nakahatsu',
       title: {
-        en: 'E-commerce Site for a Food Maker (Personal Contract)',
-        jp: '食品メーカーのECサイト制作（個人受託）',
+        en: 'E-commerce Site for a Soy Sauce and Miso Brewery (Personal Contract)',
+        jp: '醤油・味噌の醸造元のECサイト制作（個人受託）',
       },
       description: {
         en: 'Taken on personally and handled end to end by one person: proposal, design, Shopify implementation, Japanese/English/French content, and coordination with the client. In progress and not yet public.',
