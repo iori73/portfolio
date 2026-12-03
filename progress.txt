@@ -2435,3 +2435,8 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - エンタメ・電機の案件説明から "global" を削除（社名を特定されにくくするため）
 - レジュメ PDF（EN 1p / JP 3p）を再生成。はみ出し・フォント・社名チェックは全て通過
 - 残り: #216・#217 の merge → 本番 /cv 確認 → Figma v6 の CV フレームを同期
+
+### 2026-12-03 — portfolio の残りタスク: セキュリティ通知と ukiyoe の画像
+- PR #227（security）: Dependabot 3件（cross-spawn 7.1.2 = critical #91、minimatch 11.0.9 = #89/#92）を pnpm overrides で解消。blog の HTML 除去を toPlainText() にまとめ、残った `<` `>` も消す（code scanning #1/#2）。tsc・lint・build 確認済み。
+- PR #228（closes #226）: ukiyoe-timeline #13 の merge 後の本番 /timeline から5枚を撮り直し（1440px・2倍、固定ヘッダーは隠して撮影）。時代六の画像は高さが変わったので page.tsx の height を 2094/2240 に。
+- 残り: 2つの merge → 本番で /work/ukiyoe（jp/en・PC/SP）を確認 → Figma portfolio_v6 の Work — Ukiyoe を本番から取り込み直す。
