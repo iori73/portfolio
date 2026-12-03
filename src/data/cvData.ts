@@ -384,12 +384,12 @@ export const cvData: CVData = {
           label: { en: 'Airline', jp: '航空' },
           period: { start: '2025-12', end: '2026-03' },
           summary: {
-            en: "Joined an airline's multi-platform design system mid-project. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition.",
-            jp: '航空会社のデザインシステム構築に途中から参画。既製のUIキット（shadcn）を複製し、カラー・タイポグラフィ・スペーシングのトークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩デザイナーのフィードバックを受けながら主に担当。予約フローでは、画面を構成する部品（便・運賃の一覧など）と、トップページ・搭乗者情報の入力画面のPC・SPをデザイン。画面全体の構成は先輩が確定。',
+            en: "Joined an airline's multi-platform design system mid-project. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition. Also designed the app's home screen UI, a mobile demo screen and UI options for concept review, and built a shared input component.",
+            jp: '航空会社のデザインシステム構築に途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩のフィードバックを受けながら主に担当。予約フローでは、画面を構成する部品（便・運賃の一覧など）と、トップページ・搭乗者情報の入力画面のPC・SPをデザイン。画面全体の構成は先輩が確定。ほかに、アプリのホーム画面のUI、検討用のデモ画面とUI案、共通の入力部品を制作。',
           },
           resumeLine: {
-            en: 'Customized a shadcn UI kit from the tokens up for an airline design system, and designed booking-flow screens.',
-            jp: '航空会社のデザインシステムで、既製のUIキットをトークンの作成からカスタマイズし、予約フローの部品と2画面のPC・SPをデザイン。',
+            en: 'Customized a shadcn UI kit from the tokens up for an airline design system; designed booking and app screens.',
+            jp: '航空会社のデザインシステムで、既製のUIキットをトークンの作成からカスタマイズし、予約フローとアプリのホーム画面、共通の入力部品をデザイン。',
           },
         },
       ],
