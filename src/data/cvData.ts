@@ -245,8 +245,8 @@ export const cvData: CVData = {
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-06' },
           summary: {
-            en: "Joined a bank's procedures app on a spot basis: options for its procedure-selection home, the app's face, and the final design deck. The screens hold up in Japanese and in a second language with much longer text, as one part of the work.",
-            jp: '銀行の窓口の手続きをアプリで完結させるサービスに、スポットで参加。アプリの顔である手続き選択ホームのバリエーションと、最終デザイン資料を担当。日本語と、文字量の多い第2言語の両方で成立する画面にした（多言語対応は全体の一部）。',
+            en: "Joined a bank's procedures app on a spot basis: options for its procedure-selection home, the app's face, and the final design deck. The screens hold up in both Japanese and Myanmar, whose text runs much longer, as one part of the work.",
+            jp: '銀行の窓口の手続きをアプリで完結させるサービスに、スポットで参加。手続き選択ホームのバリエーションと最終デザイン資料を担当。日本語と、文字量の多いミャンマー語の両方で成立する画面にした（多言語対応は全体の一部）。',
           },
           resumeLine: {
             en: "Joined a bank's procedures app on a spot basis: home-screen options and the final design deck.",
@@ -259,21 +259,21 @@ export const cvData: CVData = {
             },
             role: {
               en: ['The only designer, for about a month, working with a designer-manager in the in-house experience team and a client operations lead. Owned the icon, the home layout options, the multilingual layout, and the component clean-up.'],
-              jp: ['デザイナーは1名、期間は約1か月。社内のエクスペリエンス部門のデザイナー兼マネージャーが窓口、クライアントは業務チームの担当者。アイコン、ホームのレイアウト案、多言語に対応する可変レイアウト、コンポーネントの整理を担当。'],
+              jp: ['デザイナーは1名、期間は約1か月。社内のデザイナー兼マネージャーが窓口。アイコン、ホームのレイアウト案、多言語に対応する可変レイアウト、コンポーネントの整理を担当。'],
             },
             decisions: {
               en: [
                 'Presented three home layouts (category headings, a compact two-column grid, a flat main-plus-sub list), compared on the current menu height and how much shows on one screen. After an internal check and two client reviews, the client and the team chose the two-column grid.',
-                'The second language runs up to about twice as long, wrapping headings and buttons to two or three lines. Instead of waiting for final copy, I fixed a wrap-tolerant structure first, so copy could be finalized as late as just before development.',
+                'Myanmar runs up to about twice as long, wrapping headings and buttons to two or three lines. Instead of waiting for final copy, I fixed a wrap-tolerant structure first, so copy could be finalized as late as just before development.',
               ],
               jp: [
                 'ホームは、カテゴリ見出し型・2カラムのコンパクト型・メイン＋サブのフラット型の3案を、現状のメニューの高さと1画面で見える範囲で比べて提示。社内確認と検討会2回を経て、クライアントと窓口が2カラム型に決めた。',
-                '第2言語は文字量が最大で約2倍になり、見出しとボタンが2〜3行に折り返す。文言の確定を待たず、折り返しを前提にした可変の構造を先に固め、文言の確定を開発の直前まで後ろ倒しできるようにした。',
+                'ミャンマー語は文字量が最大で約2倍になり、見出しとボタンが2〜3行に折り返す。文言の確定を待たず、折り返しを前提にした可変の構造を先に固め、文言の確定を開発の直前まで遅らせられるようにした。',
               ],
             },
             outcome: {
-              en: ['Final designs delivered. In the second language the screen grows from 1496px to 1629px tall with the same structure; the new icon is applied across 11 frames.'],
-              jp: ['最終版のデザインを納品。第2言語では画面の高さが1496pxから1629pxに伸びるが、同じ構造のまま成立。アイコンは11フレームに適用。'],
+              en: ['Final designs delivered. In Myanmar the screen grows from 1496px to 1629px tall with the same structure; the new icon is applied across 11 frames.'],
+              jp: ['最終版のデザインを納品。ミャンマー語では画面の高さが1496pxから1629pxに伸びるが、同じ構造のまま成立。アイコンは11フレームに適用。'],
             },
           },
         },
@@ -341,7 +341,7 @@ export const cvData: CVData = {
           period: { start: '2026-04', end: '2026-04' },
           summary: {
             en: "Created the AI chat UI (messenger-style chat) for a department store's OMO × AI proposal deck: seven wireframes, the later screens following the deck's flow, and the wireframe specification.",
-            jp: '百貨店のOMO×AIの提案資料で、AIチャットUI（メッセンジャー風）の画面を制作。ワイヤーフレーム7画面、提案資料の流れに沿った後半の画面、ワイヤーの仕様書を作成。',
+            jp: '百貨店のOMO×AIの提案資料で、メッセンジャー風のAIチャットUIのワイヤー7画面と仕様書を作成。',
           },
           resumeLine: {
             en: "Created seven AI chat wireframes for a department store's OMO × AI proposal.",
@@ -353,8 +353,8 @@ export const cvData: CVData = {
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: "Built the prototype of a university alumni app meant to grow annual giving ahead of the university's anniversary, leading the Figma mockups in a team of six across four organizations: seven screens from onboarding to completing a donation program, two prototypes, and two demo videos, informed by a survey of 118 alumni.",
-            jp: '大学の周年に向け、年間寄付を伸ばすための卒業生向けアプリのプロトタイプを制作。4組織6名のチームでFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を作成。118名の卒業生アンケートを設計に反映。',
+            en: "Built the prototype of a university alumni app meant to grow annual giving ahead of the university's 150th anniversary, leading the Figma mockups in a team of six across four organizations: seven screens from onboarding to completing a donation program, two prototypes, and two demo videos, informed by a survey of 118 alumni.",
+            jp: '大学の創立150周年に向け、年間寄付を伸ばす卒業生向けアプリのプロトタイプを制作。4組織6名のチームでFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を作成。118名の卒業生アンケートを設計に反映。',
           },
           resumeLine: {
             en: 'Led the mockups for an alumni app pitch: seven screens, two prototypes, two demo videos.',
@@ -385,7 +385,7 @@ export const cvData: CVData = {
           period: { start: '2025-12', end: '2026-03' },
           summary: {
             en: "Joined an airline's multi-platform design system mid-project. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition. Also designed the app's home screen UI, a mobile demo screen and UI options for concept review, and built a shared input component.",
-            jp: '航空会社のデザインシステム構築に途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩のフィードバックを受けながら主に担当。予約フローでは、画面を構成する部品（便・運賃の一覧など）と、トップページ・搭乗者情報の入力画面のPC・SPをデザイン。画面全体の構成は先輩が確定。ほかに、アプリのホーム画面のUI、検討用のデモ画面とUI案、共通の入力部品を制作。',
+            jp: '航空会社のデザインシステム構築に途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩のフィードバックを受けながら主に担当。予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン（画面全体の構成は先輩が確定）。ほかに、アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
           },
           resumeLine: {
             en: 'Customized a shadcn UI kit from the tokens up for an airline design system; designed booking and app screens.',
