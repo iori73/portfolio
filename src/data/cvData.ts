@@ -156,13 +156,13 @@ export const cvData: CVData = {
             },
             decisions: {
               en: [
-                'Wrote each note so it makes sense on its own, rather than logging every small action: in synthesis, notes are moved away from where they were written.',
-                'In the summaries, rewrote a scripted question to what was actually asked when the script did not apply, and struck through questions not asked, so each summary matches the real conversation.',
+                'Built a FigJam board from the interview script for live sticky-note transcription, designed around efficiency, comfort and visual flow; each note was written to make sense on its own.',
+                'In the summaries, added what transcripts and interpretation miss: pauses, likes and dislikes heard in tone, and English-Japanese nuance.',
                 'On my own initiative, proposed replacing participant names with codes before anyone reads a log, and reading it only after confirming none remained.',
               ],
               jp: [
-                '細かい振る舞いの逐次記録をやめ、付箋1枚で意味が通る単位で書いた。シンセサイズでは、付箋が書いた場所から離れて動くため。',
-                '要旨の設問文は、台本の条件が当てはまらないときは実際に聞いた文に直し、聞かなかった設問は取り消し線にした。要旨を実際のやり取りと対応させるため。',
+                '台本（Excel）から、付箋でリアルタイムに書き起こしやすいFigJamボードを作成。作業効率・快適性・視線誘導に配慮し、付箋は1枚で意味が通る単位で書いた。',
+                '要旨には、文字起こしや通訳で拾いきれない、発言の間や声のトーンから読み取れる好悪、日英で伝わりきらないニュアンスを補足した。',
                 '個人の発案として、ログを読む前に氏名をコードに置換し、残りが0件になったことを確かめてから読む手順を提案した。',
               ],
             },
@@ -340,8 +340,8 @@ export const cvData: CVData = {
           label: { en: 'Retail', jp: '小売' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: "Created the AI chat UI (LINE-style) for a department store's OMO × AI proposal deck: seven wireframes, the later screens following the deck's flow, and the wireframe specification.",
-            jp: '百貨店のOMO×AIの提案資料で、AIチャットUI（LINE風）の画面を制作。ワイヤーフレーム7画面、提案資料の流れに沿った後半の画面、ワイヤーの仕様書を作成。',
+            en: "Created the AI chat UI (messenger-style chat) for a department store's OMO × AI proposal deck: seven wireframes, the later screens following the deck's flow, and the wireframe specification.",
+            jp: '百貨店のOMO×AIの提案資料で、AIチャットUI（メッセンジャー風）の画面を制作。ワイヤーフレーム7画面、提案資料の流れに沿った後半の画面、ワイヤーの仕様書を作成。',
           },
           resumeLine: {
             en: "Created seven AI chat wireframes for a department store's OMO × AI proposal.",
@@ -353,7 +353,7 @@ export const cvData: CVData = {
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: "Built the prototype of a university alumni app meant to grow annual giving ahead of the university's anniversary, leading the Figma mockups in a team of six across four organizations: seven screens from LINE-linked onboarding to completing a donation program, two prototypes, and two demo videos, informed by a survey of 118 alumni.",
+            en: "Built the prototype of a university alumni app meant to grow annual giving ahead of the university's anniversary, leading the Figma mockups in a team of six across four organizations: seven screens from onboarding to completing a donation program, two prototypes, and two demo videos, informed by a survey of 118 alumni.",
             jp: '大学の周年に向け、年間寄付を伸ばすための卒業生向けアプリのプロトタイプを制作。4組織6名のチームでFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を作成。118名の卒業生アンケートを設計に反映。',
           },
           resumeLine: {
