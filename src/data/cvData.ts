@@ -177,25 +177,31 @@ export const cvData: CVData = {
           label: { en: 'Transportation', jp: '交通' },
           period: { start: '2026-08', end: '2026-09' },
           summary: {
-            en: "Worked on an RFP response for a transport operator's app redesign as the UI designer in an eight-person team: current-state analysis, competitor evaluation, and concept direction, including the competitor scoring and the as-is/to-be information architecture.",
-            jp: '交通事業者のアプリ刷新に向けたRFPへの提案に、8名のチームのUIデザイナーとして参画。現状分析、競合評価、コンセプト方向性の3領域で実務を担い、競合の評価と採点、現状／将来の情報設計（IA）を作成。',
+            en: "Worked on a proposal for a transport operator's app redesign as the UI/UX designer in an eight-person team: current-state analysis, competitor evaluation, and concept direction, plus the UI design of the proposed screens (current and improved).",
+            jp: '交通事業者のアプリ刷新の提案コンペに、8名のチームのUI/UXデザイナーとして参画。現状分析、競合評価、コンセプト方向性の実務に加え、提案する画面（現状と改善後）のUIデザインを担当。',
           },
           resumeLine: {
-            en: 'Scored five competitor apps on seven criteria and drew the as-is/to-be IA for an app-redesign RFP.',
-            jp: 'アプリ刷新のRFPへの提案で、競合5アプリの7基準での評価と、現状／将来の情報設計（IA）を作成。',
+            en: 'Scored five competitor apps and designed the proposed screens for an app-redesign pitch.',
+            jp: 'アプリ刷新の提案で、競合5アプリの7観点での評価と、提案する画面（現状と改善後）のUIデザインを担当。',
           },
           detail: {
             context: {
               en: ['The app covered the basics, but UI/UX complaints were driving users away. The client wanted a redesign that looked ahead to urban MaaS and multilingual use by overseas visitors.'],
-              jp: ['基本機能は足りているが、UI/UXへの指摘が離脱の要因になっていた。都市型MaaSと、訪日客向けの多言語対応を見据えた刷新が求められていた。'],
+              jp: ['UI/UXへの指摘が離脱の要因だった。都市型MaaSと訪日客の多言語対応を見据えた刷新。'],
             },
             role: {
-              en: ['One of eight (seven in-house plus a client contact), and the only UI designer. Hands-on in current-state analysis (VoC and analytics), competitor evaluation, where I was the lead author, and concept direction; not involved in estimates or phasing.'],
-              jp: ['社内7名とクライアント窓口1名のチームで、UIデザイナーは1名。現状分析（VoC・アクセス解析）、競合評価、コンセプト方向性の実務を担当し、競合評価は筆頭。見積もりとフェーズ設計は担当外。'],
+              en: ['One of eight (seven in-house plus a client contact), and the only UI designer. Hands-on in current-state analysis (VoC and analytics), competitor evaluation, where I was the lead author, concept direction, and the UI design of the proposed screens; not involved in estimates or phasing.'],
+              jp: ['社内7名とクライアント窓口1名のチームで、UIデザイナーは1名。現状分析（VoC・アクセス解析）、競合評価、コンセプト方向性の実務と、提案する画面のUIデザインを担当し、競合評価は筆頭。見積もりとフェーズ設計は担当外。'],
             },
             decisions: {
-              en: ['Two of the five apps could not be tested on a device from Japan because of regional limits. Rather than force one method on all five, I evaluated those two from reference material and labelled every score as hands-on or desk-based.'],
-              jp: ['5アプリのうち2つは、地域の制限で日本からは実機で評価できなかった。全アプリを同じ方法でそろえる案を捨て、2つは資料の参照による評価に切り替え、評価の種別（実機／机上）を明記した。'],
+              en: [
+                'Two of the five apps could not be tested on a device from Japan because of regional limits. Rather than force one method on all five, I evaluated those two from reference material and labelled every score as hands-on or desk-based.',
+                'Structured the screen architecture (current and improved) from hands-on use of the app, and designed the UI of the proposed screens on that structure.',
+              ],
+              jp: [
+                '5アプリのうち2つは、地域の制限で日本からは実機で評価できなかった。全アプリを同じ方法でそろえる案を捨て、2つは資料の参照による評価に切り替え、評価の種別（実機／机上）を明記した。',
+                '実機での観察から画面構成（現状と改善後）を構造化し、提案する画面のUIをデザイン。',
+              ],
             },
             outcome: {
               en: ['The proposal was submitted at the end of August. In September I walked the presenter through the scoring question by question and prepared the presentation version.'],
@@ -204,16 +210,47 @@ export const cvData: CVData = {
           },
         },
         {
+          id: 'acn-retail',
+          label: { en: 'Retail', jp: '小売' },
+          period: { start: '2026-06', end: '2026-06' },
+          summary: {
+            en: 'Led the UI/UX mockups for a premium area-app concept for affluent inbound visitors: area switching by location in multiple languages, and a card-based flow to book high-end restaurants beyond the stores themselves. Consolidated scattered screens into 32, ordered by the experience flow, in about a week.',
+            jp: '訪日外国人の富裕層向けプレミアム体験アプリのコンセプト案で、UI/UXモックを主担当。位置情報と多言語でのエリア切り替えと、レストラン予約の導線を設計し、約1週間で32画面に集約。',
+          },
+          resumeLine: {
+            en: 'Led the UI/UX mockups of a premium inbound-visitor area app, in 32 screens.',
+            jp: '訪日客向けプレミアム体験アプリのコンセプト案で、UI/UXモックを主担当し、32画面に集約。',
+          },
+          detail: {
+            decisions: {
+              en: [
+                'Decided on a manual check-in flow, showing the member card, rather than an automatic notification.',
+                'Rebound colors to theme variables instead of setting them per screen, and aligned five main screens to the home screen, so they follow all six theme modes.',
+                'Swapped in real stores from the target area instead of reusing ones from another area, labelled as illustrative because no partnership had been confirmed.',
+              ],
+              jp: [
+                'チェックインは、自動の通知ではなく、会員証を提示する手動のフローに確定。',
+                '配色をテーマ変数に再バインドし、主要5画面をホーム基準でそろえ、6モードに追従させた。',
+                '別地域の店舗の流用をやめ、対象エリアの実在の店舗に差し替えた。提携は未確認のため「イメージ」と明記。',
+              ],
+            },
+            outcome: {
+              en: ['The main screens were approved in review, and the final version was used in an executive briefing.'],
+              jp: ['レビューで主要画面が承認され、最終版は役員報告の資料として使われた。'],
+            },
+          },
+        },
+        {
           id: 'acn-finance',
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-06' },
           summary: {
-            en: 'Designed the procedure-selection home of a banking app so one layout holds in Japanese and a second language; created the account-inquiry icon and organized the components.',
-            jp: '銀行アプリの手続き選択ホームを設計。日本語と第2言語の両方で同一レイアウトが成立する構造とし、口座照会アイコンの制作とコンポーネントの整理も担当。',
+            en: "Joined a bank's procedures app on a spot basis: options for its procedure-selection home, the app's face, and the final design deck. The screens hold up in Japanese and in a second language with much longer text, as one part of the work.",
+            jp: '銀行の窓口の手続きをアプリで完結させるサービスに、スポットで参加。アプリの顔である手続き選択ホームのバリエーションと、最終デザイン資料を担当。日本語と、文字量の多い第2言語の両方で成立する画面にした（多言語対応は全体の一部）。',
           },
           resumeLine: {
-            en: 'Designed a banking-app home whose one layout holds in Japanese and a language up to twice as long.',
-            jp: '銀行アプリの手続き選択ホームを、文字量が最大約2倍の第2言語でも同じ構造で成立するよう設計。',
+            en: "Joined a bank's procedures app on a spot basis: home-screen options and the final design deck.",
+            jp: '銀行の手続きアプリにスポットで参加し、手続き選択ホームの3案と最終デザイン資料を担当。',
           },
           detail: {
             context: {
@@ -245,40 +282,23 @@ export const cvData: CVData = {
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-05' },
           summary: {
-            en: "Worked on an RFP response for a bank's website redesign: the desktop wireframe for the account-opening page, part of the production designs for the home page on desktop and mobile, and a review of eight comparable services in Japan.",
-            jp: '銀行のWebサイトの新デザイン提案（RFP）に参画。口座開設ページPC版のワイヤーと、トップページPC・SPの本番デザインの一部、国内の類似サービス8件の調査を担当。',
+            en: "Worked closely with a senior designer as the main UI designer on a bank's website redesign proposal: top-page options for desktop and mobile, the mobile global navigation, the account-opening flow, and an AI chat screen, built with reference to the existing design system. Also produced the proposal deck in PowerPoint.",
+            jp: '銀行のWebサイトの新デザイン提案で、先輩のデザイナーと協働しUIデザインの主担当。PC・SPのトップ、SPのグローバルナビ、口座開設、AIチャットの画面と、提案書（PowerPoint）を作成。',
           },
           resumeLine: {
-            en: "Designed the account-opening wireframe and parts of the home page for a bank's website RFP.",
-            jp: '銀行のWebサイトの提案で、口座開設ページのワイヤーとトップページの一部、類似サービス8件の調査を担当。',
-          },
-        },
-        {
-          id: 'acn-retail',
-          label: { en: 'Retail', jp: '小売' },
-          period: { start: '2026-06', end: '2026-07' },
-          summary: {
-            en: 'Designed the six main screens of a UI mockup for an inbound-tourist area app (map, trip plan, membership wallet), taken to a final version used in an executive briefing in just over a week.',
-            jp: '訪日客向けエリアアプリ（地図・プラン・会員証ウォレット）のUIモックで、主要6画面を担当。約1週間強で、役員報告に使われる最終版まで仕上げた。',
-          },
-          resumeLine: {
-            en: 'Designed six screens of an inbound-tourist area app mockup, used in an executive briefing.',
-            jp: '訪日客向けエリアアプリのUIモックで主要6画面を担当。最終版は役員報告に使われた。',
+            en: 'Main UI designer, with a senior designer, on a bank website proposal; built the deck.',
+            jp: '銀行のWebサイトの提案で、先輩と協働しUIデザインの主担当。トップ、ナビ、口座開設、AIチャットの画面と提案書を作成。',
           },
           detail: {
             decisions: {
               en: [
-                'Rebound colors to theme variables instead of setting them per screen, and aligned five main screens to the home screen, so they follow all six theme modes.',
-                'Swapped in real stores from the target area instead of reusing ones from another area, labelled as illustrative because no partnership had been confirmed.',
+                'Designed the mobile global navigation with first- and second-level expansion, and the account-opening flow (desktop, option B).',
+                'Built the proposal visuals with reference to the existing design system.',
               ],
               jp: [
-                '配色を画面ごとの直接指定ではなく、テーマ変数に再バインドし、ホームを基準に主要5画面をそろえた。テーマの切り替え（6モード）に追従させるため。',
-                '別地域の店舗の流用をやめ、対象エリアの実在の店舗に差し替えた。提携は未確認のため「イメージ」と明記。',
+                'スマホのグローバルナビ（第1・第2階層の展開）と、口座開設（PC・B案）のUIを作成。',
+                '既存のデザインシステムを参照して、提案用のビジュアルを制作。',
               ],
-            },
-            outcome: {
-              en: ['The main screens were approved in review, and the final version was used in an executive briefing.'],
-              jp: ['レビューで主要画面が承認され、最終版は役員報告の資料として使われた。'],
             },
           },
         },
@@ -291,7 +311,7 @@ export const cvData: CVData = {
             jp: '家電量販店のEC刷新提案で、3案のうちB案（独自のEC体験）を担当。SP版の全画面（トップ、AIチャット、商品一覧・詳細、家族共有）、UIコピー、プロトタイプを、約3週間でクライアントへのプレゼンまで仕上げた。',
           },
           resumeLine: {
-            en: 'Designed every mobile screen and the prototype of one of three concepts for an e-commerce pitch.',
+            en: 'Designed every mobile screen and the prototype of one of three e-commerce pitch concepts.',
             jp: '家電量販店のEC提案で、3案のうち1案のSP版の全画面とプロトタイプを担当。',
           },
           detail: {
@@ -300,8 +320,14 @@ export const cvData: CVData = {
               jp: ['プロジェクトリーダー、社内の別デザイナーとの3名。B案は、同僚の作ったプロトタイプをFigmaに移して品質を上げる依頼から始まった。'],
             },
             decisions: {
-              en: ['Tied seven features into one purchase flow (smart filter, AI spec advice, after-sales, family sharing, live information, purchase) so the store’s strength in face-to-face advice carries over online.'],
-              jp: ['7つの機能を、スマートフィルター → AIでのスペック相談 → アフターサポートの提示 → 家族共有 → リアルタイム情報 → 購入、という一本の購買フローにまとめた。店頭の接客の強みをECで再現するため。'],
+              en: [
+                'Tied seven features into one purchase flow (smart filter, AI spec advice, after-sales, family sharing, live information, purchase) so the store’s strength in face-to-face advice carries over online.',
+                'The filter sorts by living conditions (room size, housing type, sunlight); avoided dark patterns by removing the price-drop alert button and banning pressure copy.',
+              ],
+              jp: [
+                '7つの機能を、スマートフィルター → AIでのスペック相談 → アフターサポートの提示 → 家族共有 → リアルタイム情報 → 購入、という一本の購買フローにまとめた。店頭の接客の強みをECで再現するため。',
+                'フィルターは「暮らしの条件」（部屋の広さ・住まいの種類・日当たり）で並び替える形にし、ダークパターン（価格下落通知ボタン、煽り文言）は外した。',
+              ],
             },
             outcome: {
               en: ['Applied all ten fixes from the final internal review the same day; the proposal, prototype, and client presentation were all completed.'],
@@ -310,16 +336,29 @@ export const cvData: CVData = {
           },
         },
         {
+          id: 'acn-retail-ai-chat',
+          label: { en: 'Retail', jp: '小売' },
+          period: { start: '2026-04', end: '2026-04' },
+          summary: {
+            en: "Created the AI chat UI (LINE-style) for a department store's OMO × AI proposal deck: seven wireframes, the later screens following the deck's flow, and the wireframe specification.",
+            jp: '百貨店のOMO×AIの提案資料で、AIチャットUI（LINE風）の画面を制作。ワイヤーフレーム7画面、提案資料の流れに沿った後半の画面、ワイヤーの仕様書を作成。',
+          },
+          resumeLine: {
+            en: "Created seven AI chat wireframes for a department store's OMO × AI proposal.",
+            jp: '百貨店のOMO×AIの提案で、AIチャットUIのワイヤー7画面を制作。',
+          },
+        },
+        {
           id: 'acn-university',
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: 'Built the Figma prototype for a university alumni app pitch as one of two UI/UX designers: seven screens from LINE-linked onboarding to joining and completing a donation program, two prototypes, and two demo videos.',
-            jp: '大学OB・OG向け校友アプリの提案で、UI/UX担当2名の1人としてFigmaのプロトタイプを制作。LINE連携のオンボーディングから寄付プログラムへの参加・完了まで、7画面、プロトタイプ2本、デモ動画2本を作成。',
+            en: "Built the prototype of a university alumni app meant to grow annual giving ahead of the university's anniversary, leading the Figma mockups in a team of six across four organizations: seven screens from LINE-linked onboarding to completing a donation program, two prototypes, and two demo videos, informed by a survey of 118 alumni.",
+            jp: '大学の周年に向け、年間寄付を伸ばすための卒業生向けアプリのプロトタイプを制作。4組織6名のチームでFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を作成。118名の卒業生アンケートを設計に反映。',
           },
           resumeLine: {
-            en: 'Built seven screens, two prototypes and two demo videos for an alumni app pitch in about 2.5 weeks.',
-            jp: '校友向けアプリの提案で、7画面、プロトタイプ2本、デモ動画2本を約2.5週間で制作。4組織6名のチーム。',
+            en: 'Led the mockups for an alumni app pitch: seven screens, two prototypes, two demo videos.',
+            jp: '校友向けアプリの提案でFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を約2.5週間で制作。',
           },
           detail: {
             role: {
@@ -330,10 +369,12 @@ export const cvData: CVData = {
               en: [
                 'Kept the word "donation" off the home screen, putting programs to take part in at the top and community below, after the project lead’s feedback that leading with donation puts people off. Removed a support banner that duplicated a route.',
                 'Gave items their own section instead of folding them into a program, as the service designer confirmed per-item screens were more appealing.',
+                'Built the design system with 12 semantic colors and 176 variable bindings.',
               ],
               jp: [
                 'ホームには「寄付」という語を出さず、体験（プログラム）を上段、交流を下段に置いた。寄付を前面に出すと冷める、というPLのフィードバックによる。動線が重なる「応援しましょう」バナーは削除。',
                 'アイテムはプログラムに含めず、独立したセクションにした。商品ごとに見られるほうが魅力的、というサービスデザイン担当の確認から。',
+                'セマンティックカラー12色と176の変数バインディングで、デザインシステムを構築。',
               ],
             },
           },
@@ -380,6 +421,10 @@ export const cvData: CVData = {
           summary: {
             en: 'Designed the UI for a smart-home voice push-notification service across two tracks (in-house hub + third-party speaker setup). Validated a character-count-aware responsive text system with HTML prototypes.',
             jp: 'スマートホーム音声プッシュ通知のUIを2トラック（自社ハブ＋他社スピーカー設定）で設計。文字数対応のレスポンシブ設計をHTMLプロトで検証。',
+          },
+          resumeLine: {
+            en: 'Designed the UI for a smart-home voice push-notification service across two tracks.',
+            jp: 'スマートホーム音声プッシュ通知のUIを2トラックで設計。',
           },
         },
         {

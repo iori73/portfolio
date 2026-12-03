@@ -125,7 +125,7 @@ export default async function PrintPortfolioPage({
           ids={['work-accenture-song']}
           heading={false}
           showEntryHeader={false}
-          projectIds={['acn-finance', 'acn-finance-proposal', 'acn-retail']}
+          projectIds={['acn-retail', 'acn-finance', 'acn-finance-proposal']}
         />
       </PdfPage>
 
@@ -136,7 +136,7 @@ export default async function PrintPortfolioPage({
           ids={['work-accenture-song']}
           heading={false}
           showEntryHeader={false}
-          projectIds={['acn-retail-ec', 'acn-university', 'acn-airline']}
+          projectIds={['acn-retail-ec', 'acn-retail-ai-chat', 'acn-university', 'acn-airline']}
         />
       </PdfPage>
 

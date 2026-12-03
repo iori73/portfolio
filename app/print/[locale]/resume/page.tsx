@@ -95,7 +95,7 @@ export default async function PrintResumePage({
           labels={labels}
           variant="detailed"
           ids={['work-accenture-song']}
-          projectIds={['acn-entertainment-electronics', 'acn-transportation']}
+          projectIds={['acn-entertainment-electronics', 'acn-transportation', 'acn-retail']}
         />
       </PdfPage>
 
@@ -113,8 +113,8 @@ export default async function PrintResumePage({
           projectIds={[
             'acn-finance',
             'acn-finance-proposal',
-            'acn-retail',
             'acn-retail-ec',
+            'acn-retail-ai-chat',
             'acn-university',
             'acn-airline',
           ]}
