@@ -5,6 +5,19 @@ import { useTranslations } from 'next-intl';
 import { useJPFontSize, useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
 
+// RSS の本文から HTML タグを除く。1回の置換では `<scr<b>ipt>` のような入れ子が残るので、
+// 変化がなくなるまで繰り返し、最後に残った < > も落とす（CodeQL js/incomplete-multi-character-sanitization）。
+// 表示は React のテキストなので、これは見た目のための処理。
+function stripTags(html: string): string {
+  let prev: string;
+  let out = html;
+  do {
+    prev = out;
+    out = out.replace(/<[^>]*>/g, '');
+  } while (out !== prev);
+  return out.replace(/[<>]/g, '');
+}
+
 // ===== note の記事型 =====
 interface NoteArticle {
   title: string;
@@ -136,7 +149,7 @@ export default function BlogPage() {
               'text-body-base',
             )} line-clamp-4`}
           >
-            {description.replace(/<[^>]*>/g, '').replace('続きをみる', '').trim()}
+            {stripTags(description).replace('続きをみる', '').trim()}
           </p>
         </div>
       </div>
@@ -152,7 +165,7 @@ export default function BlogPage() {
     };
 
     // HTMLタグを除去してテキストをサマリに変換
-    const textContent = content.replace(/<[^>]*>/g, '');
+    const textContent = stripTags(content);
     const summary = textContent.length > 200 ? textContent.slice(0, 200) + '...' : textContent;
 
     return (
