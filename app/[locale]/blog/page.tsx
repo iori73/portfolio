@@ -23,6 +23,12 @@ interface MediumStory {
   imageUrl?: string;
 }
 
+// RSS の HTML を表示用のテキストにする。タグを除いたあと、入れ子などで残った
+// `<` `>` も消す（1回の置換だけでは `<scr<b>ipt>` のような入力が `<script>` に戻るため）
+function toPlainText(html: string): string {
+  return html.replace(/<[^>]*>/g, '').replace(/[<>]/g, '');
+}
+
 export default function BlogPage() {
   const t = useTranslations('common');
   const { jpFontSize } = useJPFontSize();
@@ -136,7 +142,7 @@ export default function BlogPage() {
               'text-body-base',
             )} line-clamp-4`}
           >
-            {description.replace(/<[^>]*>/g, '').replace('続きをみる', '').trim()}
+            {toPlainText(description).replace('続きをみる', '').trim()}
           </p>
         </div>
       </div>
@@ -152,7 +158,7 @@ export default function BlogPage() {
     };
 
     // HTMLタグを除去してテキストをサマリに変換
-    const textContent = content.replace(/<[^>]*>/g, '');
+    const textContent = toPlainText(content);
     const summary = textContent.length > 200 ? textContent.slice(0, 200) + '...' : textContent;
 
     return (
