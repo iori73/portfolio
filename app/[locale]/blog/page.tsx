@@ -23,10 +23,17 @@ interface MediumStory {
   imageUrl?: string;
 }
 
-// RSS の HTML を表示用のテキストにする。タグを除いたあと、入れ子などで残った
-// `<` `>` も消す（1回の置換だけでは `<scr<b>ipt>` のような入力が `<script>` に戻るため）
+// RSS の HTML を表示用のテキストにする。`<` から `>` までを飛ばし、`<` `>` 自体は
+// 1文字も残さない（正規表現の1回の置換だと `<scr<b>ipt>` が `<script>` に戻るため）
 function toPlainText(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/[<>]/g, '');
+  let text = '';
+  let inTag = false;
+  for (const ch of html) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>') inTag = false;
+    else if (!inTag) text += ch;
+  }
+  return text;
 }
 
 export default function BlogPage() {
