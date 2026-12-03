@@ -307,7 +307,7 @@ const UkiyoePage: React.FC = () => {
                     src={language === 'jp' ? '/work/ukiyoe/timeline-era-v2-jp.webp' : '/work/ukiyoe/timeline-era-v2-en.webp'}
                     alt={t('ukiyoe.captionTimeline')}
                     width={1320}
-                    height={language === 'jp' ? 1793 : 2004}
+                    height={language === 'jp' ? 2101 : 2230}
                     className="w-full h-auto rounded-lg"
                   />
                   <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
