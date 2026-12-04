@@ -23,23 +23,14 @@
 - `/about`「Learning platform UI renewal for a **construction tech company**」。このクライアント＝**技能職（職人）向け動画学習**。"construction tech"は要確認（住宅/建設寄りか、技能職全般か）。
 
 ### A-4 💡 スキル「Figma Plugin Development」を筆頭級で出す是非
-- あなた自身がプラグインの有用性に懐疑的（後述C）。トップスキルに据えると過大に見えるリスク。実際に効いたものに絞るか、"Design Systems / Tokens" を前に。
+- あなた自身がプラグインの有用性に懐疑的。トップスキルに据えると過大に見えるリスク。実際に効いたものに絞るか、"Design Systems / Tokens" を前に。
 
 ---
 
 ## B. /cv の指摘
 
-### B-1 ★⚠️ 航空会社：「12 custom Figma plugins」＝数の誇示＋数値の不整合（詳細はC）
-- 現状：*"...developed 12 custom Figma plugins to automate token setup and migration."*
-- 問題：(1) **数が資料間で不一致**（初期記事=6／最終README=12／カテゴリ列挙は約15）。(2) あなた自身が「本当に役立ったか疑わしい」と認識。→ **数で語らず、実際に効いた少数＋目的/効果で語る**べき。修正案はC参照。
-
-### B-2 ★⚠️ 航空会社：トークン変数の数値不一致（346 vs 399）
-- `/cv`「**346 variables**, 3 color modes, 3 typography modes」。一方、projects.json・議事録では**約399変数・6コレクション**。どちらかが古い/誤り。→ **正しい数値に統一**（不明なら「約350」等に丸めるか、最新Figma実データで確定）。
-
-### B-3 ★⚠️ 航空会社：「Owned the design system」は過大
-- 現状：*"Owned the design system spanning mobile apps and web."*／冒頭も *"I owned an airline design system…"*。
-- 事実：DSは大規模で**本人担当はトークン基盤・プラグイン・監査・検証・競合リサーチ**。ブランド方向性・本番UI Kitの大半・完成画面はチーム成果。"owned"は過大表現。
-- 修正案（EN）：*"Built the token foundation and tooling for the airline's design system — a two-layer token architecture (~399 variables) and custom Figma plugins for token setup, linting, and migration."*（"owned the design system" → "built the token foundation & tooling"）
+### B-1〜B-3（航空会社）
+- 2026-12-04 に削除。旧い指摘と修正案に、事実でない・過大な記載が含まれていたため。航空の現在の記載は `src/data/cvData.ts` と progress.txt の「2026-12-04 現在地」を正とする。
 
 ### B-4 ★✂️ 大手電機（CONSUMER ELECTRONICS）：冗長 → 簡潔化
 - 現状：*"Designed smart home voice push notification UI. Managed two parallel design tracks, built interactive HTML prototypes to validate a character-count-aware responsive text system, and created frame-perfect infinite-loop loader animations."*
@@ -57,32 +48,14 @@
 
 ---
 
-## C. 航空会社「12プラグイン」— 実体と書き換え提案（あなたの問い）
-
-**はい、実体を把握しています。** projects.json のカテゴリ定義では次の**5カテゴリ・計約15個**が列挙されています（"12"とは不一致）：
-
-| カテゴリ | プラグイン |
-|---|---|
-| Foundation | Color Setup / Typography Setup |
-| Library | Component Showcase / Component Organizer / TOC Linker |
-| Migration | **Variable Migrator** / **Design Lint Fixer** / Field Replacer |
-| Production | Design Study Generator / Study Style Applicator / **Screenshot Importer** |
-| Conversion | PC to SP Converter / Flow Organizer / Form Pattern Matrix |
-
-- **本当に効いた（面接で語れる）中核**：**Variable Migrator ＋ Design Lint Fixer**（適用順が重要＝先にLintすると生値化してMigratorの自動マッチが壊れる、という設計判断まで語れる）、Color/Typography **Setup**（トークン基盤の自動流し込み）、**Screenshot Importer**（検証エビデンス収集）。
-- **有用性が疑わしい/一過性**：Showcase・Organizer・TOC Linker・Flow Organizer・Form Pattern Matrix 等は用途限定・使い捨て寄り。
-- **推奨リライト**：数を売りにせず、**目的と効果**で語る。
-  - EN：*"Built custom Figma plugins for the token pipeline — automated token setup, design-lint fixing, and variable migration (the migrate-after-lint ordering cut manual re-binding significantly)."*
-  - JP：「トークン運用のためのFigmaプラグイン群を自作。トークンの自動セットアップ、デザインLint修正、変数マイグレーションを自動化（"Lint→Migrate"の順序設計で手作業の再バインドを大幅削減）。」
-- **数字を残すなら**：まず"何個作ったか"を社内資料で確定（6/12/15のどれが正か）。曖昧なら数を出さないのが安全。
+## C. （削除）
+- 2026-12-04 に削除（B-1〜B-3 と同じ理由）。
 
 ---
 
 ## D. まとめ：最優先の直し（TOP5）
 1. **A-1/A-2** 学歴＝地球社会共生学部の正確な説明に。"Sociology専攻"表現は撤回。
-2. **B-1/C** 航空会社プラグインを"12個開発"から"効いた少数＋効果"に。数値は社内資料で確定。
-3. **B-3** 航空会社 "owned the design system" → "built the token foundation & tooling"（過大表現の是正）。
-4. **B-2** トークン変数 346 vs 399 の不一致を解消。
+2. （航空会社の項目は削除。B-1〜B-3 を参照）
 5. **B-4** 大手電機のサマリーを簡潔化（詳細は面接の深掘りネタへ）。
 
 ---
@@ -103,7 +76,6 @@ JP版はEN版と同じ問題（学歴の説明・Sociology寄り・346変数・"
 - 社会学専攻ではない → 「**社会科学（地球社会共生学部）を学び**、…」等に。"集団行動・組織ダイナミクスを読む力"の主張は残してOK。
 
 ### E-4 JP版 該当箇所の具体（EN修正と対）
-- 航空：「346変数」→**約399に統一**／「デザインシステムを**担当**」→「デザインシステムの**トークン基盤とツールを構築**」（過大表現回避、C参照）。
 - 大手電機（大手電機）：現状「…2つの並行デザイントラックを管理。文字数対応…HTMLプロト…フレームパーフェクトな無限ループローダー…」→ 簡潔案：「**スマートホーム音声プッシュ通知のUIを2トラック（自社ハブ＋他社スピーカー設定）で設計。文字数対応のレスポンシブ設計をHTMLプロトで検証。**」
 - 建築テック：「**住宅建築業界向け**」は要確認（技能職全般か）／「UI全面リニューアルを**主導**」「11画面以上を再設計」→ 「UIリニューアルに参画し、**"いおりん"担当の約20画面（検索・受講中/復習・eラーニング等）**をOOUI＋ゲーミフィケーションで設計」に是正。
 

@@ -15,7 +15,7 @@ Notion exportファイルからプロジェクト履歴を抽出し、projects.j
 - 既知のマッピング（portfolio-materials.md より）:
   - `export_1/` → 大手電機関連（62 HTML, 95+画像）
   - `export_2/` → 建築テック関連（151 HTML, 50+議事録）
-  - `export_3/` → ANA関連（113 HTML）
+  - `export_3/` → 航空関連（113 HTML）
   - `export_4/` → 大学関連（1 HTML）
 
 ## 引数
