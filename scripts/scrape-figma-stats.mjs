@@ -27,6 +27,7 @@ const TARGETS = {
   'perfect-markdown': { profile: 'https://www.figma.com/@iorikawano2', resourceId: '1594023679858160179' },
   'bulk-screenshot-importer': { profile: 'https://www.figma.com/@io_73', resourceId: '1609935194251849962' },
   'pinterest-to-figma': { profile: 'https://www.figma.com/@io_73', resourceId: '1678794201557473584' },
+  'vertical-japanese-text': { profile: 'https://www.figma.com/@io_73', resourceId: '1697276030514744426' },
 };
 
 // "148 likes" -> 148, "15.2k users" -> 15200, "1 like" -> 1
