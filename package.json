@@ -13,7 +13,8 @@
     "lint": "next lint",
     "qa:responsive": "node scripts/qa-responsive.mjs",
     "generate:podcast-data": "node scripts/generate-podcast-data.js",
-    "generate:podcast-data:quick": "node scripts/generate-podcast-data.js --skip-embeddings --metadata-only"
+    "generate:podcast-data:quick": "node scripts/generate-podcast-data.js --skip-embeddings --metadata-only",
+    "check:client-names": "node scripts/check-client-names.mjs"
   },
   "dependencies": {
     "@notionhq/client": "^5.32.0",

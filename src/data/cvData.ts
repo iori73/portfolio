@@ -522,6 +522,8 @@ export const cvData: CVData = {
         {
           id: 'yumemi-internal-survey',
           label: { en: 'Internal', jp: '社内' },
+          // Started during the internship and ran one month into full-time
+          // employment (April 2025), per the work records. Not a typo.
           period: { start: '2025-01', end: '2025-04' },
           summary: {
             en: 'Self-initiated: redesigned the quarterly internal employee survey report and built the visualization pipeline behind it.',

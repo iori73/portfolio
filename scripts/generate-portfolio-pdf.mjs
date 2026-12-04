@@ -30,13 +30,28 @@ const OUT_DIR = path.join(ROOT, 'public', 'downloads');
  * cvData use industry labels instead; this is the cheap last line of defence.
  */
 // The list itself is confidential (it is the list of client names), so it lives
-// in a git-ignored local file instead of this public repository.
-const DENYLIST_FILE = path.join(__dirname, 'client-denylist.local.json');
+// outside this public repository: a JSON array of strings, looked up in order at
+//   1. $PORTFOLIO_CLIENT_DENYLIST
+//   2. scripts/client-denylist.local.json (git-ignored, per checkout)
+//   3. ~/.config/portfolio/client-denylist.json (shared by every worktree)
+// Worktrees do not carry git-ignored files, so (3) is the one to keep up to date.
+const DENYLIST_CANDIDATES = [
+  process.env.PORTFOLIO_CLIENT_DENYLIST,
+  path.join(__dirname, 'client-denylist.local.json'),
+  process.env.HOME && path.join(process.env.HOME, '.config', 'portfolio', 'client-denylist.json'),
+].filter(Boolean);
+const DENYLIST_FILE = DENYLIST_CANDIDATES.find((f) => existsSync(f));
 let CLIENT_DENYLIST = [];
-if (existsSync(DENYLIST_FILE)) {
+if (DENYLIST_FILE) {
   CLIENT_DENYLIST = JSON.parse(readFileSync(DENYLIST_FILE, 'utf8'));
+  if (!Array.isArray(CLIENT_DENYLIST) || CLIENT_DENYLIST.length === 0) {
+    console.warn(`[pdf] ${DENYLIST_FILE} has no names: the client-name leak check is skipped.`);
+    CLIENT_DENYLIST = [];
+  }
 } else {
-  console.warn(`[pdf] ${DENYLIST_FILE} not found: the client-name leak check is skipped.`);
+  console.warn(
+    `[pdf] no client denylist found (${DENYLIST_CANDIDATES.join(', ')}): the client-name leak check is skipped.`,
+  );
 }
 
 const A4 = { width: 794, height: 1123 }; // CSS px at 96dpi
@@ -206,7 +221,8 @@ async function renderDoc({ browser, base, locale, doc, offlineFonts }) {
   );
 
   const text = await page.evaluate(() => document.body.innerText);
-  const leaks = CLIENT_DENYLIST.filter((n) => text.includes(n));
+  const lowerText = text.toLowerCase();
+  const leaks = CLIENT_DENYLIST.filter((n) => lowerText.includes(String(n).toLowerCase()));
   if (leaks.length) problems.push(`CONFIDENTIAL NAME IN OUTPUT: ${leaks.join(', ')}`);
 
   const declaredPages = await page.$$eval('.pdf-page', (els) => els.length);
