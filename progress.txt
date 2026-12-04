@@ -2533,4 +2533,5 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 中初: ローディング動画にキャプション、JP 本文の text-wrap:pretty を外す（iOS Safari で全行が短く切られる）、画面一覧をスマホで画面幅いっぱい、下向き矢印を縦の SVG（24×56）に、v2 の縦長図を公開サイトから撮り直し（灰色の四角なし。注記を外した）、7 案の A-2 の焼き込みの枠を Figma（portfolio_v5 の A-2 の画像の塗りを 1px 切り抜き。8 か所）から書き出し直し
 - Podcast Notes: 「Cursorの」を削除。Constellation は点を押すとツールチップが残り「詳細を見る →」。番組名の別名を正式名に（src/data/podcast-show-aliases.json、API と生成スクリプトで共通）。Notion DB の 30 行も正式名に書き換え、旧名 0 件を確認
 - 残り: 同じ URL のエピソードの重複は未対応。ミモリラジオとノダカズキは同じ番組か確かめられず統合していない。静的 JSON は Notion より少し古い
+- 途中で見つけた不具合: force-static で /jp の中初が英語で作られていた → setRequestLocale に直した（lessons.md）
 - 確認: tsc 0、lint は既存の警告のみ、build 成功、qa:responsive 120 件で横スクロール・壊れた画像 0（失敗 12 件は worktree に Notion のキーが無い API の 503 で、ページは静的 JSON に戻る。警告 24 件は本番 48 件と同じ種類）。WebKit は未インストールで、JP の折り返しは本番の iPhone で確認が要る
