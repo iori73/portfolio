@@ -175,14 +175,14 @@ export const cvData: CVData = {
         {
           id: 'acn-transportation',
           label: { en: 'Transportation', jp: '交通' },
-          period: { start: '2026-08', end: '2026-09' },
+          period: { start: '2026-08', end: '2026-08' },
           summary: {
-            en: "Worked on a proposal for a transport operator's app redesign as the UI/UX designer in an eight-person team: current-state analysis, competitor evaluation, and concept direction, plus the UI design of the proposed screens (current and improved).",
-            jp: '交通事業者のアプリ刷新の提案コンペに、8名のチームのUI/UXデザイナーとして参画。現状分析、競合評価、コンセプト方向性の実務に加え、提案する画面（現状と改善後）のUIデザインを担当。',
+            en: "Member of a proposal team for a transport operator's app redesign: current-state analysis and the UI design of the proposed screens, worked on together with the team.",
+            jp: '交通事業者のアプリ刷新の提案チームに参加。現状分析と、提案する画面のUIデザインを、チームで担当。',
           },
           resumeLine: {
-            en: 'Scored five competitor apps and designed the proposed screens for an app-redesign pitch.',
-            jp: 'アプリ刷新の提案で、競合5アプリの7観点での評価と、提案する画面（現状と改善後）のUIデザインを担当。',
+            en: 'Current-state analysis and UI design of the proposed screens for an app-redesign pitch, as part of a team.',
+            jp: 'アプリ刷新の提案で、現状分析と、提案する画面のUIデザインをチームで担当。',
           },
           detail: {
             context: {
@@ -190,22 +190,8 @@ export const cvData: CVData = {
               jp: ['UI/UXへの指摘が離脱の要因だった。都市型MaaSと訪日客の多言語対応を見据えた刷新。'],
             },
             role: {
-              en: ['One of eight (seven in-house plus a client contact), and the only UI designer. Hands-on in current-state analysis (VoC and analytics), competitor evaluation, concept direction, and the UI design of the proposed screens; not involved in estimates or phasing.'],
-              jp: ['社内7名とクライアント窓口1名のチームで、UIデザイナーは1名。現状分析（VoC・アクセス解析）、競合評価、コンセプト方向性の実務と、提案する画面のUIデザインを担当。見積もりとフェーズ設計は担当外。'],
-            },
-            decisions: {
-              en: [
-                'Two of the five apps could not be tested on a device from Japan because of regional limits. Rather than force one method on all five, I evaluated those two from reference material and labelled every score as hands-on or desk-based.',
-                'Structured the screen architecture (current and improved) from hands-on use of the app, and designed the UI of the proposed screens on that structure.',
-              ],
-              jp: [
-                '5アプリのうち2つは、地域の制限で日本からは実機で評価できなかった。全アプリを同じ方法でそろえる案を捨て、2つは資料の参照による評価に切り替え、評価の種別（実機／机上）を明記した。',
-                '実機での観察から画面構成（現状と改善後）を構造化し、提案する画面のUIをデザイン。',
-              ],
-            },
-            outcome: {
-              en: ['The proposal was submitted at the end of August. In September I walked the presenter through the scoring question by question and prepared the presentation version.'],
-              jp: ['提案書は8月末に提出。9月は、登壇者への採点根拠の説明（一問一答）と、提示用の提案書を担当。'],
+              en: ['UI/UX designer in the proposal team: current-state analysis and the UI design of the proposed screens, worked on together with the team. Not involved in estimates or phasing.'],
+              jp: ['提案チームのUI/UXデザイナー。現状分析と、提案する画面のUIデザインを、チームで担当。見積もりとフェーズ設計は担当外。'],
             },
           },
         },
@@ -278,24 +264,12 @@ export const cvData: CVData = {
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-05' },
           summary: {
-            en: "Worked closely with a senior designer as the main UI designer on a bank's website redesign proposal: top-page options for desktop and mobile, the mobile global navigation, the account-opening flow, and an AI chat screen, built with reference to the existing design system. Also produced the proposal deck in PowerPoint.",
-            jp: '銀行のWebサイトの新デザイン提案で、先輩のデザイナーと協働しUIデザインの主担当。PC・SPのトップ、SPのグローバルナビ、口座開設、AIチャットの画面と、提案書（PowerPoint）を作成。',
+            en: "UI design for a bank's website redesign proposal, as part of a team: the desktop and mobile top pages, the mobile global navigation, and an account-opening section. Put the designs into the proposal deck.",
+            jp: '銀行のWebサイトの新デザイン提案で、チームでUIデザインを担当（PC・スマホのトップ、スマホのグローバルナビ、口座開設のセクション）。デザインを提案書に組み込んだ。',
           },
           resumeLine: {
-            en: 'Main UI designer, with a senior designer, on a bank website proposal; built the deck.',
-            jp: '銀行のWebサイトの提案で、先輩と協働しUIデザインの主担当。トップ、ナビ、口座開設、AIチャットの画面と提案書を作成。',
-          },
-          detail: {
-            decisions: {
-              en: [
-                'Designed the mobile global navigation with first- and second-level expansion, and the account-opening flow (desktop, option B).',
-                'Built the proposal visuals with reference to the existing design system.',
-              ],
-              jp: [
-                'スマホのグローバルナビ（第1・第2階層の展開）と、口座開設（PC・B案）のUIを作成。',
-                '既存のデザインシステムを参照して、提案用のビジュアルを制作。',
-              ],
-            },
+            en: "UI design for a bank's website redesign proposal, as part of a team.",
+            jp: '銀行のWebサイトの提案で、チームでUIデザインを担当し、提案書に組み込んだ。',
           },
         },
         {
