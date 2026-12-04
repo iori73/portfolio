@@ -2525,3 +2525,22 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 審査中のものは「Published: 5 tools」と上部の Total tools・Users に数えない。その下に「Coming soon: 1 tool in review」の節。カードはリンクなし、名前の下に「Plugin · COMING SOON」。トップのデッキでは数字の代わりに「Coming soon」
 - 画像は申請に実際に使った bold 版（font-sense の worktree fix-submission-record の assets/bold/。まだ master に無い）。master の assets/ の黒地「Aa」・方眼紙の版（assets/ 直下）は古い／控えなので使わない。カバーは 1920×960 の上下の端の色を 60px ずつ伸ばして 16:9 に。アクセントはカバーの青 #2F6BFF
 - 確認: tsc・eslint 0 errors、ローカルで EN/JP・PC 1440/SP 390、qa:responsive（/work/figma-plugins と / × jp/en × 320〜1024）失敗 0
+
+## 2026-12-04 夜 最終の現在地（このセッションの区切り。別のセッションはここから再開）
+### 状態: 応募に使える。サイト・PDF・Figma・LinkedIn・業務 PC の資料がすべて一致
+- 公開サイト: /cv・/jp/cv、トップのカード（年・役割つき）、プラグインのページ。PR #216・#223・#231・#232・#236・#237・#239・#241 で反映、本番で確認済み
+- レジュメ PDF: JP 3 ページ・EN 1 ページ。デッキ PDF: 8 ページ（CV のみ。航空のケーススタディは削除済み）
+- Figma portfolio_v6: CV は JP 649:1918 / 650:1918、EN 651:12 / 652:12。Home は JP 635:1918 / 636:1918、EN 639:12 / 640:12
+- LinkedIn（Accenture Song の Highlights）: 1,959 文字の最終版。エンタメは Main note-taker、交通は Aug-Sep 2026、航空は Dec 2025〜、early phase
+- 業務 PC: history.json・PPT（日・英・抽象版）・Figma・パッケージも同じ内容に更新済み（河野さん経由で確認）
+### 確定した書き方（覆さない）
+- 数字は抽象化し、担当範囲は確かめられた範囲だけ。「Led」「主担当」は使わない（金融の Web サイトの提案の「UI の主担当」だけ正本どおり）
+- 航空: 2025-12〜2026-03。初期フェーズで最小規模。UI キット（shadcn、トークンから）＋予約フロー＋ホーム・デモ・UI 案・入力部品。「単独のデザイナー兼開発者」「9 プラットフォーム」「自作の Figma プラグイン」「51 件以上の文書」「enterprise／大規模」は書かない
+- プラグインは個人制作。業務の案件や DS と結び付けない
+- ミャンマー語・創立150周年は書いてよい
+### 守り
+- 取引先名の一覧: ~/.config/portfolio/client-denylist.json（32 件、権限 600）。`pnpm check:client-names` はサイトと記録（progress・lessons・docs・スキル等）を検査。PDF の生成でも自動で検査
+- 業務の資料: ~/dev/_loose/career-private/ に暗号化 DMG 3 つだけ（最新は 2026-12-04-night）。元のフォルダは削除済み
+- git の履歴の書き換えはしない（古いコミットに旧い記載と取引先の略称が残るが、検索には出ない）
+### 残り
+- なし（任意: Time Machine を使っているならバックアップの暗号化を確認。PR #60 は別件のまま）
