@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { plugins, formatUsers, PluginData } from './pluginData';
+import { plugins, formatUsers, isComingSoon, PluginData } from './pluginData';
 
 // Fanned hero deck, driven entirely by pluginData.ts — adding a plugin there
 // is the only step needed; this component never needs a manual edit.
@@ -89,6 +89,11 @@ function CardContent({ plugin }: { plugin: PluginData }) {
           <p className="font-space-grotesk text-[13px] font-semibold text-ink leading-snug flex-1">
             {plugin.name}
           </p>
+          {isComingSoon(plugin) ? (
+            <span className="flex-shrink-0 pt-0.5 font-space-grotesk text-[9px] uppercase tracking-wider text-ink-tertiary whitespace-nowrap">
+              Coming soon
+            </span>
+          ) : (
           <div className="flex items-center gap-2 flex-shrink-0 pt-0.5">
             <span className="font-space-grotesk text-[9px] text-ink-tertiary whitespace-nowrap">♡ {likes}</span>
             <span className="flex items-center gap-[2px] font-space-grotesk text-[9px] text-ink-tertiary whitespace-nowrap">
@@ -99,6 +104,7 @@ function CardContent({ plugin }: { plugin: PluginData }) {
               {users}
             </span>
           </div>
+          )}
         </div>
         <div className="flex items-center gap-1.5 mb-2">
           <div className="w-[14px] h-[14px] rounded-full bg-yellow-400 flex items-center justify-center text-[7px] font-bold text-gray-800 flex-shrink-0">

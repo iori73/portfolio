@@ -51,13 +51,15 @@ export default function PluginCard({ plugin }: PluginCardProps) {
   const tagBg = tint(accent, '#FFFFFF', 0x10 / 255);
   const tagText = readableTextColor(accent, tagBg);
   const isComingSoon = plugin.status === 'coming-soon';
-  const Wrapper = plugin.link ? 'a' : 'div';
-  const wrapperProps = plugin.link
-    ? { href: plugin.link, target: '_blank' as const, rel: 'noopener noreferrer' }
+  // A plugin in review has no public page yet, so it is not linked.
+  const href = isComingSoon ? undefined : plugin.link;
+  const Wrapper = href ? 'a' : 'div';
+  const wrapperProps = href
+    ? { href, target: '_blank' as const, rel: 'noopener noreferrer' }
     : {};
 
   return (
-    <Wrapper {...wrapperProps} className={`group ${plugin.link ? 'block cursor-pointer' : 'block'}`}>
+    <Wrapper {...wrapperProps} className={`group ${href ? 'block cursor-pointer' : 'block'}`}>
       <div className="relative w-full aspect-[16/9] rounded-xl bg-surface-muted overflow-hidden flex items-center justify-center">
         {plugin.thumbnail ? (
           <Image
@@ -73,13 +75,6 @@ export default function PluginCard({ plugin }: PluginCardProps) {
             style={{ backgroundColor: `${accent}12` }}
           />
         )}
-        {isComingSoon && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-space-grotesk text-caption tracking-wider uppercase px-3 py-1 rounded-full bg-white/80 text-ink-tertiary backdrop-blur-sm">
-              Coming Soon
-            </span>
-          </div>
-        )}
       </div>
 
       <div className="pt-4">
@@ -88,12 +83,20 @@ export default function PluginCard({ plugin }: PluginCardProps) {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <h3 className="text-title font-semibold text-ink truncate">{plugin.name}</h3>
-              {plugin.link && (
+              {href && (
                 <MoveUpRight className="h-4 w-4 shrink-0 text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100" />
               )}
             </div>
             <div className="mt-0.5 flex items-center gap-1.5 font-space-grotesk text-caption text-ink-tertiary">
               <span>{plugin.type}</span>
+              {isComingSoon && (
+                <>
+                  <span>·</span>
+                  <span className="rounded-full border border-line-section px-2 py-px uppercase tracking-wider">
+                    Coming soon
+                  </span>
+                </>
+              )}
               {plugin.users != null && (
                 <>
                   <span>·</span>
