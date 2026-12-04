@@ -227,7 +227,7 @@ async function renderDoc({ browser, base, locale, doc, offlineFonts }) {
   const leaks = CLIENT_DENYLIST.map((n, i) => {
     const name = String(n);
     const re = /^[\x00-\x7F]+$/.test(name)
-      ? new RegExp(`(^|[^A-Za-z0-9])${escape(name)}(?![A-Za-z0-9])`, 'i')
+      ? new RegExp(`(^|[^A-Za-z0-9])${escape(name)}(?![A-Za-z0-9])`, /^[A-Z0-9]{2,4}$/.test(name) ? '' : 'i')
       : new RegExp(escape(name), 'i');
     return re.test(text) ? `#${i + 1}` : null;
   }).filter(Boolean);

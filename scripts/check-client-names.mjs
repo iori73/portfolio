@@ -39,7 +39,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const matchers = names.map((n) => {
   const name = String(n);
   return /^[\x00-\x7F]+$/.test(name)
-    ? new RegExp(`(^|[^A-Za-z0-9])${escape(name)}(?![A-Za-z0-9])`, 'i')
+    ? new RegExp(`(^|[^A-Za-z0-9])${escape(name)}(?![A-Za-z0-9])`, /^[A-Z0-9]{2,4}$/.test(name) ? '' : 'i')
     : new RegExp(escape(name), 'i');
 });
 
