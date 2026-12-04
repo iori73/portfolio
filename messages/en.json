@@ -181,11 +181,13 @@
     },
     "figmaPlugins": {
       "title": "Figma Plugins & Widgets",
+      "meta": "2025–2026 · Personal project",
       "description1": "Plugins and widgets born from real workflow problems, built through dialogue with AI.",
-      "description2": "Personal utilities and enterprise design system infrastructure, all cultivated through vibe-coding."
+      "description2": "Personal utilities for my own design work, built through vibe-coding."
     },
     "ukiyoe": {
       "title": "Ukiyoe: Layer by Layer",
+      "meta": "2025–2026 · Personal project: design and build",
       "description1": "Experiencing the evolution of woodblock printing through interactive animation",
       "description2": "An interactive web experience that visualizes the evolution of ukiyoe woodblock printing techniques, from monochrome sumizuri-e to the full-color nishiki-e, through scroll-driven layer animations and a curated artwork timeline.",
       "timeline": "Dec 2025 – Feb 2026; rebuilt Nov 2026",
@@ -201,6 +203,7 @@
     },
     "nakahatsu": {
       "title": "Nakahatsu Shoten Website",
+      "meta": "2026–present · Personal contract: proposal to build, on my own",
       "description1": "A site split between WordPress and an EC-CUBE shop, rebuilt as one Shopify store",
       "description2": "The shop could not take credit cards. Through an introduction, I took this on as an individual and handled the proposal, the Figma design, the Shopify build and the Japanese, English and French display.",
       "timeline": "Mar 2026 - Present",
@@ -558,13 +561,13 @@
   "figmaPlugins": {
     "title": "Figma Plugins & Widgets",
     "subtitle": "Tools born from dialogue with AI",
-    "overviewText1": "As a designer embedded in a large-scale design system project, I kept encountering repetitive tasks and workflow gaps that no existing plugin addressed. Rather than waiting for someone else to solve them, I started building my own, using AI as a coding partner through vibe-coding sessions with Claude and Cursor.",
-    "overviewText2": "What began as quick personal utilities grew into an ecosystem of plugins and widgets spanning personal tools and enterprise design system infrastructure. Each one was born from a real problem, shaped through iterative dialogue with AI, and refined against actual daily use.",
+    "overviewText1": "In my own design work, I kept running into repetitive tasks and workflow gaps that no existing plugin addressed. Rather than waiting for someone else to solve them, I started building my own, using AI as a coding partner through vibe-coding sessions with Claude and Cursor.",
+    "overviewText2": "What began as quick personal utilities grew into a small set of plugins and widgets. Each one was born from a real problem, shaped through iterative dialogue with AI, and refined against actual daily use.",
     "heroTagline": "Figma Plugins & Widgets",
     "heroTitle": "Tools born from dialogue with AI",
-    "heroDescription": "An ecosystem of interconnected tools: personal utilities and enterprise design system infrastructure, all cultivated through AI collaboration.",
+    "heroDescription": "Personal utilities for my own design work, built through AI collaboration.",
     "stats": "Published tools",
-    "enterpriseDS": "Enterprise DS Project"
+    "enterpriseDS": "Work project"
   },
   "airlineDesignSystem": {
     "title": "Airline Design System",

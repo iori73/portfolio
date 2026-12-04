@@ -333,6 +333,7 @@ className="text-left text-heading-sm font-switzer transition-transform duration-
 | 画像の角丸 | `rounded-media`（8px） | |
 | タグ | `font-space-grotesk text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary` | `md:` でサイズを変えない（`text-label` が自動でレスポンシブ） |
 | ノード型のサムネ | `thumbClassName="bg-surface-raised"` | 図版を組むもの（figma-plugins のデッキ）だけ |
+| 年と役割の1行 | `meta` に `projects.<key>.meta`。`text-body-sm text-ink-secondary`、タイトル行の下（`mb-2`）、説明の上（`mb-4`） | 書類選考で、一覧だけで時期と担当が分かるように（2026-12-04 河野の決定）。3枚とも必ず渡す |
 
 出典: NN/g「Consistency and Standards」（https://www.nngroup.com/articles/ten-usability-heuristics/）、NN/g「Cards」の
 "using a consistent visual treatment of items that will be compared"（https://www.nngroup.com/articles/cards-component/）。
