@@ -2,7 +2,7 @@
 
 import React from 'react';
 import PluginCard from './PluginCard';
-import { plugins } from './pluginData';
+import { publishedPlugins, comingSoonPlugins } from './pluginData';
 
 function HeroGraphicSVG() {
   return (
@@ -184,14 +184,28 @@ export default function ConceptC() {
       {/* Published plugins */}
       <div className="mt-12">
         <h3 className="font-space-grotesk text-label tracking-wider uppercase text-ink-tertiary mb-6">
-          Published: {plugins.length} tools
+          Published: {publishedPlugins.length} tools
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {plugins.map((plugin) => (
+          {publishedPlugins.map((plugin) => (
             <PluginCard key={plugin.id} plugin={plugin} />
           ))}
         </div>
       </div>
+
+      {/* Submitted, still in Figma Community review */}
+      {comingSoonPlugins.length > 0 && (
+        <div className="mt-16">
+          <h3 className="font-space-grotesk text-label tracking-wider uppercase text-ink-tertiary mb-6">
+            Coming soon: {comingSoonPlugins.length} {comingSoonPlugins.length === 1 ? 'tool' : 'tools'} in review
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {comingSoonPlugins.map((plugin) => (
+              <PluginCard key={plugin.id} plugin={plugin} />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

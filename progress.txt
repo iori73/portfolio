@@ -2518,3 +2518,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 交通: 「競合評価は筆頭（lead author）」を外した（数字は正本どおり残す）
 - LinkedIn: 1,959 文字。航空は河野さんの確認どおり、エンタメは「Main note-taker」に
 - レジュメ JP 3 ページ・EN 1 ページ、デッキ 8 ページ。取引先名の検査 0 件
+
+## 2026-12-04 夜 Figma プラグイン「Font Sense」を「Coming soon」で追加（feat/font-sense-coming-soon）
+- 12-04 に Figma Community へ申請、審査中（ID 1710658380286176559。古い ID 1697267387305525319 は使わない）。審査中はページが開けないので、リンク・users・likes を出さない
+- 切り替えは `pluginData.ts` の `status: 'coming-soon'` の1行。公開されたら、その行を消し、scrape-figma-stats.mjs の TARGETS と fetch-figma-stats.mjs の PROFILES と pluginStats.json に足す（日次スクレイパーは厳格で、未公開の ID を足すと失敗するので、今は足していない）
+- 審査中のものは「Published: 5 tools」と上部の Total tools・Users に数えない。その下に「Coming soon: 1 tool in review」の節。カードはリンクなし、名前の下に「Plugin · COMING SOON」。トップのデッキでは数字の代わりに「Coming soon」
+- 画像は申請に実際に使った bold 版（font-sense の worktree fix-submission-record の assets/bold/。まだ master に無い）。master の assets/ の黒地「Aa」・方眼紙の版（assets/ 直下）は古い／控えなので使わない。カバーは 1920×960 の上下の端の色を 60px ずつ伸ばして 16:9 に。アクセントはカバーの青 #2F6BFF
+- 確認: tsc・eslint 0 errors、ローカルで EN/JP・PC 1440/SP 390、qa:responsive（/work/figma-plugins と / × jp/en × 320〜1024）失敗 0

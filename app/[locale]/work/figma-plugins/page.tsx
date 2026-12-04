@@ -8,7 +8,7 @@ import { useJPFontSize, useBodyFont, useHeadingFont } from '@/src/hooks/useFonts
 import ConceptC from '@/components/work/figma-plugins/ConceptC';
 import PluginCardDeckThumb, { PLUGIN_DECK_HERO_MAX_SCALE } from '@/components/work/figma-plugins/PluginCardDeckThumb';
 import { usePageTransition } from '@/src/contexts/TransitionContext';
-import { plugins, formatUsers } from '@/components/work/figma-plugins/pluginData';
+import { publishedPlugins, formatUsers } from '@/components/work/figma-plugins/pluginData';
 
 export default function FigmaPluginsPage() {
   const t = useTranslations('figmaPlugins');
@@ -27,7 +27,7 @@ export default function FigmaPluginsPage() {
   }, [transitionState.phase, endTransition]);
 
   const bodyTextClass = `${getBodyFontClass()} tracking-[0.2px] ${jpFontSize('text-body-base', 'text-body-lg')}`;
-  const totalUsers = plugins.reduce((sum, p) => sum + (p.users ?? 0), 0);
+  const totalUsers = publishedPlugins.reduce((sum, p) => sum + (p.users ?? 0), 0);
 
   return (
     <div className={`mt-[var(--site-header-height)] mb-24 md:mb-16 ${getBodyFontClass()}`}>
@@ -61,7 +61,7 @@ export default function FigmaPluginsPage() {
               <span className="text-body font-space-grotesk font-semibold text-ink-tertiary mb-2 block">
                 Total tools
               </span>
-              <p className="text-body-lg tracking-[0.2px]">{plugins.length}</p>
+              <p className="text-body-lg tracking-[0.2px]">{publishedPlugins.length}</p>
             </div>
             <div>
               <span className="text-body font-space-grotesk font-semibold text-ink-tertiary mb-2 block">

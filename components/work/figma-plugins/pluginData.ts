@@ -29,8 +29,14 @@ export function formatUsers(n: number): string {
 // keyed by plugin id. Missing/failed entries fall back to the inline values below.
 const liveStats: Record<string, { users?: number; likes?: number }> = statsData;
 
-// Only published plugins are listed. users/likes are the last-known fallback;
-// the build-time fetch overrides them with real numbers when available.
+// users/likes are the last-known fallback; the build-time fetch overrides them
+// with real numbers when available.
+//
+// A plugin still in Figma's review gets `status: 'coming-soon'`: it is shown
+// with a "Coming Soon" badge, without a link, users or likes, and it is not
+// counted in the published totals. Once it is approved, delete the `status`
+// line, add its id to TARGETS in scripts/scrape-figma-stats.mjs (and
+// PROFILES in scripts/fetch-figma-stats.mjs), and add a pluginStats.json entry.
 const basePlugins: PluginData[] = [
   {
     id: 'pptx-to-figma',
@@ -105,11 +111,37 @@ const basePlugins: PluginData[] = [
     users: 10,
     likes: 0,
   },
+  {
+    id: 'font-sense',
+    name: 'Font Sense',
+    type: 'Plugin',
+    category: 'personal',
+    status: 'coming-soon', // In Figma Community review since 2026-12-04
+    description:
+      'Select a text layer to see where its typeface came from: the origin of its name, its year, designer, foundry and country, what it was made for, and notes on legibility, licensing and cultural meaning. Describe your project in one line and it shows where the typeface and the project pull against each other, with up to three alternatives.',
+    tags: ['Plugin', 'Typography', 'Fonts'],
+    link: 'https://www.figma.com/community/plugin/1710658380286176559',
+    accentColor: '#2F6BFF',
+    iconImage: '/work/figma-plugins/fs-icon.webp',
+    thumbnail: '/work/figma-plugins/fs-cover.webp',
+  },
 ];
 
-// Merge live (fetched) stats over the inline fallbacks.
-export const plugins: PluginData[] = basePlugins.map((p) => ({
-  ...p,
-  users: liveStats[p.id]?.users ?? p.users,
-  likes: liveStats[p.id]?.likes ?? p.likes,
-}));
+export const isComingSoon = (p: PluginData) => p.status === 'coming-soon';
+
+// Merge live (fetched) stats over the inline fallbacks. Plugins still in
+// review never show numbers.
+export const plugins: PluginData[] = basePlugins.map((p) =>
+  isComingSoon(p)
+    ? { ...p, users: undefined, likes: undefined }
+    : {
+        ...p,
+        users: liveStats[p.id]?.users ?? p.users,
+        likes: liveStats[p.id]?.likes ?? p.likes,
+      },
+);
+
+/** Plugins live on Figma Community (counted in totals). */
+export const publishedPlugins: PluginData[] = plugins.filter((p) => !isComingSoon(p));
+/** Plugins submitted but still in review. */
+export const comingSoonPlugins: PluginData[] = plugins.filter(isComingSoon);
