@@ -221,9 +221,17 @@ async function renderDoc({ browser, base, locale, doc, offlineFonts }) {
   );
 
   const text = await page.evaluate(() => document.body.innerText);
-  const lowerText = text.toLowerCase();
-  const leaks = CLIENT_DENYLIST.filter((n) => lowerText.includes(String(n).toLowerCase()));
-  if (leaks.length) problems.push(`CONFIDENTIAL NAME IN OUTPUT: ${leaks.join(', ')}`);
+  // Same rule as scripts/check-client-names.mjs: Latin-script names as whole
+  // words, other scripts as substrings. Report the list position, not the name.
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const leaks = CLIENT_DENYLIST.map((n, i) => {
+    const name = String(n);
+    const re = /^[\x00-\x7F]+$/.test(name)
+      ? new RegExp(`(^|[^A-Za-z0-9])${escape(name)}(?![A-Za-z0-9])`, 'i')
+      : new RegExp(escape(name), 'i');
+    return re.test(text) ? `#${i + 1}` : null;
+  }).filter(Boolean);
+  if (leaks.length) problems.push(`CONFIDENTIAL NAME IN OUTPUT (list positions): ${leaks.join(', ')}`);
 
   const declaredPages = await page.$$eval('.pdf-page', (els) => els.length);
 

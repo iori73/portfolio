@@ -33,25 +33,36 @@ if (!Array.isArray(names) || names.length === 0) {
   console.error(`${listFile} has no names. Nothing was checked.`);
   process.exit(2);
 }
-const needles = names.map((n) => String(n).toLowerCase());
+// Latin-script names match as whole words only, so a short name cannot fire
+// inside an unrelated longer word. Other scripts (Japanese) match as substrings.
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const matchers = names.map((n) => {
+  const name = String(n);
+  return /^[\x00-\x7F]+$/.test(name)
+    ? new RegExp(`(^|[^A-Za-z0-9])${escape(name)}(?![A-Za-z0-9])`, 'i')
+    : new RegExp(escape(name), 'i');
+});
 
 const DIRS = ['src', 'app', 'components', 'messages', 'public'];
 const EXT = /\.(tsx?|jsx?|mjs|json|md|mdx|txt|html|svg|xml)$/i;
 const SKIP = new Set(['node_modules', '.next', '.git']);
+// Third-party content that is not about this portfolio's client work: titles
+// and summaries of public podcast episodes the author listened to.
+const SKIP_FILES = new Set(['public/data/podcast-notes.json']);
 
 const hits = [];
 function walk(dir) {
   for (const entry of readdirSync(dir)) {
     if (SKIP.has(entry)) continue;
     const full = path.join(dir, entry);
+    const rel = path.relative(ROOT, full);
     const st = statSync(full);
     if (st.isDirectory()) walk(full);
-    else if (EXT.test(entry)) {
+    else if (EXT.test(entry) && !SKIP_FILES.has(rel)) {
       const lines = readFileSync(full, 'utf8').split('\n');
       lines.forEach((line, i) => {
-        const lower = line.toLowerCase();
-        needles.forEach((n, k) => {
-          if (lower.includes(n)) hits.push(`${path.relative(ROOT, full)}:${i + 1} (name #${k + 1})`);
+        matchers.forEach((re, k) => {
+          if (re.test(line)) hits.push(`${rel}:${i + 1} (name #${k + 1})`);
         });
       });
     }
@@ -64,4 +75,6 @@ if (hits.length) {
   hits.forEach((h) => console.error(`  ${h}`));
   process.exit(1);
 }
-console.log(`OK: none of the ${names.length} names appear in ${DIRS.join(', ')}.`);
+console.log(
+  `OK: none of the ${names.length} names appear in ${DIRS.join(', ')} (skipped: ${[...SKIP_FILES].join(', ')}).`,
+);
