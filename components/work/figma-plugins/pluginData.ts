@@ -90,6 +90,21 @@ const basePlugins: PluginData[] = [
     iconImage: '/work/figma-plugins/p2f-icon.webp',
     thumbnail: '/work/figma-plugins/p2f-cover.webp',
   },
+  {
+    id: 'vertical-japanese-text',
+    name: 'Vertical Japanese Text',
+    type: 'Plugin',
+    category: 'personal',
+    description:
+      'Vertical Japanese writing that reflows: drag the height of a text block and its columns wrap, like Auto Layout wrap for horizontal text. Handles Japanese line-breaking rules, kanji numerals, and upright Latin characters, and keeps edits made directly on the canvas.',
+    tags: ['Plugin', 'Typography', 'Japanese'],
+    link: 'https://www.figma.com/community/plugin/1697276030514744426',
+    accentColor: '#1F3A34',
+    iconImage: '/work/figma-plugins/vjt-icon.webp',
+    thumbnail: '/work/figma-plugins/vjt-cover.webp',
+    users: 10,
+    likes: 0,
+  },
 ];
 
 // Merge live (fetched) stats over the inline fallbacks.

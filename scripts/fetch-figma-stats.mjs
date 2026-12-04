@@ -1,6 +1,6 @@
 // Manual stats helper — fallback / cross-check only.
 //
-// All four plugins are kept current automatically by
+// All plugins are kept current automatically by
 // scripts/scrape-figma-stats.mjs, run daily by
 // .github/workflows/update-figma-stats.yml. This script is only a
 // fallback / cross-check for when the scraper is down.
@@ -15,7 +15,7 @@
 //   3. Edit pluginStats.json with the new numbers, commit, push → Vercel deploys
 //
 // Profiles:
-//   https://www.figma.com/@io_73          (PPTX to Figma, Bulk Screenshot Importer, Pinterest to Figma)
+//   https://www.figma.com/@io_73          (PPTX to Figma, Bulk Screenshot Importer, Pinterest to Figma, Vertical Japanese Text)
 //   https://www.figma.com/@iorikawano2    (Perfect Markdown)
 
 import { readFile } from 'node:fs/promises';
@@ -30,6 +30,7 @@ const PROFILES = {
   'bulk-screenshot-importer': 'https://www.figma.com/@io_73',
   'perfect-markdown': 'https://www.figma.com/@iorikawano2',
   'pinterest-to-figma': 'https://www.figma.com/@io_73',
+  'vertical-japanese-text': 'https://www.figma.com/@io_73',
 };
 
 const stats = JSON.parse(await readFile(STATS_PATH, 'utf8'));
