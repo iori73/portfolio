@@ -15,6 +15,7 @@ import {
 } from '@/components/podcast-notes/types';
 import type { Chapter, NoteBlock, OwnNoteSection } from '@/components/podcast-notes/types';
 import { rateLimit } from '@/src/lib/rate-limit';
+import { canonicalShowName } from '@/src/lib/podcastShowName';
 
 const NOTION_API_KEY = process.env.NOTION_API_KEY;
 const NOTION_DB_ID = process.env.NOTION_PODCAST_DB_ID;
@@ -298,7 +299,7 @@ export async function GET(
     const metadata = {
       id: page.id as string,
       title: extractRichText(nameProp?.title) || '(Untitled)',
-      podcast: podcastProp?.select?.name || 'Unknown',
+      podcast: canonicalShowName(podcastProp?.select?.name),
       podcastCover: cover?.external?.url || cover?.file?.url || '',
       category,
       categoryColor: categorySelect?.color ?? null,

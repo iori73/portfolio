@@ -1,0 +1,9 @@
+{
+  "_note": "番組名の表記ゆれ → 正式名（Notion の Podcast の選択肢が、取り込んだ時期で違う名前になったもの）。正式名は、いちばん新しく取り込んだ回の名前（= いまの Spotify の番組名）。API（app/api/podcast-notes/route.ts）と scripts/generate-podcast-data.js の両方が使う。2026-12-04",
+  "aliases": {
+    "Today I learned": "Today I Learned -シリコンバレーの現場から-",
+    "デデデータ": "デデデータ!!〜“あきない”データの話〜",
+    "スタートアップオフレコ対談": "スタートアップ オフレコ対談 -Startup Off-the-Record Talk- Podcast（ポッドキャスト） #起業家 #ベンチャーキャピタル",
+    "ノダ☆カズキの野良歩き〜自然の面白さを聴く": "ノダカズキの野良歩き〜自然の面白さを聴く"
+  }
+}

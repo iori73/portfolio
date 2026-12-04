@@ -149,8 +149,14 @@ type RejFig = { lead: string; groups: [string, string][]; note: string; alts: st
 
 /** 没にした About の案（醸造家として）8案。グループごとに、左に説明、右に画像（スマートフォンは説明のあとに2列）。人物の写真は灰色に置換済み。 */
 /** ローディングアニメーションの録画。無音・ループ。画面に入ったら先頭から再生。止められるボタンつき（ControlledVideo）。 */
-function LoadingVideo({ label, pauseLabel, playLabel }: { label: string; pauseLabel: string; playLabel: string }) {
-  return <ControlledVideo src="/work/nakahatsu/loading-anim.mp4" poster="/work/nakahatsu/loading-anim-poster.webp" label={label} pauseLabel={pauseLabel} playLabel={playLabel} width={1280} height={720} startWhenVisible />;
+/** 初めて見た人に「何の動画で、どこで終わるのか」が分かるよう、下に短いキャプションを置く（2026-12-04 スマホの FB）。 */
+function LoadingVideo({ label, caption, pauseLabel, playLabel }: { label: string; caption: string; pauseLabel: string; playLabel: string }) {
+  return (
+    <figure className="flex flex-col gap-3">
+      <ControlledVideo src="/work/nakahatsu/loading-anim.mp4" poster="/work/nakahatsu/loading-anim-poster.webp" label={label} pauseLabel={pauseLabel} playLabel={playLabel} width={1280} height={720} startWhenVisible />
+      <figcaption className="text-body-sm text-ink-tertiary">{caption}</figcaption>
+    </figure>
+  );
 }
 
 type IterFig = { lead: string; groups: [string, string][]; note: string; alts: string[] };
@@ -304,7 +310,9 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
     { id: 'reflection', label: rl.reflection, subs: reflection.map(([h], i) => ({ id: `reflection-${i + 1}`, label: h })) },
     { id: 'credit', label: rl.credit },
   ];
-  const body = `${getBodyFontClass()} tracking-[0.2px] text-body-lg text-ink [text-wrap:pretty]`;
+  // 日本語の本文に text-wrap: pretty を付けない。iOS Safari は pretty を段落の全行に効かせるので、
+  // 1行が 17 字入る幅で 13〜14 字で折り返し、右に約 70px の空白が続いた（2026-12-04 スマホの FB。Chrome は最後の数行しか調整しないので再現しない）。
+  const body = `${getBodyFontClass()} tracking-[0.2px] text-body-lg text-ink ${language === 'jp' ? '' : '[text-wrap:pretty]'}`;
   const catchLine = `text-title text-ink ${getHeadingFontClass()} [text-wrap:balance]`;
 
   /** 見出し（ラベル）は本文の上に縦に並べる（ほかの作品ページと同じ。PC もスマホも同じ並び）。 */
@@ -352,8 +360,8 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
           </dl>
         </header>
 
-        {/* ローディングアニメーション（ライブテーマのトップを開いた瞬間を録画）。本文の最初。キャプションは置かず、aria-label に説明を入れる。Figma の Overview 直前と同じ */}
-        <LoadingVideo label={t('loadingVideoAlt')} pauseLabel={t('videoPause')} playLabel={t('videoPlay')} />
+        {/* ローディングアニメーション（ライブテーマのトップを開いた瞬間を録画）。本文の最初。aria-label に見た目の説明、下に短いキャプション。Figma の Overview 直前と同じ */}
+        <LoadingVideo label={t('loadingVideoAlt')} caption={t('loadingVideoCaption')} pauseLabel={t('videoPause')} playLabel={t('videoPlay')} />
 
         <Row id="overview" label={rl.overview}>
           <p className={catchLine}>{t('overviewCatch')}</p>
@@ -362,9 +370,10 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
           ))}
         </Row>
 
-        {/* 主要画面の一覧（PC とスマートフォン）。Figma の Overview 直下の図と同じ。キャプションは置かず、alt に説明を入れる */}
+        {/* 主要画面の一覧（PC とスマートフォン）。Figma の Overview 直下の図と同じ。キャプションは置かず、alt に説明を入れる。
+            スマホでは1画面ずつが小さいので、この図だけ例外で画面幅いっぱいに広げる（2026-12-04 スマホの FB）。 */}
         <div className="flex justify-center">
-          <div className="w-full">
+          <div className="w-full max-md:w-screen max-md:max-w-none max-md:shrink-0">
             <Image src={`/work/nakahatsu/overview-pcsp-${language === 'jp' ? 'jp' : 'en'}.webp`} alt={t('overviewFigAlt')} width={2176} height={1312} className="h-auto w-full" />
           </div>
         </div>
@@ -459,16 +468,15 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
                 </div>
               )}
               {/* v1/v2 の 1500px の図（v1-v2-*.webp）と縦長の図（v1-v2-tall-*.webp）は、Figma の v2 で非表示にしたため載せない（JP・EN とも 2026-11-01。画像ファイルは残してある） */}
-              {/* さらに長い版: Instagram の節まで。人物が写る写真と見本（Sample）の画像は、灰色の四角に置き換えてある。Figma の長尺図の下と同じ */}
+              {/* さらに長い版: Instagram の節まで。v2 は公開中のサイト（nakahatsu.jp、1280 幅）から 2026-12-04 に撮り直し、灰色の四角（人物・見本の画像）をなくした。Figma の長尺図の下と同じ */}
               {s.fig === 'before-after' && (
                 <div className="flex justify-center">
                   <div className="w-full overflow-hidden rounded-media bg-[var(--nk-surface)] p-4 md:p-8">
                     <BeforeAfterPair
                       label={t('v1v2FullAlt')}
                       before={{ src: `/work/nakahatsu/v1-v2-full-${language === 'jp' ? 'jp' : 'en'}-l.webp`, width: 600, height: 2538, label: t('v1Label') }}
-                      after={{ src: `/work/nakahatsu/v1-v2-full-${language === 'jp' ? 'jp' : 'en'}-r.webp`, width: 600, height: language === 'jp' ? 3040 : 3098, label: t('v2Label') }}
+                      after={{ src: `/work/nakahatsu/v1-v2-full-${language === 'jp' ? 'jp' : 'en'}-r.webp`, width: 600, height: language === 'jp' ? 3384 : 3448, label: t('v2Label') }}
                     />
-                    <p className="pt-4 text-body-sm text-ink-tertiary">{t('v1v2FullNote')}</p>
                   </div>
                 </div>
               )}

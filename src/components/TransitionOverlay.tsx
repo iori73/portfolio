@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useLayoutEffect, useMemo } from 'react';
+import { useEffect, useRef, useLayoutEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { usePageTransition } from '@/src/contexts/TransitionContext';
@@ -11,6 +11,19 @@ export default function TransitionOverlay() {
   const router = useRouter();
   const imageRef = useRef<HTMLDivElement>(null);
   const hasNavigated = useRef(false);
+  // 読み込みが長いとき（遷移の画像が出たまま 400ms を超えたら）、止まっていないと分かるよう細い帯を出す
+  const [slow, setSlow] = useState(false);
+
+  // 拡大のアニメーションと並行して、行き先のページを先に取りに行く（アニメーションの 700ms を待ち時間に使う）
+  useEffect(() => {
+    if (state.phase === 'expanding' && state.targetUrl) router.prefetch(state.targetUrl);
+  }, [state.phase, state.targetUrl, router]);
+
+  useEffect(() => {
+    if (state.phase !== 'navigating') { setSlow(false); return; }
+    const t = setTimeout(() => setSlow(true), 400);
+    return () => clearTimeout(t);
+  }, [state.phase]);
 
   const hero = useMemo(() => {
     if (state.phase === 'idle' || typeof window === 'undefined') return null;
@@ -129,6 +142,13 @@ export default function TransitionOverlay() {
             <PluginCardDeckThumb maxScale={PLUGIN_DECK_HERO_MAX_SCALE} />
           )}
         </div>
+      )}
+      {hero && slow && (
+        <div
+          className="page-transition-loading"
+          style={{ top: hero.top + hero.height + 16, left: '50%' }}
+          role="presentation"
+        />
       )}
     </div>
   );

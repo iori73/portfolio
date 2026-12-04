@@ -95,7 +95,9 @@ const page = await (await browser.newContext({ viewport: { width: W, height: H }
 for (const j of jobs) {
   await page.setContent(html(j.pc, await spScreen(j.sp)), { waitUntil: 'load' });
   const png = await page.screenshot({ type: 'png' });
-  await sharp(png).webp({ quality: 86 }).toFile(OUT + j.out);
+  // サイトに置くのは 2560px 幅（PC のヒーロー 1280px の2倍）。撮った 4352px のままだと約400KB・1180万画素で、
+  // スマホでトップから作品を開くとき、遷移の画像のデコードが遅く止まって見えた（2026-12-04 スマホの FB）。Figma 用は元の解像度のまま。
+  await sharp(png).resize({ width: 2560 }).webp({ quality: 80 }).toFile(OUT + j.out);
   // Figma 用（WebP は Figma で描画されないため JPEG。リポジトリには入れない）
   await sharp(png).jpeg({ quality: 92 }).toFile(KS + j.out.replace('.webp', '.figma.jpg'));
   // Figma 用の無劣化版（PNG）。JPEG の圧縮のざらつきを避ける（河野さんの「もっと画質良く」2026-10-28）
