@@ -7,10 +7,10 @@ import { plugins, formatUsers, isComingSoon, PluginData } from './pluginData';
 // Fanned hero deck, driven entirely by pluginData.ts — adding a plugin there
 // is the only step needed; this component never needs a manual edit.
 //
-// Above MAX_VISIBLE plugins, showing everyone at once gets visually cramped
-// (rotation/spacing grows with the card count), so instead we show a
-// MAX_VISIBLE-wide window that auto-rotates through the full list. Below that
-// count (today: 4), every plugin is shown, statically, exactly as before.
+// At most MAX_VISIBLE cards are shown: more gets visually cramped (6+ is too
+// many). The most popular plugin (most users) always sits in the center as
+// the hero. When there are more plugins than side slots, the side slots
+// auto-rotate through the rest, so every plugin still gets its turn.
 const MAX_VISIBLE = 5;
 const ROTATE_INTERVAL_MS = 4500;
 
@@ -48,11 +48,33 @@ function CardContent({ plugin }: { plugin: PluginData }) {
               <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#aaa" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
-          <div className="w-[18px] h-[18px] rounded-md bg-[#F2F2F2] flex items-center justify-center">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="#aaa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          {plugin.link && !isComingSoon(plugin) ? (
+            // A button, not <a>: on the home page the whole deck sits inside a
+            // <Link>, and links can't nest. It opts back into pointer events,
+            // so it works on touch too, where the rest of the deck ignores taps.
+            <button
+              type="button"
+              aria-label={`Open ${plugin.name} on Figma Community`}
+              title="Open on Figma Community"
+              className="w-[18px] h-[18px] rounded-md bg-[#F2F2F2] flex items-center justify-center transition-colors hover:bg-[#E4E4E4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink"
+              style={{ pointerEvents: 'auto' }}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.open(plugin.link, '_blank', 'noopener,noreferrer');
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="#888" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ) : (
+            <div className="w-[18px] h-[18px] rounded-md bg-[#F2F2F2] flex items-center justify-center">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" stroke="#aaa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          )}
         </div>
       </div>
 
@@ -144,7 +166,15 @@ export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThum
   const [scale, setScale] = useState(1);
 
   const visibleCount = Math.min(plugins.length, MAX_VISIBLE);
-  const rotates = plugins.length > MAX_VISIBLE;
+  // Most users first; plugins without numbers (e.g. coming soon) go last.
+  const byPopularity = useMemo(
+    () => [...plugins].sort((a, b) => (b.users ?? -1) - (a.users ?? -1)),
+    [],
+  );
+  const hero = byPopularity[0];
+  const rest = byPopularity.slice(1);
+  const sideCount = visibleCount - 1;
+  const rotates = rest.length > sideCount;
 
   // Rotating window into `plugins`: when the library is bigger than
   // MAX_VISIBLE, `windowStart` slides forward on a timer so every plugin
@@ -155,15 +185,10 @@ export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThum
   useEffect(() => {
     if (!rotates || active !== null) return;
     const id = setInterval(() => {
-      setWindowStart((s) => (s + 1) % plugins.length);
+      setWindowStart((s) => (s + 1) % rest.length);
     }, ROTATE_INTERVAL_MS);
     return () => clearInterval(id);
-  }, [rotates, active]);
-
-  const deck = useMemo(
-    () => Array.from({ length: visibleCount }, (_, k) => plugins[(windowStart + k) % plugins.length]),
-    [visibleCount, windowStart],
-  );
+  }, [rotates, active, rest.length]);
 
   // Symmetric fan positions, generalized for any card count: index distance
   // from the fractional center drives rotation/x-offset (same 7deg / STEP
@@ -171,6 +196,23 @@ export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThum
   // card is elevated as the hero, matching the original design language.
   const center = (visibleCount - 1) / 2;
   const heroIndex = Math.round(center);
+
+  // The hero is pinned to the center. Side slots are filled nearest-first
+  // (left, right, then the next pair out), so at the start the 2nd and 3rd
+  // most popular sit right next to the hero.
+  const deck = useMemo(() => {
+    const slots: PluginData[] = new Array(visibleCount);
+    slots[heroIndex] = hero;
+    const order: number[] = [];
+    for (let k = 1; order.length < sideCount; k++) {
+      if (heroIndex - k >= 0) order.push(heroIndex - k);
+      if (order.length < sideCount && heroIndex + k < visibleCount) order.push(heroIndex + k);
+    }
+    order.forEach((pos, k) => {
+      slots[pos] = rest[(windowStart + k) % rest.length];
+    });
+    return slots;
+  }, [visibleCount, heroIndex, hero, rest, sideCount, windowStart]);
   const maxAbsD = Math.max(...deck.map((_, i) => Math.abs(i - center)), 0);
 
   // Design size of the fixed-layout cluster. The outermost card centers sit at
