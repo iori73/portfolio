@@ -190,8 +190,8 @@ export const cvData: CVData = {
               jp: ['UI/UXへの指摘が離脱の要因だった。都市型MaaSと訪日客の多言語対応を見据えた刷新。'],
             },
             role: {
-              en: ['One of eight (seven in-house plus a client contact), and the only UI designer. Hands-on in current-state analysis (VoC and analytics), competitor evaluation, where I was the lead author, concept direction, and the UI design of the proposed screens; not involved in estimates or phasing.'],
-              jp: ['社内7名とクライアント窓口1名のチームで、UIデザイナーは1名。現状分析（VoC・アクセス解析）、競合評価、コンセプト方向性の実務と、提案する画面のUIデザインを担当し、競合評価は筆頭。見積もりとフェーズ設計は担当外。'],
+              en: ['One of eight (seven in-house plus a client contact), and the only UI designer. Hands-on in current-state analysis (VoC and analytics), competitor evaluation, concept direction, and the UI design of the proposed screens; not involved in estimates or phasing.'],
+              jp: ['社内7名とクライアント窓口1名のチームで、UIデザイナーは1名。現状分析（VoC・アクセス解析）、競合評価、コンセプト方向性の実務と、提案する画面のUIデザインを担当。見積もりとフェーズ設計は担当外。'],
             },
             decisions: {
               en: [
@@ -214,29 +214,25 @@ export const cvData: CVData = {
           label: { en: 'Retail', jp: '小売' },
           period: { start: '2026-06', end: '2026-06' },
           summary: {
-            en: 'Led the UI/UX mockups for a premium area-app concept for affluent inbound visitors: area switching by location in multiple languages, and a card-based flow to book high-end restaurants beyond the stores themselves. Consolidated scattered screens into 32, ordered by the experience flow, in about a week.',
-            jp: '訪日外国人の富裕層向けプレミアム体験アプリのコンセプト案で、UI/UXモックを主担当。位置情報と多言語でのエリア切り替えと、レストラン予約の導線を設計し、約1週間で32画面に集約。',
+            en: 'Proposed a concept for a premium area app that affluent inbound visitors can enjoy across a whole district, and created the UI/UX mockups.',
+            jp: '訪日外国人の富裕層に向けた、街全体で楽しめるプレミアム体験アプリのコンセプトを提案。UI/UXモックを制作。',
           },
           resumeLine: {
-            en: 'Led the UI/UX mockups of a premium inbound-visitor area app, in 32 screens.',
-            jp: '訪日客向けプレミアム体験アプリのコンセプト案で、UI/UXモックを主担当し、32画面に集約。',
+            en: 'Created the UI/UX mockups for a premium area-app concept for inbound visitors.',
+            jp: '訪日客向けプレミアム体験アプリのコンセプトで、UI/UXモックを制作。',
           },
           detail: {
             decisions: {
               en: [
-                'Decided on a manual check-in flow, showing the member card, rather than an automatic notification.',
-                'Rebound colors to theme variables instead of setting them per screen, and aligned five main screens to the home screen, so they follow all six theme modes.',
-                'Swapped in real stores from the target area instead of reusing ones from another area, labelled as illustrative because no partnership had been confirmed.',
+                'Switches the displayed area automatically by location, with multiple languages.',
+                'Reaches beyond stores to nearby venues, with a card-based flow to book restaurants.',
+                'Turned the whole experience into screens, from onboarding to member card and checkout.',
               ],
               jp: [
-                'チェックインは、自動の通知ではなく、会員証を提示する手動のフローに確定。',
-                '配色をテーマ変数に再バインドし、主要5画面をホーム基準でそろえ、6モードに追従させた。',
-                '別地域の店舗の流用をやめ、対象エリアの実在の店舗に差し替えた。提携は未確認のため「イメージ」と明記。',
+                '多言語対応と位置情報で、いる場所に応じて表示エリアを自動で切り替え。',
+                '店舗の枠を越えて周辺施設まで横断し、レストランをカードから予約できる導線を設計。',
+                'オンボーディングから会員証、お買物完了までの一連の体験を画面化。',
               ],
-            },
-            outcome: {
-              en: ['The main screens were approved in review, and the final version was used in an executive briefing.'],
-              jp: ['レビューで主要画面が承認され、最終版は役員報告の資料として使われた。'],
             },
           },
         },
@@ -307,31 +303,25 @@ export const cvData: CVData = {
           label: { en: 'Retail', jp: '小売' },
           period: { start: '2026-04', end: '2026-05' },
           summary: {
-            en: 'Designed one of three concepts in an e-commerce proposal for an electronics retailer: every mobile screen of the concept (home, AI chat, listings, product detail, family sharing), its UI copy, and the prototype, through to the client presentation in about three weeks.',
-            jp: '家電量販店のEC刷新提案で、3案のうちB案（独自のEC体験）を担当。SP版の全画面（トップ、AIチャット、商品一覧・詳細、家族共有）、UIコピー、プロトタイプを、約3週間でクライアントへのプレゼンまで仕上げた。',
+            en: "In a proposal competition for an electronics retailer's e-commerce redesign, worked on the UI of the web (desktop and mobile width) for proposal option B.",
+            jp: '家電量販店のECサイト刷新の提案コンペで、提案B案のWeb（PC・スマホ幅）のUIを担当。',
           },
           resumeLine: {
-            en: 'Designed every mobile screen and the prototype of one of three e-commerce pitch concepts.',
-            jp: '家電量販店のEC提案で、3案のうち1案のSP版の全画面とプロトタイプを担当。',
+            en: "Worked on the web UI of proposal option B in an e-commerce redesign pitch.",
+            jp: '家電量販店のEC刷新の提案で、B案のWeb（PC・スマホ幅）のUIを担当。',
           },
           detail: {
-            role: {
-              en: ['A team of three with the project lead and another designer. The concept started from a colleague’s prototype that I was asked to rebuild in Figma and raise in quality.'],
-              jp: ['プロジェクトリーダー、社内の別デザイナーとの3名。B案は、同僚の作ったプロトタイプをFigmaに移して品質を上げる依頼から始まった。'],
-            },
             decisions: {
               en: [
-                'Tied seven features into one purchase flow (smart filter, AI spec advice, after-sales, family sharing, live information, purchase) so the store’s strength in face-to-face advice carries over online.',
-                'The filter sorts by living conditions (room size, housing type, sunlight); avoided dark patterns by removing the price-drop alert button and banning pressure copy.',
+                'A filter that recommends products by living conditions.',
+                "An AI assistant that translates hard spec sheets into the shopper's own words.",
+                'Positive colors with no red, and no wording that hints at stock levels.',
               ],
               jp: [
-                '7つの機能を、スマートフィルター → AIでのスペック相談 → アフターサポートの提示 → 家族共有 → リアルタイム情報 → 購入、という一本の購買フローにまとめた。店頭の接客の強みをECで再現するため。',
-                'フィルターは「暮らしの条件」（部屋の広さ・住まいの種類・日当たり）で並び替える形にし、ダークパターン（価格下落通知ボタン、煽り文言）は外した。',
+                '暮らしの条件で、最適な商品を提案するフィルター。',
+                '難しいスペック表を、生活者の言葉に翻訳するAIアシスタント。',
+                '赤を使わないポジティブカラーで、在庫を匂わせる表現を避けた。',
               ],
-            },
-            outcome: {
-              en: ['Applied all ten fixes from the final internal review the same day; the proposal, prototype, and client presentation were all completed.'],
-              jp: ['最終の社内レビューで出た修正10件を当日中に反映し、提案書・プロトタイプの提出とクライアントへのプレゼンまで完了。'],
             },
           },
         },
@@ -353,28 +343,28 @@ export const cvData: CVData = {
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: "Built the prototype of a university alumni app meant to grow annual giving ahead of the university's 150th anniversary, leading the Figma mockups in a team of six across four organizations: seven screens from onboarding to completing a donation program, two prototypes, and two demo videos, informed by a survey of 118 alumni.",
-            jp: '大学の創立150周年に向け、年間寄付を伸ばす卒業生向けアプリのプロトタイプを制作。4組織6名のチームでFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を作成。118名の卒業生アンケートを設計に反映。',
+            en: 'Built a prototype of an alumni app for a 150th anniversary, for a proposal presentation, as part of a team; worked on UI/IxD.',
+            jp: '創立150周年に向けた、卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。UI/IxDを担当。',
           },
           resumeLine: {
-            en: 'Led the mockups for an alumni app pitch: seven screens, two prototypes, two demo videos.',
-            jp: '校友向けアプリの提案でFigmaモックを主担当し、7画面、プロトタイプ2本、デモ動画2本を約2.5週間で制作。',
+            en: 'Worked on UI/IxD for an alumni-app prototype for a proposal, as part of a team.',
+            jp: '卒業生向けアプリの提案用プロトタイプを、チームで制作。UI/IxDを担当。',
           },
           detail: {
             role: {
-              en: ['A team of six across four organizations. The other UI/UX designer reviewed the mockups and set the layer structure; the service designer checked object definitions and the card color rules.'],
-              jp: ['4組織6名のチーム。もう1名のUI/UX担当がモックのレビューとレイヤー整理の指示を、サービスデザイン担当がオブジェクト定義とカードの色の方針の確認を担った。'],
+              en: ['UI/IxD designer (Figma mockups, as part of the team).'],
+              jp: ['UI/IxDデザイナー（Figmaモック制作。チームで担当）。'],
             },
             decisions: {
               en: [
-                'Kept the word "donation" off the home screen, putting programs to take part in at the top and community below, after the project lead’s feedback that leading with donation puts people off. Removed a support banner that duplicated a route.',
-                'Gave items their own section instead of folding them into a program, as the service designer confirmed per-item screens were more appealing.',
-                'Built the design system with 12 semantic colors and 176 variable bindings.',
+                'Designed screens based on the research in the proposal (alumni survey, benchmark cases).',
+                'Built the app mockups in Figma in a short time.',
+                'Built the UI with color variables.',
               ],
               jp: [
-                'ホームには「寄付」という語を出さず、体験（プログラム）を上段、交流を下段に置いた。寄付を前面に出すと冷める、というPLのフィードバックによる。動線が重なる「応援しましょう」バナーは削除。',
-                'アイテムはプログラムに含めず、独立したセクションにした。商品ごとに見られるほうが魅力的、というサービスデザイン担当の確認から。',
-                'セマンティックカラー12色と176の変数バインディングで、デザインシステムを構築。',
+                '提案書の調査結果（卒業生アンケート、他社事例）を踏まえて、画面を設計。',
+                'Figmaでアプリのモックを短期間で制作。',
+                'カラー変数を使ったUI制作。',
               ],
             },
           },
@@ -384,12 +374,12 @@ export const cvData: CVData = {
           label: { en: 'Airline', jp: '航空' },
           period: { start: '2025-12', end: '2026-03' },
           summary: {
-            en: "Joined an airline's multi-platform design system mid-project. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition. Also designed the app's home screen UI, a mobile demo screen and UI options for concept review, and built a shared input component.",
-            jp: '航空会社のデザインシステム構築に途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩のフィードバックを受けながら主に担当。予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン（画面全体の構成は先輩が確定）。ほかに、アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
+            en: "Joined, mid-project and as a UI designer, an airline's design system that was in an early phase and still a minimal, prototype-level effort. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition. Also designed the app's home screen UI, a mobile demo screen and UI options for concept review, and built a shared input component.",
+            jp: '航空会社の、初期フェーズにあり、プロトタイプ的に最小規模だったデザインシステムの構築に、UIデザイナーとして途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩のフィードバックを受けながら主に担当。予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン（画面全体の構成は先輩が確定）。ほかに、アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
           },
           resumeLine: {
-            en: 'Customized a shadcn UI kit from the tokens up for an airline design system; designed booking and app screens.',
-            jp: '航空会社のデザインシステムで、既製のUIキットをトークンの作成からカスタマイズし、予約フローとアプリのホーム画面、共通の入力部品をデザイン。',
+            en: 'Customized a shadcn UI kit from the tokens up for an early-phase airline design system.',
+            jp: '航空会社の初期フェーズのデザインシステムで、既製のUIキットをトークンの作成からカスタマイズし、予約フローとアプリのホーム画面、共通の入力部品をデザイン。',
           },
         },
       ],
@@ -419,12 +409,12 @@ export const cvData: CVData = {
           // Continued past the December 2025 merger into Accenture Song.
           period: { start: '2025-06', end: '2026-01' },
           summary: {
-            en: 'Designed the UI for a smart-home voice push-notification service across two tracks (in-house hub + third-party speaker setup). Validated a character-count-aware responsive text system with HTML prototypes.',
-            jp: 'スマートホーム音声プッシュ通知のUIを2トラック（自社ハブ＋他社スピーカー設定）で設計。文字数対応のレスポンシブ設計をHTMLプロトで検証。',
+            en: 'Designed the UI for a smart-home voice push-notification service for both the in-house hub and third-party speaker setup. Validated a character-count-aware responsive text system with HTML prototypes.',
+            jp: 'スマートホーム音声プッシュ通知のUIを、自社ハブと他社スピーカー設定の両方で設計。文字数対応のレスポンシブ設計をHTMLプロトで検証。',
           },
           resumeLine: {
-            en: 'Designed the UI for a smart-home voice push-notification service across two tracks.',
-            jp: 'スマートホーム音声プッシュ通知のUIを2トラックで設計。',
+            en: 'Designed the UI for a smart-home voice push-notification service.',
+            jp: 'スマートホーム音声プッシュ通知のUIを設計。',
           },
         },
         {
@@ -432,12 +422,12 @@ export const cvData: CVData = {
           label: { en: 'Construction Tech', jp: '建築テック' },
           period: { start: '2025-03', end: '2025-07' },
           summary: {
-            en: 'Contributed to the UI renewal of a video learning platform for skilled-trade workers in the housing construction industry, on a three-person design team. Owned the search, in-progress and review, e-learning, and shared loading screens, restructuring objects and actions to rebuild the information architecture, with gamification design, through successive client reviews.',
-            jp: '住宅建設業界の技能職（職人）向け動画学習プラットフォームのUIリニューアルに、3名のデザインチームで参画。OOUI手法とゲーミフィケーション設計を用い、検索・受講中/復習・eラーニング・汎用ローディングの各画面を、複数回のクライアントレビューを経て設計した。',
+            en: 'Contributed to the UI renewal of a video learning platform for skilled-trade workers in the housing construction industry, as part of the design team. Owned the search, in-progress and review, e-learning, and shared loading screens, restructuring objects and actions to rebuild the information architecture, with gamification design, through successive client reviews.',
+            jp: '住宅建設業界の技能職（職人）向け動画学習プラットフォームのUIリニューアルに、デザインチームの一員として参画。OOUI手法とゲーミフィケーション設計を用い、検索・受講中/復習・eラーニング・汎用ローディングの各画面を、複数回のクライアントレビューを経て設計した。',
           },
           resumeLine: {
-            en: 'Redesigned four screen types of a video-learning platform for construction trades, in a team of three.',
-            jp: '職人向け動画学習プラットフォームのUIリニューアルに3名のチームで参画し、4種類の画面を設計。',
+            en: 'Redesigned assigned screens of a video-learning platform for construction trades.',
+            jp: '職人向け動画学習プラットフォームのUIリニューアルに、デザインチームの一員として参画し、担当画面を設計。',
           },
           detail: {
             context: {
