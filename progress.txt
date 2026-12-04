@@ -2525,3 +2525,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 審査中のものは「Published: 5 tools」と上部の Total tools・Users に数えない。その下に「Coming soon: 1 tool in review」の節。カードはリンクなし、名前の下に「Plugin · COMING SOON」。トップのデッキでは数字の代わりに「Coming soon」
 - 画像は申請に実際に使った bold 版（font-sense の worktree fix-submission-record の assets/bold/。まだ master に無い）。master の assets/ の黒地「Aa」・方眼紙の版（assets/ 直下）は古い／控えなので使わない。カバーは 1920×960 の上下の端の色を 60px ずつ伸ばして 16:9 に。アクセントはカバーの青 #2F6BFF
 - 確認: tsc・eslint 0 errors、ローカルで EN/JP・PC 1440/SP 390、qa:responsive（/work/figma-plugins と / × jp/en × 320〜1024）失敗 0
+
+## 2026-12-04 夜 プラグインのデッキ: 一番人気を中央に固定、リンクのアイコンで Community へ（fix/plugin-deck-max-5）
+- デッキは最大5枚のまま（6枚以上は多すぎ。河野さん）。6つ目からは、横の4枠が順に入れ替わる
+- 一番人気（users が最多。今は PPTX to Figma）を中央のヒーローに固定。横は人気順に、中央に近い左→右→外側の順で入れる。数字のない Coming soon は最後
+- カード右上のリンクのアイコンで、そのプラグインの Community のページを新しいタブで開く。トップではデッキ全体がリンクの中にあるので `<a>` ではなく button（クリックは外のリンクに伝えない）。スマホではデッキがタップを無視するので、このボタンだけ pointer-events: auto。Coming soon はリンクなし
+- 確認: tsc・eslint 0、ローカルでトップ（jp 1440）と /work/figma-plugins（en 390）、エラー 0・横はみ出し 0、アイコンで PPTX の Community が新しいタブで開き、元のページは動かない
