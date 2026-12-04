@@ -803,7 +803,7 @@ export const cvData: CVData = {
       category: { en: 'Languages', jp: '語学' },
       items: [
         { en: 'Japanese (native)', jp: '日本語（ネイティブ）' },
-        { en: 'English (business level)', jp: '英語（ビジネスレベル）' },
+        { en: 'English (advanced: EIKEN Grade 1, IELTS 7.0)', jp: '英語（上級／EIKEN 1級・IELTS 7.0）' },
       ],
     },
   ],

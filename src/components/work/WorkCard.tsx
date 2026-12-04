@@ -30,6 +30,8 @@ type Props = {
   thumbClassName?: string;
   title: string;
   tags: readonly string[];
+  /** 年と役割の1行（例: 「2025–2026 · 個人制作」）。書類選考で、一覧だけ見て時期と担当が分かるように。 */
+  meta?: string;
   description1: string;
   description2: string;
 };
@@ -54,6 +56,7 @@ export default function WorkCard({
   thumbClassName = '',
   title,
   tags,
+  meta,
   description1,
   description2,
 }: Props) {
@@ -74,7 +77,7 @@ export default function WorkCard({
           </div>
         </div>
 
-        <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
+        <div className={`flex items-center gap-6 ${meta ? 'mb-2' : 'mb-4'} flex-wrap md:flex-nowrap`}>
           <h3 className={`text-title-lg ${getHeadingFontClass()}`}>{title}</h3>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
@@ -87,6 +90,12 @@ export default function WorkCard({
             ))}
           </div>
         </div>
+
+        {meta && (
+          <p data-work-meta className={`mb-4 text-body-sm text-ink-secondary ${getBodyFontClass()}`}>
+            {meta}
+          </p>
+        )}
 
         <p className={`mb-2 text-body-lg ${getBodyFontClass()}`}>{description1}</p>
         <p

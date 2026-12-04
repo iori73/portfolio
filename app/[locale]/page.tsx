@@ -63,6 +63,7 @@ export default function Home() {
           }
           title={t('projects.nakahatsu.title')}
           tags={['Shopify', 'Design System']}
+          meta={t('projects.nakahatsu.meta')}
           description1={t('projects.nakahatsu.description1')}
           description2={t('projects.nakahatsu.description2')}
         />
@@ -78,6 +79,7 @@ export default function Home() {
           thumbClassName="bg-surface-raised"
           title={t('projects.figmaPlugins.title')}
           tags={['Figma Plugin', 'AI Vibe Coding']}
+          meta={t('projects.figmaPlugins.meta')}
           description1={t('projects.figmaPlugins.description1')}
           description2={t('projects.figmaPlugins.description2')}
         />
@@ -97,6 +99,7 @@ export default function Home() {
           }
           title={t('projects.ukiyoe.title')}
           tags={['UI', 'Context Engineering']}
+          meta={t('projects.ukiyoe.meta')}
           description1={t('projects.ukiyoe.description1')}
           description2={t('projects.ukiyoe.description2')}
         />
