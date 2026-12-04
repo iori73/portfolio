@@ -2503,7 +2503,7 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 
 ## 2026-12-04 Figma プラグイン「Vertical Japanese Text」をプラグインのページに追加 — PR #240（feat/add-vertical-japanese-text）
 - 12-04 に Figma Community で公開済み（ID 1697276030514744426、10 users / 0 likes）。5 枚目のカードとして追加（トップのデッキにも出る）
-- 画像は Community で今出ているもの（~/Downloads/vertical-japanese-text-publish/）から作った。プラグインのリポジトリの assets/publish/ のカバー・アイコンは古い版で、公開中のものと違う（使わない）
+- 画像は Community で今出ているもの（~/Downloads/vertical-japanese-text-publish/）から作った。GitHub の main の assets/publish/ も同じもの（ハッシュ一致）。古いのはローカルの作業コピー ~/dev/figma-plugin/new-repo-staging/vertical-japanese-text だけ（ブランチ design/classic-green のままで main に追いついていない）。そこから画像を取らない
 - カバーは 1920×960 なので、カードの 16:9 で切れないよう、上下を背景の緑 #1F3A34 で 60px ずつ足した。アイコンは公開版が 128px だけ（表示は 40px なので足りる）
 - 統計の日次スクレイパーと手動の補助スクリプトに追加。@io_73 のプロフィールで、スクレイパーと同じセレクタでタイルが拾えることを確認
 - 確認: CI 全部通過、ローカルで EN/JP・PC 1440/スマホ 390（横はみ出し 0）。Vercel のプレビューはログインが要るため見ていない
