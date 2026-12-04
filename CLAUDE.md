@@ -111,7 +111,7 @@ CV・職歴・スキル・作品の唯一のデータソースは **`src/data/cv
 > 2026-08-03 に削除した。上の「ページの役割分担」を参照。
 
 - クライアント実名は使わず、`label` の業界ラベル（Airline / Construction Tech 等）で匿名化する
-- レジュメPDF は生成時に `scripts/generate-portfolio-pdf.mjs` のクライアント名デニーリストで検証される
+- レジュメPDF は生成時に `scripts/generate-portfolio-pdf.mjs` のクライアント名デニーリストで検証される。サイトの元データは `pnpm check:client-names` で検証する。一覧（JSON の文字列配列）はリポジトリに置かず、`~/.config/portfolio/client-denylist.json`（全 worktree 共通）に置く。一覧が無いと検査は「スキップ」の警告だけで通ってしまうので、警告が出たら一覧を確認する
 - 職歴を追加したら `app/print/` の各ページが職歴IDを直書きしている点に注意。
   どのページにも属さないエントリは PDF からサイレントに消える（2026-08-03 に実際に起きた）
 
