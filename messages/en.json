@@ -214,7 +214,7 @@
   "experiment": {
     "description": "I design and build experiments to explore new ideas and concepts.",
     "podcastNotes": "Podcast Notes",
-    "podcastNotesDescription": "My personal notes capturing learnings from podcasts. I've automated the workflow: simply share a Spotify URL with Cursor's LLM, and it automatically processes episodes and adds structured notes to my Notion database.",
+    "podcastNotesDescription": "My personal notes capturing learnings from podcasts. I've automated the workflow: simply share a Spotify URL with an LLM, and it automatically processes episodes and adds structured notes to my Notion database.",
     "bilingualBooks": "Bilingual Books",
     "bilingualBooksDescription": "A podcast that reads public-domain classics in Japanese and English, sentence by sentence. Thirty episodes across The Book of Tea, Representative Men of Japan and Bushido, built as one repeatable pipeline: source selection, translation, synthesized audio, cover design and scheduled release.",
     "articlePipeline": "Article Pipeline",
@@ -526,6 +526,7 @@
     "chaptersSection": "Chapters",
     "relatedEpisodesSection": "Related Episodes",
     "viewFullEpisode": "View details",
+    "constellationClickHint": "Click to open its notes",
     "backToAllEpisodes": "All Episodes",
     "loadingEpisode": "Loading episode...",
     "episodeNotFound": "Episode not found."
@@ -959,9 +960,10 @@
       "textCard": "The post of nursery school children in a visiting miso-making class. No screenshot is shown because people appear in it.",
       "note": "Source: Nakahatsu Shoten's Instagram posts (dates are posting dates). All of them are public posts."
     },
-    "v1v2FullAlt": "The top pages of v1 and v2 side by side, from the top down to the Instagram section. On the left, v1 reproduces the structure of the existing site; on the right, v2 is the redesign. v2 continues from the hero through the news, the company introduction, three photos, our commitment, the product list, a welcome message and the customers section to Instagram.",
+    "v1v2FullAlt": "The top pages of v1 and v2 side by side, from the top down to the Instagram section. On the left, v1 reproduces the structure of the existing site; on the right, v2 is the redesign. v2 continues from the hero through the news, the company introduction, three photos, our commitment, the product list, a welcome message, a map and the customers section to Instagram.",
     "v1v2FullNote": "Photos of people and sample (placeholder) images are replaced with gray boxes.",
     "loadingVideoAlt": "A recording of the loading animation. A yellow ring appears on a dark screen, the Tenyu logo fades in inside it, and the screen changes to the top page hero. About 7 seconds.",
+    "loadingVideoCaption": "A recording of the store's loading animation. It loops the 7 seconds until the top page appears.",
     "parallaxVideoAlt": "A recording of the As Brewers section of the About page while scrolling. The photos move slightly inside their frames.",
     "parallaxVideoNote": "I applied a parallax effect to the As Brewers section of the About page. As you scroll, the photos shift slightly inside their frames.",
     "aboutText": "The old About page was mostly text, with photographs sized to sit beside it. In the new About page, each section carries a photograph or a figure, placed large, that matches what the section wants to say. The brewers are shown through photographs of their work, and the ingredients through a map of where they come from, so that each point can be seen at a glance. The page can be read to the end as one story.",

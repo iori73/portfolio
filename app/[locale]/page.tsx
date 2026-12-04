@@ -1,5 +1,6 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import WorkCard, { WorkCardImage } from '@/src/components/work/WorkCard';
 import { useWorkCardLink } from '@/src/hooks/useWorkCardLink';
@@ -15,6 +16,15 @@ export default function Home() {
   const t = useTranslations();
   const locale = useLocale();
   const workCard = useWorkCardLink();
+  const router = useRouter();
+  // 作品ページを、手が空いたときに先読みしておく。カードを押してからの待ちを短くする（2026-12-04 スマホの FB）
+  useEffect(() => {
+    const go = () => ['nakahatsu', 'figma-plugins', 'ukiyoe'].forEach((s) => router.prefetch(workCard.href(s)));
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) { const id = w.requestIdleCallback(go); return () => w.cancelIdleCallback?.(id); }
+    const id = setTimeout(go, 1500); return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale]);
   const ukiyoeImageRef = useRef<HTMLDivElement>(null);
   const figmaPluginsImageRef = useRef<HTMLDivElement>(null);
   const nakahatsuImageRef = useRef<HTMLDivElement>(null);

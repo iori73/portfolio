@@ -2,6 +2,8 @@
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import * as d3 from 'd3';
+import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
 import { Episode, Cluster, getCategoryColor } from './types';
 
 interface Props {
@@ -25,8 +27,9 @@ export default function KnowledgeConstellation({
   onClusterClick,
   onTagChange,
   onEpisodeHover,
-  onEpisodeClick,
 }: Props) {
+  const locale = useLocale();
+  const t = useTranslations('podcastNotesPage');
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
@@ -35,6 +38,9 @@ export default function KnowledgeConstellation({
     y: number;
     episode: Episode;
   } | null>(null);
+  // 点をタップ／クリックすると、その点のツールチップがその場に残り、詳細ページへのリンクが出る（2026-12-04 スマホの FB。
+  // 以前は下の一覧へスクロールしようとするだけで、一覧に出ていない点では何も起きなかった）。何もない所を押すか、ズーム・移動で閉じる。
+  const [pinned, setPinned] = useState<{ x: number; y: number; episode: Episode } | null>(null);
   const transformRef = useRef(d3.zoomIdentity);
   const animationRef = useRef<number>(0);
 
@@ -191,6 +197,7 @@ export default function KnowledgeConstellation({
       .scaleExtent([0.5, 5])
       .on('zoom', (event) => {
         transformRef.current = event.transform;
+        setPinned(null);
         draw();
       });
 
@@ -201,35 +208,38 @@ export default function KnowledgeConstellation({
     };
   }, [dimensions, draw]);
 
+  // the episode nearest to a point on the canvas (within `radius` px), and where it is drawn
+  const nearest = useCallback(
+    (clientX: number, clientY: number, radius: number) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const { xScale, yScale } = getScale();
+      const tr = transformRef.current;
+      let best: { x: number; y: number; episode: Episode } | null = null;
+      let bestDist = radius;
+      for (const ep of episodes) {
+        const x = tr.applyX(xScale(ep.embedding2d[0]));
+        const y = tr.applyY(yScale(ep.embedding2d[1]));
+        const dist = Math.hypot(px - x, py - y);
+        if (dist < bestDist) { bestDist = dist; best = { x, y, episode: ep }; }
+      }
+      return best;
+    },
+    [episodes, getScale]
+  );
+
   // Mouse interaction
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-
-      const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-      const { xScale, yScale } = getScale();
-      const t = transformRef.current;
-
-      let closest: Episode | null = null;
-      let closestDist = 20;
-
-      for (const ep of episodes) {
-        const x = t.applyX(xScale(ep.embedding2d[0]));
-        const y = t.applyY(yScale(ep.embedding2d[1]));
-        const dist = Math.sqrt((mouseX - x) ** 2 + (mouseY - y) ** 2);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closest = ep;
-        }
-      }
-
-      if (closest) {
-        const x = t.applyX(xScale(closest.embedding2d[0]));
-        const y = t.applyY(yScale(closest.embedding2d[1]));
-        setTooltip({ x, y, episode: closest });
+      const hit = nearest(e.clientX, e.clientY, 20);
+      if (hit) {
+        const closest = hit.episode;
+        setTooltip(hit);
         onEpisodeHover(closest.id);
         canvas.style.cursor = 'pointer';
       } else {
@@ -238,19 +248,32 @@ export default function KnowledgeConstellation({
         canvas.style.cursor = 'default';
       }
     },
-    [episodes, getScale, onEpisodeHover]
+    [nearest, onEpisodeHover]
   );
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (tooltip?.episode) {
-        onEpisodeClick(tooltip.episode.id);
+      // a finger is less precise than a mouse: a wider radius on touch screens
+      const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+      const hit = nearest(e.clientX, e.clientY, coarse ? 28 : 20);
+      if (hit) {
+        setPinned(hit);
+        onEpisodeHover(hit.episode.id);
       } else {
+        setPinned(null);
+        onEpisodeHover(null);
         onClusterClick(null);
       }
     },
-    [tooltip, onEpisodeClick, onClusterClick]
+    [nearest, onEpisodeHover, onClusterClick]
   );
+
+  // what the tooltip shows: the pinned episode (with its link), else the one under the mouse
+  const shown = pinned ?? tooltip;
+  const TIP_W = Math.min(280, Math.max(160, dimensions.width - 16));
+  const tipLeft = shown ? Math.max(8, Math.min(shown.x + 12, dimensions.width - TIP_W - 8)) : 0;
+  // above the dot; below it when there is no room above
+  const tipAbove = shown ? shown.y > 120 : true;
 
   return (
     <div ref={containerRef} className="relative w-full h-full min-h-[450px] md:min-h-[600px]">
@@ -261,29 +284,42 @@ export default function KnowledgeConstellation({
         onMouseMove={handleMouseMove}
         onMouseLeave={() => {
           setTooltip(null);
-          onEpisodeHover(null);
+          if (!pinned) onEpisodeHover(null);
         }}
         onClick={handleClick}
       />
 
       {/* Tooltip */}
-      {tooltip && (
+      {shown && (
         <div
-          className="absolute pointer-events-none z-10 px-3 py-2 rounded-lg max-w-[280px]"
+          className={`absolute z-10 px-3 py-2 rounded-lg ${pinned ? 'pointer-events-auto' : 'pointer-events-none'}`}
           style={{
-            left: Math.min(tooltip.x + 12, dimensions.width - 290),
-            top: tooltip.y - 60,
+            left: tipLeft,
+            width: TIP_W,
+            ...(tipAbove ? { bottom: dimensions.height - shown.y + 14 } : { top: shown.y + 14 }),
             backgroundColor: 'rgba(10, 10, 26, 0.95)',
-            border: `1px solid ${getColor(tooltip.episode)}40`,
+            border: `1px solid ${getColor(shown.episode)}40`,
             backdropFilter: 'blur(8px)',
           }}
         >
           <p className="text-white text-body font-medium leading-tight mb-1">
-            {tooltip.episode.title}
+            {shown.episode.title}
           </p>
           <p className="text-label text-white/75">
-            {tooltip.episode.podcast}
+            {shown.episode.podcast}
           </p>
+          {pinned ? (
+            <Link
+              href={`/${locale}/experiment/podcast-notes/${shown.episode.id}`}
+              className="mt-2 -mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-body-sm font-space-grotesk text-white hover:text-white/80 underline-offset-4 hover:underline"
+            >
+              {t('viewFullEpisode')}
+              <span aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            // PC: the hover preview says how to open it
+            <p className="mt-1 text-caption text-white/60">{t('constellationClickHint')}</p>
+          )}
         </div>
       )}
 

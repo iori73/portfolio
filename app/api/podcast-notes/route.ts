@@ -9,6 +9,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Client } from '@notionhq/client';
 import { rateLimit } from '@/src/lib/rate-limit';
+import { canonicalShowName } from '@/src/lib/podcastShowName';
 import type { PodcastData, Episode, Cluster } from '@/components/podcast-notes/types';
 import {
   getCategoryColor,
@@ -68,7 +69,7 @@ function extractPageMetadata(page: {
   const releaseProp = props['Release Date'] as { date?: { start?: string } } | undefined;
   const urlProp = props.URL as { url?: string } | undefined;
   const durationProp = props['1. Duration'] as { number?: number } | undefined;
-  const podcastName = podcastProp?.select?.name || 'Unknown';
+  const podcastName = canonicalShowName(podcastProp?.select?.name);
 
   return {
     id: page.id,

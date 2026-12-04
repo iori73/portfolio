@@ -6,6 +6,11 @@
 let INK = '#0A0A0A', MIRU = '#596327';
   var TAU = Math.PI * 2, CS = 2;
   var DOTP = { samekomon: 1, ichimatsu: 1 };   // patterns the particles draw as dots, one particle to a dot
+  // Speed and legibility (owner, 12-04, on a phone: the change from one pattern to the next was too slow to hold a
+  // recruiter's attention, and the lines were too faint to read as the pattern). A change starts the new pattern
+  // at MORPH_SWITCH and forms at MORPH_RATE a step (2 steps a frame: about 1.3 s), the first pattern in about 4 s;
+  // the field pulls harder (PULL) and is blurred less (FIELD_BLUR), so the particles sit on thinner, denser lines.
+  var MORPH_SWITCH = .6, MORPH_RATE = 1 / 240, PULL = 3.5, FIELD_BLUR = 1.1, SPREAD_STEPS = 200;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   // cos/sin from a table: the particles turn by a fraction of a circle each step, so 1024 steps per turn is plenty
   var LUTN = 1024, LK = LUTN / TAU, COS = new Float32Array(LUTN), SIN = new Float32Array(LUTN);
@@ -309,7 +314,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
   }
   function blurToField(oc, GW, GH) {
     var oc2 = document.createElement('canvas'); oc2.width = GW; oc2.height = GH; var c2 = oc2.getContext('2d');
-    c2.filter = 'blur(1.6px)'; c2.drawImage(oc, 0, 0);
+    c2.filter = 'blur(' + FIELD_BLUR + 'px)'; c2.drawImage(oc, 0, 0);
     var dd = c2.getImageData(0, 0, GW, GH).data, out = new Float32Array(GW * GH), mx2 = 0;
     for (var p = 0; p < GW * GH; p++) { out[p] = dd[4 * p + 3] / 255; if (out[p] > mx2) mx2 = out[p]; }
     if (mx2 > 0) for (p = 0; p < GW * GH; p++) out[p] = Math.min(1, out[p] / (mx2 * .55));   // lines and crossings pull alike (no clumps at the nodes)
@@ -420,7 +425,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
     S.tick = function () {
       var T = S.T, occ = S.occ, n = S.x.length, SO = 7, SA = Math.PI / 4, RA = Math.PI / 4, DEP = 5, DOTS = S.morph > 0 ? S.dotsFor() : null;
       function at(x, y) { var i = x | 0, j = y | 0; if (i < 0 || j < 0 || i >= GW || j >= GH) return -1; return T[j * GW + i]; }
-      var front = S.reach * Math.min(1, S.step / 260) + 4;      // the active zone reaches the far corner in about 2 s
+      var front = S.reach * Math.min(1, S.step / (SPREAD_STEPS + 10)) + 4;      // the active zone reaches the far corner in about 1.7 s
       var start = (Math.random() * n) | 0;
       for (var m = 0; m < n; m++) {
         var a = (start + m) % n; if (!S.on[a]) { if (S.r[a] < front) S.on[a] = true; else continue; }
@@ -443,7 +448,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
         S.x[a] = nx; S.y[a] = ny; S.d[a] = d; T[c] += DEP;
       }
       var TUNE = DOTP[S.pattern] ? { gain: .001, decay: .75 } : {};
-      if (S.morph > 0) { var P = S.pat, kk = (1 - Math.pow(1 - S.morph, 2.5)) * 2.2 *   /* ease-out: the shape shows early, then settles softly */ (TUNE.gain ? 1 + (TUNE.gain / 2.2 - 1) * S.morph : 1); var PI2 = S.patIdx, PV = S.patVal; for (var p = 0; p < PI2.length; p++) T[PI2[p]] += kk * PV[p]; }
+      if (S.morph > 0) { var P = S.pat, kk = (1 - Math.pow(1 - S.morph, 2.5)) * PULL *   /* ease-out: the shape shows early, then settles softly */ (TUNE.gain ? 1 + (TUNE.gain / PULL - 1) * S.morph : 1); var PI2 = S.patIdx, PV = S.patVal; for (var p = 0; p < PI2.length; p++) T[PI2[p]] += kk * PV[p]; }
       var T2 = S.T2, decay = TUNE.decay ? .9 + (TUNE.decay - .9) * S.morph : .9;
       var TH = S.TH;
       for (var y2 = 0; y2 < GH; y2++) {   // horizontal pass
@@ -459,7 +464,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
       var CR = Math.max(4, Math.round(14 * S.edgeK)); for (var cy2 = 0; cy2 < CR; cy2++) for (var cx2 = 0; cx2 < CR; cx2++) { if (cx2 + cy2 >= CR) continue; var fc = .5 + .5 * (cx2 + cy2) / CR; T2[cy2 * GW + cx2] *= fc; T2[cy2 * GW + GW - 1 - cx2] *= fc; T2[(GH - 1 - cy2) * GW + cx2] *= fc; T2[(GH - 1 - cy2) * GW + GW - 1 - cx2] *= fc; }
       S.T = T2; S.T2 = T;
       S.step++;
-      if (S.phase === 1 && S.step > 250) { S.fullAt = S.step; S.setPhase(2); }
+      if (S.phase === 1 && S.step > SPREAD_STEPS) { S.fullAt = S.step; S.setPhase(2); }
       if (S.phase === 1 && S.step > 780 + 300 && S.step % 30 === 0) {
         var BX = 12, BY = 5, counts = new Int32Array(BX * BY);
         for (var z = 0; z < S.x.length; z++) counts[Math.min(BY - 1, (S.y[z] / GH * BY) | 0) * BX + Math.min(BX - 1, (S.x[z] / GW * BX) | 0)]++;
@@ -467,7 +472,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
         if (ok) { S.fullAt = S.step; S.setPhase(2); }
       }
       if (S.phase === 2 && S.step - S.fullAt > 30) S.setPhase(3);           // a breath (0.25 s), then the pattern
-      if (S.phase === 3) S.morph = Math.min(1, S.morph + (opts.morphRate || 1 / 600));
+      if (S.phase === 3) S.morph = Math.min(1, S.morph + (opts.morphRate || MORPH_RATE));
     };
     // fill the space at once and go straight to the pattern stage
     S.skip = function () {
@@ -499,12 +504,28 @@ let INK = '#0A0A0A', MIRU = '#596327';
       // three sizes; the larger a dot, the paler it is (as in a stipple, the big ones sit back)
       var SZ = [1, 1.4, 1.95], TONE = [1, .72, .45], dotR = Math.max(.85, .95 * scale);
       var PM = DOTP[S.pattern] ? Math.pow(1 - S.morph, 2.2) * .85 + .15 * (1 - S.morph) : 1;   // the loose particles fade quickly as the holes fill
+      // While the pattern forms (owner, 12-04: too faint to read), the particles on its lines are drawn more often
+      // (two in three instead of one in three) and darker, and those off the lines fade back. The pattern reads by
+      // contrast, without drawing every particle (the 12-01 concern about dense clumps still holds off the lines).
+      var LINE = !DOTP[S.pattern] && S.morph > 0, m = S.morph, P0 = S.pat;
+      var ON_K = 1 + .7 * m, OFF_K = 1 - .55 * m;
       [.08, .2, .36, .55].forEach(function (al, b) {
         var L = bands[b];
         for (var sg = 0; sg < 3; sg++) {
-          g.globalAlpha = al * PM * TONE[sg]; g.beginPath(); var rr = dotR * SZ[sg];
-          for (var q = 0; q < L.length; q++) { var j = L[q]; if (j % SHOW || S.sz[j] !== sg) continue; var cx = S.x[j] * k2, cy = S.y[j] * k2; g.moveTo(cx + rr, cy); g.arc(cx, cy, rr, 0, TAU); }
-          g.fill();
+          var rr = dotR * SZ[sg];
+          for (var pass = 0; pass < (LINE ? 2 : 1); pass++) {   // pass 0: off the lines (or all), pass 1: on the lines
+            g.globalAlpha = Math.min(.7, al * PM * TONE[sg] * (LINE ? (pass ? ON_K : OFF_K) : 1)); g.beginPath();
+            for (var q = 0; q < L.length; q++) {
+              var j = L[q]; if (S.sz[j] !== sg) continue;
+              if (LINE) {
+                var on = P0[S.c[j]] > .4;
+                if (on !== !!pass) continue;
+                if (on ? j % SHOW === 2 || (j % SHOW === 1 && m < .25) : j % SHOW) continue;   // on the lines: two in three
+              } else if (j % SHOW) continue;
+              var cx = S.x[j] * k2, cy = S.y[j] * k2; g.moveTo(cx + rr, cy); g.arc(cx, cy, rr, 0, TAU);
+            }
+            g.fill();
+          }
         }
       });
       if (DOTP[S.pattern] && S.morph > 0 && S.dots) {   // each particle that has reached its hole becomes the hole
@@ -568,7 +589,7 @@ export function mountHeroPatterns(canvas, opts) {
     if (!unseen.length) { seen = {}; }
     seen[id] = true;
     current = id; sim.setPattern(id);
-    if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
+    if (sim.phase >= 3) sim.morph = Math.min(sim.morph, MORPH_SWITCH);
     opts.onPattern && opts.onPattern(id);
     wake();
     if (reduce) pending = 1000;
@@ -579,7 +600,7 @@ export function mountHeroPatterns(canvas, opts) {
     seen[id] = true;
     current = id; sim.setPattern(id);
     opts.onPattern && opts.onPattern(id);
-    if (sim.phase >= 3) sim.morph = Math.min(sim.morph, .3);
+    if (sim.phase >= 3) sim.morph = Math.min(sim.morph, MORPH_SWITCH);
     wake();
     if (reduce) pending = 1000;
   }

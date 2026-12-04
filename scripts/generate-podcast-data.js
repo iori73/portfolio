@@ -15,6 +15,16 @@ const { Client } = require('@notionhq/client');
 const fs = require('fs');
 const path = require('path');
 const { resolveOfficialCovers } = require('./lib/itunes-cover');
+// 番組名の表記ゆれ → 正式名（src/lib/podcastShowName.ts と同じ表と規則。2026-12-04）
+const SHOW_ALIASES = require('../src/data/podcast-show-aliases.json').aliases;
+function canonicalShowName(raw) {
+  const name = String(raw || '').trim()
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  if (!name) return 'Unknown';
+  return SHOW_ALIASES[name] || name;
+}
 
 // Load .env.local if running locally
 try { require('dotenv').config({ path: path.join(__dirname, '..', '.env.local') }); } catch {}
@@ -123,7 +133,7 @@ function extractPageMetadata(page) {
   return {
     id: page.id,
     title: extractRichText(props.Name?.title) || '(Untitled)',
-    podcast: props.Podcast?.select?.name || 'Unknown',
+    podcast: canonicalShowName(props.Podcast?.select?.name),
     podcastCover: page.cover?.external?.url || page.cover?.file?.url || '',
     category,
     categoryColor,

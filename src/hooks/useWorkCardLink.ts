@@ -41,7 +41,9 @@ export function useWorkCardLink() {
     if (!rect) return;
 
     e.preventDefault();
-    startTransition(content, rect, workPath(slug));
+    // ロケール付きの URL へ直接行く。`/work/…` のままだと、日本語のとき毎回 `/jp/work/…` への 307 リダイレクトを
+    // 1往復はさんでいた（2026-12-04、スマホでフリーズしたように見えた原因の1つ）。
+    startTransition(content, rect, href(slug));
   };
 
   return { href, onClick };

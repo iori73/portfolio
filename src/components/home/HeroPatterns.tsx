@@ -77,6 +77,12 @@ type Engine = { next: () => void; show: (id: string) => void; setPaused: (p: boo
 type Geo = { vw: number; vh: number; cx: number; cy: number; r: number; side: boolean; left: number; top: number; width: number; maxH: number; pad: number; areaRight: number; areaBottom: number };
 
 const headerHeight = () => document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+// Phones and tablets (the band layout): while the window is open the site header fades out and the area rises to
+// BAND_TOP from the screen's top, so the round window sits high and the text below has room (owner, 12-04 on an
+// iPhone: the space above the window was wasted while the text was cut off below). The window is inset BAND_INSET a side.
+const BAND_TOP = 12;
+const BAND_INSET = 8;
+const MIN_WINDOW = 180;
 
 /**
  * Where the window and the text go, from where the area is on screen.
@@ -86,7 +92,7 @@ const headerHeight = () => document.querySelector('header')?.getBoundingClientRe
  * at least max(240px, 40% of the screen); on short screens (landscape, 200% zoom) the band rises over the
  * area's lower part and the window shrinks to fit above it, so the text and × are always reachable.
  */
-function layout(a: DOMRect, vw: number, vh: number, header: number): Geo {
+function layout(a: DOMRect, vw: number, vh: number, header: number, need = 0): Geo {
   const dSide = a.height - 32;
   const leftSide = a.left + dSide + 65;
   const widthSide = Math.min(670, vw - leftSide - 24);
@@ -94,15 +100,18 @@ function layout(a: DOMRect, vw: number, vh: number, header: number): Geo {
   if (a.width > a.height * 1.6 && widthSide >= 520 && vh - topSide >= 460) {
     return { vw, vh, cx: a.left + dSide / 2, cy: a.top + a.height / 2, r: dSide / 2, side: true, left: leftSide, top: topSide, width: widthSide, maxH: vh - topSide - 16, pad: 0, areaRight: a.right, areaBottom: a.bottom };
   }
-  const minBand = Math.max(240, vh * 0.4);
-  const top = Math.max(a.top, header + 8);
+  // the band is at least as tall as the text down to the "another" button (measured: `need`), so the title,
+  // the sentence, the stages and the current pattern show without scrolling; the window shrinks to fit above it
+  const minBand = Math.max(240, vh * 0.4, need);
+  const top = Math.max(a.top, BAND_TOP);
   let bandTop = a.bottom;
-  let cy = a.top + a.height / 2, d = Math.min(a.width, a.height) - 32;
+  let cy = a.top + a.height / 2, d = Math.min(a.width, a.height) - BAND_INSET * 2;
   if (vh - bandTop < minBand) {
-    bandTop = Math.max(top + 96, vh - minBand);
+    bandTop = Math.max(top + MIN_WINDOW + BAND_INSET * 2, vh - minBand);
     cy = top + (bandTop - top) / 2;
-    d = Math.max(72, Math.min(a.width - 32, bandTop - top - 16));
+    d = Math.max(MIN_WINDOW, Math.min(a.width - BAND_INSET * 2, bandTop - top - BAND_INSET * 2));
   }
+  void header;
   return { vw, vh, cx: a.left + a.width / 2, cy, r: d / 2, side: false, left: 0, top: bandTop, width: vw, maxH: vh - bandTop, pad: a.left, areaRight: a.right, areaBottom: a.bottom };
 }
 
@@ -112,6 +121,11 @@ export default function HeroPatterns() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const anotherRef = useRef<HTMLButtonElement>(null);
+  // the height the band needs (band layout): from the text's top to the "another" button, plus the paddings
+  const needRef = useRef(0);
+  // how far the page was scrolled up past the header when the window opened (band layout), to give back on close
+  const liftedRef = useRef(0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
@@ -179,8 +193,17 @@ export default function HeroPatterns() {
 
   const measure = useCallback(() => {
     const a = canvasRef.current?.getBoundingClientRect();
-    if (a) setGeo(layout(a, window.innerWidth, window.innerHeight, headerHeight()));
+    if (a) setGeo(layout(a, window.innerWidth, window.innerHeight, headerHeight(), needRef.current));
   }, []);
+
+  // band layout: measure the text once it is drawn; if the band is shorter than it needs, lay out again
+  useLayoutEffect(() => {
+    if (!geo || geo.side) return;
+    const card = cardRef.current, btn = anotherRef.current;
+    if (!card || !btn) return;
+    const need = Math.ceil(btn.getBoundingClientRect().bottom - card.getBoundingClientRect().top) + 16 + 20;
+    if (Math.abs(need - needRef.current) > 4) { needRef.current = need; measure(); }
+  }, [geo, measure]);
 
   const openWindow = useCallback(async (next: boolean) => {
     const root = document.documentElement;
@@ -199,6 +222,9 @@ export default function HeroPatterns() {
       // apply the close now (the "?" comes back in the same render), then give it focus
       flushSync(() => { setOpen(false); setGeo(null); });
       root.style.overflow = '';
+      delete root.dataset.heroWindow;
+      // the header comes back over the area's top: move the page back down by what it was lifted
+      if (liftedRef.current) { window.scrollBy({ top: -liftedRef.current, behavior: reduceRef.current ? 'auto' : 'smooth' }); liftedRef.current = 0; }
       pillRef.current?.focus({ preventScroll: true });
       return;
     }
@@ -208,7 +234,8 @@ export default function HeroPatterns() {
     if (a) {
       const header = headerHeight(), vh = window.innerHeight;
       const side = layout(a, window.innerWidth, vh, header).side;
-      const target = side ? header + Math.max(8, (vh - header - a.height) / 2) : header + 8;
+      const target = side ? header + Math.max(8, (vh - header - a.height) / 2) : BAND_TOP;
+      if (!side) { root.dataset.heroWindow = 'open'; liftedRef.current = header + 8 - BAND_TOP; }
       const delta = a.top - target;
       if (Math.abs(delta) > 2) {
         if (reduceRef.current) window.scrollBy({ top: delta, behavior: 'auto' });
@@ -269,7 +296,7 @@ export default function HeroPatterns() {
   }, [open, geoReady]);
 
   // never leave the page locked if the component goes away while open
-  useEffect(() => () => { document.documentElement.style.overflow = ''; }, []);
+  useEffect(() => () => { document.documentElement.style.overflow = ''; delete document.documentElement.dataset.heroWindow; }, []);
 
   // keep Tab inside the dialog
   const trapTab = (e: React.KeyboardEvent) => {
@@ -329,6 +356,7 @@ export default function HeroPatterns() {
           {/* the one action, quiet (it must not look like the most important thing on the card): a translucent pill
               with a thin outline; white text on ~18% white is about 6:1. Looks 32px tall; the tap area is 44px (::after) */}
           <button
+            ref={anotherRef}
             type="button"
             onClick={() => engineRef.current?.next()}
             className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3 pr-4 text-[15px] font-medium text-white ring-1 ring-inset ring-white/35 after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/[0.26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
