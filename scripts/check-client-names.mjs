@@ -43,7 +43,11 @@ const matchers = names.map((n) => {
     : new RegExp(escape(name), 'i');
 });
 
-const DIRS = ['src', 'app', 'components', 'messages', 'public'];
+// Everything in this public repository that people can read: the site sources
+// and the records (progress, lessons, docs, skills). A name slipped into
+// progress.txt once because only the site sources were checked.
+const DIRS = ['src', 'app', 'components', 'messages', 'public', 'docs', 'scripts', '.claude'];
+const ROOT_FILES = ['progress.txt', 'lessons.md', 'CLAUDE.md', 'README.md'];
 const EXT = /\.(tsx?|jsx?|mjs|json|md|mdx|txt|html|svg|xml)$/i;
 const SKIP = new Set(['node_modules', '.next', '.git']);
 // Third-party content that is not about this portfolio's client work: titles
@@ -69,6 +73,15 @@ function walk(dir) {
   }
 }
 for (const d of DIRS) if (existsSync(path.join(ROOT, d))) walk(path.join(ROOT, d));
+for (const f of ROOT_FILES) {
+  const full = path.join(ROOT, f);
+  if (!existsSync(full)) continue;
+  readFileSync(full, 'utf8').split('\n').forEach((line, i) => {
+    matchers.forEach((re, k) => {
+      if (re.test(line)) hits.push(`${f}:${i + 1} (name #${k + 1})`);
+    });
+  });
+}
 
 if (hits.length) {
   console.error(`Client names found in ${hits.length} place(s):`);
@@ -76,5 +89,5 @@ if (hits.length) {
   process.exit(1);
 }
 console.log(
-  `OK: none of the ${names.length} names appear in ${DIRS.join(', ')} (skipped: ${[...SKIP_FILES].join(', ')}).`,
+  `OK: none of the ${names.length} names appear in ${[...DIRS, ...ROOT_FILES].join(', ')} (skipped: ${[...SKIP_FILES].join(', ')}).`,
 );

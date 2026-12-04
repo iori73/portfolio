@@ -874,8 +874,8 @@ export const cvData: CVData = {
         jp: 'Figmaプラグイン & ウィジェット',
       },
       description: {
-        en: 'A collection of custom Figma plugins and widgets built to automate design workflows: token setup, component organization, and legacy migration tools.',
-        jp: 'デザインワークフローを自動化するためのカスタムFigmaプラグイン & ウィジェット集。トークン設定、コンポーネント整理、レガシー移行ツールなど。',
+        en: 'Personal Figma plugins and widgets for my own design work, built through vibe-coding.',
+        jp: '自分のデザイン作業のための個人用 Figma プラグインとウィジェット。バイブコーディングで制作。',
       },
       period: { en: '2025 - 2026', jp: '2025年 - 2026年' },
       technologies: ['Figma', 'Workflow Automation'],
