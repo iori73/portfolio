@@ -13,6 +13,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import PdfPage from '@/src/print/PdfPage';
+import { cvData } from '@/src/data/cvData';
 import {
   ResumeHeader,
   ResumeSummary,
@@ -83,11 +84,17 @@ export default async function PrintResumePage({
     );
   }
 
-  // JP: 職務経歴書. One page per employer era, then a closing page for the
-  // remaining role, personal work, education, skills and certifications.
+  // JP: 職務経歴書. Three featured projects carry 背景 / 役割 / 判断 / 成果;
+  // the rest of the current role is one line each, so the depth sits where the
+  // interviewer will ask and the range still shows. Earlier roles stay compact.
+  const featured = ['acn-entertainment-electronics', 'acn-transportation', 'acn-airline'];
+  const acnProjects =
+    cvData.workExperience.find((w) => w.id === 'work-accenture-song')?.projects ?? [];
+  const brief = acnProjects.map((p) => p.id).filter((id) => !featured.includes(id));
+
   return (
     <div className="pdf-doc pdf-resume" data-lang="ja">
-      <PdfPage n={1} total={3} lang={lang} kicker="職務経歴書" docName="職務経歴書">
+      <PdfPage n={1} total={2} lang={lang} kicker="職務経歴書" docName="職務経歴書">
         <ResumeHeader lang={lang} />
         <ResumeSummary lang={lang} labels={labels} />
         <ResumeExperience
@@ -95,33 +102,11 @@ export default async function PrintResumePage({
           labels={labels}
           variant="detailed"
           ids={['work-accenture-song']}
-          projectIds={['acn-entertainment-electronics', 'acn-transportation', 'acn-retail']}
+          briefProjectIds={brief}
         />
       </PdfPage>
 
-      {/* Recent work carries the role / decisions detail; the internships before
-          it are condensed to one line per project so the weight sits where the
-          reader looks first. */}
-      <PdfPage n={2} total={3} lang={lang} kicker="職務経歴書" docName="職務経歴書">
-        <ResumeExperience
-          lang={lang}
-          labels={labels}
-          variant="detailed"
-          ids={['work-accenture-song']}
-          heading={false}
-          showEntryHeader={false}
-          projectIds={[
-            'acn-finance',
-            'acn-finance-proposal',
-            'acn-retail-ec',
-            'acn-retail-ai-chat',
-            'acn-university',
-            'acn-airline',
-          ]}
-        />
-      </PdfPage>
-
-      <PdfPage n={3} total={3} lang={lang} kicker="職務経歴書" docName="職務経歴書">
+      <PdfPage n={2} total={2} lang={lang} kicker="職務経歴書" docName="職務経歴書">
         <ResumeExperience
           lang={lang}
           labels={labels}
