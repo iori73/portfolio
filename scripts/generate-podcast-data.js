@@ -446,6 +446,37 @@ function labelClusters(episodes, assignments, centroids) {
 
 // ─── Main ─────────────────────────────────────────────────
 
+/**
+ * Keep one note per episode, in place. Episodes are the same when both the URL
+ * (without query string) and the title match. The note with the most content
+ * stays; ties go to the most recent date. Returns the number removed.
+ */
+function dedupeEpisodes(episodes) {
+  const key = (ep) =>
+    `${String(ep.url || '').split('?')[0].trim()}\u0000${String(ep.title || '').trim()}`;
+  const richness = (ep) =>
+    (ep.summary || '').length +
+    100 * (ep.keyLearnings || []).length +
+    50 * (ep.chapters || []).length +
+    (ep.hasTranscript ? 200 : 0);
+  const best = new Map();
+  for (const ep of episodes) {
+    if (!ep.url) continue;
+    const k = key(ep);
+    const cur = best.get(k);
+    if (!cur || richness(ep) > richness(cur) ||
+        (richness(ep) === richness(cur) && String(ep.date) > String(cur.date))) {
+      best.set(k, ep);
+    }
+  }
+  const before = episodes.length;
+  const kept = episodes.filter((ep) => !ep.url || best.get(key(ep)) === ep);
+  episodes.splice(0, episodes.length, ...kept);
+  const removed = before - episodes.length;
+  console.log(`Removed ${removed} duplicate note(s) of the same episode`);
+  return removed;
+}
+
 async function main() {
   console.log('=== Podcast Notes Data Pipeline ===\n');
 
@@ -490,6 +521,11 @@ async function main() {
       ep.hasTranscript = false;
     }
   }
+
+  // 3b. Drop duplicate notes of the same episode (the Notion DB has some pages
+  // saved two or three times). Same URL alone is not enough: one show has two
+  // different episodes under one URL, so the title has to match too.
+  dedupeEpisodes(episodes);
 
   // 4. Generate embeddings
   const embeddingTexts = episodes.map(

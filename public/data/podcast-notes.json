@@ -211,63 +211,6 @@
       "cluster": 7
     },
     {
-      "id": "3ce26482-6e0c-81e1-a388-f6c1e61db1b5",
-      "title": "エンジェル投資家 山本康正さんが語る「投資におけるアメリカ 東海岸・西海岸の違い」とは。。。",
-      "podcast": "Investor's Sunday",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8ab8435cad4169a38ad4151865",
-      "category": "Startup & VC",
-      "categoryColor": "brown",
-      "tags": [
-        "Startup & VC"
-      ],
-      "date": "2026-09-01",
-      "url": "https://open.spotify.com/episode/6jfiBQaoZK3nvrygjyCoNL?si=d1b6b241d1e54780",
-      "durationMinutes": 30.533333333333335,
-      "summary": "エンジェル投資家である山本康正氏は、自身のキャリアパスを振り返りながら、日本とシリコンバレーのテクノロジー文化と投資トレンドの違いを語る。三菱UFJ銀行、ハーバード大学院、Googleを経て、日本企業のデジタルトランスフォーメーションを推進する中で、日本の経営層における統計学知識の不足や、ハードウェア偏重、ソフトウェア・アルゴリズムの弱さを痛感。特に、マーケティング、資金調達、テクノロジーの3分野における外注依存が構造的な課題だと指摘し、優秀なAIエンジニアが年収1億円を超える世界で、日本が人材獲得競争に遅れをとっている現状を浮き彫りにする。投資家としては、日本がWeb3・メタバースに固執する一方で、シリコンバレーが生成AIに集中しているトレンドのズレを指摘し、初期チームがグローバル目線を持つ「人」を最も重視する姿勢を示す。",
-      "keyLearnings": [
-        "日本企業はマーケティング、資金調達、テクノロジーの3分野で外注依存に陥り、特にAIエンジニアのような優秀なテクノロジー人材の獲得競争でシリコンバレーに大きく遅れをとっている。",
-        "シリコンバレーでは「とりあえずやってみよう」というアクティブな文化が根付く一方、日本の経営層には統計学知識の不足が見られ、ソフトウェア・アルゴリズム分野の教育機会も少ない。",
-        "エンジェル投資家として山本氏が最も重視するのは「人」であり、特に初期チームがグローバルな視点を持っているかを投資判断の鍵としている。",
-        "日本はWeb3やメタバースに固執する傾向があるが、シリコンバレーの投資トレンドは生成AIに集中しており、このトレンドのズレが日本の投資環境における課題の一つとなっている。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "オープニング：Investor's Sundayへようこそ"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "テクノロジーとビジネスモデル変革の重要性"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "日本企業が抱える3つの課題：マーケティング、資金調達、テクノロジー"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "CVCの課題とベンチャーキャピタルの本質"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "東海岸と西海岸の投資カルチャーの違い"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "西海岸の「挑戦と失敗を許容する」思想"
-        },
-        {
-          "timestamp": "30:00",
-          "title": "エンディング：次回のInvestor's Sundayもお楽しみに"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -11.016565220000174,
-        7.193797922836976
-      ],
-      "cluster": 1
-    },
-    {
       "id": "1db26482-6e0c-8102-9594-ec05ee52d2db",
       "title": "【9-1】世界で最も繁栄している鳥類「ニワトリ」家畜化の真髄を観る　鶏編その1",
       "podcast": "ノダカズキの野良歩き〜自然の面白さを聴く",
@@ -5653,59 +5596,6 @@
       "cluster": 1
     },
     {
-      "id": "40326482-6e0c-8114-9b84-d7d2c2d10242",
-      "title": "2026-8-6OA 第7回 五山送り火を支える森と森を育てる仕事「植林」",
-      "podcast": "林業パパとアトツギの森ラジオ",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a1a45f2cc483c4cee047689d8",
-      "category": "Biology & Nature",
-      "categoryColor": "green",
-      "tags": [
-        "Biology & Nature"
-      ],
-      "date": "2026-10-24",
-      "url": "https://open.spotify.com/episode/1aBJlCAS8435NDwcd4Pnob",
-      "durationMinutes": 28.95,
-      "summary": "京都の伝統行事「五山送り火」の炎を支えるのは、樹脂を豊富に含み火力が安定する「赤松」だが、現在は松枯れ被害により京都産だけでは賄えず、岩手県産などで補っている実態がある。この文化の基盤を維持する林業の根幹が「植林」だ。1ヘクタールに約2,000本の苗を植える作業は、30kgの苗を抱えて急斜面を昇り降りする過酷な肉体労働であり、植える前段階の「地拵え」という入念な下準備が苗の成長を左右する。また、植えた後の苗をシカやウサギの食害から守る保護ネット設置など、動物との絶え間ない攻防も不可欠なプロセスとなっている。伝統行事という目に見える文化の裏側には、株式会社足玉（あしたま）のような現場が担う、数十年先を見据えた泥臭い設計と管理の積み重ねが存在している。",
-      "keyLearnings": [
-        "伝統行事の「質」を規定する素材の選定：五山送り火の炎には、松やにを多く含み燃焼効率の高い「赤松」が不可欠であり、その調達難は文化の持続可能性に直結している。",
-        "成果を左右する「地拵え」の重要性：苗を植える技術以上に、成長を阻害する枝やゴミを取り除く事前の環境設計（地拵え）が、森づくりの成否を分ける。",
-        "野生動物（シカ・ウサギ）との共生管理：植林は植えて終わりではなく、保護ネットの設置など、生態系との境界線を維持し続ける運用コストが組み込まれている。",
-        "1ヘクタール2,000本の高負荷な実装：30kgの苗を運搬しながら急斜面で作業する強靭な体力が求められる現場のリアルがあり、株式会社足玉ではこのプロセスを支える新たな仲間を求めている。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "京都の林業親子が語る！森の仕事のリアルをお届けするラジオ"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "五山送り火の季節に思う、京都に伝わる伝統の御詠歌と風習"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "マツ枯れ被害の現状と、高級食材マツタケが消えゆく山の変化"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "京都の火祭りを支える松の役割と、松ヤニが持つ驚きの火力"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "植林の役割と繊細な準備、苗木を枯らさないための植え方のコツ"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "鹿との闘いや1日200本のノルマ、植林作業の過酷な裏側"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -13.30865831787678,
-        7.17594464284626
-      ],
-      "cluster": 6
-    },
-    {
       "id": "40326482-6e0c-810b-8a5a-f06858c1ead1",
       "title": "2026-7-2OA 街路樹とシカ・イノシシから見える人と森との距離",
       "podcast": "林業パパとアトツギの森ラジオ",
@@ -5864,68 +5754,6 @@
         8.118865010397066
       ],
       "cluster": 6
-    },
-    {
-      "id": "40226482-6e0c-815b-8816-d9b7184eb65b",
-      "title": "魚が好きすぎて漁師に——商社、マッキンゼー、そしてYCへ【Asakana】",
-      "podcast": "海外スタートアップレポート「シリコンバレーによろしく リターンズ 」",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8aeea715e387e507571f888fe6",
-      "category": "Startup & VC",
-      "categoryColor": "brown",
-      "tags": [
-        "Startup & VC"
-      ],
-      "date": "2026-10-23",
-      "url": "https://open.spotify.com/episode/0h7iBIMKKltymAPP59CmDs",
-      "durationMinutes": 39.416666666666664,
-      "summary": "「Asakana」ファウンダーの松岡由大氏は、商社、漁師、マッキンゼー、コロンビア大学MBAという異色の経歴を経て、米国の食品卸売事業者向けにバックオフィス・営業業務のAI自動化サービスを提供している。特に、バイヤーの行動変容を求めず、既存のコミュニケーション（テキスト、電話、メール）をモニターして裏側でデータ化・システム入力を行うことで、テクノロジーに不慣れな業界への導入を成功させている。Y Combinator (YC) に4度目の応募で採択され、バッチ中は担当パートナーからの厳しいフィードバックや、週200件のLinkedInコネクション推奨など、圧倒的な行動量を求められる環境で事業を推進。共同創業者とは50の質問と毎週のレトロスペクティブで関係性を構築している。将来的には食品流通の川下から川上までインテリジェンスを提供し、「インテリジェンスフォーフードインダストリー」を実現することを目指す。",
-      "keyLearnings": [
-        "Asakanaは、食品卸売業界の「マニュアル作業の多さ」と「データの欠如」に対し、バイヤーの行動変容を求めないAI自動化ソリューションを提供。既存のテキストや電話、メールをモニターし、裏側でデータ化・システム入力することで導入障壁を下げている。",
-        "Y Combinator (YC) の採択には、複数回の応募と「3ヶ月間の進捗」「パイロット顧客数」「成果の数字」といった具体的なトラクションが不可欠。バッチ中は担当パートナーからのスパルタなフィードバックや、LinkedInでの週200件コネクション推奨など、圧倒的な行動量が求められる。",
-        "創業者である松岡氏の「魚が好きすぎて漁師になった」経験や、三菱商事、マッキンゼーでの知見は、フードテック領域における「ファウンダーマーケットフィット」を極めて高くしている。",
-        "共同創業者との関係構築には、YC推奨ではないものの、50の質問による価値観のすり合わせや毎週のレトロスペクティブ（振り返り）が有効である。",
-        "最近のYCでは、フィジカルAIやロボティクスといったハードウェア系スタートアップが全体の20%を占めるなど、トレンドの変化が顕著である。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "ゲスト紹介：サマーシスコで一番イケてるファウンダー、松岡由大さん"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "既存の漁師とは違う？新しい漁業の形を模索"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "卸業者向けソリューションに注目した理由：課題の速さと解きやすさ"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "卸業者のバイヤーは変わらず、裏で自動化するAsakanaのソリューション"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "YC合格の秘訣：誠実なコミュニケーションと改善し続ける姿勢"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "YC合格の鍵はCore Founder：テクニカルな人材の重要性"
-        },
-        {
-          "timestamp": "30:00",
-          "title": "YCのネットワーク活用術：質の高い情報と繋がり"
-        },
-        {
-          "timestamp": "35:00",
-          "title": "テックハウスの魅力：優秀なファウンダーが集まる場所"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -11.683717004111207,
-        7.240305733333687
-      ],
-      "cluster": 1
     },
     {
       "id": "40226482-6e0c-8106-ab8e-fb6b17fcc9eb",
@@ -6227,50 +6055,6 @@
       "cluster": 6
     },
     {
-      "id": "40026482-6e0c-8191-be20-f30313a98419",
-      "title": "【11-番外編】人間は人間をデカく見積もりすぎているー鹿、オオカミ、気候、みかんー",
-      "podcast": "ノダカズキの野良歩き〜自然の面白さを聴く",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a26b34d18f9e0e22e2ab08a71",
-      "category": "Biology & Nature",
-      "categoryColor": "green",
-      "tags": [
-        "Biology & Nature"
-      ],
-      "date": "2026-10-21",
-      "url": "https://open.spotify.com/episode/4wko0B6XSDsOVEbCib1o9m?si=abd9912efa244b2b",
-      "durationMinutes": 18.75,
-      "summary": "このエピソードでは、人間が自然界に与える影響と、人間中心的な視点への疑問が語られた。かつて洞爺湖中島でエゾシカが人為的に持ち込まれ、捕食者不在で増えすぎた結果、植物を食べ尽くし大量餓死した事例が紹介された。この現象は現在、日本全国で鹿の指数関数的な増加として進行しており、人間が理解できる範囲を超えた問題である可能性が指摘されている。ホストは「人間は人間をデカく見積もりすぎている」とし、「地球を守ろう」という発想は傲慢であり、人間が守るべきは「自分たちが住みやすい環境」だと主張。気候変動に関しても、地球の歴史における自然な変動の一部と捉え、日本のミカン農家が直面する課題と、南米ペルーでの日本のミカン栽培への大規模投資という具体的な未来予測が示された。",
-      "keyLearnings": [
-        "洞爺湖中島のエゾシカ問題は、捕食者不在の環境で人為的に持ち込まれた生物が指数関数的に増殖し、生態系を破壊する典型例であり、この現象が現在日本全国の鹿問題として進行している。",
-        "ホストは「人間は人間をデカく見積もりすぎている」と主張し、「地球を守ろう」というメッセージは傲慢であると指摘。人間が守るべきは、地球の歴史における気候変動の中でたまたま安定していた「自分たちが住みやすい環境」であるという視点を持つべきだ。",
-        "気候変動は日本のミカン栽培に影響を与え、皮が薄く種がなく手で剥きやすい日本のミカンは、南米ペルーでの大規模投資によって世界的に広がる可能性があり、将来的には日本人が高額なミカンを食べる日が来るかもしれない。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "自然界をのらりくらりと歩いてきたトーク番組"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "鹿の頭数激減から学ぶ自然の摂理"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "地球温暖化と環境問題の本当の主語"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "気候変動がみかん栽培に与える影響と海外戦略"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -12.025203603995344,
-        4.246857279466646
-      ],
-      "cluster": 5
-    },
-    {
       "id": "40026482-6e0c-811c-a2a9-e6ed5f9fd426",
       "title": "【11-番外編】人間は人間をデカく見積もりすぎているー鹿、オオカミ、気候、みかんー",
       "podcast": "ノダカズキの野良歩き〜自然の面白さを聴く",
@@ -6315,59 +6099,6 @@
         4.3069267607986506
       ],
       "cluster": 5
-    },
-    {
-      "id": "3ff26482-6e0c-8148-a419-f054f2641d15",
-      "title": "Medieval Heraldry",
-      "podcast": "Incomplet Design History",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8ae4ae49e82e4eee85649a1fd9",
-      "category": "Design & Art",
-      "categoryColor": "pink",
-      "tags": [
-        "Design & Art"
-      ],
-      "date": "2026-10-20",
-      "url": "https://open.spotify.com/episode/20iY60gUTcnXGRteamf0nO",
-      "durationMinutes": 26.816666666666666,
-      "summary": "中世のヘラルドリー（紋章学）は、1135年頃に戦場での識別目的で誕生し、戦士の認識、戦闘訓練、パジェントリーで重要な役割を担いました。デザインは金(Or)・銀(Argent)の金属色と5つの基本色、アーミンやヴェールといったファーズ（毛皮模様）のパターン、フルール・ド・リスやライオンなどのチャージ（シンボル）で構成されます。視認性向上のため「金属に金属、色に色を重ねない」という原則があり、複数の紋章を組み合わせるクォータリングはクイーン・ヴィクトリアの256個、ロイド・オブ・ストックトンの323個が記録されています。初期はシンプルでしたが、貴族だけでなく女性や職人にも普及し複雑化しました。現代ではプジョーやポルシェのロゴ、ハーバード大学の紋章など、ブランディングやロゴデザインにその影響が見られます。",
-      "keyLearnings": [
-        "ヘラルドリーは戦場での識別から始まり、色（金・銀・青・赤など）、パターン（アーミン、ヴェール）、シンボル（ライオン、フルール・ド・リス）を組み合わせることで、個人のアイデンティティを視覚的に表現するシステムとして発展した。",
-        "「金属に金属、色に色を重ねない」というヘラルドリーの原則は、視認性を高めるためのものであり、現代のグラフィックデザインにおけるコントラストや可読性の重要性にも通じる普遍的なデザイン思考である。",
-        "複数の紋章を組み合わせる「クォータリング」は、家系や領地の統合を視覚的に示す手法であり、現代の企業合併やブランド統合におけるロゴデザインの複雑化と共通する側面を持つ。",
-        "プジョーやポルシェのロゴに見られるライオンや馬のモチーフ、ハーバード大学のシールド型ロゴなど、現代のブランディングやロゴデザインにヘラルドリーの要素が色濃く残っており、そのデザイン原則が時代を超えて継承されている。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "インコンプリートデザインヒストリーへようこそ"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "ヘロルドプラットの起源と初期の重要性"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "戦闘におけるヘロルドの視認性と識別"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "ヘリローゼロのレクサコンと有名紋章の歴史"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "架空のキャラクターと現代文化へのヘロルドの影響"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "現代のロゴと紋章のルーツとしてのヘロルド"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -12.50284686531498,
-        5.565670227469637
-      ],
-      "cluster": 3
     },
     {
       "id": "3fc26482-6e0c-8130-8cf0-d6f40c3b0a60",
@@ -7118,64 +6849,6 @@
       "cluster": 1
     },
     {
-      "id": "3ec26482-6e0c-8148-9964-eda00868336d",
-      "title": "Matt Abrahams: Communicate with Clarity, Structure, and Presence",
-      "podcast": "FranklinCovey On Leadership",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8ad742d8518a8922409a70f454",
-      "category": "Career",
-      "categoryColor": "green",
-      "tags": [
-        "Career"
-      ],
-      "date": "2026-10-01",
-      "url": "https://open.spotify.com/episode/34EekNLlgkYoHtt6qvTE4c?si=a703c9350921470c",
-      "durationMinutes": 35.083333333333336,
-      "summary": "This episode features Matt Abrahams, a Stanford lecturer and communication expert, who emphasizes that effective communication is a learned skill focused on connection, not perfection or inherent charisma. He stresses the importance of tailoring messages to the audience by understanding their knowledge, attitude, resistance, and motivation, and setting a clear three-part goal: what you want them to know, feel, and do. For spontaneous speaking, Abrahams advocates the \"What, So What, Now What\"...",
-      "keyLearnings": [
-        "Audience-Centric Communication: Tailor your message by understanding your audience's knowledge, attitude, resistance, and motivation, and define a clear goal: what you want them to *know*, *feel*, and *do*.",
-        "Structure for Spontaneity: Utilize the \"What, So What, Now What\" framework to provide a clear roadmap for spontaneous communication, which helps avoid memorization and fosters genuine connection.",
-        "Anxiety Management: Manage communication anxiety by addressing both symptoms (e.g., deep belly breathing with a longer exhale) and sources (e.g., avoiding perfectionism and focusing on the present moment).",
-        "Connection Over Perfection: Effective communication is a learned skill centered on connecting thoughts, feelings, and ideas, rather than achieving perfection or relying solely on charisma.",
-        "Mastering Small Talk and One-on-Ones: For small talk, prioritize being \"interested\" and use phrases like \"Tell me more.\" For one-on-ones, set clear objectives and practice active listening through questions and paraphrasing."
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "Tailoring Communication to Your Audience"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "The Importance of Studying Communication"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "Reducing Resistance and Motivating People"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "The Authenticity of AI Voice Modes"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "The Roadmap of What, So What, Now What"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "The Critical Role of Small Talk"
-        },
-        {
-          "timestamp": "30:00",
-          "title": "Setting Expectations for Meetings"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -11.37671744382281,
-        9.375838940380893
-      ],
-      "cluster": 4
-    },
-    {
       "id": "3ec26482-6e0c-81d3-aa9a-dedf581940d5",
       "title": "Matt Abrahams: Communicate with Clarity, Structure, and Presence",
       "podcast": "FranklinCovey On Leadership",
@@ -7230,64 +6903,6 @@
       "embedding2d": [
         -11.371754618446651,
         9.496261044542896
-      ],
-      "cluster": 4
-    },
-    {
-      "id": "3eb26482-6e0c-8138-81e1-c8a13b395009",
-      "title": "Matt Abrahams: Communicate with Clarity, Structure, and Presence",
-      "podcast": "FranklinCovey On Leadership",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8ad742d8518a8922409a70f454",
-      "category": "Career",
-      "categoryColor": "green",
-      "tags": [
-        "Career"
-      ],
-      "date": "2026-09-30",
-      "url": "https://open.spotify.com/episode/34EekNLlgkYoHtt6qvTE4c?si=a703c9350921470c",
-      "durationMinutes": 35.083333333333336,
-      "summary": "本エピソードは、コミュニケーションを「学習可能なスキル」と捉え、その明確性、構造、存在感を高めるための具体的な手法を提示する。まず、伝えるべき内容を「知識」「情緒」「行動」の3つの目標に明確化し、聞き手の知識レベルや懸念を考慮した「オーディエンスセンター」なアプローチが重要だと説く。具体的なアドバイスとして、フィラーワードの削減、話すスピードを落とす「スローダウン」、スクリプトの暗記を避け要点活用を推奨。緊張緩和には深呼吸や身体活動、発声練習が有効。初対面との「Smart Talk」では相手への興味と質問が鍵となり、会議では目標と期待値の事前共有が効果的。武道の先生の教え「スローダウンし、今に集中し、誰と戦うべきでないかを知る」が、コミュニケーションの本質に通じると語る。",
-      "keyLearnings": [
-        "コミュニケーションは生まれつきの才能ではなく、誰もが学習と実践で向上できるスキルである。その土台として、伝える内容を「知識（知るべきこと）」「情緒（感じるべきこと）」「行動（すべきこと）」の3つの目標に明確化することが不可欠。",
-        "聞き手中心のアプローチが重要であり、聞き手の知識レベルや懸念を考慮した「オーディエンスセンター」な視点を持つことで、メッセージが確実に伝わる。",
-        "効果的なコミュニケーションのためには、フィラーワードの削減、話すスピードを意識的に落とす「スローダウン」、そしてスクリプトの暗記を避け要点やアウトラインをロードマップとして活用することが推奨される。",
-        "緊張緩和には深呼吸や「唇の回転（lip trill）」などの発声練習が有効であり、初対面との「Smart Talk」では相手に興味を持ち質問することで関係性が築かれる。",
-        "会議を効果的に進めるには、目標と期待値をカレンダーの招待状で事前に共有し、参加者全員が建設的な議論に集中できる環境を整えることが重要である。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "コミュニケーションの目標を明確にする重要性"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "コミュニケーションが人々の成功に与える影響"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "聴衆を励ますための心理的アプローチ"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "AIを活用したコミュニケーションと効果的なプレゼンス"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "プレゼンテーション成功のためのロードマップと練習"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "スマートトークで人との関係を深める方法"
-        },
-        {
-          "timestamp": "30:00",
-          "title": "会議の目標設定と期待値調整の重要性"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -11.40810512116919,
-        9.435064947877086
       ],
       "cluster": 4
     },
@@ -7937,42 +7552,6 @@
       "cluster": 6
     },
     {
-      "id": "3df26482-6e0c-8106-9331-f56503cc959e",
-      "title": "「新しいCEOが入ったら何をする？」—アンディ・グローブの問いが生んだキャディの事業統合と、ユニコーン入りの舞台裏 w/ キャディ加藤 勇志郎氏 #218",
-      "podcast": "Repeat Rhyme / リピートライム",
-      "podcastCover": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab00001692c7ff948e28b70e9bfc380b77",
-      "category": "Business",
-      "categoryColor": "blue",
-      "tags": [
-        "Business"
-      ],
-      "date": "2026-09-18",
-      "url": "https://open.spotify.com/episode/1Trkc6UsNZ9HoJkMfwQDmD?si=d05567fecb6045f7",
-      "durationMinutes": 41.2,
-      "summary": "ポッドキャスト「Repeat Rhyme」では、製造業AIプラットフォーム「CADY」の加藤勇志郎CEOが、約180億円のシリーズDラウンド完了とユニコーン企業入りについて語った。同社は創業当初、特注加工部品の受発注プラットフォームとして成長。その後、裏側の設計データ解析技術を活かし、ソフトウェアビジネス「Caddy Draw」を開始。先月には「製造業AIプラットフォームCaddy」として事業を刷新した。今回の資金調達は、グローバル展開、特にアメリカ市場での需要拡大に対応し、事業をさらに加速させるのが目的。加藤氏はシカゴ在住でアメリカ法人のCEOも務め、ラーメンへの深い愛と、シカゴのラーメン市場にビジネスチャンスを見出す視点も披露した。",
-      "keyLearnings": [
-        "CADYは、特注加工部品の受発注プラットフォームから、設計データ解析技術を基盤としたソフトウェアビジネス「Caddy Draw」を経て、「製造業AIプラットフォームCaddy」へと事業を刷新・アップデートしている。",
-        "約180億円のシリーズDラウンドによる資金調達は、グローバル展開、特にアメリカ市場での需要の高まりに対応し、事業を加速させるための戦略的な一手である。",
-        "CEOの加藤氏は、シカゴのラーメン市場に「美味しいラーメン屋が一軒もない」という個人的な不満から、ビジネスチャンスを見出す視点を持っている。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "リピートライム開始！「さらなる高みへ」"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "部品事業の裏側、多様な部品と設計フォーマット"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -12.360529081463211,
-        7.360219338335386
-      ],
-      "cluster": 6
-    },
-    {
       "id": "3de26482-6e0c-811a-9462-fe8657823ee9",
       "title": "The Top 20 Most Common Job Interview Questions &amp; Answers | Expert Tips",
       "podcast": "The FlexJobs Podcast: Career Advice & Job Search Tips",
@@ -8285,75 +7864,6 @@
       "cluster": 7
     },
     {
-      "id": "3cf26482-6e0c-81c0-9eec-e72058b912de",
-      "title": "222. 2026年の音声エージェント開発",
-      "podcast": "Today I Learned -シリコンバレーの現場から-",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a66df42744157019b4156d323",
-      "category": "AI",
-      "categoryColor": "red",
-      "tags": [
-        "AI"
-      ],
-      "date": "2026-09-02",
-      "url": "https://open.spotify.com/episode/02cqm7rJJxIP1lgTcHwENO?si=b2ab126cd0eb42dd",
-      "durationMinutes": 49.38333333333333,
-      "summary": "2026年を見据えた音声エージェントの開発動向が議論されました。本稿では、「人間とのやり取り全般」を指す広義のVoice AIと、予約や検索など「特定のタスク実行」に特化したVoice Agentという明確な区別からスタートします。技術的なコアフローはSTT（Speech to Text）→LLMによる処理→TTS（Text to Speech）のループが基本ですが、実用化にはVAD（Voice Activity Detection）やSmart Turnといった高度な会話中断・継続判断技術が不可欠です。特に重要な設計指標として、レスポンスタイムの許容時間が2025年頃の800msから1,500ms程度に緩和される見込みが示されました。単なる対話ではなく複雑な業務フロー（予約など）を実現するためには、従来のプロンプト指示だけでは不十分であり、現在の処理状況を定義する「ステート管理」やプロセス全体を事前に定義する「ステートマシン」への移行が必須です。さらに、機能の信頼性と拡張性を高めるため、単一エージェントではなく、予約管理など特定の役割を持つサブエージェントに業務を分割して渡すア...",
-      "keyLearnings": [
-        "レイテンシー指標の変化と技術的要件: 音声エージェントの設計において、レスポンスタイムは2026年時点で1,500ms程度の余裕を持つことが推奨されており、システム全体の遅延最小化が最大の課題である。",
-        "信頼性を担保する構造設計への移行: 複雑なタスク実行においては、単なる指示ではなく、処理状況を定義し状態遷移に基づいて動作する「ステートマシン」や「ステート管理」の仕組みが不可欠となる。",
-        "アーキテクチャの進化（サブエージェント化）: エージェント機能をメインと特定の機能に特化したサブエージェントに分割することで、データ整合性の崩壊を防ぎ、システムの信頼性と拡張性を高めるアプローチが主流となっている。",
-        "LLM選定における判断基準: 音声エージェントには、単なる性能だけでなく、「インストラクションフォロイング」（指示への追従性）が高く、低遅延（Low Latency）で複雑なステートを保持できるモデル（例：Nemotron 3 Ultraなど）の選定が重要である。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "こんにちは Today Islandではカリフォルニア 米エリアで働くソフトウェアエンジニア が見になったトピックを紹介しながら テレビトレンドを追いかけていきます 今日は2026年の音声AIエージェ"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "これ179回ってことはもう1年近く前、10ヶ月ぐらい前ってことか。 あ、そのぐらい前ですか。もうそんな前。あら、はい。 もう大昔ですね。 大昔ですね。2025年って大昔に感じますけど、はい。 そう。な"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "ってわかるんですよね だからここはまだ文章の一部ですと判断するみたいな そこがその音声受け取りのところの技術要素になっていて でさらに行くとインフラストラクチャーがありますよね 音声受け取りってそもそ"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "何を使うのかとか結構 真面目にやろうとするとインフラストラクチャーレベルでかなり考えないといけなくて サーバーがアメリカにあるけどインドとやる場合だとそこがもう めっちゃレイティーシーになるという課題"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "人間側がすごく配慮しなきゃいけないみたいなところがあって、ターンディレクションを自然にするってことがすごく大事だったんですけど、解決されてきつつあるというところがあって どういうことかっていうと、さっ"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "この辺はもっと普及して、どうせ使った利用者の実際の利用データみたいなのをさらに学習に回すサイクルがあるんだと思うんで そういうのが増えていくともうちょっと自然に解決されたりするのかもしれないですね そ"
-        },
-        {
-          "timestamp": "30:00",
-          "title": "で、今起きてる今どうしてるかっていうとステート管理の仕組みを入れて 要はリクエストがどういうステートかっていうのをエージェント側に エージェントというかLLM側に送るんですね そうすると、LLM側はこ"
-        },
-        {
-          "timestamp": "35:00",
-          "title": "次のフェーズ行きました そしたらこの判断をするみたいな感じで そのワークフローがある程度事前に そうです ちゃんと定義されて分かっている 分かっている必要があります ただまあ実際のところ いっぱいエッ"
-        },
-        {
-          "timestamp": "40:00",
-          "title": "そこ、もし1分ぐらいかけてたら、ちゃんと調べたんだってありがたみを持って 例えば、面接するエージェントとかだったら、では結果発表ですとか言って面接が終わった瞬間に言われたら、すごい嫌な感じするだろうし"
-        },
-        {
-          "timestamp": "45:00",
-          "title": "30ターン、そうですね。少ないと言えば少ないのかもしれないですけど、30ターンあれば相当な会話のやりとりが 30分インタビューしても30ターンいかないですよ あ、そうなんですか。ちょっとあれだな。 え"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -9.63782256652288,
-        8.636625495473952
-      ],
-      "cluster": 7
-    },
-    {
       "id": "3cf26482-6e0c-81cc-977b-ea97e6957fd0",
       "title": "#168/「すべき思考」と「分析麻痺」の密接な関係",
       "podcast": "デザインの味付け",
@@ -8399,55 +7909,6 @@
       "embedding2d": [
         -10.062141992428781,
         7.945290163666161
-      ],
-      "cluster": 7
-    },
-    {
-      "id": "3cf26482-6e0c-81d7-9dac-f21db1b3afba",
-      "title": "222. 2026年の音声エージェント開発",
-      "podcast": "Today I Learned -シリコンバレーの現場から-",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a66df42744157019b4156d323",
-      "category": "Others",
-      "categoryColor": "default",
-      "tags": [
-        "Others"
-      ],
-      "date": "2026-09-02",
-      "url": "https://open.spotify.com/episode/02cqm7rJJxIP1lgTcHwENO?si=b2ab126cd0eb42dd",
-      "durationMinutes": 49.38333333333333,
-      "summary": "本エピソードは、デザイナーが陥りやすい「すべき思考」と「分析麻痺」が、サービス開発のスピードを阻害する課題を掘り下げる。特に、10日後にデザイン案提出が必須というタイトなBtoB新規サービス開発プロジェクトを事例に、品質を100%追求するよりも、9月末リリースという目標達成を優先し、不完全でも早期に市場に出すことの重要性を説く。経験豊富なリーダーは、ユーザーテストの省略やペルソナ調査の範囲決定など、意思決定の回数が多く的確であり、ゴールイメージから逆算して「何を捨て、何に注力すべきか」を取捨選択できるため、「プロセスすっとばし案件」でも短期間で顧客を納得させる成果を出せると指摘。デザイナーは自身の「すべき」だけでなく、事業全体の視点から行動を俯瞰するべきだと提言する。",
-      "keyLearnings": [
-        "デザイナーは「クオリティを上げるために〇〇すべき」という思考や、ユーザーテスト・カスタマージャーニーマップ作成などの分析に時間をかけすぎて「分析麻痺」に陥り、リリースを遅らせるリスクがある。",
-        "短期間での開発が求められるプロジェクトでは、不完全でも早期リリースを優先し、実際のユーザーの反応から改善していくアプローチが、事業全体の成功に寄与する場合がある。",
-        "経験豊富なリーダーは、ゴールイメージを明確に持ち、そこに至る道筋を見通せるため、ユーザーテストの省略やペルソナ調査の範囲決定など、的確な意思決定を通じて「プロセスすっとばし案件」でも成果を出せる。",
-        "プロジェクトの成功には、限られた時間の中で「何を捨て、何に注力すべきか」を判断する取捨選択の経験とスキルが不可欠である。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "デザインの味付け ポッドキャストへようこそ"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "短期間でのデザイン案提出のプレッシャー"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "品質向上とQCDのバランスから得た学び"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "俯瞰して見るデザインと事業全体の視点"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "プロジェクト完遂経験が示す道筋の重要性"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -9.909521620663643,
-        7.23587878926755
       ],
       "cluster": 7
     },
@@ -9473,76 +8934,6 @@
         7.257577471947679
       ],
       "cluster": 1
-    },
-    {
-      "id": "3ac26482-6e0c-810b-9a24-f46041229fbd",
-      "title": "222. 2026年の音声エージェント開発",
-      "podcast": "Today I Learned -シリコンバレーの現場から-",
-      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a66df42744157019b4156d323",
-      "category": "AI",
-      "categoryColor": "red",
-      "tags": [
-        "AI"
-      ],
-      "date": "2026-07-29",
-      "url": "https://open.spotify.com/episode/02cqm7rJJxIP1lgTcHwENO",
-      "durationMinutes": 49.38333333333333,
-      "summary": "このエピソードでは、2026年時点での音声AIエージェント開発の現状と技術的進化に焦点が当てられています。Voices.aiは人間と音声でやり取りするAI全般、Voice Agentは特定のタスクを実行するAIの音声バージョンと定義され、従来のIVRとは一線を画します。技術スタックはSpeech to Text、LLM、Text to Speechのループが基本で、VAD、スマートターンに加え、シングルトークンタギングにより会話の継続・終了判断がより自然になりました。レイテンシーの許容範囲は、実証データに基づき1.5秒あれば人間が不自然さを感じずに会話できると判明し、設計目標が緩和されています。人間とAIエージェントの会話における挙動の違いを考慮し、ステート管理やステートマシンによるワークフロー管理が導入され、LLMの誤作動対策が講じられています。また、複雑な処理のためにサブエージェントへの連携が構想され、レスポンスが早く、インストラクション追従性の高いLLM（GPT-4.1、Gemini Flash 2.5など）が音声エージェントに適しているとされています。",
-      "keyLearnings": [
-        "2026年の音声エージェント開発では、シングルトークンタギングによりLLMが会話の継続・終了をより自然に判断する技術が導入され、人間が不自然さを感じないレイテンシーは1.5秒まで許容範囲が緩和された。",
-        "音声エージェントにおけるLLMの誤作動対策として、「ステート管理」によるリクエスト変更時の整合性維持と、「ステートマシン」による事前定義フェーズに基づく行動決定が導入されている。",
-        "2027年に向けて、最初の受付エージェントから専門性の高いサブエージェントへ処理を渡す「サブエージェント」構想があり、音声インターフェース上での一貫した体験が期待される。",
-        "音声エージェントには、GPT-4.1やGemini Flash 2.5のようにレスポンスが早く、インストラクションの追従性が高いLLMが適しており、思考プロセスを持つThinkingモデル（例: GPT-5）は不向きである。",
-        "会話の「ターン」は話し手が変わるごとにカウントされ、コールセンターのような構造化された会話において、30分で20ターン、または30ターンで「しっかりした会話」と評価されることがモデル比較の指標となっている。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:00",
-          "title": "2026年の音声AIエージェント開発 - 今日のお題"
-        },
-        {
-          "timestamp": "05:00",
-          "title": "過去の回顧と2025年からの変化"
-        },
-        {
-          "timestamp": "10:00",
-          "title": "音声エージェントの技術要素とインフラストラクチャー"
-        },
-        {
-          "timestamp": "15:00",
-          "title": "音声エージェント開発におけるリアルタイム性の課題"
-        },
-        {
-          "timestamp": "20:00",
-          "title": "2026年の大きな変化：ターンディテクションの改善"
-        },
-        {
-          "timestamp": "25:00",
-          "title": "音声ターンディテクションの普及と今後の展望"
-        },
-        {
-          "timestamp": "30:00",
-          "title": "音声エージェントにおけるステート管理の重要性"
-        },
-        {
-          "timestamp": "35:00",
-          "title": "ワークフロー定義と予約プロセスにおけるエッジケース"
-        },
-        {
-          "timestamp": "40:00",
-          "title": "人間らしい応答と時間感覚の重要性"
-        },
-        {
-          "timestamp": "45:00",
-          "title": "会話ターン数の考察とエージェント対話の難しさ"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -9.628132468158219,
-        8.362564155262817
-      ],
-      "cluster": 7
     },
     {
       "id": "28126482-6e0c-80f6-8e03-ddff7d3820b9",
@@ -13804,168 +13195,6 @@
         8.548759203140838
       ],
       "cluster": 6
-    },
-    {
-      "id": "2a026482-6e0c-81ea-8f70-e13ec27b4be7",
-      "title": "#12【Vision AI】CNNからViT・Diffusion・GPT-4oのマルチモーダルLLMまで。生成系AIの系譜を徹底解説",
-      "podcast": "SingularRadio - シンギュラーラジオ",
-      "podcastCover": "",
-      "category": "AI",
-      "categoryColor": "red",
-      "tags": [
-        "AI"
-      ],
-      "date": "2025-07-11",
-      "url": "https://open.spotify.com/episode/79o1KstPHjJPjrmJHgLgOX?si=8hjrSDrcQnexOECK8vX4iw&context=spotify%3Aplaylist%3A37i9dQZF1FgnTBfUlzkeKt",
-      "durationMinutes": 3439,
-      "summary": "近年の画像認識技術は、局所的な特徴抽出に長けたCNNから、画像をパッチ化してアテンション機構で処理するViT（ビジョントランスフォーマー）へとパラダイムシフトを遂げた。また、画像とテキストを共通のベクトル空間に写像するCLIPの登場により、未知の概念をゼロショットで識別する手法が確立されている。生成技術の進化も著しく、GANのゲーム理論的アプローチから、確率分布を制御するVAE、そしてノイズ除去過程を通じて画像を生み出すDiffusionモデルへと主役が交代してきた。現在のGPT-4oを筆頭とするマルチモーダルLLMは、これら個別の技術を統合し、音声・画像・テキストを単一のネットワーク内で直接処理するレベルに達している。今後は、単なるデータの学習を超え、ロボットなどの能動的な体験を通じた時間的・因果的な理解がAGI実現への突破口となるだろう。",
-      "keyLearnings": [
-        "ViTの優位性: 画像をパッチ化しアテンション機構を用いることで、CNNよりも大規模データセットに対する学習効率と認識精度が向上した。\nCLIPの革新性: 画像とテキストを共通のベクトル空間で捉えることで、個別のモデル学習なしにゼロショットでの概念識別を実現した。\nDiffusionモデルの仕組み: 画像に段階的にノイズを加えて「無」の状態にし、逆順でノイズを除去して復元するプロセスで、高品質な生成を可能にした。\nGPT-4oのマルチモーダル化: 音声・画像・テキストを独立したプロセスとしてではなく、単一ネットワーク内で統合処理し、人間のような直接的理解に近づいている。\nAGIへの課題: モデルの構造的欠陥よりも、人間が獲得するような膨大な時系列データや因果関係を伴う実体験（ロボット学習等）の不足が、真の理解に向けた障壁となっている。"
-      ],
-      "chapters": [
-        {
-          "timestamp": "00:01",
-          "title": "ビジョンAIの歴史と画像生成の概観"
-        },
-        {
-          "timestamp": "01:18",
-          "title": "画像認識の基礎：CNNの役割と仕組み"
-        },
-        {
-          "timestamp": "02:07",
-          "title": "GAN登場による生成モデルの転換期"
-        },
-        {
-          "timestamp": "04:37",
-          "title": "画像認識技術の進化と技術的背景"
-        },
-        {
-          "timestamp": "06:21",
-          "title": "学習データの規模と認識精度の相関"
-        },
-        {
-          "timestamp": "07:33",
-          "title": "ViTとCNNの構造的違いと優位性"
-        },
-        {
-          "timestamp": "10:23",
-          "title": "画像と言語を統合するマルチモーダル化"
-        },
-        {
-          "timestamp": "11:15",
-          "title": "CLIPの概念と画像認識への影響"
-        },
-        {
-          "timestamp": "12:18",
-          "title": "CLIPの具体的な概要と学習の実装手法"
-        },
-        {
-          "timestamp": "13:39",
-          "title": "埋め込み空間での学習と損失最小化"
-        },
-        {
-          "timestamp": "16:28",
-          "title": "学習セット拡張とゼロショット学習の有用性"
-        },
-        {
-          "timestamp": "18:55",
-          "title": "GANとオートエンコーダーによる画像生成"
-        },
-        {
-          "timestamp": "20:46",
-          "title": "敵対的生成の仕組みと学習プロセスの構造"
-        },
-        {
-          "timestamp": "21:33",
-          "title": "教師データの重要性とアノテーションの課題"
-        },
-        {
-          "timestamp": "22:49",
-          "title": "学習の安定性とゲーム理論的アプローチ"
-        },
-        {
-          "timestamp": "24:04",
-          "title": "ジェネレーターを用いた具体的な画像生成"
-        },
-        {
-          "timestamp": "27:03",
-          "title": "情報の圧縮と効率的なエンコード手法"
-        },
-        {
-          "timestamp": "27:26",
-          "title": "オートエンコーダーと潜在空間の活用"
-        },
-        {
-          "timestamp": "29:26",
-          "title": "VAEによる確率的な潜在空間の制御技術"
-        },
-        {
-          "timestamp": "32:44",
-          "title": "画像と言語を抽象化して捉える視点"
-        },
-        {
-          "timestamp": "33:13",
-          "title": "拡散モデル（Diffusion Model）の基礎知識"
-        },
-        {
-          "timestamp": "36:38",
-          "title": "拡散モデルが拓く多様な画像生成の応用"
-        },
-        {
-          "timestamp": "37:24",
-          "title": "モダンな画像生成における具体的な手法"
-        },
-        {
-          "timestamp": "38:54",
-          "title": "マルチモーダル処理の概念と重要性"
-        },
-        {
-          "timestamp": "40:23",
-          "title": "GPT-4oのニューラルネットワーク構造"
-        },
-        {
-          "timestamp": "43:08",
-          "title": "音声認識技術の歴史と進化の系譜"
-        },
-        {
-          "timestamp": "43:42",
-          "title": "画像処理とテキスト生成のクロスオーバー"
-        },
-        {
-          "timestamp": "45:37",
-          "title": "マルチモーダルにおけるエンコーダーの役割"
-        },
-        {
-          "timestamp": "47:47",
-          "title": "視覚情報を高度に理解するAIの現在"
-        },
-        {
-          "timestamp": "48:01",
-          "title": "マルチモーダル思考の欠如と課題点"
-        },
-        {
-          "timestamp": "50:27",
-          "title": "動画データによる動的な映像理解の必要性"
-        },
-        {
-          "timestamp": "53:12",
-          "title": "画像変化がもたらすAIへの影響力"
-        },
-        {
-          "timestamp": "54:01",
-          "title": "AGI実現に向けたデータ不足の壁"
-        },
-        {
-          "timestamp": "54:53",
-          "title": "学習量とAIの概念理解力の関係性"
-        }
-      ],
-      "hasTranscript": true,
-      "embedding2d": [
-        -9.365061786319517,
-        8.343476769281843
-      ],
-      "cluster": 7
     },
     {
       "id": "2a026482-6e0c-8101-b17c-fd2b3369a8ad",
@@ -19729,34 +18958,6 @@
       "cluster": 7
     },
     {
-      "id": "1db26482-6e0c-81a7-8b8c-d2699ebb24d8",
-      "title": "データとデザイン第３回：分析と可視化の未来",
-      "podcast": "Takram Cast",
-      "podcastCover": "https://i.scdn.co/image/ab67656300005f1f34b1aafd3c7f5761322679de",
-      "category": "Design & Art",
-      "categoryColor": "pink",
-      "tags": [
-        "Design & Art"
-      ],
-      "date": "2019-08-05",
-      "url": "https://open.spotify.com/episode/2Z6cuiHJioCDn0QedMmRWS?si=852e4d18802541a9",
-      "durationMinutes": 2745,
-      "summary": "データ分析において重要なのは、単に数値をグラフ化する「見える化」から、解釈を加えて納得感を醸成する「言える化」への転換である。専門的な統計知識がない層が現場でデータを活用するためには、複雑な情報を直感的に翻訳する「プロの素人」としてのデザイナーの介在が不可欠だ。 分析ツール「データダイバー」の開発事例では、作業中に目的を見失わないようUI上に解析目的を常に固定する手法を採用し、ユーザーのメンタルモデルに即した迷いのない設計を実現している。また、ビジネスの多くは空間上の事象であるため、地図上に分析結果をマッピングするアプローチが、データサイエンスとオフラインの現場を繋ぐ重要な鍵となる。実店舗やエリアマーケティングにおいて、メッシュ統計などの技術を直感的な意思決定ツールへと昇華させることが、データ活用が目指すべき次なるフロンティアである。",
-      "keyLearnings": [
-        "データ活用には、グラフによる可視化だけでなく、インサイトを言語化し、関係者の納得感を引き出す「言える化（信じられる化）」のプロセスが不可欠である。",
-        "分析ツールにおいて「操作の迷子」を防ぐには、解析の目的をUI上で常に視認可能にする「目的主導型」の設計思想が有効である。",
-        "デザインの役割は、専門家と現場の間に存在する「デスバレー」を埋めるために、技術をユーザーのメンタルモデルへと翻訳する「プロの素人」として機能することにある。",
-        "ビジネス上の意思決定を加速させるため、単純な散布図や表計算から脱却し、空間情報（地図）を軸にした直感的なマッピング分析への移行が求められている。"
-      ],
-      "chapters": [],
-      "hasTranscript": true,
-      "embedding2d": [
-        -9.438464434123434,
-        6.351634076985194
-      ],
-      "cluster": 2
-    },
-    {
       "id": "1db26482-6e0c-8191-8c78-e7e4a391c0da",
       "title": " #64 限界を超えて飛べ！カラスの軽量化と超視力〜カラス編・その1【ミモリラジオ】",
       "podcast": "ミモリラジオ-自然の面白さを聴く",
@@ -20662,29 +19863,6 @@
       "cluster": 0
     },
     {
-      "id": "1db26482-6e0c-8092-a9cf-c13cd27995cb",
-      "title": "Functional Morphology (ANATOMY) Encore with Joy Reidenberg",
-      "podcast": "ologies",
-      "podcastCover": "https://i.scdn.co/image/ab67656300005f1fce54de8da4c5935c915c48a3",
-      "category": "Science",
-      "categoryColor": "blue",
-      "tags": [
-        "Science"
-      ],
-      "date": "2025-04-20",
-      "url": "https://open.spotify.com/episode/3NUsKEpraIMJjkTUgCcsYN",
-      "durationMinutes": 0,
-      "summary": "",
-      "keyLearnings": [],
-      "chapters": [],
-      "hasTranscript": false,
-      "embedding2d": [
-        -10.73249988125144,
-        2.999521518258252
-      ],
-      "cluster": 0
-    },
-    {
       "id": "1f926482-6e0c-8028-8afc-f53a236c1407",
       "title": "価値を生む人材になる「半歩越境」のすめ【ゲスト：田川哉】",
       "podcast": "深津貴之のGUILD TALK",
@@ -20873,7 +20051,7 @@
     {
       "name": "Today I Learned -シリコンバレーの現場から-",
       "cover": "https://i.scdn.co/image/ab67656300005f1f66df42744157019b4156d323",
-      "episodeCount": 27,
+      "episodeCount": 24,
       "primaryTags": [
         "Technology",
         "Startup & VC",
@@ -20886,7 +20064,7 @@
     {
       "name": "Takram Cast",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts71/v4/eb/3b/c1/eb3bc112-17d6-2785-5575-8de386889718/mza_8567720356515105810.jpg/600x600bb.jpg",
-      "episodeCount": 21,
+      "episodeCount": 20,
       "primaryTags": [
         "Design & Art",
         "Education",
@@ -20954,7 +20132,7 @@
     {
       "name": "ologies",
       "cover": "https://i.scdn.co/image/ab67656300005f1fce54de8da4c5935c915c48a3",
-      "episodeCount": 7,
+      "episodeCount": 6,
       "primaryTags": [
         "Biology & Nature",
         "Science"
@@ -21013,7 +20191,7 @@
     {
       "name": "林業パパとアトツギの森ラジオ",
       "cover": "https://i.scdn.co/image/ab6765630000ba8a1a45f2cc483c4cee047689d8",
-      "episodeCount": 5,
+      "episodeCount": 4,
       "primaryTags": [
         "Biology & Nature"
       ]
@@ -21032,7 +20210,7 @@
     {
       "name": "Investor's Sunday",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/23/bd/0f/23bd0f1a-f206-9da5-b6b6-40b7e167f694/mza_7108157909085151836.jpg/600x600bb.jpg",
-      "episodeCount": 4,
+      "episodeCount": 3,
       "primaryTags": [
         "Startup & VC",
         "Business"
@@ -21051,7 +20229,7 @@
     {
       "name": "SingularRadio - シンギュラーラジオ",
       "cover": "https://i.scdn.co/image/ab67656300005f1f050c4c0269ff5d00f19aead3",
-      "episodeCount": 4,
+      "episodeCount": 3,
       "primaryTags": [
         "AI"
       ]
@@ -21069,7 +20247,7 @@
     {
       "name": "ノダカズキの野良歩き〜自然の面白さを聴く",
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9d/2e/68/9d2e68f5-a274-1d5b-6354-995dc85bab6b/mza_8572242646585788819.jpg/600x600bb.jpg",
-      "episodeCount": 3,
+      "episodeCount": 2,
       "primaryTags": [
         "Science",
         "Biology & Nature"
@@ -21138,7 +20316,7 @@
     {
       "name": "FranklinCovey On Leadership",
       "cover": "https://i.scdn.co/image/ab6765630000ba8ad742d8518a8922409a70f454",
-      "episodeCount": 3,
+      "episodeCount": 1,
       "primaryTags": [
         "Career"
       ]
@@ -21240,7 +20418,7 @@
     {
       "name": "Incomplet Design History",
       "cover": "https://i.scdn.co/image/ab6765630000ba8ae4ae49e82e4eee85649a1fd9",
-      "episodeCount": 2,
+      "episodeCount": 1,
       "primaryTags": [
         "Design & Art"
       ]
@@ -21248,7 +20426,7 @@
     {
       "name": "海外スタートアップレポート「シリコンバレーによろしく リターンズ 」",
       "cover": "https://i.scdn.co/image/ab6765630000ba8aeea715e387e507571f888fe6",
-      "episodeCount": 2,
+      "episodeCount": 1,
       "primaryTags": [
         "Startup & VC"
       ]
@@ -21281,7 +20459,7 @@
     {
       "name": "Repeat Rhyme / リピートライム",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab00001692c7ff948e28b70e9bfc380b77",
-      "episodeCount": 2,
+      "episodeCount": 1,
       "primaryTags": [
         "Business"
       ]
@@ -22078,7 +21256,7 @@
         3.0067730936047385
       ],
       "color": "#636E72",
-      "episodeCount": 33
+      "episodeCount": 32
     },
     {
       "id": 1,
@@ -22088,7 +21266,7 @@
         6.727888385027501
       ],
       "color": "#E17055",
-      "episodeCount": 44
+      "episodeCount": 42
     },
     {
       "id": 2,
@@ -22098,7 +21276,7 @@
         6.202687547445285
       ],
       "color": "#6C5CE7",
-      "episodeCount": 32
+      "episodeCount": 31
     },
     {
       "id": 3,
@@ -22108,7 +21286,7 @@
         5.8309298815857264
       ],
       "color": "#636E72",
-      "episodeCount": 34
+      "episodeCount": 33
     },
     {
       "id": 4,
@@ -22118,7 +21296,7 @@
         8.840138191652226
       ],
       "color": "#FD79A8",
-      "episodeCount": 50
+      "episodeCount": 48
     },
     {
       "id": 5,
@@ -22128,7 +21306,7 @@
         4.817184836831912
       ],
       "color": "#00B894",
-      "episodeCount": 53
+      "episodeCount": 52
     },
     {
       "id": 6,
@@ -22138,7 +21316,7 @@
         7.785971944340739
       ],
       "color": "#FDCB6E",
-      "episodeCount": 52
+      "episodeCount": 50
     },
     {
       "id": 7,
@@ -22148,23 +21326,23 @@
         8.092329842720938
       ],
       "color": "#6C5CE7",
-      "episodeCount": 54
+      "episodeCount": 50
     }
   ],
   "stats": {
-    "totalEpisodes": 352,
+    "totalEpisodes": 338,
     "totalPodcasts": 143,
     "totalCategories": 10,
     "tagDistribution": {
-      "Others": 29,
-      "Business": 41,
-      "AI": 42,
-      "Startup & VC": 27,
-      "Science": 12,
+      "Others": 28,
+      "Business": 40,
+      "AI": 39,
+      "Science": 11,
+      "Startup & VC": 25,
       "Technology": 54,
-      "Biology & Nature": 40,
-      "Design & Art": 56,
-      "Career": 26,
+      "Biology & Nature": 38,
+      "Design & Art": 54,
+      "Career": 24,
       "Education": 12
     }
   },
