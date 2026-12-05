@@ -24,6 +24,8 @@ const TOTAL = HERO_PATTERN_IDS.length;
 const FADE_IN_MS = 450;
 // phones and tablets: the blur under the text band fades in over its top 48px (no hard edge against the dim)
 const BAND_FEATHER = 'linear-gradient(to bottom, transparent, #000 48px)';
+// phones/tablets: the text fades out where it scrolls under the band's top and bottom (as tall as the padding: 24px at the top, 16px at the bottom)
+const SCROLL_FADE = 'linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 16px), transparent)';
 const FADE_OUT_MS = 600;
 // a soft edge on all four sides (two gradients, intersected): solid inside, clear at the border, over 56px
 const FEATHER = 'linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent), linear-gradient(to bottom, transparent, #000 56px, #000 calc(100% - 56px), transparent)';
@@ -346,9 +348,13 @@ export default function HeroPatterns() {
         <div ref={nowRef} className="flex items-start gap-3">
           <Specimen id={patternId} size={big ? 92 : 72} />
           <div className="grid min-w-0">
-            <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${big ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
-            {/* without this, a visitor who doesn't read Japanese only hears the name as a sound (Shippō = 七宝, seven treasures) */}
-            <span className="mb-1 text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
+            {/* the reading sits to the right of the name (owner, 12-05: the specimen is beside it, so the line has room,
+                and the description comes up a line); a long English gloss wraps under the name */}
+            <div className="mb-1 flex flex-wrap items-baseline gap-x-2">
+              <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${big ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
+              {/* without this, a visitor who doesn't read Japanese only hears the name as a sound (Shippō = 七宝, seven treasures) */}
+              <span className="text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
+            </div>
             <p className={`${big ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
           </div>
         </div>
@@ -484,7 +490,9 @@ export default function HeroPatterns() {
           className="relative overflow-y-auto overscroll-contain"
           style={geo.side
             ? { maxHeight: geo.maxH + lift, padding: dense ? 16 : 24 }
-            : { height: geo.maxH, padding: `16px ${geo.pad}px 16px` }}
+            // the text fades where it scrolls under the band's top and bottom (owner, 12-05: it was cut off sharply);
+            // the fades are as tall as the padding, so nothing fades before the text is scrolled
+            : { height: geo.maxH, padding: `24px ${geo.pad}px 16px`, maskImage: SCROLL_FADE, WebkitMaskImage: SCROLL_FADE }}
         >
           {renderWindowText(geo.side)}
         </div>
@@ -519,8 +527,9 @@ export default function HeroPatterns() {
             aria-hidden={!shown}
             // same family as the back-to-top button (owner, 12-02: "make it look like the same design system"):
             // translucent grey #d2d2d7 at 50% with an 8px blur, no shadow, and a line icon in #0000008f, stroke 3, round caps
-            style={{ background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
-            className={`absolute right-0 top-[-36px] z-20 overflow-hidden rounded-full md:right-0 md:top-[-52px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            // 32px across with a 20px glyph, the same size as the pause/play glyph below (owner, 12-05: 44px was too
+            // large); the tap area stays 44px (::after). Phones: still 8px over the area's top edge.
+            className={`absolute right-0 top-[-24px] z-20 md:right-0 md:top-[-40px] transition-opacity duration-200 motion-reduce:transition-none ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <button
               ref={pillRef}
@@ -529,9 +538,10 @@ export default function HeroPatterns() {
               aria-haspopup="dialog"
               aria-label={t('label')}
               onClick={() => openWindow(true)}
-              className="grid h-11 w-11 place-items-center rounded-full hover:bg-black/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
+              style={{ background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}
+              className="relative grid h-8 w-8 place-items-center rounded-full after:absolute after:-inset-1.5 after:content-[''] hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink touch-manipulation [-webkit-tap-highlight-color:transparent]"
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[26px] w-[26px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M8.6 8.6a3.5 3.5 0 0 1 6.8 1.1c0 2.3-3.4 2.9-3.4 5.1" />
                 <path d="M12 19.2v.01" />
               </svg>
@@ -552,12 +562,13 @@ export default function HeroPatterns() {
           className="-ml-2.5 grid h-11 w-11 flex-none place-items-center rounded-full text-ink-tertiary hover:bg-surface-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
         >
           {paused ? (
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor"><path d="M4.5 3v10l8-5z" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-5 w-5" fill="currentColor"><path d="M4.5 3v10l8-5z" /></svg>
           ) : (
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-5 w-5" fill="currentColor"><path d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
           )}
         </button>
-        <p className="font-fira-mono text-[12px] leading-[1.5] text-ink-tertiary">
+        {/* 14px (owner, 12-05: 12px was too small to read) */}
+        <p className="font-fira-mono text-[14px] leading-[1.5] text-ink-tertiary">
           <span className="[@media(hover:none)]:hidden">{t('hint')}</span>
           <span className="hidden [@media(hover:none)]:inline">{t('hintTap')}</span>
         </p>
