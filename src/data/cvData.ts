@@ -275,12 +275,12 @@ export const cvData: CVData = {
           label: { en: 'Retail', jp: '小売' },
           period: { start: '2026-04', end: '2026-05' },
           summary: {
-            en: "In a proposal competition for an electronics retailer's e-commerce redesign, worked on the UI of the web (desktop and mobile width) for proposal option B.",
-            jp: '家電量販店のECサイト刷新の提案コンペで、提案B案のWeb（PC・スマホ幅）のUIを担当。',
+            en: "In a proposal competition for an electronics retailer's e-commerce redesign, worked on the UI for the web (desktop and mobile width) of the recommended option, one of three proposed design directions.",
+            jp: '家電量販店のECサイト刷新の提案コンペで、提案した3案のうち、おすすめ案のWeb（PC・スマホ幅）のUIを担当。',
           },
           resumeLine: {
-            en: "Worked on the web UI of proposal option B in an e-commerce redesign pitch.",
-            jp: '家電量販店のEC刷新の提案で、B案のWeb（PC・スマホ幅）のUIを担当。',
+            en: "Web UI of the recommended option, one of three, in an e-commerce redesign pitch.",
+            jp: '家電量販店のEC刷新の提案で、提案した3案のうち、おすすめ案のWeb（PC・スマホ幅）のUIを担当。',
           },
           detail: {
             decisions: {
