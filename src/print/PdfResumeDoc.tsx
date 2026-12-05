@@ -265,11 +265,14 @@ export function ResumeSelectedWork({ lang, labels }: { lang: 'en' | 'jp'; labels
           <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}>
             <span className="font-semibold text-ink">{project.title[lang]}</span>
             {project.link && (
-              <span className="text-ink-tertiary">
+              <>
                 {' '}
-                {site}
-                {project.link}
-              </span>
+                {/* Keep the URL whole: it used to break at the hyphen in the domain. */}
+                <span className="text-ink-tertiary whitespace-nowrap">
+                  {site}
+                  {project.link}
+                </span>
+              </>
             )}
           </p>
           <span className="font-space-grotesk text-caption text-ink-tertiary shrink-0">
