@@ -104,8 +104,8 @@ export const cvData: CVData = {
       jp: 'AIによって反復は速くなりました。一方で、何をつくる価値があるのかを決める最初の部分と、それが本当に成立するかを決める最後のクラフトは簡単にはなっていません。この両端と、それを人がどう体験するかに最もエネルギーを注いでいます。現在は様々な領域のデジタルサービスのデザインと、その運用を支えるツールを設計しています。',
     },
     resumeSummary: {
-      en: 'UI/UX designer who reads the unspoken context behind user behavior and the environment of use, and designs down to the detail. Bilingual in Japanese and English.',
-      jp: 'ユーザーの行動や関心が無意識に生まれる背景と、使う環境を読み取り、細部まで設計する UI/UX デザイナー。日英バイリンガル。',
+      en: 'UI/UX designer working on design systems, UI design, and user research support. Bilingual in Japanese and English.',
+      jp: 'デザインシステムの構築、UI設計、ユーザー調査の支援に携わってきたUI/UXデザイナー。日英バイリンガル。',
     },
   },
   workExperience: [
@@ -133,7 +133,7 @@ export const cvData: CVData = {
           period: { start: '2026-11', end: '2026-11' },
           summary: {
             en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board.",
-            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化を担当。',
+            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成、インタビューボードの標準化を担当。',
           },
           resumeLine: {
             en: 'Took notes and wrote bilingual summaries for six remote depth interviews.',
@@ -141,32 +141,32 @@ export const cvData: CVData = {
           },
           detail: {
             context: {
-              en: ['A test of how a new design for the corporate site is received: remote depth interviews with six participants in Japanese and English, 60 minutes each, over three days, after two dry runs.'],
-              jp: ['コーポレートサイトの新デザインの受容を確かめる調査。リモートのデプスインタビューを6名（日英、1名60分、実査3日間）に実施し、事前にドライランを2回行った。'],
+              en: ['A test of how a new design for the corporate site is received: remote depth interviews with six participants, in Japanese and English.'],
+              jp: ['コーポレートサイトの新デザインの受容を確かめる調査。リモートのデプスインタビューを6名（日英）に実施。'],
             },
             role: {
               en: [
                 'Main note-taker, working with the interviewer (an in-house researcher); wrote the bilingual summaries for all six participants.',
-                'Study design, the interview script, moderation, and the final report were outside my role; I assisted with analyzing the interview results.',
+                'Study design, moderation, and the final report were handled by other members; I assisted with the analysis.',
               ],
               jp: [
                 'インタビュアー（社内のリサーチ担当者）とともに、メインのノートテイクと、6名分の日英の要旨の作成を担当。',
-                '調査設計・インタビュースクリプト・進行・最終レポートは担当外。インタビュー結果の分析は補助。',
+                '調査設計・進行・最終レポートは別メンバーが担当し、分析は補助。',
               ],
             },
             decisions: {
               en: [
                 'Built a FigJam board from the interview script for live sticky-note transcription, designed around efficiency, comfort and visual flow; each note was written to make sense on its own.',
-                'In the summaries, added what transcripts and interpretation miss: pauses, likes and dislikes heard in tone, and English-Japanese nuance.',
+                'In the summaries, added what transcripts and interpretation miss: positive and negative reactions heard in pauses and tone of voice, and differences in nuance between Japanese and English.',
               ],
               jp: [
                 'インタビュースクリプト（Excel）から、付箋でリアルタイムに書き起こしやすいFigJamボードを作成。作業効率・快適性・視線誘導に配慮し、付箋は1枚で意味が通る単位で書いた。',
-                '要旨には、文字起こしや通訳で拾いきれない、発言の間や声のトーンから読み取れる好悪、日英で伝わりきらないニュアンスを補足した。',
+                '要旨には、発言の間や声のトーンから読み取れる肯定的・否定的な反応や、日英間のニュアンスの違いなど、文字起こしや通訳では拾いきれない情報も補足した。',
               ],
             },
             outcome: {
-              en: ['Bilingual summaries for all six participants (about 270 questions and follow-ups, roughly 30,000 characters of answers), handed over with the final report. My assignment ended after fieldwork.'],
-              jp: ['6名分の日英の要旨（設問・追加質問で約270、回答約3万字）を作成し、最終レポートとセットで渡す形にした。担当は実査の後で終了。'],
+              en: ['Wrote bilingual summaries for all six participants and handed them over together with the final report.'],
+              jp: ['6名分の日英の要旨を作成し、最終レポートとあわせて引き渡した。'],
             },
           },
         },
@@ -175,8 +175,8 @@ export const cvData: CVData = {
           label: { en: 'Transportation', jp: '交通' },
           period: { start: '2026-08', end: '2026-08' },
           summary: {
-            en: "Member of a proposal team for a transport operator's app redesign: current-state analysis and the UI design of the proposed screens, worked on together with the team.",
-            jp: '交通事業者のアプリ刷新の提案チームに参加。現状分析と、提案する画面のUIデザインを、チームで担当。',
+            en: "Member of a proposal team for a transport operator's app redesign.",
+            jp: '交通事業者のアプリ刷新の提案チームに参加。',
           },
           resumeLine: {
             en: 'Current-state analysis and UI design of the proposed screens for an app-redesign pitch, as part of a team.',
@@ -184,12 +184,12 @@ export const cvData: CVData = {
           },
           detail: {
             context: {
-              en: ['The app covered the basics, but UI/UX complaints were driving users away. The client wanted a redesign that looked ahead to urban MaaS and multilingual use by overseas visitors.'],
-              jp: ['UI/UXへの指摘が離脱の要因だった。都市型MaaSと訪日客の多言語対応を見据えた刷新。'],
+              en: ['A UI/UX redesign, based on the issues with the current app drawn from user feedback and analytics.'],
+              jp: ['利用者の声とアクセス解析をもとに現行アプリの課題を整理したうえでの、UI/UXの刷新。'],
             },
             role: {
-              en: ['UI/UX designer in the proposal team: current-state analysis and the UI design of the proposed screens, worked on together with the team. Not involved in estimates or phasing.'],
-              jp: ['提案チームのUI/UXデザイナー。現状分析と、提案する画面のUIデザインを、チームで担当。見積もりとフェーズ設計は担当外。'],
+              en: ['UI/UX designer in the proposal team: current-state analysis and the UI design of the proposed screens, worked on together with the team.'],
+              jp: ['提案チームのUI/UXデザイナー。現状分析と、提案する画面のUIデザインを、チームで担当。'],
             },
           },
         },
@@ -199,7 +199,7 @@ export const cvData: CVData = {
           period: { start: '2026-06', end: '2026-06' },
           summary: {
             en: 'Proposed a concept for a premium area app that affluent inbound visitors can enjoy across a whole district, and created the UI/UX mockups.',
-            jp: '訪日外国人の富裕層に向けた、街全体で楽しめるプレミアム体験アプリのコンセプトを提案。UI/UXモックを制作。',
+            jp: '訪日外国人の富裕層に向けた街全体で楽しめるプレミアム体験アプリのコンセプトを提案。UI/UXモックを制作。',
           },
           resumeLine: {
             en: 'Created the UI/UX mockups for a premium area-app concept for inbound visitors.',
@@ -208,14 +208,14 @@ export const cvData: CVData = {
           detail: {
             decisions: {
               en: [
-                'Switches the displayed area automatically by location, with multiple languages.',
-                'Reaches beyond stores to nearby venues, with a card-based flow to book restaurants.',
-                'Turned the whole experience into screens, from onboarding to member card and checkout.',
+                'Multilingual, and switches the displayed area automatically based on the current location.',
+                'A flow for getting around nearby venues beyond the stores, and booking restaurants from a card.',
+                'Turned the whole experience into screens, from onboarding to member card and purchase completion.',
               ],
               jp: [
-                '多言語対応と位置情報で、いる場所に応じて表示エリアを自動で切り替え。',
-                '店舗の枠を越えて周辺施設まで横断し、レストランをカードから予約できる導線を設計。',
-                'オンボーディングから会員証、お買物完了までの一連の体験を画面化。',
+                '多言語対応と位置情報で、現在地に応じて、表示エリアを自動で切り替え。',
+                '店舗の枠を越えて周辺施設を回遊でき、レストランをカードから予約できる導線を設計。',
+                'オンボーディングから会員証、購入完了までの一連の体験を画面化。',
               ],
             },
           },
@@ -225,8 +225,8 @@ export const cvData: CVData = {
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-06' },
           summary: {
-            en: "Joined a bank's procedures app on a spot basis: options for its procedure-selection home, the app's face, and the final design deck. The screens hold up in both Japanese and Myanmar, whose text runs much longer, as one part of the work.",
-            jp: '銀行の窓口の手続きをアプリで完結させるサービスに、スポットで参加。手続き選択ホームのバリエーションと最終デザイン資料を担当。日本語と、文字量の多いミャンマー語の両方で成立する画面にした（多言語対応は全体の一部）。',
+            en: "Joined a bank's procedures app on a spot basis: options for its procedure-selection home and the final design deck. Made the screens hold up in both Japanese and Myanmar, whose text runs much longer.",
+            jp: '銀行の窓口の手続きをアプリで完結させるサービスに、スポットで参加。手続き選択ホームのバリエーションと最終デザイン資料を担当。日本語と文字量の多いミャンマー語の両方で成立する画面にした。',
           },
           resumeLine: {
             en: "Joined a bank's procedures app on a spot basis: home-screen options and the final design deck.",
@@ -244,16 +244,16 @@ export const cvData: CVData = {
             decisions: {
               en: [
                 'Presented three home layouts (category headings, a compact two-column grid, a flat main-plus-sub list), compared on the current menu height and how much shows on one screen. After an internal check and two client reviews, the client and the team chose the two-column grid.',
-                'Myanmar runs up to about twice as long, wrapping headings and buttons to two or three lines. Instead of waiting for final copy, I fixed a wrap-tolerant structure first, so copy could be finalized as late as just before development.',
+                'Myanmar text runs longer, so headings and buttons wrap. Instead of waiting for final copy, I fixed a wrap-tolerant structure first, so copy could be finalized as late as just before development.',
               ],
               jp: [
                 'ホームは、カテゴリ見出し型・2カラムのコンパクト型・メイン＋サブのフラット型の3案を、現状のメニューの高さと1画面で見える範囲で比べて提示。社内確認と検討会2回を経て、クライアントと窓口が2カラム型に決めた。',
-                'ミャンマー語は文字量が最大で約2倍になり、見出しとボタンが2〜3行に折り返す。文言の確定を待たず、折り返しを前提にした可変の構造を先に固め、文言の確定を開発の直前まで遅らせられるようにした。',
+                'ミャンマー語は文字量が増え、見出しやボタンが折り返す。文言の確定を待たず、折り返しを前提にした可変の構造を先に固め、確定を開発の直前まで遅らせられるようにした。',
               ],
             },
             outcome: {
-              en: ['Final designs delivered. In Myanmar the screen grows from 1496px to 1629px tall with the same structure; the new icon is applied across 11 frames.'],
-              jp: ['最終版のデザインを納品。ミャンマー語では画面の高さが1496pxから1629pxに伸びるが、同じ構造のまま成立。アイコンは11フレームに適用。'],
+              en: ['Final designs delivered. In Myanmar the screen grows taller but keeps the same structure; the new icon is applied across the screens.'],
+              jp: ['最終版のデザインを納品。ミャンマー語では画面が縦に伸びるが、同じ構造のまま成立。アイコンは各画面に適用。'],
             },
           },
         },
@@ -290,9 +290,9 @@ export const cvData: CVData = {
                 'Positive colors with no red, and no wording that hints at stock levels.',
               ],
               jp: [
-                '暮らしの条件で、最適な商品を提案するフィルター。',
-                '難しいスペック表を、生活者の言葉に翻訳するAIアシスタント。',
-                '赤を使わないポジティブカラーで、在庫を匂わせる表現を避けた。',
+                '暮らしの条件で最適な商品を提案するフィルター。',
+                '難しいスペック表を生活者の言葉に翻訳するAIアシスタント。',
+                '赤を使わないポジティブカラーで在庫を匂わせる表現を避けた。',
               ],
             },
           },
@@ -315,8 +315,8 @@ export const cvData: CVData = {
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: 'Built a prototype of an alumni app for a 150th anniversary, for a proposal presentation, as part of a team; worked on UI/IxD.',
-            jp: '創立150周年に向けた、卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。UI/IxDを担当。',
+            en: 'Built a prototype of an alumni app for a 150th anniversary, for a proposal presentation, as part of a team.',
+            jp: '創立150周年に向けた、卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。',
           },
           resumeLine: {
             en: 'Worked on UI/IxD for an alumni-app prototype for a proposal, as part of a team.',
@@ -330,12 +330,12 @@ export const cvData: CVData = {
             decisions: {
               en: [
                 'Designed screens based on the research in the proposal (alumni survey, benchmark cases).',
-                'Built the app mockups in Figma in a short time.',
+                'Built the app mockups in Figma.',
                 'Built the UI with color variables.',
               ],
               jp: [
                 '提案書の調査結果（卒業生アンケート、他社事例）を踏まえて、画面を設計。',
-                'Figmaでアプリのモックを短期間で制作。',
+                'Figmaでアプリのモックを制作。',
                 'カラー変数を使ったUI制作。',
               ],
             },
@@ -346,8 +346,22 @@ export const cvData: CVData = {
           label: { en: 'Airline', jp: '航空' },
           period: { start: '2025-12', end: '2026-03' },
           summary: {
-            en: "Joined, mid-project and as a UI designer, an airline's design system that was in an early phase and still a minimal, prototype-level effort. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition. Also designed the app's home screen UI, a mobile demo screen and UI options for concept review, and built a shared input component.",
-            jp: '航空会社の、初期フェーズにあり、プロトタイプ的に最小規模だったデザインシステムの構築に、UIデザイナーとして途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、シニアデザイナーのフィードバックを受けながら主に担当。予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン（画面全体の構成はシニアデザイナーが確定）。ほかに、アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
+            en: "Joined, mid-project and as a UI designer, the early phase of a design system for an airline's digital products; a minimal, prototype-level effort.",
+            jp: '航空会社のデジタルプロダクト向けデザインシステムの初期フェーズに、UIデザイナーとして途中から参画。プロトタイプ的に最小規模の取り組み。',
+          },
+          detail: {
+            role: {
+              en: [
+                "Built the airline's UI kit from a licensed shadcn kit, starting from the tokens, with feedback from a senior designer.",
+                'Designed booking-flow components (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized the overall composition.',
+                "Designed the app's home screen, a demo screen and UI options for review, and a shared input component.",
+              ],
+              jp: [
+                '既製のUIキット（shadcn）をもとに、トークンの作成から航空会社向けのUIキットを構築（シニアデザイナーのフィードバックを受けて担当）。',
+                '予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン。画面全体の構成はシニアデザイナーが確定。',
+                'アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
+              ],
+            },
           },
           resumeLine: {
             en: 'Customized a shadcn UI kit from the tokens up for an early-phase airline design system.',
@@ -489,11 +503,11 @@ export const cvData: CVData = {
           period: { start: '2025-01', end: '2025-04' },
           summary: {
             en: 'Self-initiated: redesigned the quarterly internal employee survey report and built the visualization pipeline behind it.',
-            jp: '自ら起案。四半期ごとの社内従業員サーベイのレポートを再設計し、その裏側の可視化パイプラインを構築。',
+            jp: '自ら起案。四半期ごとの従業員サーベイのレポートを再設計し、その裏側の可視化パイプラインを構築。',
           },
           resumeLine: {
             en: 'Self-initiated: redesigned the quarterly internal employee survey report and built the visualization pipeline behind it.',
-            jp: '社内従業員サーベイのレポートを自ら起案して再設計し、可視化パイプラインを構築。',
+            jp: '従業員サーベイのレポートを自ら起案して再設計し、可視化パイプラインを構築。',
           },
           detail: {
             context: {
@@ -716,8 +730,8 @@ export const cvData: CVData = {
       startDate: '2023-07',
       endDate: '2024-03',
       summary: {
-        en: 'Worked as an assistant in the development department. Learned the basics of the product development process and team collaboration, which became the foundation for the UI/UX design career that followed.',
-        jp: 'インターンとして開発部のアシスタント業務に従事。プロダクト開発の現場で基礎的な開発プロセスとチームワークを学び、後のUI/UXデザインキャリアの基盤となった期間。',
+        en: 'Worked as an assistant in the development department, learning the development process and how a team works together.',
+        jp: 'インターンとして開発部のアシスタント業務に従事。開発プロセスとチームでの進め方を学んだ。',
       },
     },
   ],
