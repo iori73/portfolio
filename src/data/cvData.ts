@@ -132,12 +132,12 @@ export const cvData: CVData = {
           label: { en: 'Entertainment / Electronics', jp: 'エンターテインメント・電機' },
           period: { start: '2026-11', end: '2026-11' },
           summary: {
-            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board. On my own initiative, also proposed an anonymization workflow that replaces names before anyone reads a log.",
-            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化を担当。個人の発案として、氏名をログの段階で置換する匿名化の手順も提案した。',
+            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board.",
+            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化を担当。',
           },
           resumeLine: {
             en: 'Took notes and wrote bilingual summaries for six remote depth interviews.',
-            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当し、インタビューボードを標準化し、個人の発案として匿名化の手順を提案。',
+            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当し、インタビューボードを標準化。',
           },
           detail: {
             context: {
@@ -146,24 +146,22 @@ export const cvData: CVData = {
             },
             role: {
               en: [
-                'Main note-taker in a team with an interviewer (a senior researcher) and a second note-taker; wrote the bilingual summaries for all six participants.',
-                'Study design, script, moderation, and the final report were outside my role; I assisted with synthesis.',
+                'Main note-taker, working with the interviewer (an in-house researcher); wrote the bilingual summaries for all six participants.',
+                'Study design, the interview script, moderation, and the final report were outside my role; I assisted with analyzing the interview results.',
               ],
               jp: [
-                'インタビュアー（社内のリサーチ担当の先輩）、サブのノートテイクとのチームで、メインのノートテイクと、6名分の日英の要旨の作成を担当。',
-                '調査設計・台本・進行・最終レポートは担当外。シンセサイズは補助。',
+                'インタビュアー（社内のリサーチ担当者）とともに、メインのノートテイクと、6名分の日英の要旨の作成を担当。',
+                '調査設計・インタビュースクリプト・進行・最終レポートは担当外。インタビュー結果の分析は補助。',
               ],
             },
             decisions: {
               en: [
                 'Built a FigJam board from the interview script for live sticky-note transcription, designed around efficiency, comfort and visual flow; each note was written to make sense on its own.',
                 'In the summaries, added what transcripts and interpretation miss: pauses, likes and dislikes heard in tone, and English-Japanese nuance.',
-                'On my own initiative, proposed replacing participant names with codes before anyone reads a log, and reading it only after confirming none remained.',
               ],
               jp: [
-                '台本（Excel）から、付箋でリアルタイムに書き起こしやすいFigJamボードを作成。作業効率・快適性・視線誘導に配慮し、付箋は1枚で意味が通る単位で書いた。',
+                'インタビュースクリプト（Excel）から、付箋でリアルタイムに書き起こしやすいFigJamボードを作成。作業効率・快適性・視線誘導に配慮し、付箋は1枚で意味が通る単位で書いた。',
                 '要旨には、文字起こしや通訳で拾いきれない、発言の間や声のトーンから読み取れる好悪、日英で伝わりきらないニュアンスを補足した。',
-                '個人の発案として、ログを読む前に氏名をコードに置換し、残りが0件になったことを確かめてから読む手順を提案した。',
               ],
             },
             outcome: {
@@ -349,7 +347,7 @@ export const cvData: CVData = {
           period: { start: '2025-12', end: '2026-03' },
           summary: {
             en: "Joined, mid-project and as a UI designer, an airline's design system that was in an early phase and still a minimal, prototype-level effort. Took on most of the UI kit file, customizing a licensed shadcn kit to the airline's look starting from the tokens (color, typography, spacing), with frequent feedback from a senior designer. In the booking flow, designed the components that make up the screens (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized each screen's overall composition. Also designed the app's home screen UI, a mobile demo screen and UI options for concept review, and built a shared input component.",
-            jp: '航空会社の、初期フェーズにあり、プロトタイプ的に最小規模だったデザインシステムの構築に、UIデザイナーとして途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、先輩のフィードバックを受けながら主に担当。予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン（画面全体の構成は先輩が確定）。ほかに、アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
+            jp: '航空会社の、初期フェーズにあり、プロトタイプ的に最小規模だったデザインシステムの構築に、UIデザイナーとして途中から参画。既製のUIキット（shadcn）を複製し、トークンの作成から航空会社の見た目に合わせるUIキットのファイルを、シニアデザイナーのフィードバックを受けながら主に担当。予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン（画面全体の構成はシニアデザイナーが確定）。ほかに、アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
           },
           resumeLine: {
             en: 'Customized a shadcn UI kit from the tokens up for an early-phase airline design system.',
@@ -577,7 +575,7 @@ export const cvData: CVData = {
               ],
               jp: [
                 'STUDIOサイト一式（約50ページ）。',
-                '先輩デザイナーのドキュメントを元にしたサイトマップと、基準となるワイヤーフレーム5画面。',
+                'リードデザイナーのドキュメントを元にしたサイトマップと、基準となるワイヤーフレーム5画面。',
                 'STUDIO操作の学びをまとめた社内共有用のTipsデータベース。',
               ],
             },
