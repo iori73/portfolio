@@ -339,8 +339,8 @@ export const cvData: CVData = {
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: 'Built a prototype of an alumni app for a 150th anniversary, for a proposal presentation, as part of a team.',
-            jp: '創立150周年に向けた、卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。',
+            en: 'Built a prototype of an alumni app for a proposal presentation, as part of a team.',
+            jp: '卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。',
           },
           resumeLine: {
             en: 'Worked on UI/IxD for an alumni-app prototype for a proposal, as part of a team.',
