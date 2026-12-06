@@ -175,8 +175,8 @@ export const cvData: CVData = {
           label: { en: 'Transportation', jp: '交通' },
           period: { start: '2026-08', end: '2026-09' },
           summary: {
-            en: "Took part in the proposal competition for a UI/UX redesign of a metro operator's official app as a member of the proposal team: current-state analysis (user feedback, analytics, records and comments from using three of the five apps compared, including the client's current app, with scores set jointly with a teammate), screen-structure organization, and UI design of the proposed screens, together with the team.",
-            jp: '交通事業者の公式アプリのUI/UX刷新の提案コンペで、提案チームの一員として、現状分析（利用者の声、アクセス解析、現行アプリを含む比較対象5アプリのうち実際に使って確認した3つの記録とコメント、共同での採点）と、画面構成の整理、提案する画面のUIデザインを、チームで担当。',
+            en: "Took part, as a member of the proposal team, in the proposal competition for a UI/UX redesign of a metro operator's official app: current-state analysis (including a five-app benchmark), screen-structure organization, and UI design of the proposed screens, together with the team.",
+            jp: '交通事業者の公式アプリのUI/UX刷新の提案コンペに、提案チームの一員として参加。現状分析（比較対象5アプリのベンチマークを含む）、画面構成の整理、提案する画面のUIデザインを、チームで担当。',
           },
           resumeLine: {
             en: 'Current-state analysis (incl. a five-app benchmark) and UI of proposed screens for an app-redesign pitch, with a team.',
@@ -233,12 +233,12 @@ export const cvData: CVData = {
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-06' },
           summary: {
-            en: "Joined a bank's procedures app on a spot basis: options for its procedure-selection home and the final design deck. Made the screens hold up in both Japanese and Myanmar, whose text runs much longer.",
-            jp: '銀行の窓口の手続きをアプリで完結させるサービスに、スポットで参加。手続き選択ホームのバリエーションと最終デザイン資料を担当。日本語と文字量の多いミャンマー語の両方で成立する画面にした。',
+            en: "Joined a bank's procedures app: options for its procedure-selection home and the final design deck. Made the screens hold up in both Japanese and Myanmar, whose text runs much longer.",
+            jp: '銀行の窓口の手続きをアプリで完結させるサービスに参加。手続き選択ホームのバリエーションと最終デザイン資料を担当。日本語と文字量の多いミャンマー語の両方で成立する画面にした。',
           },
           resumeLine: {
-            en: "Joined a bank's procedures app on a spot basis: home-screen options and the final design deck.",
-            jp: '銀行の手続きアプリにスポットで参加し、手続き選択ホームの3案と最終デザイン資料を担当。',
+            en: "Joined a bank's procedures app: home-screen options and the final design deck.",
+            jp: '銀行の手続きアプリに参加し、手続き選択ホームの3案と最終デザイン資料を担当。',
           },
           detail: {
             context: {
@@ -246,16 +246,16 @@ export const cvData: CVData = {
               jp: ['窓口の手続きをアプリで完結させるサービスの、次期リリースに向けた更新。手続き選択ホームの改善と、新しい手続きのアイコンの追加。'],
             },
             role: {
-              en: ['The only designer, for about a month, working with a designer-manager in the in-house experience team and a client operations lead. Owned the icon, the home layout options, the multilingual layout, and the component clean-up.'],
-              jp: ['デザイナーは1名、期間は約1か月。社内のデザイナー兼マネージャーが窓口。アイコン、ホームのレイアウト案、多言語に対応する可変レイアウト、コンポーネントの整理を担当。'],
+              en: ['I was the only designer, for about a month, under the lead of an in-house designer-manager. Owned the icon, the home layout options, the multilingual layout, and the component clean-up.'],
+              jp: ['デザイナーは私1名、期間は約1か月。社内のデザイナー兼マネージャーのリードのもと、アイコン、ホームのレイアウト案、多言語に対応する可変レイアウト、コンポーネントの整理を担当。'],
             },
             decisions: {
               en: [
-                'Presented three home layouts (category headings, a compact two-column grid, a flat main-plus-sub list), compared on the current menu height and how much shows on one screen. After an internal check and two client reviews, the client and the team chose the two-column grid.',
+                'Created and presented three home layouts (category headings, a compact two-column grid, a flat main-plus-sub list), compared on the current menu height and how much shows on one screen. After an internal check and two client reviews, the client chose the two-column grid.',
                 'Myanmar text runs longer, so headings and buttons wrap. Instead of waiting for final copy, I fixed a wrap-tolerant structure first, so copy could be finalized as late as just before development.',
               ],
               jp: [
-                'ホームは、カテゴリ見出し型・2カラムのコンパクト型・メイン＋サブのフラット型の3案を、現状のメニューの高さと1画面で見える範囲で比べて提示。社内確認と検討会2回を経て、クライアントと窓口が2カラム型に決めた。',
+                'ホームは、カテゴリ見出し型・2カラムのコンパクト型・メイン＋サブのフラット型の3案を作成し、現状のメニューの高さと1画面で見える範囲で比べて提示。社内確認と検討会2回を経て、クライアントが2カラム型に決定。',
                 'ミャンマー語は文字量が増え、見出しやボタンが折り返す。文言の確定を待たず、折り返しを前提にした可変の構造を先に固め、確定を開発の直前まで遅らせられるようにした。',
               ],
             },

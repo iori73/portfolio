@@ -103,12 +103,14 @@ function DetailedEntry({
   lang,
   labels,
   projectIds,
+  briefProjectIds,
   showEntryHeader = true,
 }: {
   work: WorkExperience;
   lang: 'en' | 'jp';
   labels: Labels;
   projectIds?: string[];
+  briefProjectIds?: string[];
   showEntryHeader?: boolean;
 }) {
   const body = bodyFontClass(lang);
@@ -130,6 +132,23 @@ function DetailedEntry({
       {projects?.map((project) => {
         // 課題 and 成果 only. Goal and deliverables belong in the portfolio deck;
         // a 職務経歴書 is screened on what the problem was and what came of it.
+        // Projects outside the featured set get one line, so the depth sits on
+        // the few the reader should ask about and the rest still show range.
+        if (briefProjectIds?.includes(project.id)) {
+          return (
+            <div key={project.id} className="pdf-block border-l-2 border-line-subtle pl-3 mb-1">
+              <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}>
+                <span className="font-space-grotesk text-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+                  {project.label[lang]}
+                </span>
+                <span className="font-space-grotesk text-caption text-ink-tertiary ml-2.5 mr-2.5">
+                  {formatProjectPeriod(project.period, lang)}
+                </span>
+                {resumeLineFor(project, lang)}
+              </p>
+            </div>
+          );
+        }
         const blocks = buildProjectBlocks(project, lang).filter((b) =>
           RESUME_BLOCKS.includes(b.labelKey),
         );
@@ -213,6 +232,7 @@ export function ResumeExperience({
   ids,
   heading = true,
   projectIds,
+  briefProjectIds,
   showEntryHeader = true,
 }: {
   lang: 'en' | 'jp';
@@ -223,6 +243,8 @@ export function ResumeExperience({
   heading?: boolean;
   /** Detailed only: render just these projects, so one employer can span pages. */
   projectIds?: string[];
+  /** Detailed only: these projects get one line instead of the full blocks. */
+  briefProjectIds?: string[];
   /** Detailed only: false on the continuation page of a split employer. */
   showEntryHeader?: boolean;
 }) {
@@ -243,6 +265,7 @@ export function ResumeExperience({
             lang={lang}
             labels={labels}
             projectIds={projectIds}
+            briefProjectIds={briefProjectIds}
             showEntryHeader={showEntryHeader}
           />
         ),
