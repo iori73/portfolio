@@ -69,7 +69,7 @@ function extractPageMetadata(page: {
   const releaseProp = props['Release Date'] as { date?: { start?: string } } | undefined;
   const urlProp = props.URL as { url?: string } | undefined;
   const durationProp = props['1. Duration'] as { number?: number } | undefined;
-  const podcastName = canonicalShowName(podcastProp?.select?.name);
+  const podcastName = canonicalShowName(podcastProp?.select?.name, page.id);
 
   return {
     id: page.id,
