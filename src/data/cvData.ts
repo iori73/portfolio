@@ -132,12 +132,12 @@ export const cvData: CVData = {
           label: { en: 'Entertainment / Electronics', jp: 'エンターテインメント・電機' },
           period: { start: '2026-11', end: '2026-11' },
           summary: {
-            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and standardized the interview board.",
-            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成、インタビューボードの標準化を担当。',
+            en: "Supported user research for a staged renewal of an entertainment and electronics company's corporate site, testing how a new design is received. Took notes and wrote bilingual (JA/EN) interview summaries for six remote depth interviews, and contributed to standardizing the interview boards.",
+            jp: '大手エンターテインメント・電機メーカーのコーポレートサイトの段階リニューアルに向けた、新デザインの受容を確かめるユーザー調査を支援。リモートで行った6名（日英）のデプスインタビューで、ノートテイクと日英のインタビュー要旨の作成を担当し、インタビューボードの標準化にも携わった。',
           },
           resumeLine: {
             en: 'Took notes and wrote bilingual summaries for six remote depth interviews.',
-            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当し、インタビューボードを標準化。',
+            jp: 'コーポレートサイトのリニューアルに向けたユーザー調査を支援。リモートインタビュー6名のノートテイクと日英の要旨を担当。インタビューボードの標準化にも携わった。',
           },
           detail: {
             context: {
@@ -173,14 +173,14 @@ export const cvData: CVData = {
         {
           id: 'acn-transportation',
           label: { en: 'Transportation', jp: '交通' },
-          period: { start: '2026-08', end: '2026-08' },
+          period: { start: '2026-08', end: '2026-09' },
           summary: {
-            en: "Member of a proposal team for a transport operator's app redesign.",
-            jp: '交通事業者のアプリ刷新の提案チームに参加。',
+            en: "Took part in the proposal competition for a UI/UX redesign of a metro operator's official app as a member of the proposal team: current-state analysis (user feedback, analytics, records and comments from using three of the five apps compared, including the client's current app, with scores set jointly with a teammate), screen-structure organization, and UI design of the proposed screens, together with the team.",
+            jp: '交通事業者の公式アプリのUI/UX刷新の提案コンペで、提案チームの一員として、現状分析（利用者の声、アクセス解析、現行アプリを含む比較対象5アプリのうち実際に使って確認した3つの記録とコメント、共同での採点）と、画面構成の整理、提案する画面のUIデザインを、チームで担当。',
           },
           resumeLine: {
-            en: 'Current-state analysis and UI design of the proposed screens for an app-redesign pitch, as part of a team.',
-            jp: 'アプリ刷新の提案で、現状分析と、提案する画面のUIデザインをチームで担当。',
+            en: 'Current-state analysis (incl. a five-app benchmark) and UI of proposed screens for an app-redesign pitch, with a team.',
+            jp: 'アプリ刷新の提案で、現状分析（比較対象5アプリのベンチマークを含む）、画面構成の整理、提案する画面のUIデザインをチームで担当。',
           },
           detail: {
             context: {
@@ -188,8 +188,16 @@ export const cvData: CVData = {
               jp: ['利用者の声とアクセス解析をもとに現行アプリの課題を整理したうえでの、UI/UXの刷新。'],
             },
             role: {
-              en: ['UI/UX designer in the proposal team: current-state analysis and the UI design of the proposed screens, worked on together with the team.'],
-              jp: ['提案チームのUI/UXデザイナー。現状分析と、提案する画面のUIデザインを、チームで担当。'],
+              en: [
+                "Organized the app's current issues from user feedback and analytics.",
+                "Contributed records and comments from actually using three of the five apps compared in a benchmark (the client's current app included; the other two were assessed from reference materials), with scores set jointly with a teammate, and organized the screen structure (current and improved) together with the team.",
+                'Created the UI of the proposed screens and the foundation of its design system (together with the team).',
+              ],
+              jp: [
+                '利用者の声とアクセス解析をもとに、現行アプリの課題を整理。',
+                '比較対象のアプリ5つ（現行アプリを含む）のベンチマークで、実際に使って確認した3アプリの記録とコメントを担当し、点数は共同で付与。画面構成（現状・改善後）をチームで整理。',
+                '提案する画面のUIと、デザインシステムの土台を作成（チームで）。',
+              ],
             },
           },
         },
@@ -262,12 +270,28 @@ export const cvData: CVData = {
           label: { en: 'Finance', jp: '金融' },
           period: { start: '2026-05', end: '2026-05' },
           summary: {
-            en: "UI design for a bank's website redesign proposal, as part of a team: the desktop and mobile top pages, the mobile global navigation, and an account-opening section. Put the designs into the proposal deck.",
-            jp: '銀行のWebサイトの新デザイン提案で、チームでUIデザインを担当（PC・スマホのトップ、スマホのグローバルナビ、口座開設のセクション）。デザインを提案書に組み込んだ。',
+            en: "Took part, as part of a team, in a bank website redesign proposal: UI for the mobile top page (adapted from the lead designer's PC design), the mobile global navigation, and the account-opening section (PC version). The designs were placed in the proposal deck.",
+            jp: '銀行のWebサイトの新デザイン提案に、チームの一員として参加。スマホのトップページ（リードデザイナーが作成したPC版をもとに）、スマホのグローバルナビ、PC版の口座開設のセクションのUIを担当。',
           },
           resumeLine: {
-            en: "UI design for a bank's website redesign proposal, as part of a team.",
-            jp: '銀行のWebサイトの提案で、チームでUIデザインを担当し、提案書に組み込んだ。',
+            en: 'UI for a bank website redesign proposal (mobile top page, mobile navigation, PC account-opening section), with a team.',
+            jp: '銀行のWebサイトの提案で、チームの一員として、スマホのトップとグローバルナビ、PC版の口座開設のセクションのUIを担当。',
+          },
+          detail: {
+            role: {
+              en: [
+                "Created the mobile top page, adapted from the lead designer's PC design.",
+                'Created the mobile global navigation (first and second levels), based on the existing specification in the PC design.',
+                'Created the account-opening section of the top page, for the PC version.',
+                'Placed the designs in the design-quality chapter of the proposal deck, as a comparison with the base design.',
+              ],
+              jp: [
+                'スマホのトップページを、リードデザイナーが作成したPC版をもとに作成。',
+                'スマホのグローバルナビ（第1・第2階層）を、PC版の既存の規定をもとに作成。',
+                'トップ内の口座開設のセクションを、PC版で作成。',
+                '作成したデザインを、提案書のデザイン品質の章に、ベースとの比較として組み込んだ。',
+              ],
+            },
           },
         },
         {
@@ -315,8 +339,8 @@ export const cvData: CVData = {
           label: { en: 'University', jp: '大学' },
           period: { start: '2026-04', end: '2026-04' },
           summary: {
-            en: 'Built a prototype of an alumni app for a 150th anniversary, for a proposal presentation, as part of a team.',
-            jp: '創立150周年に向けた、卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。',
+            en: 'Built a prototype of an alumni app for a proposal presentation, as part of a team.',
+            jp: '卒業生向けアプリのプロトタイプを、提案プレゼン用にチームで制作。',
           },
           resumeLine: {
             en: 'Worked on UI/IxD for an alumni-app prototype for a proposal, as part of a team.',
@@ -346,26 +370,30 @@ export const cvData: CVData = {
           label: { en: 'Airline', jp: '航空' },
           period: { start: '2025-12', end: '2026-03' },
           summary: {
-            en: "Joined, mid-project and as a UI designer, the early phase of a design system for an airline's digital products; a minimal, prototype-level effort.",
-            jp: '航空会社のデジタルプロダクト向けデザインシステムの初期フェーズに、UIデザイナーとして途中から参画。プロトタイプ的に最小規模の取り組み。',
+            en: "Joined mid-project, as a UI designer, an early-phase, minimal prototype-level design-system effort for an airline's digital products: UI kit tokens and colors, UI of assigned screens, and a shared UI component (own scope only).",
+            jp: '航空会社のデジタルプロダクト向けに、初期フェーズにあり、プロトタイプ的に最小規模だったデザインシステムの構築に、UIデザイナーとして途中から参画。UIキットのトークンと色の整備、画面のUI設計、共通で使うUI部品の制作（担当範囲のみ）。',
           },
           detail: {
             role: {
               en: [
-                "Built the airline's UI kit from a licensed shadcn kit, starting from the tokens, with feedback from a senior designer.",
-                'Designed booking-flow components (such as the flight and fare list) and the home and passenger-details screens for desktop and mobile; the senior designer finalized the overall composition.',
-                "Designed the app's home screen, a demo screen and UI options for review, and a shared input component.",
+                'Set up tokens and colors for a shadcn-based UI kit.',
+                "UI design of the app's home screen.",
+                'Built a demo screen (mobile frame) for review.',
+                'Created UI options (top page, passenger-information input, mobile) on the screen-concept review page, and explored patterns for the passenger-information form.',
+                'Built a shared input component.',
               ],
               jp: [
-                '既製のUIキット（shadcn）をもとに、トークンの作成から航空会社向けのUIキットを構築（シニアデザイナーのフィードバックを受けて担当）。',
-                '予約フローの部品（便・運賃の一覧など）と、トップ・搭乗者情報入力画面のPC・SPをデザイン。画面全体の構成はシニアデザイナーが確定。',
-                'アプリのホーム画面、検討用のデモ画面とUI案、共通の入力部品を制作。',
+                'shadcnを土台にしたUIキットのトークンと色の整備。',
+                'アプリのホーム画面のUI設計。',
+                '検討用デモ画面（スマホ向けフレーム）の作成。',
+                '画面イメージ検討ページでのUI案（トップ、搭乗者情報入力、SP）の制作と、搭乗者情報入力フォームのパターン出し。',
+                '共通で使う入力部品の制作。',
               ],
             },
           },
           resumeLine: {
-            en: 'Customized a shadcn UI kit from the tokens up for an early-phase airline design system.',
-            jp: '航空会社の初期フェーズのデザインシステムで、既製のUIキットをトークンの作成からカスタマイズし、予約フローとアプリのホーム画面、共通の入力部品をデザイン。',
+            en: 'Tokens and colors for a shadcn-based UI kit, home-screen UI and a shared input component.',
+            jp: '航空会社の初期フェーズのデザインシステムで、UIキットのトークンと色の整備、アプリのホーム画面のUI、共通の入力部品を担当。',
           },
         },
       ],
