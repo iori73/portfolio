@@ -231,8 +231,8 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
 
 /** Résumé PDFs shared on Google Drive. Keep the file IDs when updating (Manage versions). */
 const RESUME_DRIVE_URL = {
-  en: 'https://drive.google.com/file/d/1Fl3fkvunVSblAdAb4MD8sypIxbDkdRJI/view',
-  jp: 'https://drive.google.com/file/d/14Ql_BWuUHLQSQhuj7IVsM9LJ9eciBVSt/view',
+  en: 'https://drive.google.com/file/d/1-AcpTzrAkjq_pP277BB7WW1xpxtxv3j4/view',
+  jp: 'https://drive.google.com/file/d/1cmeU5HruCMAZhWi-eBaF74Cz5FLS2b_v/view',
 } as const;
 
 export default function CVPage() {
