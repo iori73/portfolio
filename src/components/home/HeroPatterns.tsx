@@ -16,7 +16,7 @@ import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPattern
  * never by clicking the dim, so people can keep changing the pattern while they read.
  *
  * Decided in the pre-launch review (2026-11-30, five reviewers, all voted for this variant). The two
- * other variants (a card, and a product-page sheet in HeroStory.tsx) are no longer used.
+ * other variants (a card, and a product-page sheet) were removed on 2026-12-07.
  */
 
 const TOTAL = HERO_PATTERN_IDS.length;
