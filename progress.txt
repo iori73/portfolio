@@ -2606,3 +2606,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Figma portfolio_v6: CV は JP 687:1918 / 688:1918、EN 689:12 / 690:12（#264 のあと）。Home は JP 678/679:1918、EN 680/681:12
 - 残り（河野さん）: ① Drive の 2 ファイルを最新の PDF に差し替え（右クリック → バージョンを管理 → 新しいバージョン。URL は変えない）② LinkedIn の Highlights を ~/dev/_loose/career-private/linkedin-highlights-final_2026-12-06.txt で置き換え ③ ~/Downloads/personal_pc_package を暗号化 DMG にしまう ④ 中初の灰色 3 か所の直し方（7 案の A-2・A-3 は没案の画面そのものに灰色があり、本番のサイトには無い。v1 の Instagram 欄も旧テーマ）⑤ Notion の【9-4】鶏編その4 の Podcast を「ノダカズキの野良歩き」に
 - 新しいタスク: 仕事の案件のケーススタディページ（順番: 交通 → 航空 → エンタメ。二拠点デイリーボードと issue #251）
+
+## 2026-12-07 現在地（ここが最新。別セッションはここから再開）
+- #267: Drive のレジュメは新しいファイルとして上げ直されたので、/cv のボタンのリンクを更新（本番で確認。2 ファイルとも main の PDF と同一）
+- #268: 中初の図の灰色 3 か所を実画像に（河野さん「灰色は無し、絶対全部実画像」）。A-2・A-3 は同じ写真を枠いっぱいに広げた。v1 の Instagram 欄は、店の Instagram の本物の投稿 2 枚とプロフィールのロゴで埋めた。Figma portfolio_v5 の v2 フレーム 12 か所も同じ画像に。本番で 4 ファイルとも新しい画像と同一を確認
+- 業務 PC の package は暗号化 DMG（~/dev/_loose/career-private/2026-12-06_resume-package.dmg）にしまい、Downloads の元は削除。Notion の【9-4】鶏編その4 の Podcast は河野さんが修正済み
+- 残り（河野さん）: LinkedIn の Highlights を ~/dev/_loose/career-private/linkedin-highlights-final_2026-12-06.txt で置き換え。ほか: 仕事の案件のケーススタディ（順番: 交通 → 航空 → エンタメ。公開してよいかの確認待ち）
