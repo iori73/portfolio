@@ -2644,3 +2644,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - CI の Vercel・responsive の失敗（#278 の 1 回目）は 12-07 と同じ next/font の Google Fonts 取得の失敗。空のコミットで再実行して全て通った
 - Figma portfolio_v6 の現行（y 0、本番から取り込み）: Site — JP の PC 710:1918・SP 711:1918、Site — EN の PC 712:12・SP 713:12。#277 の 704/705:1918・706/707:12 は「旧 …（#278 まで）」にして各列の上へ
 - 残り: Font Sense が審査を通ったら `status` を消す（Community のページが 404 でなくなったのを確かめてから）
+
+## 2026-12-09 現在地（ここが最新。別セッションはここから再開）
+- #280: 仕事の案件のケーススタディ（交通・航空・エンタメ）を公開。/work/client-case-studies（日英）、トップの Work の先頭にカード。勤務先と前職の公開の確認は河野さんが取得済み（12-07）。日本語は業務 PC の下書き（HTML）を機械的に JSON の木にしたもので、文章は下書きのまま（河野さんの決定 3 つ: 部品の名前→「共通の入力部品」、「主担当」を外す、「台本」→「インタビュースクリプト」。ほかに「Draft」を外した）。英語は同じ木の訳。データ src/data/clientCaseStudies/{jp,en}.json、画像 public/work/client-case-studies/
+- #270: ヒーローの使われていない版（HeroStory など）を削除
+- Figma portfolio_v6: Home を撮り直し（JP 716/717:1918、EN 720/721:12）、Work — Client Case Studies を新設（JP 718/719:1918、EN 722/723:12）
+- 業務 PC の 12-07 の package: CV・レジュメ・LinkedIn に反映が要る差分はなし。暗号化 DMG（2026-12-07）にしまい、Downloads の元は削除
+- issue #251 は全項目済みで閉じた。開いている issue・PR は無し
