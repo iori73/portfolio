@@ -2623,7 +2623,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Figma portfolio_v6: この PR のローカルの本番ビルドから取り込んだ試作フレーム。Site — JP の PC 694:1918・SP 695:1918、Site — EN の PC 699:12・SP 700:12（x 11677 / 13077、既存のフレームの上）。名前は「試作 PR #272（記事リンク）— …」/「Prototype PR #272 (article links) — …」。既存の Work — Figma Plugins — PC 39:628・SP 41:628（10 月のまま。VJT と Font Sense のカードが無い）は y 0 のまま。Site — EN には元々このページのフレームが無かった
 - 取り込みで直したこと: プラグイン名の親フレームが切っていた（Figma の字幅が少し広い）ので、親を Hug にした。リンクの下線は取り込みで消えた（サイトには有る）
 - 取り込みの落とし穴: NEXT_LOCALE=jp の cookie が残ったまま /en を撮ると、日英が混ざる。撮る前に cookie を消し、「Articles」が出ていることを確かめてから撮る
-- 残り: 河野さんの merge 待ち。merge 後、試作フレームを現行（y 0）に置き換え、39:628・41:628 は「旧 …」にして上へ
+- 2026-12-09 01:21 UTC に河野さんが merge（3d49575）。本番で確認: /jp/work/figma-plugins と /work/figma-plugins の 1440・390 で「紹介記事」/「Articles」と note・Medium の 2 リンク（ロゴ付き、44px）。横スクロール 0・ページのエラー 0
+- 12-07 の Vercel と lighthouse の失敗は、next/font が Google Fonts の取得に失敗したもの（12:07 UTC、コードと無関係）。空のコミット ef54fd8 で再実行して全て通過
+- Figma portfolio_v6 の現行（y 0）: Site — JP の Work — Figma Plugins — PC 694:1918・SP 695:1918、Site — EN の PC 699:12・SP 700:12（EN は新設）。旧 39:628・41:628 は「旧 …（2026-12-09 まで）」にして各列の上へ。試作フレームは PR のブランチから撮ったので、利用者数だけ本番より少し古い（VJT 11 → 本番 12）
 
 ## 2026-12-09 紹介記事を他のプラグインにも／ロゴの見た目の大きさ
 - PPTX to Figma: note（n96f06966f2b6。本文に PPTX to Figma、Community のプラグインへのリンクあり）。Medium には PPTX の記事は無い（プロフィールの全 28 本を確認）
@@ -2631,3 +2633,6 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Bulk Screenshot Importer・Pinterest to Figma: Medium にも記事は無い（note は別セッションが全ページ確認済み）。行は出さない
 - ロゴ: 同じ 1em では Medium（塗りの四角）が note（開いた n）より大きく重く見えた。note 1.04em・Medium 0.86em に（14px・15px で拡大して目で合わせた）。どちらも行の中央、間隔 6px はそのまま
 - 検査: tsc・本番ビルド OK、qa:responsive 失敗 0。Figma の現行フレーム（JP 694/695:1918、EN 699/700:12）は merge 後に撮り直す
+- 2026-12-09 02:55 UTC に河野さんが merge（3381bdf）。本番で確認: jp/en × 1440/390 で PPTX to Figma（note）・Perfect Markdown（note・Medium）・VJT（note・Medium）の 3 行、ロゴは note 1.04em・Medium 0.86em、エラー 0・横スクロール 0
+- Medium のロゴ（角丸の四角に「Me」、e が右端で切れる）は Medium の現行のアプリアイコンと同じ（medium.com の apple-touch-icon で確認）。3 つの楕円は 2023 年より前の旧ロゴなので使わない
+- Figma portfolio_v6 の現行（y 0、本番から取り込み）: Site — JP の PC 704:1918・SP 705:1918、Site — EN の PC 706:12・SP 707:12。#272 の 694/695:1918・699/700:12 は「旧 …（#277 まで）」にして各列の上へ

@@ -1128,3 +1128,13 @@ JP で 16px、デッキで 138px あふれた。
 ## 2026-12-05 「良くなった」は、同じ大きさで並べて見せてから言う
 - 事象: 12-04 に #247 の文様を「悪くなった」と言われ、測った数値（団子の割合）を根拠に #248 で元に戻した。並べて見せると、河野さんは #247（亀甲の線がはっきり）を選んだ。数値は一面しか測っていなかった。
 - 一般則: 見た目の良し悪しは、旧と新を実際の大きさ・同じ時刻で並べて（tmp の abn.mjs）見せ、決めてもらう。指標で「改善」と言い切らない。
+
+## 2026-12-07 Vercel と CI が同時に落ちたら、まず「その commit で何が変わったか」と main を見る
+- 事象: PR #272 で Vercel と lighthouse が両方 fail。どちらも next/font の `TypeError: Cannot read properties of null (reading '1')`（Space Grotesk の取得、Retrying 1/3 のあと）。
+- 切り分け: 落ちた commit は progress.txt だけの変更で、コードの commit は Vercel を通っていた。同じ時刻に別の build が無く、2 時間後の main の本番は Ready。Google Fonts も今は 200。→ 一時的な取得の失敗。
+- 直し: コードは触らず、空のコミットで再実行して全て通過。
+- 一般則: build の失敗が外部の取得（フォント・API）で起きていたら、コードを直す前に、変更の中身・main・同時刻の他の build を見る。
+
+## 2026-12-07 Figma への取り込みで、残った言語の cookie が日英を混ぜた
+- 事象: JP を撮ったあと、cookie を en に足して /en を撮ったら、NEXT_LOCALE=jp が残っていて、英語の本文に「紹介記事」が混ざったフレームができた。
+- 直し: 撮る前に `clearCookies()` してから言語の cookie を入れ、ページの文字（ここでは「Articles」）を確かめてから captureForDesign を呼ぶ。
