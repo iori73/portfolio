@@ -172,3 +172,9 @@ export const plugins: PluginData[] = basePlugins.map((p) =>
 export const publishedPlugins: PluginData[] = plugins.filter((p) => !isComingSoon(p));
 /** Plugins submitted but still in review. */
 export const comingSoonPlugins: PluginData[] = plugins.filter(isComingSoon);
+/**
+ * The cards in the page grid: published plugins first, then those still in
+ * review (shown with an "In review" badge and no link). When a plugin is
+ * approved, only its `status` changes; it then counts as published.
+ */
+export const gridPlugins: PluginData[] = [...publishedPlugins, ...comingSoonPlugins];

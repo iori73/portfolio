@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { plugins, formatUsers, isComingSoon, PluginData } from './pluginData';
 
 // Fanned hero deck, driven entirely by pluginData.ts — adding a plugin there
@@ -27,6 +28,7 @@ const IMG_H = Math.round(IMG_W / 2);
 const STEP = 150;
 
 function CardContent({ plugin }: { plugin: PluginData }) {
+  const t = useTranslations('figmaPlugins');
   const likes = plugin.likes != null ? String(plugin.likes) : '—';
   const users = plugin.users != null ? formatUsers(plugin.users) : '—';
   return (
@@ -113,7 +115,7 @@ function CardContent({ plugin }: { plugin: PluginData }) {
           </p>
           {isComingSoon(plugin) ? (
             <span className="flex-shrink-0 pt-0.5 font-space-grotesk text-[9px] uppercase tracking-wider text-ink-tertiary whitespace-nowrap">
-              Coming soon
+              {t('inReview')}
             </span>
           ) : (
           <div className="flex items-center gap-2 flex-shrink-0 pt-0.5">
