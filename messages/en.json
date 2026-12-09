@@ -179,6 +179,12 @@
       "skills": "UI",
       "deliverables": "Interactive Website"
     },
+    "clientCaseStudies": {
+      "title": "Client Work Case Studies",
+      "meta": "Dec 2025–Nov 2026 · UI/UX Designer, as part of a team",
+      "description1": "Three projects, transit, airline and entertainment, told through decisions and reasons",
+      "description2": "Current-state analysis and UI for a proposal, the early phase of a design system, and support for user research. Each decision is marked as mine, joint or the team's, and only what the records support is written down."
+    },
     "nakahatsu": {
       "title": "Nakahatsu Shoten Website",
       "meta": "2026–present · Personal contract: proposal to build, on my own",

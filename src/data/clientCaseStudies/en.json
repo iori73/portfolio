@@ -1,0 +1,3705 @@
+{
+ "t": "div",
+ "a": {
+  "class": "wrap"
+ },
+ "c": [
+  {
+   "t": "header",
+   "a": {
+    "class": "top"
+   },
+   "c": [
+    {
+     "t": "span",
+     "a": {
+      "class": "eyebrow"
+     },
+     "c": [
+      "Client work"
+     ]
+    },
+    {
+     "t": "h1",
+     "c": [
+      "Case studies"
+     ]
+    },
+    {
+     "t": "p",
+     "a": {
+      "class": "lead"
+     },
+     "c": [
+      "Three client projects, written in the same format: background, my role, decisions and reasons, screens, and what didn't go well and what I learned. Client and product names are replaced with general terms, and screens are shown only in partly masked versions."
+     ]
+    },
+    {
+     "t": "div",
+     "a": {
+      "class": "how"
+     },
+     "c": [
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "b",
+         "c": [
+          "I separate who made each decision"
+         ]
+        },
+        "For each decision, I show whether the team decided it, I decided it jointly with a team member, or I decided it myself."
+       ]
+      },
+      " ",
+      {
+       "t": "div",
+       "c": [
+        {
+         "t": "b",
+         "c": [
+          "Outcomes only where there are records"
+         ]
+        },
+        "I do not write about contracts won, client reactions or numerical results unless there is a record of them."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "div",
+     "a": {
+      "class": "legend",
+      "aria-label": "Decision-owner labels"
+     },
+     "c": [
+      {
+       "t": "span",
+       "c": [
+        "Decision owner:"
+       ]
+      },
+      " ",
+      {
+       "t": "span",
+       "a": {
+        "class": "tag self"
+       },
+       "c": [
+        "Me"
+       ]
+      },
+      " ",
+      {
+       "t": "span",
+       "a": {
+        "class": "tag joint"
+       },
+       "c": [
+        "Joint"
+       ]
+      },
+      " ",
+      {
+       "t": "span",
+       "a": {
+        "class": "tag team"
+       },
+       "c": [
+        "Team"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "nav",
+     "a": {
+      "class": "cases",
+      "aria-label": "Projects"
+     },
+     "c": [
+      {
+       "t": "a",
+       "a": {
+        "href": "#transit"
+       },
+       "c": [
+        "App renewal proposal for a transit operator"
+       ]
+      },
+      {
+       "t": "a",
+       "a": {
+        "href": "#airline"
+       },
+       "c": [
+        "Digital channel renewal for an airline"
+       ]
+      },
+      {
+       "t": "a",
+       "a": {
+        "href": "#research"
+       },
+       "c": [
+        "User research for an entertainment and electronics company"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  " ",
+  {
+   "t": "article",
+   "a": {
+    "class": "case",
+    "id": "transit",
+    "aria-labelledby": "transit-h"
+   },
+   "c": [
+    {
+     "t": "div",
+     "a": {
+      "class": "case-head"
+     },
+     "c": [
+      {
+       "t": "span",
+       "a": {
+        "class": "eyebrow"
+       },
+       "c": [
+        "Case 01 / Proposal"
+       ]
+      },
+      " ",
+      {
+       "t": "h2",
+       "a": {
+        "id": "transit-h"
+       },
+       "c": [
+        "App renewal proposal for a transit operator"
+       ]
+      },
+      " ",
+      {
+       "t": "p",
+       "c": [
+        "A proposal project for renewing a transit operator's app. As a member of the proposal team, I did the actual work across the current-state analysis, the competitive evaluation and the new direction, mainly on the information architecture and the design system approach."
+       ]
+      },
+      " ",
+      {
+       "t": "dl",
+       "a": {
+        "class": "meta"
+       },
+       "c": [
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Type"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "App renewal proposal (up to submission of the proposal deck and estimate)"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Role"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "UI Designer. A member of the proposal team"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Timeline"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "August to September 2026. The proposal deck and estimate were submitted in late August"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Workstreams"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "Three workstreams: current-state review, competitive analysis and experience principles, and the new direction"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "transit-bg"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "transit-bg"
+       },
+       "c": [
+        "Background",
+        {
+         "t": "small",
+         "c": [
+          "Background"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "p",
+         "c": [
+          "The client saw criticism of the UI/UX as a cause of users leaving the app. They wanted a renewal with urban MaaS and multilingual support for international visitors in mind. This was the client's background, not my result."
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "c": [
+          "The team had two policies: do not hand over too much of the solution, and end the proposal deck with questions; and focus the new experience on two personas."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "transit-role"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "transit-role"
+       },
+       "c": [
+        "My role",
+        {
+         "t": "small",
+         "c": [
+          "My role"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "two"
+         },
+         "c": [
+          {
+           "t": "div",
+           "a": {
+            "class": "card self"
+           },
+           "c": [
+            {
+             "t": "h4",
+             "c": [
+              "What I worked on"
+             ]
+            },
+            " ",
+            {
+             "t": "ul",
+             "c": [
+              {
+               "t": "li",
+               "c": [
+                "Current-state analysis: I observed the first launch and the member sign-up flow in the actual app. I also covered the page-view share figures from the analytics (this partly overlaps with the analysis of customer feedback)."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Benchmark: Of the five apps compared (including the current app), I recorded and commented on the three I checked by actually using them. The other two were evaluated from reference materials. The scores were given jointly, by me and a team member working in sync."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "In the proposal deck, I made the page on the evaluation method and the page on accessibility."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "I wrote a draft of the current information architecture (IA) and a proposal for it. It was a joint starting point with a team member."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Design system: I built a minimal one from values measured in the current app. I applied the variables to the onboarding screens and added a language setting item to the drawer menu."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "card"
+           },
+           "c": [
+            {
+             "t": "h4",
+             "c": [
+              "Team decisions, or outside my scope"
+             ]
+            },
+            " ",
+            {
+             "t": "ul",
+             "c": [
+              {
+               "t": "li",
+               "c": [
+                "I did not take part in the estimate or the phase planning."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "The final decision on the direction was made by the team."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "The ticket purchase screens were done jointly with a team member."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "In the client presentation, another team member presented the competitive research part."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "transit-dec"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "transit-dec"
+       },
+       "c": [
+        "Decisions and reasons",
+        {
+         "t": "small",
+         "c": [
+          "Decisions"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content decisions"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 1"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "The first move would be to take the survey out of the launch flow, not to redesign screens"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "I observed the first launch on an iPhone (about 3 minutes). From the terms, through the feature introduction and the survey, to reaching the home screen, there was no action that let me experience the app's value. I observed member sign-up across several apps (about 19 minutes). I was asked for sign-up input or consent 6 times. So I proposed a step-by-step design that starts from \"use it first\" and asks only for the minimum needed when a feature is reached."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Limits"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "One person, one observation, so it is not representative. Android was not checked. Because I avoided payments, I did not check ticket purchase or booking through to completion."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "What happened next"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "In the submitted screens, the survey was not removed; a skip option was added instead. There is no record of who decided this or why."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 2"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "I sorted the problems in the current information architecture into four and drafted a proposed direction. The actual screen work ended up adjusting from the draft as a base"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag joint"
+               },
+               "c": [
+                "Joint"
+               ]
+              },
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Team"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Current problems"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "ul",
+               "c": [
+                {
+                 "t": "li",
+                 "c": [
+                  "Much of the display is taken up by the app frame and the onboarding screens."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Travel-related features are split across several places."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Features starting with \"MY\" are split into several concepts."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Some features are hard to find, and there are dead ends. For example: no path to cancel membership, route search not among the \"Favorites\" options, a blocking dialog when not logged in, zero results outside the city for the on-demand bus (ODB), dormant screens related to gift vouchers, and the number of steps to reach the QR code."
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Direction of the draft"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Keep a search field on the home screen at all times. Group travel-related features into one tab. Make the \"MY\" features one object. Show which features need a login. Let users switch languages. Provide a reduced-feature view for international visitors."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Submitted screens"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "ul",
+               "c": [
+                {
+                 "t": "li",
+                 "c": [
+                  "Same direction: keeping the bottom navigation, a guest mode usable without signing up, a sign-up flow completed inside the app, a language switch at the top of the menu, and a search row at the top of the home screen."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Different: tab names stayed as they are. Travel features were not merged; entry points were placed on the home screen instead. The survey got a skip option, and its answers are used to tailor the home screen. For international visitors, instead of a reduced view, there are two home screens: one for international visitors and one for locals. Points are a new element not in the draft."
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "At the sync on August 24, it was decided that \"the IA will proceed based on the latest screen proposal, with adjustments as needed. Screen work first, IA alignment later.\" The tab proposal was not adopted during the screen work. The draft was my personal draft, not the final form of the screens. I deliberately did not make a screen flow diagram, wireframes for each screen, or final tab names."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 3"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "For the benchmark, I checked the same screens in every app, under the same rules"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Team"
+               ]
+              },
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me (records and comments from the checks)"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Rules"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "ul",
+               "c": [
+                {
+                 "t": "li",
+                 "c": [
+                  "Check the same screens in every app. Do not make purchases."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Attach screenshots as evidence only to the highest and lowest ratings. One image and a short sentence each."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Items that cannot be checked by actually using the app are filled in from reference materials. Two of the overseas apps have features that only work locally, so they were evaluated from reference materials. Some features were not checked."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Do not newly score the client's own app; translate a team member's findings into the evaluation criteria."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Accessibility is not part of this scoring; it is covered on a separate page."
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Example finding"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "While making the scorecard, I noticed there was no wheelchair icon, and it was shown with text only (WCAG 1.3.3 and 1.4.1)."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "What I don't include"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Scores by criterion, totals and the names of the compared apps are not shown."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 4"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "Prioritizing route search on the home screen, and a visual direction that keeps continuity with the current app, became the favored options"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Team"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "All the compared apps prioritized route search on the home screen. Individual optimizations (such as saving routes) were dropped this time. For the visual direction, an option between functional and emotional that keeps brand continuity became the favored one, and options that moved too far from the current app were dropped."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "My involvement"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "I gave my opinion: \"From the client's point of view, the middle option.\" The team decided, and I have no record of what was finally adopted."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 5"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "The design system was kept minimal and built from values measured in the current app"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Team (approach)"
+               ]
+              },
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me (built it)"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Because this was a proposal project, the approach was to keep it minimal. I did not reuse another company's system; I built it from values measured in the current app. For animation, considering learning cost and speed, the approach was to use Figma rather than Lottie (a team decision)."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Looking back"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "In my assessment, I ended up trying to build something too big for the project. I write about this under \"What didn't go well\" below."
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "transit-scr"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "transit-scr"
+       },
+       "c": [
+        "Screens",
+        {
+         "t": "small",
+         "c": [
+          "Screens (partly masked)"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "gallery"
+         },
+         "c": [
+          {
+           "t": "figure",
+           "a": {
+            "style": "width:min(100%,258px)"
+           },
+           "c": [
+            {
+             "t": "img",
+             "a": {
+              "src": "/work/client-case-studies/case-1.webp",
+              "width": "960",
+              "height": "2081",
+              "alt": "Home screen of a smartphone app. A search row is at the top; the card, logo and announcement text in the middle are heavily blurred."
+             }
+            },
+            {
+             "t": "figcaption",
+             "c": [
+              "Home. A search row is at the top. The logo, announcement text, text in the service status bar, the whole points card and the My Station row are heavily blurred."
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "figure",
+           "a": {
+            "style": "width:min(100%,258px)"
+           },
+           "c": [
+            {
+             "t": "img",
+             "a": {
+              "src": "/work/client-case-studies/case-2.webp",
+              "width": "774",
+              "height": "1020",
+              "alt": "Top of the drawer menu. A language dropdown and user settings items are listed."
+             }
+            },
+            {
+             "t": "figcaption",
+             "c": [
+              "Top of the menu. A language dropdown and settings items."
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "figure",
+           "a": {
+            "style": "width:min(100%,300px)"
+           },
+           "c": [
+            {
+             "t": "img",
+             "a": {
+              "src": "/work/client-case-studies/case-3.webp",
+              "width": "960",
+              "height": "2081",
+              "alt": "An onboarding question screen. Four options are listed, and wording that refers to place names is blurred."
+             }
+            },
+            {
+             "t": "figcaption",
+             "c": [
+              "An onboarding question screen. Wording that refers to place names is blurred so the letter shapes cannot be read."
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "figure",
+           "a": {
+            "style": "width:min(100%,300px)"
+           },
+           "c": [
+            {
+             "t": "img",
+             "a": {
+              "src": "/work/client-case-studies/case-4.webp",
+              "width": "960",
+              "height": "2081",
+              "alt": "An onboarding question screen. Four options for choosing expected features are listed, and wording that refers to place names is blurred."
+             }
+            },
+            {
+             "t": "figcaption",
+             "c": [
+              "Likewise, the second question. A screen with the design system variables applied."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "a": {
+          "class": "note"
+         },
+         "c": [
+          "The home screen and menu are from a copy of the working file as of October 1, not the submitted version itself. I checked them against the text of the proposal deck and confirmed they match on home, menu, language and sign-up. Who designed each screen cannot be confirmed in the records, so what I did was limited to applying the design system variables and adding the language setting item."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "transit-learn"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "transit-learn"
+       },
+       "c": [
+        "What didn't go well, and what I learned",
+        {
+         "t": "small",
+         "c": [
+          "Retrospective"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "fails"
+         },
+         "c": [
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I worked on several tasks at the same time and spread myself too wide. I was told to \"start small, focus on one thing and finish it before moving on.\""
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "The feedback was not about using AI too much, but about deciding where to spend time. Before starting, I now ask four questions: what must be delivered, what already exists, where deeper work is needed, and what is the fastest appropriate way to make it."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I tried to build a design system too big for the project. Without knowing what components the team and the client already had, I made duplicates for the same purpose. I also went into analysis outside the agreed scope of my work."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "Before digging in, I check whether it is within the requested scope and what already exists. I translate qualitative constraints into quantities on the spot and say them back. For example, I restate \"don't overdo it\" as \"three screens, half a day.\""
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "In my first analysis, I pointed out that a chat button looked wrong, but it was a display from the OS screen reader, not the app's screen. I withdrew it. I also withdrew a point about SMS disappearing. The difference between screens in the analytics turned out to be a comparison of screens of different kinds, so it was not used in the proposal deck."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I separate displays that come from the OS from the app's own screens. I put a note about this in the team's Figma. I fact-check before submitting, not after."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I was told that my descriptions of the competition sounded exaggerated."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "In the September review, three areas to grow were named: owning the final deliverable (not sharing raw AI output), explaining the reasons for design decisions and recommendations, and responsibility for prioritization and delivery."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "card"
+         },
+         "c": [
+          {
+           "t": "h4",
+           "c": [
+            "Reflection with AI"
+           ]
+          },
+          " ",
+          {
+           "t": "p",
+           "c": [
+            "After submission, I used AI to read through my records from the project and identify errors in my own conclusions. I read the output in full and check it against the original records before using it. A record written by AI contained a statement that was the opposite of the facts, and I noticed and corrected it myself. I learned that bringing AI into work takes the effort of putting into words the assumptions people don't say to each other (the latest situation, access rights, change history, what is already in place)."
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "a": {
+          "class": "note"
+         },
+         "c": [
+          "The records of results cover submission of the proposal deck and estimate, the client presentation, and a later submission of an additional version. There are no records of the client's reaction, whether it was adopted, or whether the contract was won. I adopted the four questions before starting, but putting them into practice on the next project is still ahead."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  " ",
+  {
+   "t": "article",
+   "a": {
+    "class": "case",
+    "id": "airline",
+    "aria-labelledby": "airline-h"
+   },
+   "c": [
+    {
+     "t": "div",
+     "a": {
+      "class": "case-head"
+     },
+     "c": [
+      {
+       "t": "span",
+       "a": {
+        "class": "eyebrow"
+       },
+       "c": [
+        "Case 02 / Early phase of a design system"
+       ]
+      },
+      " ",
+      {
+       "t": "h2",
+       "a": {
+        "id": "airline-h"
+       },
+       "c": [
+        "Digital channel renewal for an airline"
+       ]
+      },
+      " ",
+      {
+       "t": "p",
+       "c": [
+        "In the renewal of an airline's digital channels, I worked on a minimal, prototype-like design system in the early phase. I joined as a less experienced member and was responsible for setting up the UI kit, a shared input component, and UI proposals for the concept review."
+       ]
+      },
+      " ",
+      {
+       "t": "dl",
+       "a": {
+        "class": "meta"
+       },
+       "c": [
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Type"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "Digital channel renewal. Design system in the early phase"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Role"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "Designer. A less experienced member"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Period"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "December 2025 to March 2026"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Team"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "A lead designer, the client's designers and systems company, and me"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "airline-bg"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "airline-bg"
+       },
+       "c": [
+        "Background",
+        {
+         "t": "small",
+         "c": [
+          "Background"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "p",
+         "c": [
+          "The goal was to let the concept review compare current screens and new proposed screens side by side. For that, we prepared a UI kit and UI proposals."
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "c": [
+          "I have not been involved since April. On the client's side, discussion of revisiting the project's direction and roadmap grew stronger, and the team structure was reconsidered. As a less experienced member, I was not part of the new structure."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "airline-role"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "airline-role"
+       },
+       "c": [
+        "My role",
+        {
+         "t": "small",
+         "c": [
+          "My role"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "two"
+         },
+         "c": [
+          {
+           "t": "div",
+           "a": {
+            "class": "card self"
+           },
+           "c": [
+            {
+             "t": "h4",
+             "c": [
+              "What I worked on"
+             ]
+            },
+            " ",
+            {
+             "t": "ul",
+             "c": [
+              {
+               "t": "li",
+               "c": [
+                "Setting up the UI kit's tokens and colors. I adapted them for this project, using shadcn as the base."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Making the shared input component, and comparing specifications."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "UI proposals for the concept review: the search panel on the top page, and the PC and SP screens for passenger information entry."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "For the passenger information form, I made various patterns and shared them."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "card"
+           },
+           "c": [
+            {
+             "t": "h4",
+             "c": [
+              "Decisions by the lead designer, or by the team"
+             ]
+            },
+            " ",
+            {
+             "t": "ul",
+             "c": [
+              {
+               "t": "li",
+               "c": [
+                "How the UI kit looks and feels as a brand overall. This overall, final judgment was made mainly by the lead designer."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "There is a record that the corner radius levels were decided in the design system design working group. Who adjusted the spacing and corner radius cannot be confirmed in the records."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Structuring tokens in two layers. Who designed this cannot be confirmed."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "airline-dec"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "airline-dec"
+       },
+       "c": [
+        "Decisions and reasons",
+        {
+         "t": "small",
+         "c": [
+          "Decisions"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content decisions"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 1"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "The UI kit used shadcn as its base"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Team (no record of who chose it)"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Accessibility based on Radix, compatibility with Tailwind, ease of customization, and a Figma kit that supports Variables."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Tokens"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Tokens are structured in two layers: raw values (Primitive) and values given meaning (Semantic). A dedicated plugin was used, because the existing features in the free plan could not support both multiple modes and references to another collection."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 2"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "The specification of the shared input component was decided by comparing options"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me (built the component)"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "What was compared"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "ul",
+               "c": [
+                {
+                 "t": "li",
+                 "c": [
+                  "Padding: three options were compared, and the roomier setting was chosen."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Background gray: four levels were compared, and a light fill was chosen. The darker options raised accessibility concerns."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Border: primary-color options were not chosen because they looked \"too cute\"; a bluish gray was chosen. No shadow."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Specification that turns a filled-in field blue: examples from other companies were the basis."
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "What I don't include"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Size and color values are not shown, because who decided each value cannot be confirmed in the records."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 3"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "For the passenger information form, I made and shared several patterns, such as ways of dividing sections"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "What it was"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "The work the lead designer called \"verification\" was making various patterns for the passenger information form and sharing them."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Feedback"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "p",
+               "a": {
+                "class": "quote"
+               },
+               "c": [
+                "At a check-in in March 2026, the lead designer told me: \"Your verification is a huge help. From April, discussion will move forward right away using these results.\""
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "What I don't include"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "There is no record of who it was shared with, where, which pattern was chosen, or the outcome. The words above were an expectation as of March."
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "airline-scr"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "airline-scr"
+       },
+       "c": [
+        "Screens",
+        {
+         "t": "small",
+         "c": [
+          "Screens (partly masked)"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "gallery wide"
+         },
+         "c": [
+          {
+           "t": "figure",
+           "c": [
+            {
+             "t": "img",
+             "a": {
+              "src": "/work/client-case-studies/case-5.webp",
+              "width": "2021",
+              "height": "628",
+              "alt": "A comparison of the top of the passenger information form with three ways of dividing sections: cards, dividers and spacing only. The values in the fields are samples."
+             }
+            },
+            {
+             "t": "figcaption",
+             "c": [
+              "An example comparing ways of dividing sections in the passenger information form. From left: cards, dividers, spacing only. It shows the boundary from \"Primary contact\" to the next heading. The values in the fields are samples."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "gallery"
+         },
+         "c": [
+          {
+           "t": "figure",
+           "a": {
+            "style": "width:min(100%,640px)"
+           },
+           "c": [
+            {
+             "t": "img",
+             "a": {
+              "src": "/work/client-case-studies/case-6.webp",
+              "width": "1600",
+              "height": "1225",
+              "alt": "Top of the passenger information entry screen. A login prompt, notes and fields for the primary contact are listed. The values in the fields are samples."
+             }
+            },
+            {
+             "t": "figcaption",
+             "c": [
+              "A screen from the UI kit file after I left the project. The passenger information entry screen uses the shared input component I made. The values in the fields are samples."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "a": {
+          "class": "note"
+         },
+         "c": [
+          "The logo bar, booking summary and name fields are cropped out, not blurred."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "airline-learn"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "airline-learn"
+       },
+       "c": [
+        "What didn't go well, and what I learned",
+        {
+         "t": "small",
+         "c": [
+          "Retrospective"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "fails"
+         },
+         "c": [
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "The criteria for how far to change shadcn were unclear, so I was feeling my way."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I don't know how the discussion went after I left. Looking back, I feel the verification results were not used to their full extent."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What is known since"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "In the UI kit file after I left, the shared input component I made is used in the passenger information entry screen (checked in December 2026)."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "a": {
+          "class": "note"
+         },
+         "c": [
+          "There are no records of the client's reaction or of numerical results. The only record of feedback is the lead designer's words."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  " ",
+  {
+   "t": "article",
+   "a": {
+    "class": "case",
+    "id": "research",
+    "aria-labelledby": "research-h"
+   },
+   "c": [
+    {
+     "t": "div",
+     "a": {
+      "class": "case-head"
+     },
+     "c": [
+      {
+       "t": "span",
+       "a": {
+        "class": "eyebrow"
+       },
+       "c": [
+        "Case 03 / Supporting user research"
+       ]
+      },
+      " ",
+      {
+       "t": "h2",
+       "a": {
+        "id": "research-h"
+       },
+       "c": [
+        "User research for an entertainment and electronics company's corporate website"
+       ]
+      },
+      " ",
+      {
+       "t": "p",
+       "c": [
+        "Support for in-depth interviews ahead of a phased renewal of a corporate website. My role was main note-taker and writing interview summaries in Japanese and English. I was not responsible for designing or running the research."
+       ]
+      },
+      " ",
+      {
+       "t": "dl",
+       "a": {
+        "class": "meta"
+       },
+       "c": [
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Type"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "Support for user research (in-depth interviews). Conducted remotely"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Role"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "Main note-taker. Notes for 6 participants, and interview summaries in Japanese and English (Word)"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Timeline"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "November 2026"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "div",
+         "c": [
+          {
+           "t": "dt",
+           "c": [
+            "Team"
+           ]
+          },
+          {
+           "t": "dd",
+           "c": [
+            "An interviewer, the main note-taker (me), and a sub note-taker who also assisted with interviews"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "research-bg"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "research-bg"
+       },
+       "c": [
+        "Background",
+        {
+         "t": "small",
+         "c": [
+          "Background"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "p",
+         "c": [
+          "As phase 2 of the phased renewal, we held remote in-depth interviews of 60 minutes each with 6 participants (3 English speakers and 3 Japanese speakers). Fieldwork took 3 days. Before the sessions, we did 2 dry runs (an English speaker with an interpreter, and a Japanese speaker)."
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "c": [
+          "My past projects centered on proposal materials and UI work. This project was an experience on the user research side."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "research-role"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "research-role"
+       },
+       "c": [
+        "My role",
+        {
+         "t": "small",
+         "c": [
+          "My role"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "two"
+         },
+         "c": [
+          {
+           "t": "div",
+           "a": {
+            "class": "card self"
+           },
+           "c": [
+            {
+             "t": "h4",
+             "c": [
+              "What I worked on"
+             ]
+            },
+            " ",
+            {
+             "t": "ul",
+             "c": [
+              {
+               "t": "li",
+               "c": [
+                "Making the note areas on each participant's FigJam board, and setting up things like image headers."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Notes and interview summaries (Word) for 6 participants in Japanese and English. About 270 questions and follow-up questions in total, and about 30,000 characters of answers (approximate)."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "A procedure document and checklist for the interview summaries. Analysis of the lead designer's review edits."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "A proposed anonymization procedure for handling records with names in them (my own idea)."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "card"
+           },
+           "c": [
+            {
+             "t": "h4",
+             "c": [
+              "Outside my scope, or team decisions"
+             ]
+            },
+            " ",
+            {
+             "t": "ul",
+             "c": [
+              {
+               "t": "li",
+               "c": [
+                "Designing the research, writing the interview script, and running the interviews."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Writing the final report and reporting to the client."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Making the synthesis board. I took part as support and learned its structure and process."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Making the prototype screens."
+               ]
+              },
+              {
+               "t": "li",
+               "c": [
+                "Most of the board rules were decided in internal meetings."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "research-dec"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "research-dec"
+       },
+       "c": [
+        "Decisions and reasons",
+        {
+         "t": "small",
+         "c": [
+          "Decisions"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content decisions"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 1"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "Write each sticky note so it makes sense even when read on its own later"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Internal meeting decision"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Sticky notes get separated from where they were and moved around in the later synthesis (organizing the notes by moving them and summarizing what was learned). After the dry run, I thought it was important to write detailed behavior step by step, but I realized that in later steps each sticky note needs to make sense on its own. Wording that relies on context, such as \"finished viewing,\" does not convey the reason."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "My initial view"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "At first, I thought writing things that might overlap was wasteful, and that notes should follow the transcript word for word. After sorting out the reasons for the feedback, I changed my mind: sticky notes should also include reasons, background and supplementary details."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 2"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "I set up the board rules to lower the load on the writer and keep later readers from getting lost"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag team"
+               },
+               "c": [
+                "Team (mostly internal meetings)"
+               ]
+              },
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me (partly)"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Questions and sticky notes"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "div",
+               "a": {
+                "class": "scroll"
+               },
+               "c": [
+                {
+                 "t": "table",
+                 "a": {
+                  "class": "cmp"
+                 },
+                 "c": [
+                  {
+                   "t": "thead",
+                   "c": [
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "th",
+                       "c": [
+                        "Question type"
+                       ]
+                      },
+                      {
+                       "t": "th",
+                       "c": [
+                        "What to write on sticky notes"
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "t": "tbody",
+                   "c": [
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "td",
+                       "c": [
+                        "Questions where they only look"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Actions"
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "td",
+                       "c": [
+                        "Questions where they operate"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Actions and remarks"
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "td",
+                       "c": [
+                        "Questions where they answer"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Remarks"
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Rules and reasons"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "ul",
+               "c": [
+                {
+                 "t": "li",
+                 "c": [
+                  {
+                   "t": "span",
+                   "a": {
+                    "class": "tag team"
+                   },
+                   "c": [
+                    "Team"
+                   ]
+                  },
+                  " Put the question title under the note area too. To reduce going back and forth to the interview script."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  {
+                   "t": "span",
+                   "a": {
+                    "class": "tag team"
+                   },
+                   "c": [
+                    "Team"
+                   ]
+                  },
+                  " Keep sticky notes the same size, and leave space between question groups. Because size differences become extra information in synthesis."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  {
+                   "t": "span",
+                   "a": {
+                    "class": "tag team"
+                   },
+                   "c": [
+                    "Team"
+                   ]
+                  },
+                  " Don't paste screenshots of screens; write specific names instead. Because they overlap with the interview script, and taking them means missing what people say and do."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  {
+                   "t": "span",
+                   "a": {
+                    "class": "tag self"
+                   },
+                   "c": [
+                    "Me"
+                   ]
+                  },
+                  " Make low-priority questions light gray. So they can be skipped when time runs short."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  {
+                   "t": "span",
+                   "a": {
+                    "class": "tag self"
+                   },
+                   "c": [
+                    "Me"
+                   ]
+                  },
+                  " Always include a header on images. Without one, the current design and the new design proposal can't be told apart."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  {
+                   "t": "span",
+                   "a": {
+                    "class": "tag self"
+                   },
+                   "c": [
+                    "Me"
+                   ]
+                  },
+                  " Check images by looking at them on screen, not by name. Because some images had the right name but the wrong content."
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "What I don't include"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "There are no figures showing these rules made the work faster or improved quality. I describe them as what they were meant to do."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 3"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "Interview summaries put the conclusion first, keep the questions that weren't asked, and use the wording actually asked"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "Format"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "div",
+               "a": {
+                "class": "scroll"
+               },
+               "c": [
+                {
+                 "t": "table",
+                 "a": {
+                  "class": "cmp"
+                 },
+                 "c": [
+                  {
+                   "t": "thead",
+                   "c": [
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "th",
+                       "c": [
+                        "ID"
+                       ]
+                      },
+                      {
+                       "t": "th",
+                       "c": [
+                        "Question"
+                       ]
+                      },
+                      {
+                       "t": "th",
+                       "c": [
+                        "Answer"
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "t": "tbody",
+                   "c": [
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "td",
+                       "a": {
+                        "class": "id"
+                       },
+                       "c": [
+                        "1-1"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Question text (dummy)"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Answer with the conclusion first (dummy)"
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "td",
+                       "a": {
+                        "class": "id"
+                       },
+                       "c": [
+                        "1-2"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "a": {
+                        "class": "struck"
+                       },
+                       "c": [
+                        "Question that wasn't asked (dummy)"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Kept with strikethrough"
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "t": "tr",
+                     "c": [
+                      {
+                       "t": "td",
+                       "a": {
+                        "class": "id"
+                       },
+                       "c": [
+                        "1-3"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Follow-up questions get their own row (dummy)"
+                       ]
+                      },
+                      {
+                       "t": "td",
+                       "c": [
+                        "Answer (dummy)"
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              " ",
+              {
+               "t": "p",
+               "a": {
+                "class": "note",
+                "style": "margin-top:8px"
+               },
+               "c": [
+                "A dummy table that reproduces only the structure, not an actual interview summary."
+               ]
+              }
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              {
+               "t": "ul",
+               "c": [
+                {
+                 "t": "li",
+                 "c": [
+                  "Keep the questions that weren't asked, with strikethrough, and write each question as it was actually asked. Because the facilitator sometimes asked with different wording from the interview script."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "For English speakers' interview summaries, follow the interpreter's Japanese (other members' sticky notes), and add the original English for evaluative words. Because I did not listen to the interpreter's audio."
+                 ]
+                },
+                {
+                 "t": "li",
+                 "c": [
+                  "Reflect changes in intensity that can be read from silences, tone of voice and loudness in the interview summaries. To make up for what is lost in transcription and interpretation."
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 4"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "To make the interview summaries consistent in quality, I sorted the review edits into viewpoints and made a procedure document and a checklist"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "What it was"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "I analyzed the lead designer's review edits and organized them into several viewpoints. The viewpoints include my inferences from the edits; I do not state them as definite intentions. With the procedure document and checklist, after applying edits I check every time: the number of tables and columns, ID numbering, conversion leftovers, empty cells, strikethroughs and proper nouns."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Reason"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "Because I applied a format fix only to the one participant's summary used as the reference, and errors appeared in the next summary (see \"What didn't go well\" below)."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "Use of AI"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "For the procedure document, checklist and Word automation, I used only AI tools approved by the company. I made the judgments and did the checks."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "decision"
+         },
+         "c": [
+          {
+           "t": "header",
+           "c": [
+            {
+             "t": "span",
+             "a": {
+              "class": "no"
+             },
+             "c": [
+              "Decision 5"
+             ]
+            },
+            {
+             "t": "h4",
+             "c": [
+              "For records with names in them, replace names with codes before reading"
+             ]
+            },
+            {
+             "t": "div",
+             "a": {
+              "class": "tags"
+             },
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "tag self"
+               },
+               "c": [
+                "Me (my own idea)"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "dl",
+           "c": [
+            {
+             "t": "dt",
+             "c": [
+              "What it was"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "I read only after confirming that no names remain unreplaced. Spelling variations not covered by the rules are added to the rules. Output never includes the names before replacement."
+             ]
+            },
+            {
+             "t": "dt",
+             "c": [
+              "What I don't include"
+             ]
+            },
+            {
+             "t": "dd",
+             "c": [
+              "A procedure I proposed as my own idea. There is no record of whether the team adopted it."
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "section",
+     "a": {
+      "class": "block",
+      "aria-labelledby": "research-learn"
+     },
+     "c": [
+      {
+       "t": "h3",
+       "a": {
+        "id": "research-learn"
+       },
+       "c": [
+        "What didn't go well, and what I learned",
+        {
+         "t": "small",
+         "c": [
+          "Retrospective"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "div",
+       "a": {
+        "class": "content"
+       },
+       "c": [
+        {
+         "t": "div",
+         "a": {
+          "class": "fails"
+         },
+         "c": [
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I wrote detailed actions step by step, but sticky notes get separated from where they were and moved, and wording that relied on context did not convey the reason."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I write the background and intent too. I don't write fragments with little meaning."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I started writing without a clear picture of what would happen in synthesis. I should have checked first: the time for the work, the method, the quality, the points to look for, the deliverable format, what the client wanted, and the purpose of the project."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "At the start of the work, I check the purpose and format of the downstream steps."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I applied a format fix to the interview summaries only for the one participant used as the reference, and in the next summary I found heading errors, conversion leftovers, empty headings, and the ID column and strikethroughs not applied."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I made a procedure document, and I check the template before applying edits. I go through the checklist every time."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I wrote an English speaker's interview summary in my own translation, without looking at the interpreter's Japanese sticky notes."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I write after checking against the sticky notes."
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          " ",
+          {
+           "t": "div",
+           "a": {
+            "class": "fail"
+           },
+           "c": [
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What happened"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "For automatically generated deliverables, reading only the properties missed visual defects. Some images had the right name but the wrong content."
+               ]
+              }
+             ]
+            },
+            " ",
+            {
+             "t": "div",
+             "c": [
+              {
+               "t": "span",
+               "a": {
+                "class": "field-label"
+               },
+               "c": [
+                "What I learned"
+               ]
+              },
+              {
+               "t": "p",
+               "c": [
+                "I check by looking at them on screen."
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "div",
+         "a": {
+          "class": "card"
+         },
+         "c": [
+          {
+           "t": "h4",
+           "c": [
+            "What this project taught me"
+           ]
+          },
+          " ",
+          {
+           "t": "ul",
+           "c": [
+            {
+             "t": "li",
+             "c": [
+              "User research used a different part of my mind from proposal materials and UI work."
+             ]
+            },
+            {
+             "t": "li",
+             "c": [
+              "I learned up close how questions are made: how detailed the interview script is, and the idea of including in the questions things the client seems to want but doesn't state. Writing the interview script was outside my scope."
+             ]
+            },
+            {
+             "t": "li",
+             "c": [
+              "The biggest lesson was not to stop insights at my own discoveries, but to think further about whether the design changes that follow would be a burden or a value for the client's stakeholders and the team."
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        " ",
+        {
+         "t": "p",
+         "a": {
+          "class": "note"
+         },
+         "c": [
+          "Interview summaries for 6 participants were written in Japanese and English and completed after the lead designer's review. My assignment ended at the end of November. The research results, the client's reaction and any contribution to decisions were outside my scope, and there are no records of them."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
