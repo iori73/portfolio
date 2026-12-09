@@ -24,13 +24,22 @@ const LANG_NAMES: Record<PluginArticle['lang'], string> = {
   en: 'English',
 };
 
+// Optical size, matched by eye at 14px and 15px (2026-12-09). Both marks fill
+// the same 24x24 box, but Medium's is a solid square and note's an open "n",
+// so at equal box sizes Medium looks bigger and heavier. Centred on the line
+// box, both span roughly cap height to baseline.
+const BRAND_SIZES: Record<PluginArticle['platform'], string> = {
+  note: 'h-[1.04em] w-[1.04em]',
+  medium: 'h-[0.86em] w-[0.86em]',
+};
+
 function BrandIcon({ platform }: { platform: PluginArticle['platform'] }) {
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
       focusable="false"
-      className="h-[1em] w-[1em] shrink-0 fill-current"
+      className={`${BRAND_SIZES[platform]} shrink-0 fill-current`}
     >
       <path d={BRAND_PATHS[platform]} />
     </svg>

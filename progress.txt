@@ -2624,3 +2624,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 取り込みで直したこと: プラグイン名の親フレームが切っていた（Figma の字幅が少し広い）ので、親を Hug にした。リンクの下線は取り込みで消えた（サイトには有る）
 - 取り込みの落とし穴: NEXT_LOCALE=jp の cookie が残ったまま /en を撮ると、日英が混ざる。撮る前に cookie を消し、「Articles」が出ていることを確かめてから撮る
 - 残り: 河野さんの merge 待ち。merge 後、試作フレームを現行（y 0）に置き換え、39:628・41:628 は「旧 …」にして上へ
+
+## 2026-12-09 紹介記事を他のプラグインにも／ロゴの見た目の大きさ
+- PPTX to Figma: note（n96f06966f2b6。本文に PPTX to Figma、Community のプラグインへのリンクあり）。Medium には PPTX の記事は無い（プロフィールの全 28 本を確認）
+- Perfect Markdown: note（nb4590d463a64）と Medium（I Built a Markdown Widget for Figma…）。どちらもウィジェット 1594023679858160179 へのリンクあり
+- Bulk Screenshot Importer・Pinterest to Figma: Medium にも記事は無い（note は別セッションが全ページ確認済み）。行は出さない
+- ロゴ: 同じ 1em では Medium（塗りの四角）が note（開いた n）より大きく重く見えた。note 1.04em・Medium 0.86em に（14px・15px で拡大して目で合わせた）。どちらも行の中央、間隔 6px はそのまま
+- 検査: tsc・本番ビルド OK、qa:responsive 失敗 0。Figma の現行フレーム（JP 694/695:1918、EN 699/700:12）は merge 後に撮り直す
