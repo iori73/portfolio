@@ -97,7 +97,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
                 <>
                   <span>·</span>
                   <span className="rounded-full border border-line-section px-2 py-px uppercase tracking-wider">
-                    Coming soon
+                    {t('inReview')}
                   </span>
                 </>
               )}

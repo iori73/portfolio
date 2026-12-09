@@ -526,7 +526,8 @@
     "heroDescription": "自分のデザイン作業のための個人ツール。AIとの協働で制作。",
     "stats": "公開ツール",
     "enterpriseDS": "業務の案件",
-    "articles": "紹介記事"
+    "articles": "紹介記事",
+    "inReview": "審査中"
   },
   "cv": {
     "workExperience": "職歴",
