@@ -3,6 +3,14 @@ import statsData from './pluginStats.json';
 export type PluginCategory = 'personal' | 'client-ds';
 export type PluginStatus = 'published' | 'coming-soon';
 
+/** An article about a plugin, shown as a link row under its card. */
+export interface PluginArticle {
+  platform: 'note' | 'medium';
+  /** Language the article is written in (shown next to the platform name). */
+  lang: 'ja' | 'en';
+  url: string;
+}
+
 export interface PluginData {
   id: string;
   name: string;
@@ -17,6 +25,8 @@ export interface PluginData {
   thumbnail?: string;
   users?: number;
   likes?: number;
+  /** Optional articles about the plugin. Leave out to show no article row. */
+  articles?: PluginArticle[];
 }
 
 /** Formats an install/user count, e.g. 3600 -> "3.6k". Shared across cards. */
@@ -110,6 +120,14 @@ const basePlugins: PluginData[] = [
     thumbnail: '/work/figma-plugins/vjt-cover.webp',
     users: 10,
     likes: 0,
+    articles: [
+      { platform: 'note', lang: 'ja', url: 'https://note.com/io_73/n/n4ae4f63ace9e' },
+      {
+        platform: 'medium',
+        lang: 'en',
+        url: 'https://medium.com/@iori73/vertical-japanese-text-in-figma-drag-the-height-and-the-columns-reflow-5b43b69cf048',
+      },
+    ],
   },
   {
     id: 'font-sense',

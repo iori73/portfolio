@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { PluginData, formatUsers } from './pluginData';
 import { MoveUpRight } from 'lucide-react';
+import PluginArticleLinks from './PluginArticleLinks';
 import { readableTextColor, tint } from '@/src/lib/contrast';
 
 interface PluginCardProps {
@@ -58,8 +59,11 @@ export default function PluginCard({ plugin }: PluginCardProps) {
     ? { href, target: '_blank' as const, rel: 'noopener noreferrer' }
     : {};
 
+  // The card itself is one link to Community, so the article links sit after
+  // it, not inside it (a link may not contain another link).
   return (
-    <Wrapper {...wrapperProps} className={`group ${href ? 'block cursor-pointer' : 'block'}`}>
+    <div>
+      <Wrapper {...wrapperProps} className={`group ${href ? 'block cursor-pointer' : 'block'}`}>
       <div className="relative w-full aspect-[16/9] rounded-xl bg-surface-muted overflow-hidden flex items-center justify-center">
         {plugin.thumbnail ? (
           <Image
@@ -139,6 +143,8 @@ export default function PluginCard({ plugin }: PluginCardProps) {
           </div>
         )}
       </div>
-    </Wrapper>
+      </Wrapper>
+      <PluginArticleLinks articles={plugin.articles} />
+    </div>
   );
 }

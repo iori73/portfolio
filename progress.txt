@@ -2612,3 +2612,15 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - #268: 中初の図の灰色 3 か所を実画像に（河野さん「灰色は無し、絶対全部実画像」）。A-2・A-3 は同じ写真を枠いっぱいに広げた。v1 の Instagram 欄は、店の Instagram の本物の投稿 2 枚とプロフィールのロゴで埋めた。Figma portfolio_v5 の v2 フレーム 12 か所も同じ画像に。本番で 4 ファイルとも新しい画像と同一を確認
 - 業務 PC の package は暗号化 DMG（~/dev/_loose/career-private/2026-12-06_resume-package.dmg）にしまい、Downloads の元は削除。Notion の【9-4】鶏編その4 の Podcast は河野さんが修正済み
 - 残り（河野さん）: LinkedIn の Highlights を ~/dev/_loose/career-private/linkedin-highlights-final_2026-12-06.txt で置き換え。ほか: 仕事の案件のケーススタディ（順番: 交通 → 航空 → エンタメ。公開してよいかの確認待ち）
+
+## 2026-12-07 紹介記事のリンク（試作、draft PR）
+- Figma プラグインのページの Vertical Japanese Text のカードに「紹介記事 / Articles」の行: note（日本語）と Medium（English）。ロゴは Simple Icons（CC0）の medium・note の形をそのまま inline SVG（aria-hidden、文字の大きさ、currentColor）
+- データ駆動: pluginData.ts の `articles?: PluginArticle[]`（platform・lang・url）。無いプラグインは行を出さない（Font Sense は今は無し。記事ができたら配列を足すだけ）
+- カード全体が Community へのリンクなので、記事の行はカードのリンクの外（リンクの入れ子を作らない）。見た目は中初のページの外部リンクと同じクラス。タップ目標 44px
+- LinkedIn の投稿（lnkd.in の短縮 URL）は、行き先を確かめていないので入れていない
+- 検査: tsc OK、本番ビルドで qa:responsive 失敗 0（dev サーバーでは JSON の読み込み途中の 500 が出るが、変更とは無関係）
+- レビュー OK（別セッション、2026-12-07。LinkedIn は記事ではないので入れない）
+- Figma portfolio_v6: この PR のローカルの本番ビルドから取り込んだ試作フレーム。Site — JP の PC 694:1918・SP 695:1918、Site — EN の PC 699:12・SP 700:12（x 11677 / 13077、既存のフレームの上）。名前は「試作 PR #272（記事リンク）— …」/「Prototype PR #272 (article links) — …」。既存の Work — Figma Plugins — PC 39:628・SP 41:628（10 月のまま。VJT と Font Sense のカードが無い）は y 0 のまま。Site — EN には元々このページのフレームが無かった
+- 取り込みで直したこと: プラグイン名の親フレームが切っていた（Figma の字幅が少し広い）ので、親を Hug にした。リンクの下線は取り込みで消えた（サイトには有る）
+- 取り込みの落とし穴: NEXT_LOCALE=jp の cookie が残ったまま /en を撮ると、日英が混ざる。撮る前に cookie を消し、「Articles」が出ていることを確かめてから撮る
+- 残り: 河野さんの merge 待ち。merge 後、試作フレームを現行（y 0）に置き換え、39:628・41:628 は「旧 …」にして上へ
