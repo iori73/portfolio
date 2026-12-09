@@ -2651,3 +2651,7 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Figma portfolio_v6: Home を撮り直し（JP 716/717:1918、EN 720/721:12）、Work — Client Case Studies を新設（JP 718/719:1918、EN 722/723:12）
 - 業務 PC の 12-07 の package: CV・レジュメ・LinkedIn に反映が要る差分はなし。暗号化 DMG（2026-12-07）にしまい、Downloads の元は削除
 - issue #251 は全項目済みで閉じた。開いている issue・PR は無し
+
+## 2026-12-09 紹介記事のロゴの大きさ（2回目）
+- 河野さん: 本番の note 1.04em・Medium 0.86em では n が四角より明らかに大きく見える。測ると、どちらも 24×24 の枠いっぱいの図形で、15px で n 15.4px・四角 12.9px（1.20 倍）だった
+- 候補 A〜E を本物の行で並べて 2 倍で比べ（docs/prototypes/plugin-article-links/icon-candidates--jp--2x.png）、C（note 0.92em・Medium 0.96em）に決定。15px で n 13.8px・四角 14.4px（0.95 倍。開いた形の n は実寸より大きく見えるので少し低く）。中央揃え・間隔 6px は同じ

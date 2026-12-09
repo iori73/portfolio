@@ -24,13 +24,15 @@ const LANG_NAMES: Record<PluginArticle['lang'], string> = {
   en: 'English',
 };
 
-// Optical size, matched by eye at 14px and 15px (2026-12-09). Both marks fill
-// the same 24x24 box, but Medium's is a solid square and note's an open "n",
-// so at equal box sizes Medium looks bigger and heavier. Centred on the line
-// box, both span roughly cap height to baseline.
+// Optical size (2026-12-09, candidate C of a side-by-side crop). Both paths
+// fill their 24x24 box, so ink height = em x font size. At 1.04em / 0.86em the
+// open "n" stood 1.2x taller than Medium's solid square and read clearly
+// bigger. Now the square is about the n's height and the n is a little
+// shorter (13.7px vs 14.4px at 15px, ratio 0.95), because an open shape
+// reads larger than its ink box.
 const BRAND_SIZES: Record<PluginArticle['platform'], string> = {
-  note: 'h-[1.04em] w-[1.04em]',
-  medium: 'h-[0.86em] w-[0.86em]',
+  note: 'h-[0.92em] w-[0.92em]',
+  medium: 'h-[0.96em] w-[0.96em]',
 };
 
 function BrandIcon({ platform }: { platform: PluginArticle['platform'] }) {
