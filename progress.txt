@@ -2636,3 +2636,11 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 2026-12-09 02:55 UTC に河野さんが merge（3381bdf）。本番で確認: jp/en × 1440/390 で PPTX to Figma（note）・Perfect Markdown（note・Medium）・VJT（note・Medium）の 3 行、ロゴは note 1.04em・Medium 0.86em、エラー 0・横スクロール 0
 - Medium のロゴ（角丸の四角に「Me」、e が右端で切れる）は Medium の現行のアプリアイコンと同じ（medium.com の apple-touch-icon で確認）。3 つの楕円は 2023 年より前の旧ロゴなので使わない
 - Figma portfolio_v6 の現行（y 0、本番から取り込み）: Site — JP の PC 704:1918・SP 705:1918、Site — EN の PC 706:12・SP 707:12。#272 の 694/695:1918・699/700:12 は「旧 …（#277 まで）」にして各列の上へ
+
+## 2026-12-09 Font Sense を一覧の6枚目に（審査中）
+- 公開5枚だと VJT だけが最後の行に1枚で残り、右が空いていた。Font Sense を「Coming soon」の別の節から一覧の6枚目へ（#278）。別の節は無くした
+- 審査中かどうかは pluginData.ts の `status: 'coming-soon'` だけで決まる（バッジ「審査中」/「In review」、リンク・数字なし、合計に数えない、ヒーローのカード束も同じ文言）。Font Sense が審査を通ったら、この1行を消すだけ
+- 2026-12-09 03:47 UTC に河野さんが #278・#276 を merge（92344ea・89f476b）。本番で確認: jp/en × 1440/390 で一覧6枚、見出し「Published: 5 tools · 1 in review」、「審査中」/「In review」は一覧とカード束の2か所、Coming soon の文字 0、Font Sense へのリンク 0、紹介記事のリンク 5、エラー 0・横スクロール 0
+- CI の Vercel・responsive の失敗（#278 の 1 回目）は 12-07 と同じ next/font の Google Fonts 取得の失敗。空のコミットで再実行して全て通った
+- Figma portfolio_v6 の現行（y 0、本番から取り込み）: Site — JP の PC 710:1918・SP 711:1918、Site — EN の PC 712:12・SP 713:12。#277 の 704/705:1918・706/707:12 は「旧 …（#278 まで）」にして各列の上へ
+- 残り: Font Sense が審査を通ったら `status` を消す（Community のページが 404 でなくなったのを確かめてから）
