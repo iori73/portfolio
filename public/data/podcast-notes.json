@@ -1,6 +1,366 @@
 {
   "episodes": [
     {
+      "id": "43126482-6e0c-814e-892e-e9abc54df1f3",
+      "title": "「この人、分かってない」と思ったら黄色信号。目上の相手を動かす対話術",
+      "podcast": "メタ仕事論",
+      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8ae3f4603096a1ec3e05465c21",
+      "category": "Career",
+      "categoryColor": "green",
+      "tags": [
+        "Career"
+      ],
+      "date": "2026-12-09",
+      "url": "https://open.spotify.com/episode/0BpyHDh2ZskBV9sNckXp3p",
+      "durationMinutes": 37.983333333333334,
+      "summary": "社長が現場へ過度に口出しするという相談に対し、役職や立場を超えた丁寧な合意形成と、事実ベースのコミュニケーションの重要性が議論された。社員側が「尊敬できない」といった不信感を抱いていると、その態度は無意識に相手へ伝わるため、人間関係を白黒で捉えて過度にストーリー化するのをやめる必要がある。立場やKPIの違いによって各自の「最善」は異なるため、相手の視点を想像し、部分的な共感のグラデーションを持ちながら信頼できる部分を探すことが求められる。例えば経験不足の社員による「2番手採用」のような抽象的な助言は社長に届かないため、まずは解像度高く相手を見つめ、現実的な問題解決から関係構築を図るべきであると指摘されている。",
+      "keyLearnings": [
+        "人間関係を好き嫌いや尊敬の有無といった白黒で捉えず、部分的な共感や理解のグラデーションとして捉え直す。",
+        "社長への「2番手採用」のような経験不足な社員による抽象的なアドバイスは説得力を持たず社長には届かないため、主観的な推測を排して事実ベースで対話する。",
+        "役職の上下に関わらず、お互いのゴールや方法論のすり合わせを行う丁寧な合意形成を基本とする。",
+        "立場やKPIの違いによってそれぞれの「最善」が異なることを前提に、相手の視点や立場を想像して理解する姿勢を持つ。"
+      ],
+      "chapters": [
+        {
+          "timestamp": "00:00",
+          "title": "オープニング：最近の体調不良とメタ仕事論の近況報告"
+        },
+        {
+          "timestamp": "05:00",
+          "title": "「社長が現場に降りてくる」という言葉の裏にある事実のズレ"
+        },
+        {
+          "timestamp": "10:00",
+          "title": "ゴールは同じでもやり方が違う！お互いの方法論ですり合わせる技術"
+        },
+        {
+          "timestamp": "15:00",
+          "title": "目上の相手が自分を下に見ているときのフラットな対話の難しさ"
+        },
+        {
+          "timestamp": "20:00",
+          "title": "自分も間違えるかもしれない！現状把握と認知のズレに向き合う"
+        },
+        {
+          "timestamp": "25:00",
+          "title": "相手を白黒で分けず、共通点を探して理解し合うためのコミュニケーション"
+        },
+        {
+          "timestamp": "30:00",
+          "title": "経験者の一般論に流されず、自分の状況に合った判断を下す重要性"
+        },
+        {
+          "timestamp": "35:00",
+          "title": "エンディング：苦手なYouTube撮影への挑戦と今後の意気込み"
+        }
+      ],
+      "hasTranscript": true,
+      "embedding2d": [
+        9.146302547230718,
+        -7.914306535307638
+      ],
+      "cluster": 5
+    },
+    {
+      "id": "43126482-6e0c-81d2-bcb3-dd06dded1472",
+      "title": "#09-01 中国内陸部で発展する再生可能エネルギー（丸川知雄教授・前編）",
+      "podcast": "社会のふしぎ、研究のふかみー社研ラジオ",
+      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8aba81e7cb3314d8d2f1f72361",
+      "category": "Business",
+      "categoryColor": "blue",
+      "tags": [
+        "Business"
+      ],
+      "date": "2026-12-09",
+      "url": "https://open.spotify.com/episode/4TpXjnjxIPaR47msvEi3zp",
+      "durationMinutes": 26.566666666666666,
+      "summary": "中国内陸部の内モンゴル自治区オルドスなどの事例をもとに、圧倒的な規模で進む中国の再生可能エネルギーとAIデータセンターの統合的活用について議論されている。石炭の一大産地であるオルドスでは、広大な砂漠の土地を活用して太陽光パネルを設置し、砂漠の緑化やジャガイモ栽培、ヤギ飼育を同時に進める試みがなされている。さらに、西部の砂漠地帯の再生可能エネルギーや洞窟を活用した水力発電を利用し、膨大な電力を消費するAIのデータセンターを地方で運営する構想が進行中である。世界的にコスト低下と気候変動対策から再エネ普及が加速する一方、日本の導入割合は世界平均を下回っており、その背景には東日本大震災以降の原発政策を巡る複雑な経緯があることが指摘されている。",
+      "keyLearnings": [
+        "中国は太陽光や風力の導入量および関連装置の製造で世界一の規模を持ち、米国を大きく引き離している。",
+        "内モンゴル自治区オルドスでは、太陽光パネルの設置と砂漠の緑化、ジャガイモ栽培やヤギ飼育などの農業を組み合わせた取り組みが行われている。",
+        "西部の砂漠地帯にある再生可能エネルギーや洞窟を活用した水力発電を電力源として、AIのデータセンターを地方で運営する構想が進められている。",
+        "日本の再生可能エネルギーの導入割合は世界平均を下回っており、東日本大震災以降の原発政策を巡る複雑な経緯がその背景にある。"
+      ],
+      "chapters": [
+        {
+          "timestamp": "00:00",
+          "title": "番組のオープニングとゲスト紹介：東京大学・丸川知雄教授"
+        },
+        {
+          "timestamp": "05:00",
+          "title": "世界の再生可能エネルギーの現状と先進国における普及の背景"
+        },
+        {
+          "timestamp": "10:00",
+          "title": "発電コストの低下により進む太陽光・風力発電の世界的な導入"
+        },
+        {
+          "timestamp": "15:00",
+          "title": "中国における温室効果ガス削減と原発の限界・再生エネへの移行"
+        },
+        {
+          "timestamp": "20:00",
+          "title": "中国内陸部における太陽光と風力発電の爆発的な発展の実際"
+        },
+        {
+          "timestamp": "25:00",
+          "title": "水力と洞窟を活用したデータセンターの構想と現地視察の成果"
+        }
+      ],
+      "hasTranscript": true,
+      "embedding2d": [
+        10.501384859752148,
+        -6.660916269683652
+      ],
+      "cluster": 1
+    },
+    {
+      "id": "43126482-6e0c-81b3-ab71-cd2330d2dcc7",
+      "title": "Heterodox Economists: Joseph Schumpeter",
+      "podcast": "Ones and Tooze",
+      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a96548c886fcabff9428940db",
+      "category": "Business",
+      "categoryColor": "blue",
+      "tags": [
+        "Business"
+      ],
+      "date": "2026-12-09",
+      "url": "https://open.spotify.com/episode/0kcUv2B6XfrseDrYPbdpfp",
+      "durationMinutes": 31.333333333333332,
+      "summary": "Joseph Schumpeter rejected static equilibrium models of capitalism, placing entrepreneurs and technological innovation waves at the very center of economic growth. The Austrian-born Harvard economist integrated formal mathematical economics, monetary theory, and the historical sociology of the German Historical School. While recognizing that temporary market advantages drive innovation, he warned that competitive capitalism would eventually decay into bureaucratic capitalism and technocratic...",
+      "keyLearnings": [
+        "Schumpeter placed entrepreneurs and technological innovation waves at the center of capitalist economic growth, explicitly rejecting static equilibrium models.",
+        "He argued that while temporary market advantages drive innovation, competitive capitalism would inevitably be replaced by bureaucratic capitalism and technocratic control.",
+        "He introduced a procedural, elite-competition model of democracy, defining it as an electoral mechanism for selecting political elites rather than an expression of popular will.",
+        "His conservative European realism and skepticism toward the New Deal and World War II alliances stemmed from anxieties regarding state bureaucratization and the rising power of the Soviet Union."
+      ],
+      "chapters": [
+        {
+          "timestamp": "00:00",
+          "title": "Introduction and TikTok Stories"
+        },
+        {
+          "timestamp": "05:00",
+          "title": "Austrian Roots and Economic Context"
+        },
+        {
+          "timestamp": "10:00",
+          "title": "Industrial Revolution and Growth Cycles"
+        },
+        {
+          "timestamp": "15:00",
+          "title": "Innovation, Monopolies, and Growth"
+        },
+        {
+          "timestamp": "20:00",
+          "title": "Complexity of Modern Class Society"
+        },
+        {
+          "timestamp": "25:00",
+          "title": "Elite Rule and Democratic Mechanisms"
+        },
+        {
+          "timestamp": "30:00",
+          "title": "Political Strategy and Schumpeter's Milieu"
+        }
+      ],
+      "hasTranscript": true,
+      "embedding2d": [
+        11.105644106881575,
+        -6.132664964110296
+      ],
+      "cluster": 4
+    },
+    {
+      "id": "43026482-6e0c-8184-9748-cb7c423d7f39",
+      "title": "#16【アスエネ西和田 浩平さん】2年弱で日米7社を買収ーーグローバル展開のリアルと1兆円企業への道",
+      "podcast": "M＆Aポッドキャスト MAP TALK",
+      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8a327334aafd19f5ad91f088e6",
+      "category": "Business",
+      "categoryColor": "blue",
+      "tags": [
+        "Business"
+      ],
+      "date": "2026-12-08",
+      "url": "https://open.spotify.com/episode/5on6xMCQatyQj1Fa52E4EA",
+      "durationMinutes": 38.65,
+      "summary": "アスエネは2019年の創業以来、脱炭素・エネルギー領域で事業を拡大し、2024年からの2年弱で日米計7社のM&Aを実行して急成長を遂げている。三井物産出身の代表である西和田浩平氏は、スタートアップの強みであるDDからクロージングまで2ヶ月というスピード感を武器に掲げる。12個のKPIや戦略マッピングをもとにバイネームで企業をリストアップし全方位でソーシングを行うほか、シフトやコンスタレーションソフトウェアといった先行企業をベンチマークしてノウハウを吸収している。初の海外案件であるアメリカのNZero社の買収成功を契機に海外でのトラックレコードを作り、今や海外同業のCEOから直接連絡が来るほどのインパクトを生んだ。一方で、海外M&Aにおける訴訟や不正会計リスクに対しては性悪説に基づくDDや駐在員の派遣で体制を強化し、初期の高値掴みを防ぐためのバリュエーションのすり合わせの重要性を強調している。",
+      "keyLearnings": [
+        "12個のKPIや戦略マッピングを活用して日本と海外の買収候補企業をバイネームでリストアップし、全方位でソーシングを行う。",
+        "シフトやコンスタレーションソフトウェアといったベンチマーク企業から直接ノウハウを学ぶことで、グローバル展開を加速させている。",
+        "アメリカのNZero社の買収・PMI成功を起点に海外でのトラックレコードを作り、海外同業のCEOから直接接触があるほどの認知を獲得した。",
+        "海外M&Aにおけるリスク管理として、性悪説に基づくデューデリジェンスの徹底やリモートの限界を補う駐在員の派遣を行っている。",
+        "スタートアップのM&Aにおける最大の失敗要因を防ぐため、売り手とのバリュエーション（価格評価）の考え方の違いを初期にすり合わせる。"
+      ],
+      "chapters": [
+        {
+          "timestamp": "00:00",
+          "title": "オープニング：番組紹介と今回のゲストアスエネ西和田さんのご紹介"
+        },
+        {
+          "timestamp": "05:00",
+          "title": "20歳の原体験：ビジネスで社会に大きなインパクトを与えたいと思った理由"
+        },
+        {
+          "timestamp": "10:00",
+          "title": "7社買収の戦略：同業他社ロールアップとコスト削減シナジーの狙い"
+        },
+        {
+          "timestamp": "15:00",
+          "title": "年間4〜5社のペースでM&Aを積み上げる組織体制とスピード感"
+        },
+        {
+          "timestamp": "20:00",
+          "title": "ターゲット企業のリストアップ手法と全方位的なアプローチの実際"
+        },
+        {
+          "timestamp": "25:00",
+          "title": "AIを活用したエネルギーマネジメントとCO2可視化企業の買収事例"
+        },
+        {
+          "timestamp": "30:00",
+          "title": "M&A失敗の定義と高値づかみを避けるために気をつけるべきポイント"
+        },
+        {
+          "timestamp": "35:00",
+          "title": "日本発のグローバル・シリアルアクワイアラーを目指す今後の展望"
+        }
+      ],
+      "hasTranscript": true,
+      "embedding2d": [
+        10.036056189016223,
+        -7.424218338845411
+      ],
+      "cluster": 1
+    },
+    {
+      "id": "43026482-6e0c-817b-9777-fefccc46804d",
+      "title": "124. The challenging Energy Transition of Japan - Mar24",
+      "podcast": "Redefining Energy",
+      "podcastCover": "https://i.scdn.co/image/ab6765630000ba8ab0d067b94164ba6fdb871390",
+      "category": "Business",
+      "categoryColor": "blue",
+      "tags": [
+        "Business"
+      ],
+      "date": "2026-12-08",
+      "url": "https://open.spotify.com/episode/0SJpx34usTiGpToayeT1sM",
+      "durationMinutes": 29.733333333333334,
+      "summary": "Following the Fukushima Daiichi nuclear accident, Japan implemented major regulatory reforms, including the unbundling of transmission and distribution and the full liberalization of the retail electricity market. However, the country lags behind Europe in renewable energy adoption due to geographical constraints—such as a mountainous island topography with limited flat land—and the entrenched influence of legacy utilities. Despite these hurdles, Japan maintains world-class strengths in energ...",
+      "keyLearnings": [
+        "Japan's renewable energy deployment lags behind Europe due to geographical constraints like mountainous terrain and limited flat land, compounded by the historical dominance of legacy utility companies.",
+        "Regulatory reforms following the Fukushima Daiichi nuclear accident advanced significantly, including the unbundling of transmission and distribution and the full liberalization of the retail electricity market.",
+        "Japan holds world-class technological advantages in energy efficiency and demand-side innovations, specifically in the deployment of heat pumps.",
+        "Prominent investment sectors include renewable energy Power Purchase Agreement (PPA) projects, Virtual Power Plant (VPP) businesses leveraging storage batteries, and next-generation EV fields.",
+        "The country navigates complex structural debates over its future energy mix—such as the potential restart of nuclear reactors and the use of hydrogen and ammonia—alongside a slower transition to EVs in the domestic automotive industry."
+      ],
+      "chapters": [
+        {
+          "timestamp": "00:00",
+          "title": "Introduction to Japan's Energy Transition"
+        },
+        {
+          "timestamp": "05:00",
+          "title": "Impact of Fukushima on Nuclear Power"
+        },
+        {
+          "timestamp": "10:00",
+          "title": "Why Japan Lags Behind Europe"
+        },
+        {
+          "timestamp": "15:00",
+          "title": "Next-Gen Decarbonisation Technologies"
+        },
+        {
+          "timestamp": "20:00",
+          "title": "EV Transportation and Future Outlook"
+        },
+        {
+          "timestamp": "25:00",
+          "title": "Energy Efficiency and Heat Pumps in Japan"
+        }
+      ],
+      "hasTranscript": true,
+      "embedding2d": [
+        11.228714332908844,
+        -5.903086658814232
+      ],
+      "cluster": 4
+    },
+    {
+      "id": "43026482-6e0c-818d-b378-cf6391a0e43b",
+      "title": "Nik Storonsky: The most uncompromising banking CEO",
+      "podcast": "Cheeky Pint",
+      "podcastCover": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000016927ed3c0e0de63dcefd2e95737",
+      "category": "Business",
+      "categoryColor": "blue",
+      "tags": [
+        "Business"
+      ],
+      "date": "2026-12-08",
+      "url": "https://open.spotify.com/episode/3pDhunydV3oIJfziWkQav5",
+      "durationMinutes": 51.6,
+      "summary": "Revolut CEO Nik Storonsky shares the growth strategy and management philosophy behind scaling the global neobank to tens of millions of users. Rejecting traditional banking reliance on high-risk lending and Net Interest Margin, Revolut built a resilient business model anchored in multi-currency accounts, free-fee cards, subscription tiers like Ultra, and fee-based revenue. For its first seven years, the company spent zero on advertising, relying purely on organic growth driven by exceptional...",
+      "keyLearnings": [
+        "Revolut achieved massive scale for its first seven years with zero ad spend, proving that exceptional product quality, multi-currency features, and fee-free cards can generate powerful organic word-of-mouth growth.",
+        "The company avoids high-risk lending and Net Interest Margin dependency, instead constructing a low-risk revenue model centered on subscription tiers like Ultra and transaction fees.",
+        "Under the \"New Bets\" framework, sub-ten-person teams operate from first principles and data validation to design, build, and launch new products within a strict 9 to 18 month window.",
+        "Revolut is actively embedding AI into every functional layer—including product engineering, customer support, marketing, and internal operations—to systematically transform organizational execution."
+      ],
+      "chapters": [
+        {
+          "timestamp": "00:00",
+          "title": "Taking on Amex and Chase Sapphire"
+        },
+        {
+          "timestamp": "05:00",
+          "title": "Evaluating new product economics"
+        },
+        {
+          "timestamp": "10:00",
+          "title": "Navigating old banking systems"
+        },
+        {
+          "timestamp": "15:00",
+          "title": "Changing perception of payments"
+        },
+        {
+          "timestamp": "20:00",
+          "title": "The automated cross-sell machine"
+        },
+        {
+          "timestamp": "25:00",
+          "title": "Building standalone new bets"
+        },
+        {
+          "timestamp": "30:00",
+          "title": "Early customer acquisition strategies"
+        },
+        {
+          "timestamp": "35:00",
+          "title": "Small teams for product bets"
+        },
+        {
+          "timestamp": "40:00",
+          "title": "Why legacy banking models fail"
+        },
+        {
+          "timestamp": "45:00",
+          "title": "Fixing poor product quality"
+        },
+        {
+          "timestamp": "50:00",
+          "title": "Performance reviews and culture"
+        }
+      ],
+      "hasTranscript": true,
+      "embedding2d": [
+        11.335814706265259,
+        -4.717265493137178
+      ],
+      "cluster": 4
+    },
+    {
       "id": "43026482-6e0c-8137-aa35-ff84688e1f69",
       "title": "巨大テック企業の買収はイノベーションを殺すのか？",
       "podcast": "This is 令和スタートアップ",
@@ -52,10 +412,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.49647149141876,
-        -8.321456950576772
+        9.546697498184352,
+        -4.698471404684252
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "43026482-6e0c-8108-b31a-e1a1edd2ccbf",
@@ -113,10 +473,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.807330630067393,
-        -7.05136049673438
+        10.031083276612632,
+        -3.3509571426118883
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "42f26482-6e0c-810a-acf3-f600ccc33695",
@@ -183,10 +543,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.134368174856165,
-        -9.311306527098294
+        8.039007208651688,
+        -5.657067718240107
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "42f26482-6e0c-81c9-bc9f-fa784f36a5d0",
@@ -252,10 +612,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.609372638334374,
-        -11.315551104512696
+        8.934167644794229,
+        -7.7872691578840865
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "42f26482-6e0c-8193-8751-c7328712728e",
@@ -313,10 +673,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.183903688458078,
-        -10.546272658381667
+        8.868890847031361,
+        -7.841830343012278
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "42f26482-6e0c-8157-b4ac-d4b92e34c0de",
@@ -382,10 +742,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.548034124932077,
-        -8.212847825535556
+        11.593559948117617,
+        -4.976117162382347
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-8181-831d-e10b7da8664e",
@@ -405,10 +765,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -3.1174872131502966,
-        -9.580822311370039
+        5.06541371621531,
+        -6.345394114604785
       ],
-      "cluster": 1
+      "cluster": 3
     },
     {
       "id": "42e26482-6e0c-8197-9ea3-fdff9f779eba",
@@ -482,10 +842,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.720175070532471,
-        -10.728947954561596
+        8.741288579829204,
+        -7.473241827818337
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "42e26482-6e0c-81dd-b24a-fdc9b13eb9d8",
@@ -563,10 +923,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.304424782166736,
-        -8.957563571664272
+        11.415330387384033,
+        -5.610766041045492
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "42e26482-6e0c-810b-8c75-d1b1ceb40f6b",
@@ -620,10 +980,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.318451492030006,
-        -10.656479764580562
+        8.829542483003099,
+        -7.064995478325485
       ],
-      "cluster": 0
+      "cluster": 5
     },
     {
       "id": "42d26482-6e0c-81fd-884e-f3cd7ad9ba8c",
@@ -681,10 +1041,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.403511991921357,
-        -9.659804082079637
+        10.42260691090406,
+        -5.864243174848518
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "42d26482-6e0c-8131-9ca9-f3216661998a",
@@ -743,10 +1103,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.938809753063982,
-        -11.410703809105657
+        6.885029867274133,
+        -7.925710451153509
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42d26482-6e0c-81fe-845f-f15b1421f8d5",
@@ -800,10 +1160,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.38167189212644,
-        -11.222519225240314
+        8.382452111178896,
+        -7.69664234672323
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "42d26482-6e0c-81cd-84b1-feeb242d7b19",
@@ -846,10 +1206,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.302895022113927,
-        -6.818610512491264
+        9.191977180856409,
+        -3.2786241770692732
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "42d26482-6e0c-8158-a247-ff042afb2caf",
@@ -891,10 +1251,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.305518389860469,
-        -6.887489933213769
+        9.186636262845159,
+        -3.348784163221616
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8102-9594-ec05ee52d2db",
@@ -920,10 +1280,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -3.9358309342525444,
-        -9.58095658835229
+        6.067331013159893,
+        -6.004014277247326
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "28e26482-6e0c-80e5-8573-cd383b20f73a",
@@ -948,10 +1308,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.560931078542596,
-        -8.970699127754806
+        9.29137795921816,
+        -5.373362455946521
       ],
-      "cluster": 0
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-81fa-b174-f85ad5549b01",
@@ -976,8 +1336,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.593496044711643,
-        -8.36538778196623
+        8.485072924345852,
+        -4.740258741233492
       ],
       "cluster": 2
     },
@@ -999,10 +1359,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -6.21891345410688,
-        -8.908790740993847
+        8.022212076486568,
+        -5.5348723885407685
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-814b-86c6-e53de13f971b",
@@ -1022,10 +1382,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.386290554123064,
-        -8.018729396706952
+        6.25464500496712,
+        -4.753906080455399
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-8142-b8fc-ed117771d493",
@@ -1050,10 +1410,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.818343521241019,
-        -8.432524144534565
+        9.43237585070899,
+        -4.8169535929126805
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81a0-b5c0-d4335a91b82d",
@@ -1078,10 +1438,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.510730656119484,
-        -7.812731570854384
+        8.586247786520552,
+        -4.181266680819649
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8171-a8a7-f5f0fdb04958",
@@ -1101,8 +1461,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -6.648088655472645,
-        -8.747910125698303
+        8.276549419011813,
+        -5.401890343530462
       ],
       "cluster": 2
     },
@@ -1130,10 +1490,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.396372054657312,
-        -7.6107805541334255
+        9.55186841866186,
+        -3.945353510596316
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-80e1-a2dc-d4691ebc10bf",
@@ -1153,8 +1513,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.023639317105546,
-        -8.480874704426368
+        4.009750357759154,
+        -5.277254586989906
       ],
       "cluster": 3
     },
@@ -1176,8 +1536,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.17760681229676,
-        -8.514213308070767
+        3.904969399961131,
+        -5.225746225899516
       ],
       "cluster": 3
     },
@@ -1199,8 +1559,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.0841742857597287,
-        -8.57095183865857
+        4.00415360866928,
+        -5.334363806925501
       ],
       "cluster": 3
     },
@@ -1222,8 +1582,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.111429664071893,
-        -8.586732040228899
+        4.106313778692428,
+        -5.4118472943290055
       ],
       "cluster": 3
     },
@@ -1245,10 +1605,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.499150114638427,
-        -7.831132976455695
+        6.416587458929037,
+        -4.502359634569888
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "20726482-6e0c-8077-9c89-c2b83287de5d",
@@ -1363,10 +1723,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.839643053138377,
-        -7.685708990128518
+        9.795073431743583,
+        -4.101216895999109
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-817e-ba79-c6fd14c493ed",
@@ -1391,8 +1751,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.2040614384849,
-        -8.38805981499665
+        8.257693960867249,
+        -4.7332758999969835
       ],
       "cluster": 2
     },
@@ -1419,10 +1779,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.779668116050967,
-        -6.864333300868862
+        10.008091488255264,
+        -3.38537223624844
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-813d-ba43-d7941834086c",
@@ -1447,10 +1807,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.479862289657923,
-        -7.314029817309221
+        8.702617533345043,
+        -3.7086368525233477
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81e7-9bf1-ef713ce22c02",
@@ -1476,10 +1836,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.127307213092458,
-        -7.596440778168253
+        8.954078995370054,
+        -4.160292454817192
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8179-8fa2-c3bfc45243f2",
@@ -1505,10 +1865,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.0199224583982,
-        -7.783340688467018
+        9.07897649714958,
+        -4.323883489062289
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81e6-a6e2-ea9d6ef3a97d",
@@ -1528,10 +1888,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.521658472439117,
-        -7.904928505624997
+        6.374385878200005,
+        -4.637149291590404
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-8153-b173-da2157ed5c6e",
@@ -1556,8 +1916,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.767354148322631,
-        -8.49851501063659
+        8.764119066898665,
+        -4.99374860440843
       ],
       "cluster": 2
     },
@@ -1584,8 +1944,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.208148698771648,
-        -8.249546066604879
+        8.197927862534128,
+        -4.711138331307155
       ],
       "cluster": 2
     },
@@ -1612,10 +1972,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.6017981664275345,
-        -7.407695356880411
+        8.732090031017407,
+        -3.6769341025819835
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8015-8fe2-dac59d3a5bc9",
@@ -1640,10 +2000,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.866485466848095,
-        -8.384766282690398
+        10.269259720596434,
+        -4.782359354332169
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-80ae-abb4-f31ede0bb202",
@@ -1756,10 +2116,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.675510995051022,
-        -7.285964607718205
+        9.875176073854284,
+        -3.3787102906036646
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "28b26482-6e0c-8005-ae70-d5895471affc",
@@ -1784,8 +2144,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.049676102202289,
-        -8.625424774554173
+        8.046404359161349,
+        -4.953925307469643
       ],
       "cluster": 2
     },
@@ -1898,10 +2258,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.318726713935817,
-        -7.025926532141225
+        10.315688527830028,
+        -3.7583985586958737
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "2a726482-6e0c-8141-8149-ce6bd63a7008",
@@ -2008,10 +2368,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.147114379688455,
-        -7.026576019903075
+        10.197107801466226,
+        -3.5282751207910508
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "42c26482-6e0c-81de-868a-d90ac7493f68",
@@ -2061,10 +2421,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.762938759672893,
-        -11.308624144820312
+        6.805967722727495,
+        -7.845394756415227
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42c26482-6e0c-810e-b3d6-cc347c9ada08",
@@ -2110,10 +2470,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.236635424332468,
-        -11.380308076063349
+        7.204718542960318,
+        -7.84992185140925
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42c26482-6e0c-8112-a1ba-ffba04f830eb",
@@ -2184,10 +2544,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.262605041665003,
-        -10.232566681507603
+        10.054999887293208,
+        -6.508493731673583
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42b26482-6e0c-8122-9d47-c2a4c951bce8",
@@ -2245,10 +2605,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.973115846017925,
-        -11.806741549997119
+        8.034142503476593,
+        -7.577134765182291
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "42b26482-6e0c-8157-82c5-e6c8c2f8515f",
@@ -2298,8 +2658,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.990404163943357,
-        -10.161563262070818
+        7.793216119029927,
+        -6.5988664310707605
       ],
       "cluster": 7
     },
@@ -2364,10 +2724,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.612002646751119,
-        -7.869424783420589
+        10.565103211520269,
+        -4.419823913642657
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "42b26482-6e0c-81b1-ae9c-d915c2ace20b",
@@ -2449,10 +2809,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.708808606166171,
-        -9.561607727453728
+        9.854487604337542,
+        -6.2106124173542545
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42a26482-6e0c-8123-9299-e6b180bbc3af",
@@ -2506,10 +2866,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.874193249017986,
-        -11.238144728011031
+        8.709742816701906,
+        -7.587451109269813
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "42a26482-6e0c-8174-9eae-f8d4c4352eb6",
@@ -2564,10 +2924,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.690807739218242,
-        -10.188913076693355
+        10.100142892856821,
+        -7.317438731205819
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42a26482-6e0c-8121-a61e-f3a0e1031ead",
@@ -2642,10 +3002,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.308316628583333,
-        -10.043734430421662
+        9.114500408174065,
+        -6.61244520148704
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "42926482-6e0c-81d7-aff0-f6fc091859e2",
@@ -2706,10 +3066,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.77327192707032,
-        -10.107248150735002
+        10.357305563601113,
+        -6.299738739440597
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42926482-6e0c-81c4-8d99-ca94e98f8f8f",
@@ -2774,10 +3134,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.854362770286016,
-        -10.931186274820076
+        6.654253743824712,
+        -7.487013141117954
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42926482-6e0c-8134-bb76-f14de09b1051",
@@ -2835,10 +3195,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.634860577387258,
-        -8.177247895296087
+        9.86685393407682,
+        -4.649433775580104
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "42726482-6e0c-81b5-a6ec-eada022b56d5",
@@ -2884,10 +3244,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.017519556786482,
-        -9.30156790373241
+        9.023421167165331,
+        -5.930361008923641
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "42726482-6e0c-81aa-b36a-d50a48af463a",
@@ -2942,10 +3302,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.704651819569454,
-        -11.508595575700173
+        7.533161671794603,
+        -7.846789056220653
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "42726482-6e0c-819f-8fe4-eaa095b48486",
@@ -2990,10 +3350,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.920978922744772,
-        -10.969791418590512
+        6.8353128226529565,
+        -7.32836368984539
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42726482-6e0c-814b-a568-de9491267cd2",
@@ -3048,10 +3408,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.912610851483305,
-        -11.341019391763053
+        6.886321974001188,
+        -7.804606040890747
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42626482-6e0c-8121-876a-f0437211339a",
@@ -3134,10 +3494,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.687067774927588,
-        -9.623802365377076
+        9.692812918963526,
+        -6.27294116634729
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42626482-6e0c-81ef-9cdd-f882a39e53a8",
@@ -3175,10 +3535,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.566530746883816,
-        -9.1264019366915
+        7.629969110142577,
+        -5.39901418571241
       ],
-      "cluster": 4
+      "cluster": 2
     },
     {
       "id": "42626482-6e0c-811c-b8e0-e4808c45c545",
@@ -3232,10 +3592,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.544755620210251,
-        -10.640678327160703
+        9.714831161863724,
+        -7.54586262411023
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42626482-6e0c-81c9-ab80-cca65c1da3fd",
@@ -3284,10 +3644,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.940985811965751,
-        -11.356273603349381
+        7.724708016309445,
+        -8.01190734439317
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "42526482-6e0c-818e-859e-cf001b6012ff",
@@ -3345,10 +3705,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.179311749170735,
-        -11.174962153812908
+        7.130331393821824,
+        -7.669088434939103
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "42226482-6e0c-81bc-9e85-f81eaa94d67e",
@@ -3399,10 +3759,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.302559944619137,
-        -9.325740359544433
+        9.227654244217595,
+        -5.652075831134177
       ],
-      "cluster": 0
+      "cluster": 2
     },
     {
       "id": "42126482-6e0c-81cf-a89f-fe15a15f56f4",
@@ -3477,10 +3837,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.331134277260407,
-        -8.797767813278618
+        11.425635206136828,
+        -5.646953504908616
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "2df26482-6e0c-81c5-aa60-cb9310ac1abc",
@@ -3505,10 +3865,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.284883990826833,
-        -9.24264881504083
+        7.225498381598059,
+        -5.640670416059838
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "3e226482-6e0c-8154-ab67-f4f12013d649",
@@ -3562,10 +3922,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.935909742577593,
-        -11.1561457332903
+        7.831699085480222,
+        -7.8472642880027585
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "39726482-6e0c-8146-af6c-c7b4563e9d27",
@@ -3616,10 +3976,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.378700036520428,
-        -10.181867871556252
+        10.276636169540497,
+        -6.776721105151908
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "31426482-6e0c-81f4-945f-df3a71402ffb",
@@ -3718,10 +4078,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.273032144151689,
-        -10.548164941054482
+        9.417844790092959,
+        -7.136786811270298
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "3f126482-6e0c-815d-be85-dcfc27c77d7d",
@@ -3771,10 +4131,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.760495544504288,
-        -9.832993981215589
+        10.52399056591122,
+        -6.053626407741785
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "3ef26482-6e0c-81da-911d-cac278ec2e23",
@@ -3824,10 +4184,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.478421115885139,
-        -10.415471331588726
+        10.409333327187602,
+        -6.7056650366248505
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "2e926482-6e0c-81fa-9c63-e7c3eb84a2a9",
@@ -3926,10 +4286,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.127145182915901,
-        -9.790813909236526
+        7.091440033492001,
+        -6.2108923281831965
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "30126482-6e0c-8115-81db-f425d1fb5728",
@@ -4008,10 +4368,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.833246395679208,
-        -9.984027877095434
+        7.913333928875788,
+        -6.412248075434743
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "2cf26482-6e0c-815f-be92-ffad538d23b0",
@@ -4138,10 +4498,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.661545766114237,
-        -10.028462133315374
+        10.50076965051802,
+        -6.497500829466706
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "41926482-6e0c-8140-ad52-d7c683d24d3a",
@@ -4208,10 +4568,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.027996605965959,
-        -11.314208801855601
+        6.891281644270812,
+        -7.796469903752812
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "41926482-6e0c-8123-8ff7-c1ac748304a6",
@@ -4282,10 +4642,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.965080496879573,
-        -11.58698236495198
+        7.93871277540371,
+        -8.19720295325694
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "41526482-6e0c-81f0-8f2c-e22cacf4a848",
@@ -4347,10 +4707,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.33122974096728,
-        -10.927182523927076
+        8.56198387160323,
+        -7.635305278154008
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "3dc26482-6e0c-810b-bb47-d3b46d60e577",
@@ -4400,10 +4760,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.879679555399226,
-        -10.03113712787882
+        10.64394698045653,
+        -6.622410300499004
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40526482-6e0c-811c-a5fb-e809d92b7279",
@@ -4458,10 +4818,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.354914526046558,
-        -10.184544909529524
+        6.745512918542701,
+        -6.688632989369807
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "2e226482-6e0c-81b4-9674-f89f1a0bd113",
@@ -4487,10 +4847,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.879313216704045,
-        -7.982589270292109
+        8.940341461298072,
+        -4.3767704663009965
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "3b626482-6e0c-81af-879d-d1307dae08a4",
@@ -4532,10 +4892,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.351500260970531,
-        -7.47377758106264
+        9.450170881949472,
+        -3.6702678458722486
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "3d226482-6e0c-81d2-8dab-c61374ea8238",
@@ -4584,10 +4944,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.0596317757979605,
-        -11.399816375247847
+        6.944390498734696,
+        -7.84665312372994
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "30a26482-6e0c-81c4-b153-d47cc90d2215",
@@ -4638,10 +4998,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.862951009068897,
-        -11.61087150802406
+        7.767656667406772,
+        -8.016131630533435
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "37226482-6e0c-8170-b587-c2a8b7d606bf",
@@ -4692,10 +5052,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.006433269943507,
-        -11.090010108547592
+        7.800052948271649,
+        -7.917453926939642
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "37226482-6e0c-813d-ad42-dd9b95d0dbeb",
@@ -4738,10 +5098,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.5504994568680415,
-        -11.079499249843872
+        7.629147510638333,
+        -7.629000066722007
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "37226482-6e0c-8195-8e48-ef27d17a02a8",
@@ -4784,10 +5144,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.087406966971266,
-        -10.470159929785828
+        6.239463765803895,
+        -6.639912962969278
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "37226482-6e0c-8130-8242-c709f2d9c814",
@@ -4826,10 +5186,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.332389753091959,
-        -10.551247186758715
+        6.39232598698373,
+        -6.911771621496544
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "37226482-6e0c-8117-bfa7-c43c0c64fe5f",
@@ -4872,10 +5232,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.267666406595748,
-        -10.249988355705314
+        6.528415275170959,
+        -6.788050169150129
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "41a26482-6e0c-81da-a7f5-fe60640f7c05",
@@ -4925,10 +5285,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.944793071933696,
-        -11.242420706873531
+        9.475993385199107,
+        -7.670729587502319
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "40526482-6e0c-81ef-9c5b-ffb0efcbcdc4",
@@ -4979,10 +5339,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.91717261196138,
-        -10.578328403685754
+        9.91369012278738,
+        -7.267433827642204
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40226482-6e0c-8122-afe1-f30190b7ee2e",
@@ -5032,10 +5392,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.095745435426451,
-        -10.820878050459804
+        9.17492864254925,
+        -7.155800521798274
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "2e326482-6e0c-8188-b65b-e9247bbb12f9",
@@ -5060,10 +5420,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -3.9964060069090803,
-        -9.665639415953219
+        6.019160024915917,
+        -6.076847852772562
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "2e326482-6e0c-81b8-8c98-d6f985063405",
@@ -5089,10 +5449,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.052931324782543,
-        -9.764491248779331
+        6.104448634839618,
+        -6.086646886659637
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "41a26482-6e0c-81fc-8c93-c152d8fbb739",
@@ -5146,10 +5506,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.322846222939127,
-        -10.57217176890678
+        6.217627231238594,
+        -6.777692903853946
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "42126482-6e0c-81ee-834e-c9d2cbda7360",
@@ -5207,10 +5567,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.468441671475747,
-        -10.640814582353698
+        8.738729190109263,
+        -7.377421157016098
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "42026482-6e0c-81db-b1d0-dffc29c6f903",
@@ -5265,10 +5625,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.200426468167474,
-        -10.66374055320437
+        9.323220943165737,
+        -6.83385863409626
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "42026482-6e0c-81df-86d6-d62c3aeced54",
@@ -5342,10 +5702,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.617577591969101,
-        -10.635322469834705
+        9.607722656520675,
+        -6.816914222844275
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "42026482-6e0c-81cc-98cf-e02377d98d73",
@@ -5398,10 +5758,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.12965926013638,
-        -11.673106317792652
+        8.039696450691535,
+        -7.447802992065115
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "41f26482-6e0c-818e-8ca2-c68da0b3c9c1",
@@ -5451,10 +5811,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.515126472017314,
-        -9.635593472645589
+        9.432300275981198,
+        -6.1732871770848465
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "41c26482-6e0c-81b1-9cce-cbb3fe2690b3",
@@ -5517,10 +5877,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.182921420792697,
-        -9.329857606661239
+        9.120869433282078,
+        -5.600425941690595
       ],
-      "cluster": 0
+      "cluster": 2
     },
     {
       "id": "41b26482-6e0c-817d-9c6e-f66c32d367a0",
@@ -5599,10 +5959,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.8274661235063165,
-        -10.343582579405068
+        8.935812527099138,
+        -6.77578113438918
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "41b26482-6e0c-81e4-b467-c1e59682247f",
@@ -5656,10 +6016,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.313377553219421,
-        -11.175178668998981
+        7.243702244066338,
+        -7.593379410778749
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "41b26482-6e0c-8182-a694-ea12d0f6a5aa",
@@ -5717,10 +6077,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.204152711789922,
-        -10.714124992907072
+        9.34051509038397,
+        -7.084987518249546
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "41a26482-6e0c-816b-aa59-ed131f5bbe97",
@@ -5770,10 +6130,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.763748846213596,
-        -11.543255419129464
+        7.627736357604341,
+        -7.811826574943441
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "41426482-6e0c-810d-aac6-cabbeca67b91",
@@ -5835,10 +6195,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.044948716635858,
-        -10.493174764750485
+        9.197896029777091,
+        -6.643617879074782
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "41326482-6e0c-81c9-bf30-f591c4102ea9",
@@ -5904,10 +6264,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.696504644190138,
-        -10.485636447351588
+        9.840775152387154,
+        -7.3554453439131935
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "41226482-6e0c-81b4-a1bb-e0cb30c06fbd",
@@ -5954,10 +6314,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.979773390281375,
-        -10.04739663847423
+        9.846091737905166,
+        -6.689462100760789
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "41026482-6e0c-81f5-bf46-e71dc30d5b01",
@@ -6007,10 +6367,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.393732200582268,
-        -10.311523041998807
+        9.378572519021903,
+        -6.712717208192492
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "40926482-6e0c-81a0-bf0c-ccf24ea91342",
@@ -6060,10 +6420,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.496636017221382,
-        -10.078393301402494
+        9.53387144628111,
+        -6.943493017865995
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40626482-6e0c-8170-88e7-ccbae598617a",
@@ -6121,10 +6481,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.874165763778841,
-        -8.193424314246823
+        10.004810068975136,
+        -4.698983299619054
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "40526482-6e0c-81b8-b0c1-de30f71d3cca",
@@ -6169,10 +6529,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.517744846606922,
-        -9.437837440652963
+        9.320288061188842,
+        -5.760374849010606
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40426482-6e0c-810e-adff-fc455ea2c188",
@@ -6222,10 +6582,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.755148850553788,
-        -10.24099147550687
+        8.549656443216813,
+        -6.811980748107571
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "40426482-6e0c-8181-8ada-d74a23faa315",
@@ -6276,10 +6636,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.013805699297789,
-        -10.235912863458454
+        8.635116616557594,
+        -6.967068471909696
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "40326482-6e0c-810b-8a5a-f06858c1ead1",
@@ -6330,10 +6690,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.796742380762079,
-        -10.92694012901626
+        8.714518541135053,
+        -6.46409826531718
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40326482-6e0c-819b-8c43-dc0569ff1b72",
@@ -6383,10 +6743,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.35595398279555,
-        -10.474805160733009
+        8.96972263965544,
+        -6.444408057854562
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "40326482-6e0c-81a3-b8bd-cc81a02f5522",
@@ -6436,10 +6796,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.319152953648702,
-        -10.054776738796308
+        10.038514578426687,
+        -6.523103723607627
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40226482-6e0c-8106-ab8e-fb6b17fcc9eb",
@@ -6489,10 +6849,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.155266579436912,
-        -10.388029541490479
+        8.947824400157014,
+        -6.458112437285644
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "40226482-6e0c-814a-ad11-c8a877533ea0",
@@ -6543,10 +6903,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.8232450925334795,
-        -9.283131147864072
+        9.520687548522986,
+        -5.993794440896021
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40226482-6e0c-818e-beb5-ef38fbf2dd21",
@@ -6605,10 +6965,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.56340469891338,
-        -10.257997794370064
+        9.47101255038925,
+        -6.628077931079328
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40126482-6e0c-8137-914d-fbb4381933d5",
@@ -6662,10 +7022,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.296612340532416,
-        -10.913095303634941
+        7.322807504233308,
+        -7.360733138686875
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "40026482-6e0c-8135-8f13-d264d2b814aa",
@@ -6735,10 +7095,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.051576172543003,
-        -10.251177792141863
+        10.124777746519312,
+        -6.683038666350987
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "40026482-6e0c-811c-a2a9-e6ed5f9fd426",
@@ -6781,10 +7141,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.503130427535316,
-        -10.505603398376998
+        6.667024892050432,
+        -6.879976721659387
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3fc26482-6e0c-8130-8cf0-d6f40c3b0a60",
@@ -6833,10 +7193,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.531645914148499,
-        -10.934746544088886
+        7.452202103643945,
+        -7.303713499373408
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "3fb26482-6e0c-812e-aaba-e98e18195bd8",
@@ -6882,10 +7242,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.125977629137392,
-        -9.857757435730107
+        8.002744553488034,
+        -6.344260947303555
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "3fb26482-6e0c-8134-a5ac-f20b5c4a30c9",
@@ -6952,10 +7312,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.262595034587108,
-        -10.812939419569089
+        9.503971961409107,
+        -7.335372441384835
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "3f726482-6e0c-815a-8956-d396bcb5a205",
@@ -7006,10 +7366,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.460075559236837,
-        -9.66220489558138
+        7.483855431588489,
+        -6.1527038385982555
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3f526482-6e0c-81e0-a977-fe8501ab1573",
@@ -7051,10 +7411,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.041791754294279,
-        -10.583575672999261
+        7.121965106712579,
+        -7.167321928626656
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "3f526482-6e0c-8102-a02c-ca225a43adae",
@@ -7100,10 +7460,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.008989145241484,
-        -9.112223782799386
+        7.960722967891538,
+        -5.59769068632106
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "3f326482-6e0c-81ea-84fb-e22f635f93ca",
@@ -7153,10 +7513,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.418151432898707,
-        -7.527645574975109
+        9.494732069404897,
+        -3.6436320511170823
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "3f126482-6e0c-8114-927a-ceb896b7703b",
@@ -7202,10 +7562,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.3963933668545145,
-        -10.880483224401543
+        7.279484055071518,
+        -7.176703052187518
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "3f026482-6e0c-818e-93cf-ee0b6f8a99e5",
@@ -7275,10 +7635,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.519111730998438,
-        -9.924955355922851
+        8.250904207517989,
+        -6.486529897575361
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "3ef26482-6e0c-81ca-9227-da8964785554",
@@ -7346,10 +7706,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.401755657176968,
-        -8.521711189722135
+        11.335869107117542,
+        -5.385404691664949
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3ef26482-6e0c-8105-bd56-d625c792dd64",
@@ -7391,10 +7751,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.732399710863786,
-        -10.942443445173007
+        7.740811950059482,
+        -7.4337520820242355
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "3ed26482-6e0c-819f-a088-f0e4c4c9921c",
@@ -7448,10 +7808,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.513609188023169,
-        -10.29667531069735
+        7.4202771264772185,
+        -6.751641766471102
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "3ec26482-6e0c-8117-b3f5-d18fe188547d",
@@ -7529,10 +7889,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.952564657162241,
-        -10.47459672650267
+        8.838474373337558,
+        -7.133602960580392
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "3ec26482-6e0c-81d3-aa9a-dedf581940d5",
@@ -7587,10 +7947,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.368518234027958,
-        -8.683715935343452
+        11.409741390670822,
+        -5.5211343457745485
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3ea26482-6e0c-8133-89b0-e19e06e351d2",
@@ -7635,10 +7995,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.100663810573602,
-        -10.029666069386732
+        9.119367790990031,
+        -7.139954357183377
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "3e826482-6e0c-81c0-ad59-f6cb61454549",
@@ -7697,10 +8057,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.951017337664883,
-        -10.418930544264885
+        7.9082900909333995,
+        -6.887902558352444
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "3e226482-6e0c-81e8-a5d0-da7805b082be",
@@ -7783,10 +8143,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.383754516465966,
-        -9.514244035009005
+        7.243243057603342,
+        -6.002358122936381
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3e626482-6e0c-8157-a61d-d5ca109f9248",
@@ -7869,10 +8229,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.440343268551034,
-        -10.513434517900299
+        9.55404370036003,
+        -7.237871149833171
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "3e526482-6e0c-8111-bfee-e57e774c026d",
@@ -7923,10 +8283,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.406140484082036,
-        -8.322059650401435
+        11.458723913736833,
+        -5.05013249487067
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3e226482-6e0c-8132-8bbc-e0bcf62cb093",
@@ -7988,10 +8348,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.44168197970476,
-        -7.384560508987504
+        9.923339197295354,
+        -4.105661747694584
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "3e226482-6e0c-81f5-81e2-df67a16f95a0",
@@ -8052,10 +8412,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.9608947632729645,
-        -9.28174550361305
+        7.969937897239738,
+        -5.709831508274213
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "3df26482-6e0c-815f-9d26-c79f4e3ea5ca",
@@ -8098,10 +8458,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.451668065287568,
-        -10.211722059101131
+        9.116573085922706,
+        -6.88729081889467
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "3df26482-6e0c-81b5-9151-dabcf3777206",
@@ -8167,10 +8527,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.418553269156225,
-        -10.07737204072675
+        8.612275796637133,
+        -6.59136875326735
       ],
-      "cluster": 0
+      "cluster": 5
     },
     {
       "id": "3df26482-6e0c-81a0-b3e0-e5ff387d13e9",
@@ -8232,10 +8592,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.532912427413777,
-        -9.745250359113484
+        10.687596398384825,
+        -6.331713716572197
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "3de26482-6e0c-811a-9462-fe8657823ee9",
@@ -8286,10 +8646,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.21620094588721,
-        -9.087850746850737
+        11.308347008723544,
+        -5.8364607093701695
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3dd26482-6e0c-8144-b004-e963f5f7a1a2",
@@ -8372,10 +8732,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.06340654137805,
-        -7.871842373139855
+        10.935035876550735,
+        -4.420369904115802
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3d026482-6e0c-812a-9319-dacb417c18ae",
@@ -8420,10 +8780,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.005248523954067,
-        -9.634108796492074
+        7.941667745426137,
+        -6.121524215918798
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "3d026482-6e0c-8132-b68a-f9765cb7bc1e",
@@ -8474,10 +8834,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.527446046002087,
-        -8.751297173398795
+        10.619861709426146,
+        -5.4763085399859746
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3cf26482-6e0c-81a8-b621-df9a652eca36",
@@ -8544,10 +8904,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.740502007622105,
-        -7.888195733543626
+        9.608379470738784,
+        -4.343696516634568
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "3cf26482-6e0c-81cc-977b-ea97e6957fd0",
@@ -8593,10 +8953,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.666874678337292,
-        -8.026367836732337
+        9.50817196990682,
+        -4.526445342292574
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "3ce26482-6e0c-81a6-a112-c7b03ef0c5d9",
@@ -8655,10 +9015,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.436462006895943,
-        -10.067139487160622
+        7.240079910266295,
+        -6.469424300604933
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3cd26482-6e0c-8195-8c52-c7d8015f3b64",
@@ -8715,10 +9075,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.379888010414218,
-        -7.047431833153029
+        10.310636539193307,
+        -3.7728524975987683
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "3ca26482-6e0c-813b-a18c-efcada02ed20",
@@ -8751,10 +9111,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.41600651816483,
-        -8.415694220822074
+        7.470096809831543,
+        -4.9073576563016905
       ],
-      "cluster": 4
+      "cluster": 2
     },
     {
       "id": "3c926482-6e0c-818a-a017-d8d87e574952",
@@ -8799,10 +9159,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.675057545675311,
-        -7.302084059069297
+        9.844571366118407,
+        -3.741197020588635
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "3c726482-6e0c-8119-a096-d56d3f1bc977",
@@ -8860,10 +9220,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.627790307248533,
-        -9.909184002358586
+        10.546305949360391,
+        -6.491291712146432
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "3c226482-6e0c-81bd-a76e-f322172bc7f8",
@@ -8942,10 +9302,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.393071088234693,
-        -7.727614437521755
+        10.239688346415726,
+        -4.174756870813942
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "3be26482-6e0c-812f-97c8-ed17cf752ac7",
@@ -9004,10 +9364,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.808625953643051,
-        -10.190838241976431
+        6.918233228376423,
+        -6.644569586774283
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3be26482-6e0c-813e-8274-cec68af6623a",
@@ -9061,10 +9421,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.7290723581353715,
-        -9.9256141320516
+        6.853256486932332,
+        -6.297170999760157
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3bd26482-6e0c-8198-b1e9-ea60ec2e3b27",
@@ -9150,10 +9510,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.813769528298443,
-        -8.907426142024788
+        9.723923767028962,
+        -5.447630694825149
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "3bc26482-6e0c-8103-bc4f-e8122ec97ccc",
@@ -9195,10 +9555,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.0997823567685385,
-        -11.118060165034862
+        8.119408006880164,
+        -7.877325455732938
       ],
-      "cluster": 6
+      "cluster": 5
     },
     {
       "id": "3bb26482-6e0c-81e0-b607-e2bdb7dc86fd",
@@ -9248,10 +9608,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.456723161231894,
-        -10.666741286284203
+        7.555473930067536,
+        -7.164185633087119
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "3b126482-6e0c-8125-90e8-fe2bb13ef21c",
@@ -9312,10 +9672,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.40670371778307,
-        -8.65428701100416
+        11.396360582351406,
+        -5.355631563066557
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3b026482-6e0c-8114-b1f5-ef41c04449b9",
@@ -9370,10 +9730,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.784135493327922,
-        -8.459683063709027
+        9.882395073363508,
+        -4.978376088200919
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3ae26482-6e0c-8107-b9d4-f20f263e7662",
@@ -9418,10 +9778,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.132898526581268,
-        -10.48322137446471
+        9.996547288920171,
+        -7.044093047558973
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "3ac26482-6e0c-8168-a340-e784333c819a",
@@ -9495,10 +9855,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.301588980771404,
-        -8.320516901613136
+        11.239606657196093,
+        -5.210990205510343
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3ac26482-6e0c-8135-a157-c4190e8e6891",
@@ -9554,10 +9914,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.464581748985763,
-        -8.454883281088936
+        11.407890078027512,
+        -5.079141610356923
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3ac26482-6e0c-81dc-b648-fdc817c63392",
@@ -9616,10 +9976,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.176269130073808,
-        -9.032268479299178
+        9.188894152810452,
+        -5.423089313208225
       ],
-      "cluster": 0
+      "cluster": 2
     },
     {
       "id": "28126482-6e0c-80f6-8e03-ddff7d3820b9",
@@ -9658,10 +10018,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.677736409458355,
-        -8.10317142470027
+        8.4311156772273,
+        -4.081540679395288
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "29226482-6e0c-80b3-8fe2-d69a51480b98",
@@ -9920,10 +10280,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.905886017106749,
-        -8.672840805775845
+        10.887052429947014,
+        -5.19787286817491
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-80a8-a4b2-ef1821890581",
@@ -10002,10 +10362,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.570577170014181,
-        -7.3048631173320455
+        9.638310927896308,
+        -3.5967368914577835
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8096-94f2-e43c35e66fa9",
@@ -10132,10 +10492,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.7419255624274,
-        -9.30932465855393
+        9.023464114019832,
+        -5.6971234250639
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-80c4-a12b-f0fc0bcce0bb",
@@ -10258,10 +10618,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.813393625829814,
-        -7.878344211013003
+        10.801023695478015,
+        -4.472756001577117
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-8040-b6fc-c120fed955ad",
@@ -10368,10 +10728,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.171797543430728,
-        -8.629906678771945
+        9.812583933633022,
+        -5.057470873192846
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-8047-b7f5-dd286feaf27c",
@@ -10438,10 +10798,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.263337270973386,
-        -9.882828897074956
+        10.083973016136481,
+        -6.400913174344719
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "1ea26482-6e0c-80d2-85e7-ff131977409e",
@@ -10552,10 +10912,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.358886872512688,
-        -10.498355765645618
+        7.318213715489252,
+        -6.823490402769979
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "1f026482-6e0c-80b4-828a-d751ac434e98",
@@ -10630,10 +10990,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.940698702268313,
-        -9.92388395434356
+        7.889897786738842,
+        -6.445088919461351
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "1f026482-6e0c-8061-9dcf-c48b41b3f54c",
@@ -10724,10 +11084,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.206862547951026,
-        -10.105684461031867
+        7.346948200747833,
+        -6.490345181078758
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "1f926482-6e0c-8040-8d09-f709c14bbbad",
@@ -10749,10 +11109,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -8.319312870233306,
-        -8.332498362482207
+        10.480604656039175,
+        -5.045341239970249
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "20c26482-6e0c-803b-b7de-f23717e12887",
@@ -10879,10 +11239,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.905415732826908,
-        -9.555648733583629
+        10.85433421127176,
+        -6.154284984265741
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "20d26482-6e0c-801a-9940-ca4e4344e2f0",
@@ -11041,10 +11401,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.167401812180414,
-        -8.213683267292396
+        10.157163934893507,
+        -4.739414381884146
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "21726482-6e0c-80e1-b9f5-c1bedecb2865",
@@ -11299,10 +11659,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.7974739312195425,
-        -9.668606440122524
+        7.782546979131457,
+        -6.982236078192705
       ],
-      "cluster": 4
+      "cluster": 5
     },
     {
       "id": "21826482-6e0c-8074-be49-d68fb12f00cf",
@@ -11465,10 +11825,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.603304712758358,
-        -10.251291798091689
+        6.710566421996154,
+        -6.578244911616937
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "21926482-6e0c-8048-955d-cf0154f0a3a9",
@@ -11591,10 +11951,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.845488836702422,
-        -8.145737152895446
+        10.90459920731993,
+        -4.747376791475832
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "22526482-6e0c-8022-a84f-e21645e28a0e",
@@ -11741,10 +12101,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.558375404483718,
-        -7.023726235721118
+        9.829598410200834,
+        -3.4141866348500396
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "22526482-6e0c-8094-a95d-fc30fb2ebde3",
@@ -11835,10 +12195,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.087665008987875,
-        -7.247472021873901
+        10.23770257553738,
+        -3.890768382137942
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "22e26482-6e0c-80df-bf53-fa65b647b4f0",
@@ -11997,10 +12357,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.738647718576583,
-        -7.1972514899699025
+        9.799255283785644,
+        -3.4902854369275635
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "23126482-6e0c-8001-89c4-fea0d96ac2c6",
@@ -12207,10 +12567,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.555606872568305,
-        -7.593229639897226
+        9.321948599630325,
+        -4.143704261788893
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "24926482-6e0c-80bd-aef5-e5f7df7100b4",
@@ -12277,10 +12637,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.435026073882502,
-        -7.2802180820847555
+        10.361286130820858,
+        -4.016013556594467
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "25026482-6e0c-80ce-9058-f71ed74a3f15",
@@ -12687,10 +13047,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.016288061562218,
-        -9.627128697116483
+        10.87252277743013,
+        -6.43796883647443
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "26726482-6e0c-8061-8309-ce0f81fbec6c",
@@ -12741,10 +13101,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.902874060123905,
-        -9.81144388038189
+        10.749718676548117,
+        -6.497222847405942
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "27e26482-6e0c-80a0-808e-f0b7af530741",
@@ -12835,10 +13195,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.674104373791764,
-        -8.926616779854877
+        10.352180206441322,
+        -5.559236278976595
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "29126482-6e0c-8000-925f-fb5861e2f20b",
@@ -13281,10 +13641,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.10447118127825,
-        -7.9492225686073725
+        10.252144967917735,
+        -4.310727119422261
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "29b26482-6e0c-8057-a338-d8169f5bdcce",
@@ -13387,10 +13747,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.220900457869146,
-        -7.420140387521302
+        9.98135900473353,
+        -4.312141991378601
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "29c26482-6e0c-80b9-b63a-cdb00e7dca0a",
@@ -13509,10 +13869,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.193139385005184,
-        -8.020239064443865
+        10.2771950087739,
+        -4.699991822534358
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "29c26482-6e0c-8040-b005-d931c053ef5a",
@@ -13575,10 +13935,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.559143628985263,
-        -8.101215455496371
+        10.427335309694984,
+        -4.629121286959737
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "29f26482-6e0c-8040-8111-c6354c8bc1e2",
@@ -13877,10 +14237,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.249919065404216,
-        -9.683152871997526
+        10.29888039167528,
+        -6.164794410368177
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "2a026482-6e0c-8101-b17c-fd2b3369a8ad",
@@ -13931,10 +14291,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.263151662565473,
-        -7.360851332546709
+        10.084626060608025,
+        -4.037654064705777
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "2a926482-6e0c-81d3-be8d-fe0a3cafc269",
@@ -14121,10 +14481,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.535666718953957,
-        -9.154346770555675
+        10.578322771204366,
+        -5.714276171445068
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "2a926482-6e0c-8188-bf0a-c1c826092fda",
@@ -14203,10 +14563,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.262634893283038,
-        -7.996467522152548
+        9.292768496637567,
+        -4.20391023364708
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "2a926482-6e0c-81bc-9a5a-eefcd1155c6e",
@@ -14289,10 +14649,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.425604318799166,
-        -9.215222711811538
+        8.467677428852156,
+        -5.5987910650319455
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "2b026482-6e0c-8178-a8d3-ce3bd095174e",
@@ -14497,10 +14857,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.963443509276096,
-        -8.71533554816123
+        9.810202441897522,
+        -5.374139197016093
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "2b326482-6e0c-8162-b2cc-d07dacfb7480",
@@ -14663,10 +15023,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.758204174445167,
-        -10.833913707726305
+        9.668204964942268,
+        -7.074763878087794
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "2b526482-6e0c-8167-be46-ef38d493df13",
@@ -14688,10 +15048,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.100249582402442,
-        -9.768929779031552
+        6.150386357142367,
+        -6.183432653400799
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "2cf26482-6e0c-81b5-8cf5-cc2ac960d200",
@@ -14758,10 +15118,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.156744444700989,
-        -9.811812531105392
+        9.426673325741383,
+        -6.768126379581821
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "2d026482-6e0c-816f-aa49-fc308292c792",
@@ -14840,10 +15200,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.031738930871184,
-        -10.09715596665418
+        9.975377745812802,
+        -6.879073241174399
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "2d226482-6e0c-8145-8b16-dd831c731136",
@@ -14978,10 +15338,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.348859909690558,
-        -9.308089504107038
+        10.203261408580682,
+        -5.930150397806827
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "2d226482-6e0c-8165-b71e-c19876dba51a",
@@ -15076,10 +15436,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.0473915620517795,
-        -10.671735903030887
+        7.0739907034568335,
+        -7.050341518013675
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "2d426482-6e0c-81e0-91dc-dea5445a7b7f",
@@ -15158,10 +15518,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.074997472453163,
-        -7.756368695641018
+        9.768770562839157,
+        -4.448093839883314
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "2d526482-6e0c-8160-b0b8-dfe58313f4fb",
@@ -15220,10 +15580,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.033048984357945,
-        -9.083075354680098
+        10.121228686299526,
+        -5.438482389905942
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "2d526482-6e0c-81a7-ae86-f8f3b69a20eb",
@@ -15322,10 +15682,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.826844851784718,
-        -9.8738705500855
+        8.724662372606067,
+        -6.26854283111798
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "2da26482-6e0c-81ba-b8b3-e94b9979652b",
@@ -15468,10 +15828,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.731773545528846,
-        -8.330398793620287
+        10.509727171325334,
+        -4.829768080939258
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "2ee26482-6e0c-8124-9b1f-d091f2ed97fa",
@@ -15534,10 +15894,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.374112768729505,
-        -9.562540111367975
+        10.367800308098483,
+        -6.102945253048571
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "2ff26482-6e0c-815f-802a-c075f27cf9c3",
@@ -15596,10 +15956,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.520792122343122,
-        -8.274106451876778
+        10.335558015624853,
+        -4.788652589150876
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "30126482-6e0c-8149-86a3-f13fb7e34f51",
@@ -15678,10 +16038,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.64295178737049,
-        -10.53097578030367
+        7.616925669918581,
+        -7.0380069805785475
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "30126482-6e0c-8165-af09-f03ad4572cd1",
@@ -15760,10 +16120,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.617775417396105,
-        -10.233676072473875
+        7.520494313334786,
+        -6.6329486684008705
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "30326482-6e0c-8125-aa09-fd34017e7a38",
@@ -15818,10 +16178,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.4113850904781735,
-        -10.138704754684
+        8.285072897512197,
+        -6.777810670837438
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "30526482-6e0c-8117-ba50-ee479f2de0ad",
@@ -15884,8 +16244,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.201646393551552,
-        -8.739636648773159
+        8.723891845743564,
+        -5.242233539355279
       ],
       "cluster": 2
     },
@@ -15966,10 +16326,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.646691090857593,
-        -7.657101991460141
+        9.574001997521384,
+        -3.9224064978440305
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "31526482-6e0c-8181-a90c-f827be767bdd",
@@ -16016,10 +16376,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.106267388448162,
-        -9.894421847740345
+        10.011011770915268,
+        -6.0287012773517334
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "31f26482-6e0c-81e1-ab57-d70859124bf5",
@@ -16086,10 +16446,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.59721327310688,
-        -10.340137851121735
+        8.18587640241188,
+        -6.807508094247342
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "31f26482-6e0c-81f8-a641-d351b8536e56",
@@ -16188,10 +16548,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.743921369682059,
-        -9.784888259870806
+        9.891641875865183,
+        -6.083156799001886
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "32526482-6e0c-8184-abeb-ea944ad8e126",
@@ -16254,10 +16614,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.00232642804872,
-        -9.829572382917267
+        7.890599914062876,
+        -6.108055040163686
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "33c26482-6e0c-8198-98dd-ef831e6e85b4",
@@ -16326,10 +16686,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -3.982631400915566,
-        -8.990300864473312
+        5.938583005548632,
+        -5.509892924124266
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "35426482-6e0c-814c-8426-f54aea3e2f79",
@@ -16386,8 +16746,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.711363616848079,
-        -8.54868451128036
+        4.5706584129584575,
+        -5.581354947445299
       ],
       "cluster": 3
     },
@@ -16440,10 +16800,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.7819251439559345,
-        -10.948189064772945
+        8.774194709519643,
+        -7.364557875923705
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "35526482-6e0c-81aa-ab47-c077819f05c0",
@@ -16502,10 +16862,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.737479688922692,
-        -11.08065298814235
+        8.551964475984501,
+        -7.2521694481192664
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "35726482-6e0c-8186-95e5-caa776c5472d",
@@ -16582,10 +16942,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.236058250077585,
-        -8.11372293088883
+        11.119904213976913,
+        -4.911206214475049
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "35726482-6e0c-8127-91b2-edaa6a64aa0f",
@@ -16660,10 +17020,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.450189062101184,
-        -8.720597530916342
+        9.616811609522237,
+        -5.325847776387803
       ],
-      "cluster": 2
+      "cluster": 4
     },
     {
       "id": "35726482-6e0c-811d-9717-e46b5150b9b0",
@@ -16718,10 +17078,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.1468056493969465,
-        -8.344423426187564
+        9.231490964726913,
+        -4.956626456847167
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "35726482-6e0c-817c-85fe-f225feb9f5d6",
@@ -16784,10 +17144,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.429581152522383,
-        -8.333668544687301
+        10.647799057766486,
+        -5.0158003236098665
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "35726482-6e0c-81e6-b6e1-ca9ba47c0915",
@@ -16858,10 +17218,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.2520930133442025,
-        -10.212212224829928
+        9.415040494521337,
+        -6.208213452050084
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "35726482-6e0c-814b-9bed-ca0b6b3eefdb",
@@ -16916,10 +17276,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.8967519671445,
-        -8.899349085694508
+        10.86336501080602,
+        -5.504013721137538
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "35726482-6e0c-811c-9b69-eea8ef07416d",
@@ -16960,10 +17320,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.178967519271895,
-        -8.33929974006178
+        11.2715019569399,
+        -5.1065124564253415
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "35726482-6e0c-8189-8ad0-face65089aa2",
@@ -17040,10 +17400,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.900533991730325,
-        -8.072845399215838
+        8.95779357156696,
+        -4.286340992073182
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "35826482-6e0c-8158-a564-d1f70a99ffbe",
@@ -17094,10 +17454,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.318154609387134,
-        -9.776207206692924
+        9.98047753378409,
+        -6.322350643671994
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "35826482-6e0c-8179-8a4f-c244065c91ce",
@@ -17130,10 +17490,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.151323633063198,
-        -7.92423601012556
+        11.001362041752659,
+        -4.531464178741471
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "35f26482-6e0c-8165-9128-cd0d1a97a4ef",
@@ -17194,10 +17554,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.694094638265867,
-        -9.668111500816504
+        10.786700328548786,
+        -6.360732760755186
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "36026482-6e0c-81cb-9041-caa997e92c05",
@@ -17254,10 +17614,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.043650802602825,
-        -8.07734811057365
+        11.203553921554132,
+        -4.797196049164757
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "36626482-6e0c-8142-ba35-da7dd948cfb6",
@@ -17304,10 +17664,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.521118550210543,
-        -10.483274232352453
+        8.366206018176035,
+        -6.914437918743647
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "36a26482-6e0c-81bc-9993-ea41e53098e5",
@@ -17356,10 +17716,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.879734799064366,
-        -9.76427786750431
+        8.926510564128083,
+        -6.627421793468732
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "37226482-6e0c-8112-9aee-d745ebadaebc",
@@ -17406,10 +17766,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -4.809170491748139,
-        -10.67326647373812
+        6.683824510765893,
+        -6.977593702265036
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "37b26482-6e0c-81d1-a1e7-d0d1941e43eb",
@@ -17474,10 +17834,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.927210399428654,
-        -8.52897163956786
+        10.813038526490695,
+        -5.138456313718782
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "37d26482-6e0c-81a7-9622-c3e0375d695d",
@@ -17536,10 +17896,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.723442632672729,
-        -8.367412399034409
+        10.69257980122562,
+        -4.768817389836707
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "38126482-6e0c-8159-89b6-fb13e0264dc2",
@@ -17588,10 +17948,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -8.099171729918723,
-        -8.835796920009196
+        9.894754002681466,
+        -5.216248849926851
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "38a26482-6e0c-811e-b827-e260022adea6",
@@ -17668,10 +18028,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -7.006903854976704,
-        -10.347178238592459
+        9.035874459370236,
+        -6.914314286329669
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "39026482-6e0c-811e-bee8-d078dfe5dbd0",
@@ -17710,10 +18070,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.177178089547693,
-        -10.113789627130862
+        7.224456381941655,
+        -6.478389746042957
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "39026482-6e0c-8189-ad1b-e5b37ac9b0da",
@@ -17752,10 +18112,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.2850246500955995,
-        -9.490111038160435
+        8.425968032169644,
+        -5.905844682209047
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "39426482-6e0c-8133-81fd-f2f9f3d58c88",
@@ -17794,10 +18154,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.888573143303872,
-        -10.60589951503135
+        8.935893954668714,
+        -6.836099443349928
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "39426482-6e0c-81b1-b978-feb5d3930e9b",
@@ -17844,10 +18204,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.262215070521326,
-        -9.609726558323393
+        8.417806360928827,
+        -5.970963951335914
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "39426482-6e0c-81cd-b59d-d9026b204a83",
@@ -17890,10 +18250,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.90157397856305,
-        -9.793137540092484
+        7.955735909307136,
+        -6.353043822832085
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "39426482-6e0c-8190-a377-f4523e9c62e0",
@@ -17936,10 +18296,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.388655455901908,
-        -9.844877095112903
+        7.4208298836801845,
+        -6.465015447251307
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "39526482-6e0c-81b6-b6a7-cab0212a65fb",
@@ -17994,10 +18354,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.750412328641854,
-        -10.225074422436553
+        8.671875126558726,
+        -6.835384539906312
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "39726482-6e0c-813a-b492-d4fbf00225b4",
@@ -18044,10 +18404,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.526774635846831,
-        -9.996629467599341
+        7.522862477578436,
+        -6.287639289662064
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "39726482-6e0c-8144-a54e-fcabc2cd700a",
@@ -18090,10 +18450,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.823764068726645,
-        -11.05555599158651
+        8.44909691855553,
+        -7.175067394589459
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "39b26482-6e0c-8153-871c-f1c4e39df132",
@@ -18132,10 +18492,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.541654784956223,
-        -9.734986808150481
+        8.65670478542647,
+        -6.259587889395356
       ],
-      "cluster": 7
+      "cluster": 2
     },
     {
       "id": "3a026482-6e0c-810e-9127-c188815b6618",
@@ -18188,10 +18548,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.167382464118933,
-        -8.244208594857058
+        11.422438672539956,
+        -4.9331245124103695
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3a526482-6e0c-81fd-bcfb-e75da1b70761",
@@ -18222,10 +18582,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -5.550632450726545,
-        -9.840347060193631
+        7.5915206659343015,
+        -6.315649567421615
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "3a526482-6e0c-8108-a916-dc38c624c78b",
@@ -18286,10 +18646,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -9.211272373931758,
-        -8.152690756173278
+        11.485310048093352,
+        -4.82942454953836
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "3a726482-6e0c-8157-9f19-fa89982b07e6",
@@ -18342,10 +18702,10 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -6.621958194468756,
-        -10.80794224708094
+        8.87350100879113,
+        -7.232840338970747
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "35626482-6e0c-81e6-9af6-e95b840a4d3c",
@@ -18365,10 +18725,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -6.6015619620886925,
-        -11.056265962800968
+        8.985346143263927,
+        -7.88722106503624
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "34126482-6e0c-8101-90f9-ce16cacb5c8e",
@@ -18391,8 +18751,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.6053443420280797,
-        -8.607343004495268
+        4.535152384445309,
+        -5.557612346978086
       ],
       "cluster": 3
     },
@@ -18412,8 +18772,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -3.082001889069135,
-        -8.355053958947662
+        4.936671418151149,
+        -5.201320757328407
       ],
       "cluster": 3
     },
@@ -18438,8 +18798,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.5922096367202285,
-        -8.559127247828346
+        4.42380947224342,
+        -5.455105846345411
       ],
       "cluster": 3
     },
@@ -18464,8 +18824,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.5112234594443543,
-        -8.670014881173675
+        4.423400364521279,
+        -5.66842227358313
       ],
       "cluster": 3
     },
@@ -18490,8 +18850,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.4421500592651535,
-        -8.823192359992294
+        4.324752505961142,
+        -5.916231416524929
       ],
       "cluster": 3
     },
@@ -18516,8 +18876,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.4665549590310363,
-        -8.918615763416586
+        4.2757464601277055,
+        -5.95857499330873
       ],
       "cluster": 3
     },
@@ -18542,8 +18902,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.4270421189015043,
-        -8.843221506280763
+        4.19047977980226,
+        -5.873557903150786
       ],
       "cluster": 3
     },
@@ -18568,8 +18928,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.478773027520505,
-        -8.566444681676662
+        4.319321749038702,
+        -5.6118912092247974
       ],
       "cluster": 3
     },
@@ -18594,8 +18954,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.4442991699792995,
-        -8.795790164352786
+        4.257154588929488,
+        -5.821699736139311
       ],
       "cluster": 3
     },
@@ -18620,8 +18980,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.51368242398295,
-        -8.936760436775515
+        4.244893575385136,
+        -5.81226161557379
       ],
       "cluster": 3
     },
@@ -18646,8 +19006,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.548306198178745,
-        -8.58913520927475
+        4.387773789837769,
+        -5.596221998696894
       ],
       "cluster": 3
     },
@@ -18672,8 +19032,8 @@
       ],
       "hasTranscript": true,
       "embedding2d": [
-        -2.566335449473379,
-        -8.616748149894308
+        4.3939667164852825,
+        -5.559542048207871
       ],
       "cluster": 3
     },
@@ -18701,10 +19061,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.8222810937051035,
-        -8.69845819109916
+        7.748013775560652,
+        -4.9840870969031625
       ],
-      "cluster": 4
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-819a-bc93-c731deb13bde",
@@ -18729,10 +19089,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.101949975783355,
-        -7.103009784881589
+        9.107375755941428,
+        -3.540191557899288
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1f226482-6e0c-80e9-99d5-fa495feb47bb",
@@ -18752,10 +19112,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -8.05565957635641,
-        -8.58163309822431
+        10.20918428725971,
+        -5.1055113674135475
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1fd26482-6e0c-80ae-947f-faefeab055a6",
@@ -18928,8 +19288,8 @@
       ],
       "hasTranscript": false,
       "embedding2d": [
-        -2.0904305453976786,
-        -8.527539003788368
+        4.040935980420406,
+        -5.306961677323341
       ],
       "cluster": 3
     },
@@ -18951,10 +19311,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.743104256901541,
-        -7.688502107077556
+        6.725685115956434,
+        -4.329862323106599
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "20926482-6e0c-800a-8cee-ced059004b41",
@@ -18974,10 +19334,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.28850829612083,
-        -8.101423291190386
+        5.818114943906028,
+        -4.710765967640253
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "2e326482-6e0c-817c-86f7-fed74e33ab7a",
@@ -18997,10 +19357,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -3.024890272612627,
-        -9.457078536685092
+        4.938590159852252,
+        -6.257162661731557
       ],
-      "cluster": 1
+      "cluster": 3
     },
     {
       "id": "31926482-6e0c-8194-ad64-d6d241d13698",
@@ -19020,8 +19380,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.446399833772702,
-        -8.922296415126633
+        4.2493170767554,
+        -5.934023432482857
       ],
       "cluster": 3
     },
@@ -19043,8 +19403,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -3.186448148063587,
-        -8.356461585898995
+        5.080664212325064,
+        -5.231389089233207
       ],
       "cluster": 3
     },
@@ -19071,10 +19431,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -8.102344293968233,
-        -7.637031597613765
+        9.838413960695156,
+        -4.351265542575183
       ],
-      "cluster": 5
+      "cluster": 6
     },
     {
       "id": "2db26482-6e0c-81df-bee1-d6daf94164c6",
@@ -19099,10 +19459,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -8.873313255781516,
-        -9.52135668759437
+        10.766335286226699,
+        -6.040853136183656
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "2da26482-6e0c-81b4-b4fe-d86bce3162ef",
@@ -19128,10 +19488,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.257682772686296,
-        -10.27042057845342
+        9.460804862569343,
+        -6.4093529230040085
       ],
-      "cluster": 7
+      "cluster": 1
     },
     {
       "id": "27c26482-6e0c-8005-b05d-c8d671941888",
@@ -19156,10 +19516,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -8.450172961425276,
-        -9.415102187831492
+        10.473208481342606,
+        -5.9908234568398955
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "23226482-6e0c-8021-866a-d7c35b08f9b1",
@@ -19184,10 +19544,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.209532875960382,
-        -7.321508591020731
+        9.098851955977029,
+        -3.843256346721281
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81fa-b59b-e675d8785598",
@@ -19213,10 +19573,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.859135376642142,
-        -10.197868552472547
+        6.584307669371854,
+        -6.145094848364107
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81f1-a4e3-d7865f023a75",
@@ -19241,10 +19601,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.390476273859273,
-        -9.079452402816532
+        6.381091524867311,
+        -5.550075664061347
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81ee-bab4-f21fc7dabdb8",
@@ -19270,10 +19630,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.10385556873982,
-        -9.418107360683964
+        7.110961263434457,
+        -5.756291946734555
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81ee-985a-f5141ca9c9d8",
@@ -19298,10 +19658,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.489093155205306,
-        -9.653118093098756
+        6.538903236276317,
+        -5.899519314346347
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81eb-8367-d664794d0cf0",
@@ -19327,10 +19687,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.624973737655741,
-        -8.079019683411719
+        9.490428248806285,
+        -4.625168948783371
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81e9-a9e3-c3b0e4e4d8d9",
@@ -19356,10 +19716,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.849623400784062,
-        -6.959931706706093
+        10.18180171295953,
+        -3.553045975448351
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81df-958d-e8f8d02cdbd3",
@@ -19384,8 +19744,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.9180123449613955,
-        -8.744736580072116
+        8.92991100252634,
+        -4.9977769177561715
       ],
       "cluster": 2
     },
@@ -19412,10 +19772,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.6611468225333015,
-        -7.898149376750558
+        8.466863497353973,
+        -4.0598087144873825
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-81cd-97fe-f4291488201e",
@@ -19441,10 +19801,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.101051795111945,
-        -9.686552148794227
+        6.1798974277686165,
+        -6.027237534175757
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81ca-91f9-d0070de33da7",
@@ -19469,10 +19829,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.9138118632429,
-        -8.789084505159554
+        7.852411479392929,
+        -5.046646389551547
       ],
-      "cluster": 4
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-81c8-864b-caf4a26f1ea3",
@@ -19497,10 +19857,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.2250225631082685,
-        -9.163036251093734
+        9.280045639287767,
+        -5.815418017503582
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "1db26482-6e0c-81c7-a43b-c06b2a0e0571",
@@ -19525,10 +19885,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.7525615572296696,
-        -8.442179872311463
+        7.488945901599317,
+        -5.159354586813689
       ],
-      "cluster": 4
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-81c2-a6af-c08d9fa94b5f",
@@ -19553,10 +19913,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.379904566734521,
-        -9.559402882154323
+        6.364812724562154,
+        -5.889955976864753
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81c0-8833-f420ab4b2d5e",
@@ -19582,10 +19942,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -8.162667880417088,
-        -8.859928177515348
+        10.062035996218242,
+        -5.275846367618201
       ],
-      "cluster": 5
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-81b5-98dd-c7ea5f8636c2",
@@ -19610,10 +19970,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.047736603019849,
-        -9.281806181171468
+        6.972331539375836,
+        -5.7413281285061055
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81af-ae9c-f04ed0fc355c",
@@ -19638,10 +19998,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.001884918995343,
-        -7.951959820938611
+        9.050033905311098,
+        -4.323830536406676
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8191-8c78-e7e4a391c0da",
@@ -19666,10 +20026,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.335602097931312,
-        -9.430391457517858
+        6.296616560371461,
+        -5.739665725299876
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-818f-8106-dfa3dbbdef2a",
@@ -19694,10 +20054,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.457153893623951,
-        -7.9143271133559505
+        8.777095324697335,
+        -4.372139205533118
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-818e-a60e-fe9054b3fc55",
@@ -19723,10 +20083,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.35354152391364,
-        -9.898183522311083
+        6.547317147635635,
+        -6.441999219086689
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "1db26482-6e0c-8183-83e7-eff4cc298cae",
@@ -19751,10 +20111,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -8.13506782099861,
-        -9.945165393838415
+        10.116923200032607,
+        -6.339660603691931
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "1db26482-6e0c-8171-9a14-ff3c983c1ecc",
@@ -19779,10 +20139,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.824162695915308,
-        -7.280004997646022
+        8.92716577706466,
+        -3.7054298488134947
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8170-87f5-c109276ddbfa",
@@ -19808,10 +20168,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.727230270232756,
-        -9.90468165600207
+        6.81074513778158,
+        -6.377987043320805
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "1db26482-6e0c-816f-bf98-fa7afc06f42e",
@@ -19836,10 +20196,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.894257895447023,
-        -6.920610876529237
+        10.157688658864803,
+        -3.5896742359772666
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-816e-ac23-df3bb362577d",
@@ -19864,10 +20224,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.624717757830465,
-        -9.727331048552033
+        6.660353996969301,
+        -6.183391182896997
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-8169-bef6-df9bdb5ccd12",
@@ -19892,10 +20252,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.744273040167845,
-        -7.579456730922523
+        8.917203298498707,
+        -3.8980108935689213
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8164-a94d-c4fceda77e50",
@@ -19920,10 +20280,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.305774671041416,
-        -8.086041443158413
+        8.528433329478048,
+        -4.398681590510288
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8160-abcf-ed1e0571d36e",
@@ -19948,10 +20308,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.852304885415632,
-        -10.053084792394502
+        6.644247366151084,
+        -6.116632587145709
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-8157-b02e-c24fe6a71d12",
@@ -19977,10 +20337,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.57121402039909,
-        -9.46780622553683
+        6.530366979197814,
+        -5.813414548136088
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-814d-9fbf-dbfa49e6719b",
@@ -20005,10 +20365,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.859030852441736,
-        -7.282056913550751
+        8.913515516483232,
+        -3.6704226734529737
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8148-ba57-ca15fd4d46d7",
@@ -20033,10 +20393,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.3922784475172545,
-        -9.234374076303533
+        9.526879754963945,
+        -5.967323221420435
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "1db26482-6e0c-8140-a1b4-de631e6903f7",
@@ -20061,10 +20421,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.634237283659837,
-        -8.392325538009928
+        7.403616622271449,
+        -5.0378361824741384
       ],
-      "cluster": 4
+      "cluster": 2
     },
     {
       "id": "1db26482-6e0c-8132-9578-ce63b1f3ee8c",
@@ -20089,10 +20449,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.8470049367847015,
-        -9.33906457037512
+        6.796336306798711,
+        -5.909397871910682
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-8131-9c30-c7c5fbd7c7d8",
@@ -20117,10 +20477,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.7115664578248495,
-        -6.955755400188048
+        9.928168797065505,
+        -3.3277070633611276
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-812c-adb9-df15d11e1e68",
@@ -20145,8 +20505,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.290607685965575,
-        -8.381897738139202
+        8.344927137487751,
+        -4.774149353515602
       ],
       "cluster": 2
     },
@@ -20173,10 +20533,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.261925037705246,
-        -10.926834666414122
+        7.367449044529181,
+        -7.394216162768158
       ],
-      "cluster": 6
+      "cluster": 7
     },
     {
       "id": "1db26482-6e0c-8126-b1f2-f71a1d8941fb",
@@ -20202,8 +20562,8 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -7.4357288653724085,
-        -8.775559109445524
+        8.879147483002926,
+        -5.223539016642106
       ],
       "cluster": 2
     },
@@ -20230,10 +20590,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -4.452258164098203,
-        -9.874645197681852
+        6.509683080966963,
+        -6.504226130319464
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "1db26482-6e0c-8120-9944-eb4b381250c9",
@@ -20258,10 +20618,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.510155884184515,
-        -7.926887263387564
+        8.562202629337136,
+        -4.261805648799646
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-8113-85b5-f88f42f0c888",
@@ -20286,10 +20646,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -6.432537709451476,
-        -7.211188756390935
+        8.531606103425405,
+        -3.553588034016157
       ],
-      "cluster": 2
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-810b-9ff4-fe0c211e9afe",
@@ -20315,10 +20675,10 @@
       "chapters": [],
       "hasTranscript": true,
       "embedding2d": [
-        -5.273406136480847,
-        -9.746248652220768
+        7.263698086283497,
+        -6.120256560818757
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "2d626482-6e0c-80c6-8e45-fa32b5861ae4",
@@ -20336,10 +20696,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.0230993568697295,
-        -8.310274230927389
+        5.903180473374544,
+        -5.042890166509909
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81f2-97df-eba00317f6b1",
@@ -20359,10 +20719,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.09315280854515,
-        -10.436944344090929
+        6.117889409351396,
+        -7.074951943201369
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "1db26482-6e0c-81d7-9334-c0e39b432007",
@@ -20382,10 +20742,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.9908086380149093,
-        -9.428584843726158
+        4.844656549797082,
+        -6.191858160367324
       ],
-      "cluster": 1
+      "cluster": 3
     },
     {
       "id": "1db26482-6e0c-8150-8691-e60a0ccd8b2b",
@@ -20405,10 +20765,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.491559601795279,
-        -7.931156558598728
+        6.291521762525876,
+        -4.716205903981933
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-8118-a1d2-c5ea285ab857",
@@ -20428,10 +20788,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.30853069727936,
-        -8.153766418476096
+        6.187933928776139,
+        -4.8928045358775965
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81fd-aaad-c5d03330516b",
@@ -20451,10 +20811,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -3.5801841961575436,
-        -8.372430160507987
+        5.595572423991414,
+        -5.143537837144579
       ],
-      "cluster": 3
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-815c-ab2c-c7c85c93c05d",
@@ -20474,10 +20834,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -5.011803333001,
-        -7.850104840474021
+        8.21236511461875,
+        -3.633397523235209
       ],
-      "cluster": 4
+      "cluster": 6
     },
     {
       "id": "1db26482-6e0c-80a4-a254-f087ee5eaa1e",
@@ -20497,10 +20857,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.8634572039799435,
-        -9.240874297922046
+        4.713178563487107,
+        -6.037480972387882
       ],
-      "cluster": 1
+      "cluster": 3
     },
     {
       "id": "1db26482-6e0c-80a3-a34e-e00c0ba0e935",
@@ -20520,8 +20880,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.561586818302102,
-        -8.949861365712033
+        4.368402213767184,
+        -5.881914246617873
       ],
       "cluster": 3
     },
@@ -20543,10 +20903,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.890167870146131,
-        -8.13439775833582
+        6.931494907223739,
+        -4.710021170744175
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1e926482-6e0c-8026-b976-f0ba287ffa6a",
@@ -20566,10 +20926,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -6.282572717860016,
-        -10.954544349394801
+        8.14876104614797,
+        -7.586481103146443
       ],
-      "cluster": 7
+      "cluster": 5
     },
     {
       "id": "1db26482-6e0c-81b5-8be5-e0dc3e5f281f",
@@ -20589,8 +20949,8 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -2.6237534210993636,
-        -9.041621252865667
+        4.4348453605771185,
+        -5.982803043226898
       ],
       "cluster": 3
     },
@@ -20612,10 +20972,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.2353426310883675,
-        -8.214230086281232
+        6.089788509811271,
+        -4.935033190694244
       ],
-      "cluster": 4
+      "cluster": 0
     },
     {
       "id": "1db26482-6e0c-81a1-9fb8-c28bb6c8de7e",
@@ -20635,10 +20995,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -8.740953981045596,
-        -9.293302255392089
+        10.73097313775983,
+        -5.904470572640534
       ],
-      "cluster": 0
+      "cluster": 4
     },
     {
       "id": "1db26482-6e0c-817a-bcc5-dc0e6a9e56ac",
@@ -20658,10 +21018,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -7.642106504770033,
-        -9.40993177767137
+        9.531895771748115,
+        -6.020335597332401
       ],
-      "cluster": 0
+      "cluster": 1
     },
     {
       "id": "1db26482-6e0c-8168-b55b-c424f947856b",
@@ -20681,10 +21041,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.067710115264417,
-        -10.36162291784096
+        6.116301585717773,
+        -6.917994619062464
       ],
-      "cluster": 4
+      "cluster": 7
     },
     {
       "id": "1db26482-6e0c-80fc-b1e9-df1e5a92af1c",
@@ -20704,10 +21064,10 @@
       "chapters": [],
       "hasTranscript": false,
       "embedding2d": [
-        -4.4236606728240595,
-        -10.34395449327077
+        6.6610139617039525,
+        -6.84087258422209
       ],
-      "cluster": 4
+      "cluster": 7
     }
   ],
   "podcasts": [
@@ -20906,6 +21266,14 @@
       ]
     },
     {
+      "name": "メタ仕事論",
+      "cover": "https://i.scdn.co/image/ab6765630000ba8ae3f4603096a1ec3e05465c21",
+      "episodeCount": 3,
+      "primaryTags": [
+        "Career"
+      ]
+    },
+    {
       "name": "fukabori.fm",
       "cover": "https://i.scdn.co/image/ab67656300005f1fda32eb13c28d6215f3419b2a",
       "episodeCount": 3,
@@ -20997,14 +21365,6 @@
       "primaryTags": [
         "AI",
         "Technology"
-      ]
-    },
-    {
-      "name": "メタ仕事論",
-      "cover": "https://i.scdn.co/image/ab6765630000ba8ae3f4603096a1ec3e05465c21",
-      "episodeCount": 2,
-      "primaryTags": [
-        "Career"
       ]
     },
     {
@@ -21233,6 +21593,46 @@
       "episodeCount": 2,
       "primaryTags": [
         "Education"
+      ]
+    },
+    {
+      "name": "社会のふしぎ、研究のふかみー社研ラジオ",
+      "cover": "https://i.scdn.co/image/ab6765630000ba8aba81e7cb3314d8d2f1f72361",
+      "episodeCount": 1,
+      "primaryTags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Ones and Tooze",
+      "cover": "https://i.scdn.co/image/ab6765630000ba8a96548c886fcabff9428940db",
+      "episodeCount": 1,
+      "primaryTags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "M＆Aポッドキャスト MAP TALK",
+      "cover": "https://i.scdn.co/image/ab6765630000ba8a327334aafd19f5ad91f088e6",
+      "episodeCount": 1,
+      "primaryTags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Redefining Energy",
+      "cover": "https://i.scdn.co/image/ab6765630000ba8ab0d067b94164ba6fdb871390",
+      "episodeCount": 1,
+      "primaryTags": [
+        "Business"
+      ]
+    },
+    {
+      "name": "Cheeky Pint",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000016927ed3c0e0de63dcefd2e95737",
+      "episodeCount": 1,
+      "primaryTags": [
+        "Business"
       ]
     },
     {
@@ -21951,96 +22351,96 @@
   "clusters": [
     {
       "id": 0,
-      "label": "Business",
+      "label": "Biology & Nature",
       "center": [
-        -8.066383719309883,
-        -9.833886454184539
+        6.384639462759003,
+        -5.4706222910697155
       ],
-      "color": "#FDCB6E",
-      "episodeCount": 57
+      "color": "#00B894",
+      "episodeCount": 29
     },
     {
       "id": 1,
-      "label": "Biology & Nature",
+      "label": "Business",
       "center": [
-        -2.9991608319394443,
-        -9.426839997425834
+        9.676888589464085,
+        -6.663786497696908
       ],
-      "color": "#00B894",
-      "episodeCount": 4
+      "color": "#FDCB6E",
+      "episodeCount": 59
     },
     {
       "id": 2,
-      "label": "Technology",
+      "label": "Business",
       "center": [
-        -7.157135317831977,
-        -7.7384589375012505
+        8.31326218438845,
+        -5.546226678107762
       ],
-      "color": "#6C5CE7",
-      "episodeCount": 57
+      "color": "#FDCB6E",
+      "episodeCount": 38
     },
     {
       "id": 3,
       "label": "Others",
       "center": [
-        -2.5336930170638854,
-        -8.658831023942314
+        4.424806622929461,
+        -5.693538323254888
       ],
       "color": "#636E72",
-      "episodeCount": 23
+      "episodeCount": 26
     },
     {
       "id": 4,
-      "label": "Biology & Nature",
+      "label": "Design & Art",
       "center": [
-        -4.736311572472722,
-        -9.40953803023313
+        10.725940745066598,
+        -5.308203460015518
       ],
-      "color": "#00B894",
-      "episodeCount": 61
+      "color": "#FD79A8",
+      "episodeCount": 58
     },
     {
       "id": 5,
-      "label": "Design & Art",
+      "label": "Business",
       "center": [
-        -8.657272019589373,
-        -8.232013858010742
+        8.332926731952279,
+        -7.437829524039414
       ],
-      "color": "#FD79A8",
-      "episodeCount": 52
+      "color": "#FDCB6E",
+      "episodeCount": 37
     },
     {
       "id": 6,
-      "label": "Others",
+      "label": "AI",
       "center": [
-        -5.4636691593887505,
-        -11.0831561538533
+        9.454726589458001,
+        -3.985837109930412
       ],
-      "color": "#636E72",
-      "episodeCount": 35
+      "color": "#6C5CE7",
+      "episodeCount": 59
     },
     {
       "id": 7,
-      "label": "Business",
+      "label": "Biology & Nature",
       "center": [
-        -6.6403551476637865,
-        -10.246230341347669
+        7.009832187842367,
+        -6.915481093266542
       ],
-      "color": "#FDCB6E",
-      "episodeCount": 59
+      "color": "#00B894",
+      "episodeCount": 48
     }
   ],
   "stats": {
-    "totalEpisodes": 348,
-    "totalPodcasts": 148,
+    "totalEpisodes": 354,
+    "totalPodcasts": 153,
     "totalCategories": 10,
     "tagDistribution": {
+      "Career": 28,
+      "Business": 46,
       "Startup & VC": 28,
       "AI": 40,
-      "Career": 27,
       "Design & Art": 55,
       "Biology & Nature": 38,
-      "Business": 41,
       "Technology": 55,
       "Others": 28,
       "Science": 11,
@@ -22048,7 +22448,7 @@
     }
   },
   "meta": {
-    "generatedAt": "2026-12-08T09:29:17.716Z",
+    "generatedAt": "2026-12-09T09:06:24.956Z",
     "hasEmbeddings": true
   }
 }
