@@ -2623,4 +2623,6 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Figma portfolio_v6: この PR のローカルの本番ビルドから取り込んだ試作フレーム。Site — JP の PC 694:1918・SP 695:1918、Site — EN の PC 699:12・SP 700:12（x 11677 / 13077、既存のフレームの上）。名前は「試作 PR #272（記事リンク）— …」/「Prototype PR #272 (article links) — …」。既存の Work — Figma Plugins — PC 39:628・SP 41:628（10 月のまま。VJT と Font Sense のカードが無い）は y 0 のまま。Site — EN には元々このページのフレームが無かった
 - 取り込みで直したこと: プラグイン名の親フレームが切っていた（Figma の字幅が少し広い）ので、親を Hug にした。リンクの下線は取り込みで消えた（サイトには有る）
 - 取り込みの落とし穴: NEXT_LOCALE=jp の cookie が残ったまま /en を撮ると、日英が混ざる。撮る前に cookie を消し、「Articles」が出ていることを確かめてから撮る
-- 残り: 河野さんの merge 待ち。merge 後、試作フレームを現行（y 0）に置き換え、39:628・41:628 は「旧 …」にして上へ
+- 2026-12-09 01:21 UTC に河野さんが merge（3d49575）。本番で確認: /jp/work/figma-plugins と /work/figma-plugins の 1440・390 で「紹介記事」/「Articles」と note・Medium の 2 リンク（ロゴ付き、44px）。横スクロール 0・ページのエラー 0
+- 12-07 の Vercel と lighthouse の失敗は、next/font が Google Fonts の取得に失敗したもの（12:07 UTC、コードと無関係）。空のコミット ef54fd8 で再実行して全て通過
+- Figma portfolio_v6 の現行（y 0）: Site — JP の Work — Figma Plugins — PC 694:1918・SP 695:1918、Site — EN の PC 699:12・SP 700:12（EN は新設）。旧 39:628・41:628 は「旧 …（2026-12-09 まで）」にして各列の上へ。試作フレームは PR のブランチから撮ったので、利用者数だけ本番より少し古い（VJT 11 → 本番 12）
