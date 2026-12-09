@@ -62,6 +62,7 @@ const basePlugins: PluginData[] = [
     thumbnail: '/work/figma-plugins/pptx-cover.webp',
     users: 10200,
     likes: 100,
+    articles: [{ platform: 'note', lang: 'ja', url: 'https://note.com/io_73/n/n96f06966f2b6' }],
   },
   {
     id: 'perfect-markdown',
@@ -77,6 +78,14 @@ const basePlugins: PluginData[] = [
     thumbnail: '/work/figma-plugins/pm-cover.webp',
     users: 707,
     likes: 13,
+    articles: [
+      { platform: 'note', lang: 'ja', url: 'https://note.com/io_73/n/nb4590d463a64' },
+      {
+        platform: 'medium',
+        lang: 'en',
+        url: 'https://medium.com/@iori73/i-built-a-markdown-widget-for-figma-but-then-javascript-from-2009-broke-everything-7a0803ccf7c9',
+      },
+    ],
   },
   {
     id: 'bulk-screenshot-importer',
