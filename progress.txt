@@ -2673,3 +2673,4 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 2026-12-09: A の右カラムを CASE 1（上・小カード）→ CASE 2（下・大カード）の順に入れ替え（河野さん「普通 CASE 2 が下では？」）。はみ出し 0
 - **自己紹介スライドの現在地（2026-12-09、ここが最新）**: 採用は A（EN 141:3・JP 141:43、Section 140:2）。①〜⑤ すべて文面あり。③ は河野さん案を整えた文。事例1 の結果は面接キット（~/dev/_loose/career-private/interview-prep/）の記録の範囲、事例2 は業務PC が エンタメ・電機メーカーの調査案件の記録から書き直し。残り（河野さん）: 事例2 の文面の確認、書体を YuGothic に戻すか（今は Noto Sans JP）。Claude の作業は残りなし
 - 面接キット（internal_only）は公開リポジトリに入れず ~/dev/_loose/career-private/interview-prep/interview-kit-transit-app-sanitized.md へ移動（Downloads から削除）
+- 2026-12-11: 河野さんの加筆（取り消し線）を A の JP/EN に反映。② は「制約の中で最善を探し、チームと積極的に議論して、より良い解決策につなげます。」に短縮。④ は「現在はAccenture SongでUI/UXデザインに従事／これまでに交通、金融、小売など7つ以上の業界のクライアント案件を担当」（業界の数は cvData.ts の業界ラベルから。インターンを除いて 7、含めると 9 なので控えめに 7）。資格の行（Figma Certified・OOUI）を削除し、ラベルを「経歴」に。はみ出し 0
