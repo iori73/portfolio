@@ -152,7 +152,9 @@ export default function HeroPatterns() {
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
     if (v === 'a' || v === 'b') setVariant(v);
+    setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
   }, []);
+  const [iconsV2, setIconsV2] = useState(false);
   const stage4Ref = useRef<HTMLImageElement>(null);
   const specimenRef = useRef<HTMLDivElement>(null);
   const [links, setLinks] = useState<number[][]>([]);
@@ -529,7 +531,7 @@ export default function HeroPatterns() {
           <div data-hero-fade className="absolute flex gap-4" style={{ left: geo.cx - geo.r - (variant === 'a' ? 84 : 79), top: proto.textTop }}>
             {['spores', 'amoeba', 'fusion', 'plasmodium'].map((k, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={k} ref={i === 3 ? stage4Ref : undefined} src={`/proto-hero/${k}.svg`} alt="" width={120} height={120} />
+              <img key={k} ref={i === 3 ? stage4Ref : undefined} src={`/proto-hero/${iconsV2 ? 'v2-' : ''}${k}.svg`} alt="" width={120} height={120} />
             ))}
           </div>
           {links.length > 0 && (
