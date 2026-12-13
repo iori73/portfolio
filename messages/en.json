@@ -23,7 +23,7 @@
     "step3": "Pattern",
     "now": "Now: {name}",
     "nowLabel": "Now",
-    "another": "Another pattern",
+    "another": "Swap pattern",
     "orCircle": "Or click inside the circle.",
     "orCircleTap": "Or tap inside the circle.",
     "hint": "Click the pattern for another one.",
