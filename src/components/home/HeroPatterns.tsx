@@ -149,9 +149,10 @@ export default function HeroPatterns() {
   const [lift, setLift] = useState(0);
   // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
   const [variant, setVariant] = useState<'a' | 'b' | null>(null);
+  const variantRef = useRef<'a' | 'b' | null>(null);
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
-    if (v === 'a' || v === 'b') setVariant(v);
+    if (v === 'a' || v === 'b') { setVariant(v); variantRef.current = v; }
     setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
   }, []);
   const [iconsV2, setIconsV2] = useState(false);
@@ -246,8 +247,11 @@ export default function HeroPatterns() {
     const a = canvasRef.current?.getBoundingClientRect();
     if (a) {
       const header = headerHeight(), vh = window.innerHeight;
-      const side = layout(a, window.innerWidth, vh, header).side;
-      const target = side ? header + Math.max(8, (vh - header - a.height) / 2) : BAND_TOP;
+      // PROTOTYPE: decide side-by-side from the area's shape, not from where it is before the scroll
+      const side = variantRef.current && a.width > a.height * 1.6 ? true : layout(a, window.innerWidth, vh, header).side;
+      let target = side ? header + Math.max(8, (vh - header - a.height) / 2) : BAND_TOP;
+      // PROTOTYPE: A/B put the stage circles above the window (A 196px, B 145px above its top), so leave that room
+      if (side && variantRef.current) target = Math.max(target, header + (variantRef.current === 'a' ? 196 : 145));
       if (!side) { root.dataset.heroWindow = 'open'; liftedRef.current = header + 8 - BAND_TOP; }
       const delta = a.top - target;
       if (Math.abs(delta) > 2) {
