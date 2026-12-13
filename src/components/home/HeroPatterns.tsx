@@ -86,7 +86,7 @@ const headerHeight = () => document.querySelector('header')?.getBoundingClientRe
 // iPhone: the space above the window was wasted while the text was cut off below). The window is inset BAND_INSET a side.
 const BAND_TOP = 12;
 // PROTOTYPE: room the A/B/C layouts need above the round window (px)
-const PROTO_ABOVE = { a: 196, b: 145, c: 250, d: 250, e: 250 } as const;
+const PROTO_ABOVE = { a: 196, b: 145, c: 250, d: 250, e: 250, f: 0 } as const;
 const BAND_INSET = 8;
 const MIN_WINDOW = 180;
 
@@ -152,11 +152,11 @@ export default function HeroPatterns() {
   const [dense, setDense] = useState(false);
   const [lift, setLift] = useState(0);
   // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
-  const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | 'e' | null>(null);
-  const variantRef = useRef<'a' | 'b' | 'c' | 'd' | 'e' | null>(null);
+  const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | null>(null);
+  const variantRef = useRef<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | null>(null);
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
-    if (v === 'a' || v === 'b' || v === 'c' || v === 'd' || v === 'e') { setVariant(v); variantRef.current = v; }
+    if (v === 'a' || v === 'b' || v === 'c' || v === 'd' || v === 'e' || v === 'f') { setVariant(v); variantRef.current = v; }
     setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
   }, []);
   const [iconsV2, setIconsV2] = useState(false);
@@ -434,7 +434,7 @@ export default function HeroPatterns() {
   );
 
   // PROTOTYPE: the text column of ioriA / ioriB (Figma 742:5972 / 782:8780)
-  const renderVariantText = (v: 'a' | 'b' | 'c' | 'd' | 'e') => {
+  const renderVariantText = (v: 'a' | 'b' | 'c' | 'd' | 'e' | 'f') => {
     const swatches = (
       <ul aria-labelledby="hero-palette-label" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${v === 'a' ? 8 : 7}, 52px)` }}>
         {HERO_PATTERN_IDS.map((id: string) => {
@@ -561,8 +561,17 @@ export default function HeroPatterns() {
   // so clicks inside the window reach the area underneath; clicks on the dim do nothing (owner's rule).
   // PROTOTYPE geometry (desktop only; phones keep the site's band layout): the text starts above the window by
   // as much as in the Figma frames (A 196px, B 145px), the column runs to the page's content edge
+  // F: the panel's height, measured, so its centre can sit on the window's centre
+  const [boxH, setBoxH] = useState(0);
+  useLayoutEffect(() => {
+    if (variant !== 'f' || !open || !scrollRef.current) return;
+    const h = scrollRef.current.scrollHeight;
+    if (Math.abs(h - boxH) > 1) setBoxH(h);
+  });
   const proto = variant && geo?.side ? (() => {
-    const textTop = Math.max(headerHeight() + 16, geo.cy - geo.r - PROTO_ABOVE[variant]);
+    const textTop = variant === 'f' && boxH
+      ? Math.max(headerHeight() + 16 + 24, geo.cy - boxH / 2 + 24) // the box has 24px padding above the text
+      : Math.max(headerHeight() + 16, geo.cy - geo.r - PROTO_ABOVE[variant]);
     const left = geo.cx + geo.r + (variant === 'a' ? 175 : 85) - 24;
     return { textTop, left, width: geo.areaRight - left };
   })() : null;
@@ -605,7 +614,7 @@ export default function HeroPatterns() {
               </>
             );
           })()}
-          {variant === 'd' || variant === 'e' ? null : variant === 'c' ? (
+          {variant === 'd' || variant === 'e' || variant === 'f' ? null : variant === 'c' ? (
             <div data-hero-fade className="absolute grid gap-4" style={{ left: geo.cx - geo.r - 79, top: proto.textTop, width: 528 }}>
               {/* WHY: the owner's philosophy in one or two sentences; the drawings below carry the change, no jargon */}
               <p className="text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]">
