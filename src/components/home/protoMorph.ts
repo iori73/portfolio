@@ -78,7 +78,8 @@ export type MorphOptions = { duration?: number; reduce?: boolean; at?: number; o
 export function mountMorph(canvas: HTMLCanvasElement, opts: MorphOptions = {}) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  // the field is evaluated per pixel: 1.25x is sharp enough for soft organic edges and keeps 60 fps
+  const dpr = Math.min(1.25, window.devicePixelRatio || 1);
   const css = canvas.clientWidth || 120;
   const N = Math.round(css * dpr);
   canvas.width = N; canvas.height = N;
@@ -132,6 +133,9 @@ export function mountMorph(canvas: HTMLCanvasElement, opts: MorphOptions = {}) {
         // veins thicken a little as they age (flow strengthens used tubes)
         const age = clamp((R - s.t1) / 0.3);
         const r = lerp(s.r0, s.r1, g) * (0.55 + 0.45 * age);
+        // skip tubes that cannot matter here (bounding box farther than the current distance + the blend)
+        const lb = Math.max(Math.min(s.a[0], ex) - x, x - Math.max(s.a[0], ex), Math.min(s.a[1], ey) - y, y - Math.max(s.a[1], ey), 0) - r;
+        if (lb > dn + 0.02) continue;
         dn = smin(dn, capsule(x, y, s.a[0], s.a[1], ex, ey, r), 0.02);
       }
       // the advancing front: a thin sheet along the growth radius, inside the fan, fading as growth ends
