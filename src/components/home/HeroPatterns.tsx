@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { mountMorph } from './protoMorph';
+import { mountPhysarum } from './protoPhysarum';
 import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
@@ -85,7 +86,7 @@ const headerHeight = () => document.querySelector('header')?.getBoundingClientRe
 // iPhone: the space above the window was wasted while the text was cut off below). The window is inset BAND_INSET a side.
 const BAND_TOP = 12;
 // PROTOTYPE: room the A/B/C layouts need above the round window (px)
-const PROTO_ABOVE = { a: 196, b: 145, c: 250, d: 250 } as const;
+const PROTO_ABOVE = { a: 196, b: 145, c: 250, d: 250, e: 250 } as const;
 const BAND_INSET = 8;
 const MIN_WINDOW = 180;
 
@@ -151,11 +152,11 @@ export default function HeroPatterns() {
   const [dense, setDense] = useState(false);
   const [lift, setLift] = useState(0);
   // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
-  const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | null>(null);
-  const variantRef = useRef<'a' | 'b' | 'c' | 'd' | null>(null);
+  const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | 'e' | null>(null);
+  const variantRef = useRef<'a' | 'b' | 'c' | 'd' | 'e' | null>(null);
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
-    if (v === 'a' || v === 'b' || v === 'c' || v === 'd') { setVariant(v); variantRef.current = v; }
+    if (v === 'a' || v === 'b' || v === 'c' || v === 'd' || v === 'e') { setVariant(v); variantRef.current = v; }
     setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
   }, []);
   const [iconsV2, setIconsV2] = useState(false);
@@ -433,7 +434,7 @@ export default function HeroPatterns() {
   );
 
   // PROTOTYPE: the text column of ioriA / ioriB (Figma 742:5972 / 782:8780)
-  const renderVariantText = (v: 'a' | 'b' | 'c' | 'd') => {
+  const renderVariantText = (v: 'a' | 'b' | 'c' | 'd' | 'e') => {
     const swatches = (
       <ul aria-labelledby="hero-palette-label" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${v === 'a' ? 8 : 7}, 52px)` }}>
         {HERO_PATTERN_IDS.map((id: string) => {
@@ -502,12 +503,12 @@ export default function HeroPatterns() {
   //   3.40 s  then every 2.1 s: pan one stage left→right (700 ms, standard), hold 1.4 s — ③ ends on the plasmodium
   // Reduced motion: everything is shown at its end state.
   useEffect(() => {
-    if (variant !== 'd' || !open || !geo?.side) return;
+    if ((variant !== 'd' && variant !== 'e') || !open || !geo?.side) return;
     const lens = document.querySelector<HTMLElement>('[data-hero-lens]');
         const lines = [...document.querySelectorAll<SVGLineElement>('[data-hero-lens-line]')];
     const why = document.querySelector<HTMLElement>('[data-hero-why]');
     if (!lens || !why) return;
-    if (reduceRef.current) { const c = document.querySelector<HTMLCanvasElement>('[data-hero-morph]'); if (c) mountMorph(c, { reduce: true }); return; }
+    if (reduceRef.current) { const c = document.querySelector<HTMLCanvasElement>('[data-hero-morph]'); if (c) (variant === 'e' ? mountPhysarum : mountMorph)(c, { reduce: true }); return; }
     const dec = 'cubic-bezier(0.05, 0.7, 0.1, 1)', std = 'cubic-bezier(0.2, 0, 0, 1)';
     const anims: Animation[] = [];
     anims.push(lens.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 0.35, transform: 'scale(0.9)' }], { duration: 300, delay: 300, fill: 'both', easing: std }));
@@ -519,7 +520,9 @@ export default function HeroPatterns() {
     let stopMorph = () => {};
     const at = new URLSearchParams(window.location.search).get('morphAt');
     const timer = window.setTimeout(() => {
-      if (canvas) stopMorph = mountMorph(canvas, at !== null ? { at: Number(at) } : { duration: 6200 });
+      if (canvas) stopMorph = variant === 'e'
+        ? mountPhysarum(canvas, at !== null ? { at: Number(at) } : { duration: 6800 })
+        : mountMorph(canvas, at !== null ? { at: Number(at) } : { duration: 6200 });
     }, at !== null ? 0 : 3400);
     anims.push({ cancel: () => { window.clearTimeout(timer); stopMorph(); } } as unknown as Animation);
     return () => anims.forEach((a) => a.cancel());
@@ -577,7 +580,7 @@ export default function HeroPatterns() {
       {proto && (
         <>
           {/* PROTOTYPE: the four stages as circles, above-left of the window (owner's Figma) */}
-          {variant === 'd' && (() => {
+          {(variant === 'd' || variant === 'e') && (() => {
             // the frame sits above the window, a little right of its centre (owner's storyboard 814:4167)
             const fr = 60, fx = geo.cx + geo.r * 0.08, fy = proto.textTop + 110;
             const dx = fx - geo.cx, dy = fy - geo.cy, d = Math.hypot(dx, dy), th = Math.atan2(dy, dx), al = Math.acos((geo.r - fr) / d);
@@ -602,7 +605,7 @@ export default function HeroPatterns() {
               </>
             );
           })()}
-          {variant === 'd' ? null : variant === 'c' ? (
+          {variant === 'd' || variant === 'e' ? null : variant === 'c' ? (
             <div data-hero-fade className="absolute grid gap-4" style={{ left: geo.cx - geo.r - 79, top: proto.textTop, width: 528 }}>
               {/* WHY: the owner's philosophy in one or two sentences; the drawings below carry the change, no jargon */}
               <p className="text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]">
