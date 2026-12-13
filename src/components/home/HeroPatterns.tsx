@@ -147,6 +147,15 @@ export default function HeroPatterns() {
   // If even the compact text is taller, it starts higher than the area's top (never above the header), by just what is missing.
   const [dense, setDense] = useState(false);
   const [lift, setLift] = useState(0);
+  // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
+  const [variant, setVariant] = useState<'a' | 'b' | null>(null);
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('layout');
+    if (v === 'a' || v === 'b') setVariant(v);
+  }, []);
+  const stage4Ref = useRef<HTMLImageElement>(null);
+  const specimenRef = useRef<HTMLDivElement>(null);
+  const [links, setLinks] = useState<number[][]>([]);
   useLayoutEffect(() => { setDense(false); setLift(0); }, [geo]);
   useLayoutEffect(() => {
     const box = scrollRef.current;
@@ -414,8 +423,95 @@ export default function HeroPatterns() {
     </div>
   );
 
+  // PROTOTYPE: the text column of ioriA / ioriB (Figma 742:5972 / 782:8780)
+  const renderVariantText = (v: 'a' | 'b') => {
+    const swatches = (
+      <ul aria-labelledby="hero-palette-label" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${v === 'a' ? 8 : 7}, 52px)` }}>
+        {HERO_PATTERN_IDS.map((id: string) => {
+          const isCurrent = id === patternId;
+          const wasSeen = seen.has(id);
+          return (
+            <li key={id}>
+              <button
+                type="button"
+                data-hero-swatch={id}
+                aria-label={t(`patterns.${id}.name`) + (wasSeen ? '' : ` (${t('unseen')})`)}
+                aria-current={isCurrent ? 'true' : undefined}
+                title={t(`patterns.${id}.name`)}
+                onClick={() => engineRef.current?.show(id)}
+                className={`grid h-[52px] w-[52px] place-items-center rounded-full ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+              >
+                <span className={`block transition-opacity duration-500 ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
+                  <Swatch id={id} size={44} />
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+    const seenLine = <p data-hero-seen id="hero-palette-label" className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>;
+    return (
+      <div ref={cardRef} id="hero-patterns-card" tabIndex={-1} className="grid gap-6 font-normal text-white outline-none">
+        <h2 id="hero-patterns-title" className="sr-only">{t('title')}</h2>
+        <div className="flex items-start gap-4">
+          <div ref={specimenRef} className="flex-none overflow-hidden rounded-full ring-2 ring-white"><Specimen id={patternId} size={120} /></div>
+          <div className="grid min-w-0 pr-14">
+            <div className="mb-1 flex flex-wrap items-baseline gap-x-2">
+              <b className="text-[32px] font-medium leading-[1.2]">{name}</b>
+              <span className="text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
+            </div>
+            <p className="text-[16px] leading-[1.4] text-white/[0.92] [word-break:auto-phrase]">{t(`patterns.${patternId}.desc`)}</p>
+          </div>
+        </div>
+        {v === 'b' ? <div className="grid gap-2">{seenLine}{swatches}</div> : <div className="grid gap-2">{swatches}{seenLine}</div>}
+        <p className="max-w-[500px] font-fira-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <button
+            ref={anotherRef}
+            type="button"
+            onClick={() => engineRef.current?.next()}
+            className="relative inline-flex h-10 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3.5 pr-4 text-[16px] font-medium text-white ring-1 ring-inset ring-white/35 hover:bg-white/[0.26]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M12.5 1.8v2.9H9.6" />
+            </svg>
+            {t('another')}
+          </button>
+          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('orCircle')}</p>
+        </div>
+      </div>
+    );
+  };
+
+  // PROTOTYPE: ioriA's lines — plasmodium → specimen, plasmodium → window, window → the current swatch
+  useEffect(() => {
+    if (variant !== 'a' || !open || !geo?.side) { setLinks([]); return; }
+    const id = requestAnimationFrame(() => {
+      const s4 = stage4Ref.current?.getBoundingClientRect();
+      const sp = specimenRef.current?.getBoundingClientRect();
+      const sw = document.querySelector(`[data-hero-swatch="${patternId}"]`)?.getBoundingClientRect();
+      if (!s4 || !sp || !sw) return;
+      const at = (deg: number) => [geo.cx + geo.r * Math.cos((deg * Math.PI) / 180), geo.cy + geo.r * Math.sin((deg * Math.PI) / 180)];
+      setLinks([
+        [s4.right - 6, s4.top + s4.height * 0.62, sp.left + 6, sp.top + sp.height * 0.35],
+        [s4.left + s4.width * 0.3, s4.bottom - 8, ...at(-70)],
+        [...at(30), sw.left + 4, sw.top + sw.height / 2],
+      ]);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [variant, open, geo, patternId]);
+
   // The dimmed screen with a round window over the pattern. The dim is an SVG path with a hole (even-odd),
   // so clicks inside the window reach the area underneath; clicks on the dim do nothing (owner's rule).
+  // PROTOTYPE geometry (desktop only; phones keep the site's band layout): the text starts above the window by
+  // as much as in the Figma frames (A 196px, B 145px), the column runs to the page's content edge
+  const proto = variant && geo?.side ? (() => {
+    const textTop = Math.max(headerHeight() + 16, geo.cy - geo.r - (variant === 'a' ? 196 : 145));
+    const left = geo.cx + geo.r + (variant === 'a' ? 175 : 85) - 24;
+    return { textTop, left, width: geo.areaRight - left };
+  })() : null;
   const windowLayer = open && geo && typeof document !== 'undefined' && createPortal(
     <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
       <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
@@ -427,6 +523,22 @@ export default function HeroPatterns() {
         />
         <circle cx={geo.cx} cy={geo.cy} r={geo.r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={1} />
       </svg>
+      {proto && (
+        <>
+          {/* PROTOTYPE: the four stages as circles, above-left of the window (owner's Figma) */}
+          <div data-hero-fade className="absolute flex gap-4" style={{ left: geo.cx - geo.r - (variant === 'a' ? 84 : 79), top: proto.textTop }}>
+            {['spores', 'amoeba', 'fusion', 'plasmodium'].map((k, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={k} ref={i === 3 ? stage4Ref : undefined} src={`/proto-hero/${k}.svg`} alt="" width={120} height={120} />
+            ))}
+          </div>
+          {links.length > 0 && (
+            <svg data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+              {links.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeOpacity={0.9} strokeWidth={1.5} />)}
+            </svg>
+          )}
+        </>
+      )}
       <div
         ref={dialogRef}
         role="dialog"
@@ -434,7 +546,9 @@ export default function HeroPatterns() {
         aria-labelledby="hero-patterns-title"
         onKeyDown={trapTab}
         className="absolute"
-        style={{ pointerEvents: 'auto', left: geo.left, top: geo.top - lift, width: geo.width }}
+        style={proto
+          ? { pointerEvents: 'auto', left: proto.left, top: proto.textTop - 24, width: proto.width }
+          : { pointerEvents: 'auto', left: geo.left, top: geo.top - lift, width: geo.width }}
       >
         {/* × first in the Tab order. Desktop: above the text's top-right. Phones and tablets: in the bottom-right
             corner of the area (owner, 12-01, Figma 577:417), so it never covers the text while it scrolls; when the
@@ -448,7 +562,8 @@ export default function HeroPatterns() {
           // the same family as the back-to-top button and the "?" (owner, 12-02): translucent grey + blur, a dark round-capped stroke
           style={{
             background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
-            ...(geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }),
+            // PROTOTYPE: right edge on the page's content edge, top level with the specimen's top
+            ...(proto ? { top: 24, right: 0 } : geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }),
           }}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round">
@@ -488,13 +603,15 @@ export default function HeroPatterns() {
           data-hero-fade
           ref={scrollRef}
           className="relative overflow-y-auto overscroll-contain"
-          style={geo.side
+          style={proto
+            ? { maxHeight: geo.vh - proto.textTop + 8, padding: 24 }
+            : geo.side
             ? { maxHeight: geo.maxH + lift, padding: dense ? 16 : 24 }
             // the text fades where it scrolls under the band's top and bottom (owner, 12-05: it was cut off sharply);
             // the fades are as tall as the padding, so nothing fades before the text is scrolled
             : { height: geo.maxH, padding: `24px ${geo.pad}px 16px`, maskImage: SCROLL_FADE, WebkitMaskImage: SCROLL_FADE }}
         >
-          {renderWindowText(geo.side)}
+          {proto && variant ? renderVariantText(variant) : renderWindowText(geo.side)}
         </div>
       </div>
     </div>,
