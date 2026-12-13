@@ -84,7 +84,7 @@ const headerHeight = () => document.querySelector('header')?.getBoundingClientRe
 // iPhone: the space above the window was wasted while the text was cut off below). The window is inset BAND_INSET a side.
 const BAND_TOP = 12;
 // PROTOTYPE: room the A/B/C layouts need above the round window (px)
-const PROTO_ABOVE = { a: 196, b: 145, c: 250 } as const;
+const PROTO_ABOVE = { a: 196, b: 145, c: 250, d: 250 } as const;
 const BAND_INSET = 8;
 const MIN_WINDOW = 180;
 
@@ -150,11 +150,11 @@ export default function HeroPatterns() {
   const [dense, setDense] = useState(false);
   const [lift, setLift] = useState(0);
   // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
-  const [variant, setVariant] = useState<'a' | 'b' | 'c' | null>(null);
-  const variantRef = useRef<'a' | 'b' | 'c' | null>(null);
+  const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | null>(null);
+  const variantRef = useRef<'a' | 'b' | 'c' | 'd' | null>(null);
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
-    if (v === 'a' || v === 'b' || v === 'c') { setVariant(v); variantRef.current = v; }
+    if (v === 'a' || v === 'b' || v === 'c' || v === 'd') { setVariant(v); variantRef.current = v; }
     setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
   }, []);
   const [iconsV2, setIconsV2] = useState(false);
@@ -432,7 +432,7 @@ export default function HeroPatterns() {
   );
 
   // PROTOTYPE: the text column of ioriA / ioriB (Figma 742:5972 / 782:8780)
-  const renderVariantText = (v: 'a' | 'b' | 'c') => {
+  const renderVariantText = (v: 'a' | 'b' | 'c' | 'd') => {
     const swatches = (
       <ul aria-labelledby="hero-palette-label" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${v === 'a' ? 8 : 7}, 52px)` }}>
         {HERO_PATTERN_IDS.map((id: string) => {
@@ -493,6 +493,36 @@ export default function HeroPatterns() {
     );
   };
 
+  // PROTOTYPE (D): the storyboard, one new motion at a time.
+  //   0.30 s  frame appears faint (300 ms)                       — ① a hint of something above the window
+  //   0.40 s  lines grow from the window to the frame (800 ms, emphasized decelerate) — ② the eye follows them up
+  //   1.00 s  frame comes into focus (300 ms)
+  //   1.40 s  sentence fades in (400 ms)                         — reading starts while nothing else starts moving
+  //   3.40 s  then every 2.1 s: pan one stage left→right (700 ms, standard), hold 1.4 s — ③ ends on the plasmodium
+  // Reduced motion: everything is shown at its end state.
+  useEffect(() => {
+    if (variant !== 'd' || !open || !geo?.side) return;
+    const lens = document.querySelector<HTMLElement>('[data-hero-lens]');
+    const strip = document.querySelector<HTMLElement>('[data-hero-strip]');
+    const lines = [...document.querySelectorAll<SVGLineElement>('[data-hero-lens-line]')];
+    const why = document.querySelector<HTMLElement>('[data-hero-why]');
+    if (!lens || !strip || !why) return;
+    const W = lens.clientWidth;
+    if (reduceRef.current) { strip.style.transform = `translateX(${-3 * W}px)`; return; }
+    const dec = 'cubic-bezier(0.05, 0.7, 0.1, 1)', std = 'cubic-bezier(0.2, 0, 0, 1)';
+    const anims: Animation[] = [];
+    anims.push(lens.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 0.35, transform: 'scale(0.9)' }], { duration: 300, delay: 300, fill: 'both', easing: std }));
+    lines.forEach((l) => anims.push(l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 800, delay: 400, fill: 'both', easing: dec })));
+    anims.push(lens.animate([{ opacity: 0.35, transform: 'scale(0.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, delay: 1000, fill: 'forwards', easing: dec }));
+    anims.push(why.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 1400, fill: 'both', easing: dec }));
+    const steps = [0, 1, 2, 3].map((i) => ({ transform: `translateX(${-i * W}px)` }));
+    const T0 = 3400, STEP = 2100, PAN = 700;
+    for (let i = 1; i < 4; i++) {
+      anims.push(strip.animate([steps[i - 1], steps[i]], { duration: PAN, delay: T0 + (i - 1) * STEP, fill: 'forwards', easing: std }));
+    }
+    return () => anims.forEach((a) => a.cancel());
+  }, [variant, open, geo?.side]);
+
   // PROTOTYPE (C): the four stages appear one after another, once, when the window opens
   useEffect(() => {
     if (variant !== 'c' || !open || !geo?.side || reduceRef.current) return;
@@ -545,7 +575,35 @@ export default function HeroPatterns() {
       {proto && (
         <>
           {/* PROTOTYPE: the four stages as circles, above-left of the window (owner's Figma) */}
-          {variant === 'c' ? (
+          {variant === 'd' && (() => {
+            // the frame sits above the window, a little right of its centre (owner's storyboard 814:4167)
+            const fr = 60, fx = geo.cx + geo.r * 0.08, fy = proto.textTop + 110;
+            const dx = fx - geo.cx, dy = fy - geo.cy, d = Math.hypot(dx, dy), th = Math.atan2(dy, dx), al = Math.acos((geo.r - fr) / d);
+            const tan = [th + al, th - al].map((t) => [geo.cx + geo.r * Math.cos(t), geo.cy + geo.r * Math.sin(t), fx + fr * Math.cos(t), fy + fr * Math.sin(t)]);
+            return (
+              <>
+                <svg data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+                  {tan.map(([x1, y1, x2, y2], i) => (
+                    <line key={i} data-hero-lens-line x1={x1} y1={y1} x2={x2} y2={y2} pathLength={1} strokeDasharray="1" stroke="#fff" strokeOpacity={0.55} strokeWidth={1} />
+                  ))}
+                </svg>
+                <div data-hero-fade data-hero-lens aria-hidden="true" className="absolute overflow-hidden rounded-full ring-1 ring-white/50" style={{ left: fx - fr, top: fy - fr, width: fr * 2, height: fr * 2 }}>
+                  <div data-hero-strip className="flex" style={{ width: fr * 2 * 4 }}>
+                    {[1, 2, 3, 4].map((n) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={n} src={`/proto-hero/hand-${n}.svg`} alt="" width={fr * 2} height={fr * 2} />
+                    ))}
+                  </div>
+                </div>
+                <p data-hero-fade data-hero-why className="absolute text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]" style={{ left: geo.cx - geo.r, top: proto.textTop - 24, width: 520 }}>
+                  {document.documentElement.lang.startsWith('ja')
+                    ? '身の回りの自然から、ひらめきは生まれる。粘菌が網を広げるように、頭の中でつないで、かたちにする。'
+                    : 'Ideas grow from the nature around us. Like a slime mold spreading its network, I connect them in my mind and give them form.'}
+                </p>
+              </>
+            );
+          })()}
+          {variant === 'd' ? null : variant === 'c' ? (
             <div data-hero-fade className="absolute grid gap-4" style={{ left: geo.cx - geo.r - 79, top: proto.textTop, width: 528 }}>
               {/* WHY: the owner's philosophy in one or two sentences; the drawings below carry the change, no jargon */}
               <p className="text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]">
