@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { mountMorph } from './protoMorph';
 import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
@@ -503,23 +504,24 @@ export default function HeroPatterns() {
   useEffect(() => {
     if (variant !== 'd' || !open || !geo?.side) return;
     const lens = document.querySelector<HTMLElement>('[data-hero-lens]');
-    const strip = document.querySelector<HTMLElement>('[data-hero-strip]');
-    const lines = [...document.querySelectorAll<SVGLineElement>('[data-hero-lens-line]')];
+        const lines = [...document.querySelectorAll<SVGLineElement>('[data-hero-lens-line]')];
     const why = document.querySelector<HTMLElement>('[data-hero-why]');
-    if (!lens || !strip || !why) return;
-    const W = lens.clientWidth;
-    if (reduceRef.current) { strip.style.transform = `translateX(${-3 * W}px)`; return; }
+    if (!lens || !why) return;
+    if (reduceRef.current) { const c = document.querySelector<HTMLCanvasElement>('[data-hero-morph]'); if (c) mountMorph(c, { reduce: true }); return; }
     const dec = 'cubic-bezier(0.05, 0.7, 0.1, 1)', std = 'cubic-bezier(0.2, 0, 0, 1)';
     const anims: Animation[] = [];
     anims.push(lens.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 0.35, transform: 'scale(0.9)' }], { duration: 300, delay: 300, fill: 'both', easing: std }));
     lines.forEach((l) => anims.push(l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 800, delay: 400, fill: 'both', easing: dec })));
     anims.push(lens.animate([{ opacity: 0.35, transform: 'scale(0.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, delay: 1000, fill: 'forwards', easing: dec }));
     anims.push(why.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 1400, fill: 'both', easing: dec }));
-    const steps = [0, 1, 2, 3].map((i) => ({ transform: `translateX(${-i * W}px)` }));
-    const T0 = 3400, STEP = 2100, PAN = 700;
-    for (let i = 1; i < 4; i++) {
-      anims.push(strip.animate([steps[i - 1], steps[i]], { duration: PAN, delay: T0 + (i - 1) * STEP, fill: 'forwards', easing: std }));
-    }
+    // ③ one organism transforms through the life cycle (protoMorph.ts), starting once the sentence has had time
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-morph]');
+    let stopMorph = () => {};
+    const at = new URLSearchParams(window.location.search).get('morphAt');
+    const timer = window.setTimeout(() => {
+      if (canvas) stopMorph = mountMorph(canvas, at !== null ? { at: Number(at) } : { duration: 6200 });
+    }, at !== null ? 0 : 3400);
+    anims.push({ cancel: () => { window.clearTimeout(timer); stopMorph(); } } as unknown as Animation);
     return () => anims.forEach((a) => a.cancel());
   }, [variant, open, geo?.side]);
 
@@ -588,11 +590,8 @@ export default function HeroPatterns() {
                   ))}
                 </svg>
                 <div data-hero-fade data-hero-lens aria-hidden="true" className="absolute overflow-hidden rounded-full ring-1 ring-white/50" style={{ left: fx - fr, top: fy - fr, width: fr * 2, height: fr * 2 }}>
-                  <div data-hero-strip className="flex" style={{ width: fr * 2 * 4 }}>
-                    {[1, 2, 3, 4].map((n) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={n} src={`/proto-hero/hand-${n}.svg`} alt="" width={fr * 2} height={fr * 2} />
-                    ))}
+                  <div className="h-full w-full" style={{ background: '#5b5b63' }}>
+                    <canvas data-hero-morph className="block h-full w-full" />
                   </div>
                 </div>
                 <p data-hero-fade data-hero-why className="absolute text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]" style={{ left: geo.cx - geo.r, top: proto.textTop - 24, width: 520 }}>
