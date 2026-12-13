@@ -83,6 +83,8 @@ const headerHeight = () => document.querySelector('header')?.getBoundingClientRe
 // BAND_TOP from the screen's top, so the round window sits high and the text below has room (owner, 12-04 on an
 // iPhone: the space above the window was wasted while the text was cut off below). The window is inset BAND_INSET a side.
 const BAND_TOP = 12;
+// PROTOTYPE: room the A/B/C layouts need above the round window (px)
+const PROTO_ABOVE = { a: 196, b: 145, c: 250 } as const;
 const BAND_INSET = 8;
 const MIN_WINDOW = 180;
 
@@ -148,11 +150,11 @@ export default function HeroPatterns() {
   const [dense, setDense] = useState(false);
   const [lift, setLift] = useState(0);
   // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
-  const [variant, setVariant] = useState<'a' | 'b' | null>(null);
-  const variantRef = useRef<'a' | 'b' | null>(null);
+  const [variant, setVariant] = useState<'a' | 'b' | 'c' | null>(null);
+  const variantRef = useRef<'a' | 'b' | 'c' | null>(null);
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
-    if (v === 'a' || v === 'b') { setVariant(v); variantRef.current = v; }
+    if (v === 'a' || v === 'b' || v === 'c') { setVariant(v); variantRef.current = v; }
     setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
   }, []);
   const [iconsV2, setIconsV2] = useState(false);
@@ -251,7 +253,7 @@ export default function HeroPatterns() {
       const side = variantRef.current && a.width > a.height * 1.6 ? true : layout(a, window.innerWidth, vh, header).side;
       let target = side ? header + Math.max(8, (vh - header - a.height) / 2) : BAND_TOP;
       // PROTOTYPE: A/B put the stage circles above the window (A 196px, B 145px above its top), so leave that room
-      if (side && variantRef.current) target = Math.max(target, header + (variantRef.current === 'a' ? 196 : 145));
+      if (side && variantRef.current) target = Math.max(target, header + PROTO_ABOVE[variantRef.current]);
       if (!side) { root.dataset.heroWindow = 'open'; liftedRef.current = header + 8 - BAND_TOP; }
       const delta = a.top - target;
       if (Math.abs(delta) > 2) {
@@ -430,7 +432,7 @@ export default function HeroPatterns() {
   );
 
   // PROTOTYPE: the text column of ioriA / ioriB (Figma 742:5972 / 782:8780)
-  const renderVariantText = (v: 'a' | 'b') => {
+  const renderVariantText = (v: 'a' | 'b' | 'c') => {
     const swatches = (
       <ul aria-labelledby="hero-palette-label" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${v === 'a' ? 8 : 7}, 52px)` }}>
         {HERO_PATTERN_IDS.map((id: string) => {
@@ -470,7 +472,7 @@ export default function HeroPatterns() {
             <p className="text-[16px] leading-[1.4] text-white/[0.92] [word-break:auto-phrase]">{t(`patterns.${patternId}.desc`)}</p>
           </div>
         </div>
-        {v === 'b' ? <div className="grid gap-2">{seenLine}{swatches}</div> : <div className="grid gap-2">{swatches}{seenLine}</div>}
+        {v !== 'a' ? <div className="grid gap-2">{seenLine}{swatches}</div> : <div className="grid gap-2">{swatches}{seenLine}</div>}
         <p className="max-w-[500px] font-fira-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <button
@@ -490,6 +492,17 @@ export default function HeroPatterns() {
       </div>
     );
   };
+
+  // PROTOTYPE (C): the four stages appear one after another, once, when the window opens
+  useEffect(() => {
+    if (variant !== 'c' || !open || !geo?.side || reduceRef.current) return;
+    const imgs = [...document.querySelectorAll<HTMLElement>('[data-hero-stage]')];
+    const anims = imgs.map((el, i) => el.animate(
+      [{ opacity: 0, transform: 'translateY(10px) scale(0.92)' }, { opacity: 1, transform: 'none' }],
+      { duration: 600, delay: 450 + i * 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
+    ));
+    return () => anims.forEach((a) => a.cancel());
+  }, [variant, open, geo?.side]);
 
   // PROTOTYPE: ioriA's lines — plasmodium → specimen, plasmodium → window, window → the current swatch
   useEffect(() => {
@@ -514,7 +527,7 @@ export default function HeroPatterns() {
   // PROTOTYPE geometry (desktop only; phones keep the site's band layout): the text starts above the window by
   // as much as in the Figma frames (A 196px, B 145px), the column runs to the page's content edge
   const proto = variant && geo?.side ? (() => {
-    const textTop = Math.max(headerHeight() + 16, geo.cy - geo.r - (variant === 'a' ? 196 : 145));
+    const textTop = Math.max(headerHeight() + 16, geo.cy - geo.r - PROTO_ABOVE[variant]);
     const left = geo.cx + geo.r + (variant === 'a' ? 175 : 85) - 24;
     return { textTop, left, width: geo.areaRight - left };
   })() : null;
@@ -532,12 +545,29 @@ export default function HeroPatterns() {
       {proto && (
         <>
           {/* PROTOTYPE: the four stages as circles, above-left of the window (owner's Figma) */}
+          {variant === 'c' ? (
+            <div data-hero-fade className="absolute grid gap-4" style={{ left: geo.cx - geo.r - 79, top: proto.textTop, width: 528 }}>
+              {/* WHY: the owner's philosophy in one or two sentences; the drawings below carry the change, no jargon */}
+              <p className="text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]">
+                {document.documentElement.lang.startsWith('ja')
+                  ? '身の回りの自然から、ひらめきは生まれる。粘菌が網を広げるように、頭の中でつないで、かたちにする。'
+                  : 'Ideas grow from the nature around us. Like a slime mold spreading its network, I connect them in my mind and give them form.'}
+              </p>
+              <div aria-hidden="true" className="flex gap-4">
+                {[1, 2, 3, 4].map((n) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={n} data-hero-stage={n} ref={n === 4 ? stage4Ref : undefined} src={`/proto-hero/hand-${n}.svg`} alt="" width={120} height={120} />
+                ))}
+              </div>
+            </div>
+          ) : (
           <div data-hero-fade className="absolute flex gap-4" style={{ left: geo.cx - geo.r - (variant === 'a' ? 84 : 79), top: proto.textTop }}>
             {['spores', 'amoeba', 'fusion', 'plasmodium'].map((k, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={k} ref={i === 3 ? stage4Ref : undefined} src={`/proto-hero/${iconsV2 ? 'v2-' : ''}${k}.svg`} alt="" width={120} height={120} />
             ))}
           </div>
+          )}
           {links.length > 0 && (
             <svg data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
               {links.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeOpacity={0.9} strokeWidth={1.5} />)}
