@@ -645,6 +645,25 @@ export default function HeroPatterns() {
       </div>
     );
     const W = geo.vw, H = geo.vh, header = headerHeight();
+    // Desktop: the image circle never overlaps the text or the palette, at any width. The text's width is what is
+    // left of the circle's left edge across the text's height; if that is too narrow, the circle shrinks.
+    const textL = geo.cx - geo.r, textT = Math.max(header + 8, geo.cy - geo.r - 250), TEXT_H = 210, GAP = 32;
+    const palT = geo.cy + geo.r * 0.2;
+    let imgS = Math.round(W * 0.52), imgL = W * 0.5, imgT = -W * 0.17, textW = 640;
+    for (let k = 0; k < 40; k++) {
+      const r = imgS / 2, ccx = imgL + r, ccy = imgT + r;
+      // the circle's left edge, lowest over the text's rows (sampled)
+      let minLeft = Infinity;
+      for (let y = textT; y <= textT + TEXT_H; y += 10) {
+        const dy = y - ccy; if (Math.abs(dy) >= r) continue;
+        minLeft = Math.min(minLeft, ccx - Math.sqrt(r * r - dy * dy));
+      }
+      textW = Math.min(640, (minLeft === Infinity ? W - 80 : minLeft) - GAP - textL);
+      const clearsPalette = imgT + imgS <= palT - 16 || imgL >= W - 80;
+      if (textW >= 340 && clearsPalette) break;
+      // shrink toward the top-right corner
+      imgS = Math.round(imgS * 0.94); imgL = W - imgS * 0.96 + (W * 0.5 + W * 0.52 * 0.96 - W) * 0; imgT = -imgS * 0.33;
+    }
     return (
       <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
         <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={W} height={H}>
@@ -657,15 +676,15 @@ export default function HeroPatterns() {
             {new URLSearchParams(window.location.search).get('lens') === '1' && lens}
             {geo.side ? (
               <>
-                <div data-hero-fade className="absolute" style={{ left: geo.cx - geo.r, top: Math.max(header + 8, geo.cy - geo.r - 250), width: Math.min(640, W * 0.46) }}>{title('lg')}</div>
-                {frame(Math.round(W * 0.52), { left: W * 0.5, top: -W * 0.17 })}
+                <div data-hero-fade data-hero-g-text className="absolute" style={{ left: textL, top: textT, width: textW }}>{title(textW < 480 ? 'sm' : 'lg')}</div>
+                {frame(imgS, { left: imgL, top: imgT })}
                 {swap({ left: geo.cx - 70, top: geo.cy + geo.r + 22 })}
                 <div data-hero-fade className="absolute" style={{ left: geo.cx + geo.r + 84, top: geo.cy + geo.r * 0.2, width: W - (geo.cx + geo.r + 84) - 80 }}>
                   {palette(11, Math.min(64, Math.floor((W - (geo.cx + geo.r + 84) - 80 - 10 * 8) / 11)))}
                 </div>
                 {closeV === 'a' && closeBtn({ right: 24, top: header + 8 })}
-                {closeV === 'b' && closeBtn({ left: geo.cx - geo.r + Math.min(640, W * 0.46) + 16, top: Math.max(header + 8, geo.cy - geo.r - 250) + 8 })}
-                {closeV === 'c' && closeBtn({ left: W * 0.5 + W * 0.26 - W * 0.26 * Math.SQRT1_2 - 22, top: -W * 0.17 + W * 0.26 + W * 0.26 * Math.SQRT1_2 - 22 })}
+                {closeV === 'b' && closeBtn({ left: textL + textW + 8, top: textT + 8 })}
+                {closeV === 'c' && closeBtn({ left: imgL + imgS / 2 - (imgS / 2) * Math.SQRT1_2 - 22, top: imgT + imgS / 2 + (imgS / 2) * Math.SQRT1_2 - 22 })}
                 {closeV === 'd' && closeBtn({ right: 80, bottom: 120 })}
               </>
             ) : (
