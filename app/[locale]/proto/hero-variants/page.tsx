@@ -11,7 +11,7 @@ function Tile({ v, n }: { v: Variant; n: number }) {
   const [run, setRun] = useState(0);
   useEffect(() => {
     if (!ref.current) return;
-    eng.current = mountHeroPatterns(ref.current, { initial: 'asanoha', renderer: v.renderer });
+    eng.current = mountHeroPatterns(ref.current, { initial: 'asanoha', renderer: v.renderer, stepsPerFrame: v.stepsPerFrame });
     return () => eng.current?.destroy();
   }, [v, run]);
   return (

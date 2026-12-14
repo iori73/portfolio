@@ -128,44 +128,114 @@ function densityMap(S: Sim, passes = 2) {
 }
 
 /**
- * 点描 — evenly spaced round dots (a jittered hex lattice ≈ blue noise, so dots never clump), shown where the
- * particles are dense. More density → more dots and a warmer colour: blue at the thin edge, orange in the body,
- * yellow-green at the core. Each dot keeps its own random threshold and tint, so the mix shimmers but stays put.
+ * 点描 — hand-painted dots on a warm black ground. Nothing is regular: dots are scattered (dart throwing, a
+ * minimum gap, no lattice), each is a slightly lumpy blob of its own size and tilt, and its paint varies a little
+ * in hue and lightness. Where particles are dense, more dots show and the colour warms: blue at the thin edge,
+ * orange in the body, yellow-green at the core, with the colours mixing at the borders like dabs of paint.
+ * The blobs are pre-painted once as small sprites (paint body + slightly darker rim + a dull sheen).
  */
+const PAINTS: [number, number, number][] = [ // hue, saturation, lightness
+  [219, 62, 60], // blue
+  [17, 76, 57], // orange
+  [96, 46, 58], // green
+  [56, 62, 60], // yellow
+];
+function paintSprites(S: Sim, rPx: number) {
+  const key = Math.round(rPx * 4);
+  if (S._spr && S._sprKey === key) return S._spr as HTMLCanvasElement[][];
+  const out: HTMLCanvasElement[][] = [];
+  const pad = Math.ceil(rPx * 0.5), size = Math.ceil(rPx * 2 + pad * 2);
+  for (let c = 0; c < PAINTS.length; c++) {
+    const row: HTMLCanvasElement[] = [];
+    for (let v = 0; v < 10; v++) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = size;
+      const x = cv.getContext('2d') as CanvasRenderingContext2D;
+      const [h, sa, l] = PAINTS[c];
+      const hh = h + (Math.random() - 0.5) * 12, ll = l + (Math.random() - 0.5) * 12, ss = sa + (Math.random() - 0.5) * 12;
+      // lumpy outline: radius noise from a few low-frequency waves, closed with quadratic curves
+      const n = 18, ph = [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28];
+      const squash = 0.78 + Math.random() * 0.18, flat = Math.random() * 6.28;
+      const pts: [number, number][] = [];
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2;
+        const dent = Math.max(0, Math.cos(a - flat)) ** 6 * 0.16;   // one side pressed a little flat
+        const rr = rPx * (1 + 0.13 * Math.sin(2 * a + ph[0]) + 0.08 * Math.sin(3 * a + ph[1]) + 0.05 * Math.sin(5 * a + ph[2]) + 0.03 * Math.sin(7 * a + ph[3]) - dent);
+        pts.push([size / 2 + Math.cos(a) * rr, size / 2 + Math.sin(a) * rr * squash]);
+      }
+      const path = new Path2D();
+      const mid = (i: number) => { const a = pts[i % n], b = pts[(i + 1) % n]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+      const m0 = mid(n - 1); path.moveTo(m0[0], m0[1]);
+      for (let k = 0; k < n; k++) { const m = mid(k); path.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]); }
+      x.fillStyle = `hsl(${hh} ${ss}% ${ll}%)`; x.fill(path);
+      // paint pooled at the rim, a dull sheen off-centre
+      x.save(); x.clip(path);
+      x.lineWidth = rPx * (0.25 + Math.random() * 0.25); x.strokeStyle = `hsla(${hh} ${ss}% ${ll - 16}% / 0.4)`; x.stroke(path);
+      for (let q = 0; q < 5; q++) { x.fillStyle = `hsla(${hh} ${ss}% ${ll + (Math.random() < 0.5 ? -18 : 14)}% / 0.22)`; x.beginPath(); x.ellipse(size / 2 + (Math.random() - 0.5) * rPx, size / 2 + (Math.random() - 0.5) * rPx, rPx * (0.1 + Math.random() * 0.18), rPx * (0.06 + Math.random() * 0.1), Math.random() * 3.14, 0, 6.29); x.fill(); }
+      const gr = x.createRadialGradient(size / 2 - rPx * 0.3, size / 2 - rPx * 0.35, 0, size / 2, size / 2, rPx);
+      gr.addColorStop(0, `hsla(${hh} ${ss}% ${ll + 16}% / 0.35)`); gr.addColorStop(1, 'hsla(0 0% 100% / 0)');
+      x.fillStyle = gr; x.fillRect(0, 0, size, size);
+      x.restore();
+      row.push(cv);
+    }
+    out.push(row);
+  }
+  S._spr = out; S._sprKey = key;
+  return out;
+}
+function grain(S: Sim, W: number, H: number) {
+  if (S._grain && S._grain.width === Math.ceil(W)) return S._grain as HTMLCanvasElement;
+  const cv = document.createElement('canvas'); cv.width = Math.ceil(W); cv.height = Math.ceil(H);
+  const x = cv.getContext('2d') as CanvasRenderingContext2D;
+  x.fillStyle = '#15110e'; x.fillRect(0, 0, cv.width, cv.height);
+  const img = x.getImageData(0, 0, cv.width, cv.height), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n * 0.8; }
+  x.putImageData(img, 0, 0);
+  S._grain = cv; return cv;
+}
 const tenbyo: Renderer = (g, S, scale, CS) => {
   const { W, H } = size(g, S, scale);
   g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over';
-  g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, W, H);
-  const GW = S.GW, GH = S.GH, SP = 3.2; // lattice spacing, in cells
+  g.drawImage(grain(S, W, H), 0, 0, W, H);
+  const GW = S.GW, GH = S.GH, SP = 3.4; // typical gap between dots, in cells
   if (!S._dots) {
-    const pts: number[] = [];
-    let row = 0;
-    for (let y = SP / 2; y < GH; y += SP * 0.866, row++) {
-      for (let x = (row % 2 ? SP : SP / 2); x < GW; x += SP) {
-        pts.push(x + (Math.random() - 0.5) * SP * 0.3, y + (Math.random() - 0.5) * SP * 0.3, Math.random(), Math.random(), Math.random());
+    // dart throwing with a minimum distance (an uneven, hand-placed scatter — no lattice)
+    const minD = SP * 0.78, cell = minD / Math.SQRT2, gw = Math.ceil(GW / cell), gh = Math.ceil(GH / cell);
+    const grid = new Int32Array(gw * gh).fill(-1); const P: number[] = [];
+    const tries = Math.round((GW * GH) / (SP * SP) * 6);
+    for (let t = 0; t < tries; t++) {
+      const x = Math.random() * GW, y = Math.random() * GH, gx = (x / cell) | 0, gy = (y / cell) | 0;
+      let ok = true;
+      for (let yy = Math.max(0, gy - 2); yy <= Math.min(gh - 1, gy + 2) && ok; yy++) for (let xx = Math.max(0, gx - 2); xx <= Math.min(gw - 1, gx + 2); xx++) {
+        const j = grid[yy * gw + xx]; if (j >= 0 && Math.hypot(P[j * 7] - x, P[j * 7 + 1] - y) < minD) { ok = false; break; }
       }
+      if (!ok) continue;
+      grid[gy * gw + gx] = P.length / 7;
+      // x, y, show threshold, tint jitter, sprite variant, size, tilt
+      P.push(x, y, Math.random(), Math.random(), Math.random(), 0.8 + Math.random() * 0.4, Math.random() * Math.PI);
     }
-    S._dots = new Float32Array(pts);
+    S._dots = new Float32Array(P);
   }
   const D = S._dots as Float32Array, A = densityMap(S, 3);
-  const k = CS * scale, r = SP * 0.27 * k;
-  const blue = new Path2D(), orange = new Path2D(), green = new Path2D(), yellow = new Path2D();
-  for (let i = 0; i < D.length; i += 5) {
+  const B = g.getTransform(), dpr = Math.hypot(B.a, B.b) || 1;
+  const k = CS * scale, r = SP * 0.3 * k, spr = paintSprites(S, r * dpr);   // sprites painted at screen resolution
+  const sw = spr[0][0].width / dpr, half = sw / 2;
+  for (let i = 0; i < D.length; i += 7) {
     const x = D[i], y = D[i + 1];
     const c = Math.min(GW - 1, x | 0) + Math.min(GH - 1, y | 0) * GW;
     const v = Math.min(1, A[c] * 3.2);
-    if (v < 0.03 + D[i + 2] * 0.62) continue;              // denser → more of the lattice is lit (never all of it)
-    const u = v + (D[i + 3] - 0.5) * 0.35;                 // tint by density, with per-dot jitter
-    const p = u < 0.4 ? blue : u < 0.78 ? orange : D[i + 4] < 0.5 ? green : yellow;
-    const px = x * k, py = y * k; p.moveTo(px + r, py); p.arc(px, py, r, 0, Math.PI * 2);
+    if (v < 0.03 + D[i + 2] * 0.62) continue;
+    const u = v + (D[i + 3] - 0.5) * 0.5;
+    const ci = u < 0.4 ? 0 : u < 0.78 ? 1 : D[i + 4] < 0.5 ? 2 : 3;
+    const sp = spr[ci][(D[i + 4] * 10) | 0], s = D[i + 5];
+    const ca = s * Math.cos(D[i + 6]), sa = s * Math.sin(D[i + 6]), tx = x * k, ty = y * k;
+    g.setTransform(B.a * ca + B.c * sa, B.b * ca + B.d * sa, B.a * -sa + B.c * ca, B.b * -sa + B.d * ca, B.a * tx + B.c * ty + B.e, B.b * tx + B.d * ty + B.f);
+    g.globalAlpha = 0.86 + D[i + 3] * 0.14;
+    g.drawImage(sp, -half, -half, sw, sw);
   }
-  g.fillStyle = '#5b8df2'; g.fill(blue);
-  g.fillStyle = '#f0773f'; g.fill(orange);
-  g.fillStyle = '#7fd36a'; g.fill(green);
-  g.fillStyle = '#dbe45c'; g.fill(yellow);
+  g.setTransform(B); g.globalAlpha = 1;
 };
 
-export type Variant = { id: string; title: string; en: string; renderer?: Renderer; body: string; refs: { label: string; url: string }[] };
+export type Variant = { id: string; title: string; en: string; renderer?: Renderer; stepsPerFrame?: number; body: string; refs: { label: string; url: string }[] };
 
 export const VARIANTS: Variant[] = [
   { id: 'current', title: '現在', en: 'Current', body: '今の本番の描き方。粒子 3 つに 1 つを、大きさ 3 種の点で描く（12-01 に、点の塊が虫の群れに見える・集合体恐怖の人に辛い、という理由で間引いた）。比較の基準。', refs: [] },
@@ -187,7 +257,7 @@ export const VARIANTS: Variant[] = [
   { id: 'sen', title: '線', en: 'Hairline', renderer: sen,
     body: '強く通った道だけを、細く鋭い線で描く。広がる間はほとんど見えず、網が強くなるほど線が「結晶する」。ペン画のような静けさ。いちばんミニマルで、サイトの白とも合う。',
     refs: [{ label: 'Sage Jenson — Physarum（パラメータで線の太さ・形が変わる）', url: 'https://sagejenson.com/physarum' }] },
-  { id: 'tenbyo', title: '点描', en: 'Pointillist', renderer: tenbyo,
-    body: '黒の地に、同じ大きさの丸い点を、ほぼ等間隔に置く（少し揺らした六角の格子＝ブルーノイズなので、点どうしが重ならず、群れにも見えない）。粒子が濃い所ほど点が増え、色が温かくなる。薄い縁は青、中ほどは橙、芯は黄緑。網も文様も、色の粒の集まりとして現れる。可愛く、遠目にも美しい。',
+  { id: 'tenbyo', title: '点描', en: 'Pointillist', renderer: tenbyo, stepsPerFrame: 0.6,
+    body: '温かい黒の地に、絵の具で一つずつ置いたような点。点の位置はばらばら（格子にしない）で、形は少しいびつ、大きさと向きも一つずつ違い、絵の具の色も少しずつ揺れる。丸は人の手で描いたように少し崩れ、片側が少し平ら。動きも他の版の約 1/3 の速さで、ゆっくり育つ。粒子が濃い所ほど点が増え、色が温かくなる。薄い縁は青、中ほどは橙、芯は黄緑。境目では色が混ざり合う。網も文様も、手で打った色の粒の集まりとして現れる。',
     refs: [{ label: '参考にした作品（Pinterest）', url: 'https://jp.pinterest.com/pin/257690409914689559/' }, { label: 'Mike Bostock — Poisson-Disc Sampling（点を等間隔に散らす方法）', url: 'https://bost.ocks.org/mike/algorithms/' }, { label: 'Pointillism（点描）', url: 'https://en.wikipedia.org/wiki/Pointillism' }] },
 ];

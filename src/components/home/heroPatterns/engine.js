@@ -562,7 +562,7 @@ export function mountHeroPatterns(canvas, opts) {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Reduced motion: the steps still run (the still frame must show the pattern), but a few at a time across frames,
   // never in one block (1400 steps at once froze the page for ~2 s). The frame is drawn once, when they are done.
-  var pending = 0, CHUNK = 24;   // ~24 steps take ~35 ms: each frame stays under the 50 ms long-task line
+  var pending = 0, CHUNK = 24, stepAcc = 0;   // ~24 steps take ~35 ms: each frame stays under the 50 ms long-task line
   // Rest: once the pattern has settled, stop computing a moment later (saves battery; the motion ends), until it changes.
   var settledFrames = 0, resting = false, paused = false, REST_AFTER = 180;
   var seen = {};
@@ -611,7 +611,8 @@ export function mountHeroPatterns(canvas, opts) {
       if (reduce) {
         if (pending > 0) { var n = Math.min(CHUNK, pending); for (var k = 0; k < n; k++) sim.tick(); pending -= n; if (pending === 0) sim.draw(g); }
       } else if (!resting) {
-        sim.tick(); sim.tick(); sim.draw(g);   // two steps a frame: the pattern reads by about 6 s
+        if (opts.stepsPerFrame) { stepAcc += opts.stepsPerFrame; while (stepAcc >= 1) { sim.tick(); stepAcc -= 1; } } else { sim.tick(); sim.tick(); }   // two steps a frame: the pattern reads by about 6 s (PROTOTYPE: opts.stepsPerFrame)
+        sim.draw(g);
         if (sim.phase >= 3 && sim.morph >= 1) { if (++settledFrames > REST_AFTER) resting = true; }
       }
     }
