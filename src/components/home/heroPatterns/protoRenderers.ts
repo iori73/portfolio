@@ -257,7 +257,7 @@ export const VARIANTS: Variant[] = [
   { id: 'sen', title: '線', en: 'Hairline', renderer: sen,
     body: '強く通った道だけを、細く鋭い線で描く。広がる間はほとんど見えず、網が強くなるほど線が「結晶する」。ペン画のような静けさ。いちばんミニマルで、サイトの白とも合う。',
     refs: [{ label: 'Sage Jenson — Physarum（パラメータで線の太さ・形が変わる）', url: 'https://sagejenson.com/physarum' }] },
-  { id: 'tenbyo', title: '点描', en: 'Pointillist', renderer: tenbyo, stepsPerFrame: 0.6,
-    body: '温かい黒の地に、絵の具で一つずつ置いたような点。点の位置はばらばら（格子にしない）で、形は少しいびつ、大きさと向きも一つずつ違い、絵の具の色も少しずつ揺れる。丸は人の手で描いたように少し崩れ、片側が少し平ら。動きも他の版の約 1/3 の速さで、ゆっくり育つ。粒子が濃い所ほど点が増え、色が温かくなる。薄い縁は青、中ほどは橙、芯は黄緑。境目では色が混ざり合う。網も文様も、手で打った色の粒の集まりとして現れる。',
+  { id: 'tenbyo', title: '点描', en: 'Pointillist', renderer: tenbyo, stepsPerFrame: 1.2,
+    body: '温かい黒の地に、絵の具で一つずつ置いたような点。点の位置はばらばら（格子にしない）で、形は少しいびつ、大きさと向きも一つずつ違い、絵の具の色も少しずつ揺れる。丸は人の手で描いたように少し崩れ、片側が少し平ら。動きは他の版の約 6 割の速さで、少しゆっくり育つ。粒子が濃い所ほど点が増え、色が温かくなる。薄い縁は青、中ほどは橙、芯は黄緑。境目では色が混ざり合う。網も文様も、手で打った色の粒の集まりとして現れる。',
     refs: [{ label: '参考にした作品（Pinterest）', url: 'https://jp.pinterest.com/pin/257690409914689559/' }, { label: 'Mike Bostock — Poisson-Disc Sampling（点を等間隔に散らす方法）', url: 'https://bost.ocks.org/mike/algorithms/' }, { label: 'Pointillism（点描）', url: 'https://en.wikipedia.org/wiki/Pointillism' }] },
 ];
