@@ -135,7 +135,7 @@ export default function PodcastNotesPage() {
         <p className={`text-body-lg text-ink-secondary ${getBodyFontClass()}`}>
           No data available. Run the data pipeline first.
         </p>
-        <code className="font-space-grotesk text-body text-ink-tertiary mt-2 block">
+        <code className="font-space-mono text-body text-ink-tertiary mt-2 block">
           node scripts/generate-podcast-data.js
         </code>
       </div>
@@ -146,7 +146,7 @@ export default function PodcastNotesPage() {
     <div className="font-sans my-24 md:mt-28 md:mb-16">
       {/* Breadcrumb */}
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-grotesk">
+        <BreadcrumbList className="text-body font-space-mono">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">

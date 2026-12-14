@@ -1,7 +1,7 @@
 // app/layout.tsx - Root layout (minimal)
 import type { Metadata } from 'next';
 import './globals.css';
-import { Fira_Mono, Noto_Sans_JP, Space_Grotesk } from 'next/font/google';
+import { Noto_Sans_JP, Space_Grotesk, Space_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { getLocale } from 'next-intl/server';
 import { toLangTag } from '@/src/lib/locale';
@@ -15,18 +15,22 @@ const notoSansJP = Noto_Sans_JP({
   display: 'swap',
 });
 
+// PDF tree only (app/print/print-fonts.css); the site itself no longer uses it.
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
   weight: ['400', '500', '600', '700'],
   display: 'swap',
+  // not used on site pages, so don't preload it there
+  preload: false,
 });
 
-// Captions and notes in the home hero's explainer (prototype, 2026-11-29)
-const firaMono = Fira_Mono({
+// Labels, tags and captions across the site ("code" feel). Only 400/700 exist,
+// so font-semibold (600) renders as Bold.
+const spaceMono = Space_Mono({
   subsets: ['latin'],
-  variable: '--font-fira-mono',
-  weight: ['400', '500'],
+  variable: '--font-space-mono',
+  weight: ['400', '700'],
   display: 'swap',
 });
 
@@ -66,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     // lang は BCP 47 の言語タグ。URL セグメントの `jp` は国コードなのでそのままは出せない。
-    <html lang={toLangTag(locale)} className={`${notoSansJP.variable} ${spaceGrotesk.variable} ${firaMono.variable}`}>
+    <html lang={toLangTag(locale)} className={`${notoSansJP.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}>
       <body className="min-h-screen">
 {children}
         <Analytics />

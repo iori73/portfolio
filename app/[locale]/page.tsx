@@ -39,8 +39,8 @@ export default function Home() {
               so they read as one group under it (tighter leading, no gap between them; more room below the name). */}
           <div className="flex-1">
             <h1 className="text-display mb-4">{enHero.name}</h1>
-            <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description1}</p>
-            <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description2}</p>
+            <p className="text-body-lg font-system leading-snug">{enHero.description1}</p>
+            <p className="text-body-lg font-system leading-snug">{enHero.description2}</p>
           </div>
           {/* The Japanese column (jpHero.description1/2) was removed for the hero-patterns prototype
               at the owner's request (2026-11-28). The copy stays in messages/jp.json. */}

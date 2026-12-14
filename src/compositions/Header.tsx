@@ -123,7 +123,7 @@ export default function Header() {
                 }}
                 href={item.path}
                 aria-current={isActive(item.path) ? 'page' : undefined}
-                className={`font-helvetica-neue text-title transition-colors duration-200 ${
+                className={`font-system text-title transition-colors duration-200 ${
                   isActive(item.path) ? 'font-semibold text-ink' : 'font-normal text-ink-secondary'
                 }`}
               >
@@ -152,7 +152,7 @@ export default function Header() {
                 onClick={() => toggleLanguage('en')}
                 disabled={isPending}
                 aria-pressed={locale === 'en'}
-                className={`font-helvetica-neue text-title text-center transition-colors duration-200 ${
+                className={`font-system text-title text-center transition-colors duration-200 ${
                   locale === 'en' ? 'font-semibold text-ink' : 'font-normal text-ink-secondary'
                 }`}
               >
@@ -163,7 +163,7 @@ export default function Header() {
                 onClick={() => toggleLanguage('jp')}
                 disabled={isPending}
                 aria-pressed={locale === 'jp'}
-                className={`font-helvetica-neue text-title text-center transition-colors duration-200 ${
+                className={`font-system text-title text-center transition-colors duration-200 ${
                   locale === 'jp' ? 'font-semibold text-ink' : 'font-normal text-ink-secondary'
                 }`}
               >
@@ -220,7 +220,7 @@ export default function Header() {
                   <Link
                     href={item.path}
                     aria-current={isActive(item.path) ? 'page' : undefined}
-                    className={`text-body-3xl font-merriweather ${
+                    className={`text-body-3xl font-system ${
                       isActive(item.path) ? 'font-semibold' : 'font-normal'
                     }`}
                     style={{
@@ -262,7 +262,7 @@ export default function Header() {
                   onClick={() => toggleLanguage('en')}
                   disabled={isPending}
                   aria-pressed={locale === 'en'}
-                  className={`text-title font-merriweather ${locale === 'en' ? 'font-semibold' : 'font-normal'}`}
+                  className={`text-title font-system ${locale === 'en' ? 'font-semibold' : 'font-normal'}`}
                 >
                   EN
                 </button>
@@ -271,7 +271,7 @@ export default function Header() {
                   onClick={() => toggleLanguage('jp')}
                   disabled={isPending}
                   aria-pressed={locale === 'jp'}
-                  className={`text-title font-merriweather ${locale === 'jp' ? 'font-semibold' : 'font-normal'}`}
+                  className={`text-title font-system ${locale === 'jp' ? 'font-semibold' : 'font-normal'}`}
                 >
                   JP
                 </button>

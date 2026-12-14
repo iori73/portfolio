@@ -98,7 +98,7 @@ function ArtworkCardComponent({
       <div className="flex flex-col gap-1 tracking-wider">
         <span
           className={`text-caption md:text-lg leading-tight text-ink ${
-            locale === 'jp' ? getHeadingFontClass() : 'font-switzer font-medium'
+            locale === 'jp' ? getHeadingFontClass() : 'font-system font-medium'
           }`}
         >
           {locale === 'jp' ? card.title.ja : card.title.en}

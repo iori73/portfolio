@@ -13,12 +13,13 @@
 
 | フォント | Tailwind クラス | 用途 | 読み込み |
 |---|---|---|---|
-| Switzer | `font-switzer` | 見出し（EN）、サイドバーナビ | セルフホスト (WOFF2, Fontshare) |
-| Helvetica Neue | `font-helvetica-neue` | 本文（EN）、UI 要素 | システムフォント |
-| Noto Sans JP | `font-noto-sans-jp` | 見出し（JP）、本文（JP） | Google Fonts |
-| Space Grotesk | `font-space-grotesk` | タグ、キャプション、メタラベル | Google Fonts |
-| Merriweather Sans | `font-merriweather` | GymDashboardHero 内見出し、モバイルナビ | Google Fonts / ローカル |
-| Fira Mono | `font-fira-mono` | ホームのヒーロー説明窓のキャプション・注記（試作、2026-11-29）。日本語は Noto Sans JP に落ちる | next/font/google（`--font-fira-mono`） |
+| 端末の標準書体（Apple では SF Pro） | `font-system` | 見出し・本文（EN）、UI 要素 | 端末の書体（`-apple-system, 'Segoe UI', system-ui, Roboto, …`）。SF は Apple のライセンスでウェブに置けないので読み込まない |
+| Noto Sans JP | `font-noto-sans-jp` | 見出し（JP）、本文（JP） | next/font（セルフホスト） |
+| Space Mono | `font-space-mono` | タグ、キャプション、メタラベル（「コード」の感じ） | next/font（セルフホスト）。400 / 700 のみ（semibold は Bold で表示） |
+
+> 2026-12-14 に 5 書体から 3 書体へ。Switzer・Helvetica Neue・Merriweather Sans・Space Grotesk・Fira Mono はサイトから外した。
+> PDF（`app/print`）だけは、どの端末で作っても同じになるよう Switzer（`PDF Head`）と Space Grotesk を `app/print/print-fonts.css` で使い続けている。
+> Windows で `'Segoe UI'` を `system-ui` より先に置くのは、日本語の Windows で `system-ui` が英字を Meiryo 等にするため。
 
 ### 1.2 Font Weight
 
@@ -34,11 +35,11 @@
 `src/hooks/useFonts.ts` の3つのフックで制御:
 
 **`useBodyFont()` → `getBodyFontClass()`**
-- EN: `font-helvetica-neue`
+- EN: `font-system`
 - JP: `font-noto-sans-jp font-light`
 
 **`useHeadingFont()` → `getHeadingFontClass()`**
-- EN: `''`（空文字 — `@layer base` の `font-switzer font-medium` が適用）
+- EN: `''`（空文字 — `@layer base` の `font-system font-medium` が適用）
 - JP: `font-noto-sans-jp font-medium`
 
 **`useJPFontSize()` → `jpFontSize(mobile, desktop, mobileJP?, desktopJP?)`**
@@ -111,7 +112,7 @@
 | ケーススタディ本文・リード文 | `text-body-lg` + `getBodyFontClass()` | 19px → 21px |
 | 英語と併記される日本語 | `text-body-lg-jp font-noto-sans-jp font-light` | 16px → 18px |
 | 補助テキスト | `text-body-sm` + `getBodyFontClass()` | 14px → 15px |
-| タグ・ラベル | `text-label font-space-grotesk` | 14px → 15px |
+| タグ・ラベル | `text-label font-space-mono` | 14px → 15px |
 | 微小テキスト | `text-caption` | 13px (固定) |
 
 > **和欧の光学サイズ差**: 同じ px でも Noto Sans JP の字面は Helvetica Neue の
@@ -122,14 +123,14 @@
 
 ### 1.7 見出しのスタイル適用方法
 
-`@layer base` で全 h1-h6 に `font-switzer font-medium` が自動適用される。
+`@layer base` で全 h1-h6 に `font-system font-medium` が自動適用される。
 
 ```tsx
 // 新スケール（推奨）— md: プレフィックス不要
 <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
 
 // ラベル・タグ
-<span className="text-label font-space-grotesk text-ink-tertiary">
+<span className="text-label font-space-mono text-ink-tertiary">
 ```
 
 **禁止**: インライン `style={{ fontFamily: '...', fontWeight: 500 }}` は使わない。
@@ -265,7 +266,7 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 ### 5.1 タグ
 
 ```tsx
-<span className="font-space-grotesk text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+<span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
   Tag Name
 </span>
 ```
@@ -273,7 +274,7 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 ### 5.2 メタラベル（Timeline, My Skills 等）
 
 ```tsx
-<span className="text-label font-space-grotesk font-semibold text-ink-tertiary mb-2 block">
+<span className="text-label font-space-mono font-semibold text-ink-tertiary mb-2 block">
   Label
 </span>
 <p className="text-body-lg tracking-[0.2px]">
@@ -331,7 +332,7 @@ className="text-left text-heading-sm font-switzer transition-transform duration-
 | サムネの比率 | **8:5** | 詳細ページのヒーロー `aspect-[8/5]`、`TransitionOverlay.tsx` の `heightRatio = 5/8` と同じ。3か所一緒に変える |
 | 外枠 | `p-2 rounded-card bg-surface-muted` | 絵の地色がページの地に近くても縁が読める（2026-09-23 河野の決定） |
 | 画像の角丸 | `rounded-media`（8px） | |
-| タグ | `font-space-grotesk text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary` | `md:` でサイズを変えない（`text-label` が自動でレスポンシブ） |
+| タグ | `font-space-mono text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary` | `md:` でサイズを変えない（`text-label` が自動でレスポンシブ） |
 | ノード型のサムネ | `thumbClassName="bg-surface-raised"` | 図版を組むもの（figma-plugins のデッキ）だけ |
 | 年と役割の1行 | `meta` に `projects.<key>.meta`。`text-body-sm text-ink-secondary`、タイトル行の下（`mb-2`）、説明の上（`mb-4`） | 書類選考で、一覧だけで時期と担当が分かるように（2026-12-04 河野の決定）。3枚とも必ず渡す |
 
@@ -343,7 +344,7 @@ className="text-left text-heading-sm font-switzer transition-transform duration-
 
 - ヒーロー: 全幅、`aspect-[8/5]`、地色は `bg-surface-muted` か `bg-surface-raised`（任意の16進数を書かない）
 - 本文の図版: **16:9（1200×675）**。縦長にしたいときは、別の図に分けるか、並べて16:9に収める
-- 図版の角丸: `rounded-media`。キャプションは `figcaption`（`font-space-grotesk`）
+- 図版の角丸: `rounded-media`。キャプションは `figcaption`（`font-space-mono`）
 - 画像の中に文字を焼き込まない（言語で読めなくなる）。必要なら `-en` / `-jp` を別ファイルにする
 - 情報カード（`p-5 md:p-6 rounded-xl bg-surface-muted`）は ukiyoe と同じ寸法
 - 区切り線は `border-line-section`（`border-black/10` を使わない）

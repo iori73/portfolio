@@ -329,7 +329,7 @@ export default function HeroPatterns() {
         <ol className={`flex flex-wrap items-center ${big ? 'gap-2' : 'gap-1.5'}`}>
           {[t('step1'), t('step2'), t('step3')].map((label, i) => (
             <li key={label} className="contents">
-              {i > 0 && <span aria-hidden="true" className={`font-fira-mono leading-none text-white/70 ${big ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
+              {i > 0 && <span aria-hidden="true" className={`font-space-mono leading-none text-white/70 ${big ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
               {/* the current stage is full white; the others fade (and screen readers hear which is current) */}
               <span className={`inline-flex items-center gap-2 transition-opacity duration-300 motion-reduce:transition-none ${phase === i + 1 ? 'opacity-100' : 'opacity-60'}`}>
                 <span className={`leading-[1.2] ${big ? 'text-[15px]' : 'text-[13px]'}`}>
@@ -373,7 +373,7 @@ export default function HeroPatterns() {
             </svg>
             {t('another')}
           </button>
-          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">
+          <p className="font-space-mono text-[12px] leading-[1.5] text-white/70">
             {/* one verb per device (owner, 12-01): "click" with a mouse, "tap" on a touch screen */}
             <span className="[@media(hover:none)]:hidden">{t('orCircle')}</span>
             <span className="hidden [@media(hover:none)]:inline">{t('orCircleTap')}</span>
@@ -383,7 +383,7 @@ export default function HeroPatterns() {
             to see the rest). Seen ones show their stencil, the rest are faint; the current one has a white ring.
             A tap shows that pattern. Large enough to see each stencil (owner, 12-01: older eyes): 44px on phones (7 a row), 52px beside the window on large screens; 4px gap. */}
         <div className="grid gap-2">
-          <p data-hero-seen id="hero-palette-label" className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
+          <p data-hero-seen id="hero-palette-label" className="font-space-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
           <ul aria-labelledby="hero-palette-label" className="flex flex-wrap gap-1">
             {HERO_PATTERN_IDS.map((id: string) => {
               const isCurrent = id === patternId;
@@ -410,7 +410,7 @@ export default function HeroPatterns() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-white/20 pt-2 font-fira-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
+      <p className="border-t border-white/20 pt-2 font-space-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
     </div>
   );
 
@@ -568,7 +568,7 @@ export default function HeroPatterns() {
           )}
         </button>
         {/* 14px (owner, 12-05: 12px was too small to read) */}
-        <p className="font-fira-mono text-[14px] leading-[1.5] text-ink-tertiary">
+        <p className="font-space-mono text-[14px] leading-[1.5] text-ink-tertiary">
           <span className="[@media(hover:none)]:hidden">{t('hint')}</span>
           <span className="hidden [@media(hover:none)]:inline">{t('hintTap')}</span>
         </p>

@@ -99,7 +99,7 @@ export default function PipelineSection({ bodyFontClass, headingFontClass }: Pro
                   aria-hidden
                 />
               </div>
-              <span className="font-space-grotesk text-title-sm font-semibold text-ink mb-1">
+              <span className="font-space-mono text-title-sm font-semibold text-ink mb-1">
                 {step.label}
               </span>
               <span className={`text-body text-ink-tertiary ${bodyFontClass}`}>

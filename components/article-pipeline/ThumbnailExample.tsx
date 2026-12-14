@@ -11,7 +11,7 @@ interface Props {
 
 function Num({ n }: { n: number }) {
   return (
-    <span className="relative inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-full bg-ink text-surface font-space-grotesk text-label leading-none">
+    <span className="relative inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-full bg-ink text-surface font-space-mono text-label leading-none">
       {n}
     </span>
   );
@@ -20,7 +20,7 @@ function Num({ n }: { n: number }) {
 function StepLabel({ n, children, heading }: { n: string; children: React.ReactNode; heading: string }) {
   return (
     <h3 className={`flex items-baseline gap-3 text-title mb-4 ${heading}`}>
-      <span className="font-space-grotesk text-title-sm text-ink-tertiary">{n}</span>
+      <span className="font-space-mono text-title-sm text-ink-tertiary">{n}</span>
       {children}
     </h3>
   );

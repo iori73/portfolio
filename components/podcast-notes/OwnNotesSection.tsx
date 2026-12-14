@@ -72,7 +72,7 @@ function NoteBlockView({
     case 'code':
       return (
         <pre className="rounded-card bg-surface-muted p-4 overflow-x-auto">
-          <code className="font-space-grotesk text-body-sm text-ink-secondary whitespace-pre">
+          <code className="font-space-mono text-body-sm text-ink-secondary whitespace-pre">
             {block.text}
           </code>
         </pre>
@@ -133,7 +133,7 @@ export default function OwnNotesSection({
       <div className="flex flex-col gap-8">
         {sections.map((section, i) => (
           <div key={i} className="flex flex-col gap-3">
-            <h3 className="font-space-grotesk text-label font-semibold text-ink uppercase tracking-caps">
+            <h3 className="font-space-mono text-label font-semibold text-ink uppercase tracking-caps">
               {section.heading}
             </h3>
             <NoteBlocks blocks={section.blocks} bodyFontClass={bodyFontClass} />

@@ -17,7 +17,7 @@ interface CategoryTagProps {
  */
 export default function CategoryTag({ category, notionColor, children, className = '' }: CategoryTagProps) {
   return (
-    <span className={`font-space-grotesk ${className}`} style={getCategoryTagStyle(category, notionColor)}>
+    <span className={`font-space-mono ${className}`} style={getCategoryTagStyle(category, notionColor)}>
       {children ?? category}
     </span>
   );

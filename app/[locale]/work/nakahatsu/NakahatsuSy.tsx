@@ -31,7 +31,7 @@ type Credit = [string, string];
 type PaletteColor = { name: string; hex: string; rgb: string; use: string; fg: string };
 type Palette = { rows: string[]; colors: PaletteColor[] };
 
-const LABEL = 'text-body font-space-grotesk font-semibold text-ink-tertiary';
+const LABEL = 'text-body font-space-mono font-semibold text-ink-tertiary';
 
 /**
  * 色の見本（1色=1枚）。地の色と文字の色は、色そのものが内容なので、値（HEX）をそのまま使う。
@@ -44,12 +44,12 @@ function Swatch({ c, rows, className }: { c: PaletteColor; rows: string[]; class
       className={`flex flex-col gap-6 p-6 md:p-10 ${light ? 'ring-1 ring-inset ring-black/10' : ''} ${className ?? ''}`}
       style={{ backgroundColor: c.hex, color: c.fg }}
     >
-      <p className="font-space-grotesk text-body tracking-[0.12em]">{c.name}</p>
+      <p className="font-space-mono text-body tracking-[0.12em]">{c.name}</p>
       <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-3 text-body">
         <dt className="opacity-80">{rows[0]}</dt>
-        <dd className="font-space-grotesk">{c.hex}</dd>
+        <dd className="font-space-mono">{c.hex}</dd>
         <dt className="opacity-80">{rows[1]}</dt>
-        <dd className="font-space-grotesk">{c.rgb}</dd>
+        <dd className="font-space-mono">{c.rgb}</dd>
         <dt className="opacity-80">{rows[2]}</dt>
         <dd>{c.use}</dd>
       </dl>
@@ -74,13 +74,13 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
       <Image src={`/work/nakahatsu/logo-${logo}.png`} alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
       <div className="flex flex-col">
         <p className="text-caption leading-tight text-ink-tertiary">{k}</p>
-        <p className="font-space-grotesk text-body-lg font-bold leading-tight text-ink">{n}</p>
+        <p className="font-space-mono text-body-lg font-bold leading-tight text-ink">{n}</p>
       </div>
     </div>
   );
   const row = (name: string, children: React.ReactNode) => (
     <div className="flex flex-col gap-2 md:flex-row md:gap-5">
-      <p className="font-space-grotesk text-caption font-bold text-ink md:w-[112px] md:shrink-0">{name}</p>
+      <p className="font-space-mono text-caption font-bold text-ink md:w-[112px] md:shrink-0">{name}</p>
       <div className="flex min-w-0 flex-col gap-3 rounded-md bg-[var(--nk-surface)] p-3.5 md:flex-1 md:px-5 md:py-[18px]">{children}</div>
     </div>
   );
@@ -102,7 +102,7 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
         <>
           <div className={box}>
             <Image src="/work/nakahatsu/logo-shopify.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
-            <p className="font-space-grotesk text-title-sm font-bold text-ink">Shopify</p>
+            <p className="font-space-mono text-title-sm font-bold text-ink">Shopify</p>
           </div>
           <ul className="flex flex-wrap gap-2">
             {f.pages.map((p) => (
@@ -120,7 +120,7 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
               ].map((l, i) => (
                 <li key={l.code} className={`relative flex items-center gap-2 px-1 py-0.5 ${i > 0 ? 'ml-1 pl-2 before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-ink/35' : ''}`}>
                   <Image src={`/work/nakahatsu/flag-${l.flag}.svg`} alt="" width={16} height={16} className="h-4 w-4 shrink-0 rounded-full shadow-[0_0_0_1px_var(--nk-border)]" />
-                  <span className={`font-space-grotesk text-caption text-ink ${l.current ? 'font-semibold' : ''}`}>{l.code}</span>
+                  <span className={`font-space-mono text-caption text-ink ${l.current ? 'font-semibold' : ''}`}>{l.code}</span>
                 </li>
               ))}
             </ul>
@@ -395,7 +395,7 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
                 <div className="grid grid-cols-2 gap-x-2 gap-y-4 md:grid-cols-4 md:gap-4">
                   {files.map((f, k) => (
                     <div key={f} className="flex min-w-0 flex-col gap-1.5">
-                      <p className="font-space-grotesk text-caption font-bold text-ink-tertiary">{shots.dates[k]}</p>
+                      <p className="font-space-mono text-caption font-bold text-ink-tertiary">{shots.dates[k]}</p>
                       <a href={shots.urls[k]} target="_blank" rel="noopener noreferrer" aria-label={`${shots.dates[k]} ${shots.linkLabel}`} className="block min-h-11 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
                         <Image src={`/work/nakahatsu/ig-shot-${f}.webp`} alt={shots.alts[k]} width={780} height={1210} className="h-auto w-full rounded-md" />
                       </a>
