@@ -591,7 +591,7 @@ export default function HeroPatterns() {
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
       </button>
     );
-    const frame = (size: number, style: React.CSSProperties) => (
+    const frame = (size: number, style: React.CSSProperties, capMax?: number) => (
       <figure data-hero-fade className="absolute m-0" style={{ width: size, ...style }}>
         <div className="overflow-hidden rounded-full bg-[#2a2a2c]" style={{ width: size, height: size }}>
           {img ? (
@@ -602,7 +602,7 @@ export default function HeroPatterns() {
             <div className="grid h-full w-full place-items-center font-fira-mono text-[13px] text-white/45">参考画像（収集中）</div>
           )}
         </div>
-        {img && <figcaption className="mt-2 font-fira-mono text-[11px] leading-[1.5] text-white/60">{img.artist}『{img.title}』{img.date}・{img.institution}（{img.license}）</figcaption>}
+        {img && <figcaption className="mt-2 font-fira-mono text-[11px] leading-[1.5] text-white/60" style={capMax ? { maxWidth: capMax } : undefined}>{img.artist}『{img.title}』{img.date}・{img.institution}（{img.license}）</figcaption>}
       </figure>
     );
     const palette = (cols: number, sz: number) => (
@@ -677,7 +677,7 @@ export default function HeroPatterns() {
             {geo.side ? (
               <>
                 <div data-hero-fade data-hero-g-text className="absolute" style={{ left: textL, top: textT, width: textW }}>{title(textW < 480 ? 'sm' : 'lg')}</div>
-                {frame(imgS, { left: imgL, top: imgT })}
+                {frame(imgS, { left: imgL, top: imgT }, W - imgL - 24)}
                 {swap({ left: geo.cx - 70, top: geo.cy + geo.r + 22 })}
                 <div data-hero-fade className="absolute" style={{ left: geo.cx + geo.r + 84, top: geo.cy + geo.r * 0.2, width: W - (geo.cx + geo.r + 84) - 80 }}>
                   {palette(11, Math.min(64, Math.floor((W - (geo.cx + geo.r + 84) - 80 - 10 * 8) / 11)))}
