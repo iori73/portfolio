@@ -156,6 +156,12 @@ export default function HeroPatterns() {
   const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | null>(null);
   const variantRef = useRef<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | null>(null);
   const [closeV, setCloseV] = useState<'a' | 'b' | 'c' | 'd'>('d');
+  const [gTextH, setGTextH] = useState(260);
+  useLayoutEffect(() => {
+    if (variant !== 'g' || !open) return;
+    const el = document.querySelector<HTMLElement>('[data-hero-g-text]');
+    if (el && Math.abs(el.offsetHeight - gTextH) > 4) setGTextH(el.offsetHeight);
+  });
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('layout');
     if (v === 'a' || v === 'b' || v === 'c' || v === 'd' || v === 'e' || v === 'f' || v === 'g') { setVariant(v); variantRef.current = v; }
@@ -602,7 +608,7 @@ export default function HeroPatterns() {
             <div className="grid h-full w-full place-items-center font-fira-mono text-[13px] text-white/45">参考画像（収集中）</div>
           )}
         </div>
-        {img && <figcaption className="mt-2 font-fira-mono text-[11px] leading-[1.5] text-white/60" style={capMax ? { maxWidth: capMax } : undefined}>{img.artist}『{img.title}』{img.date}・{img.institution}（{img.license}）</figcaption>}
+        {img && <figcaption title={`${img.artist}『${img.title}』${img.date}・${img.institution}（${img.license}）`} className="mt-2 line-clamp-2 font-fira-mono text-[11px] leading-[1.5] text-white/60" style={capMax ? { maxWidth: capMax } : undefined}>{/^(unknown|not listed)/i.test(img.artist) || !img.artist ? '' : img.artist}『{img.title}』{img.date}・{img.institution}</figcaption>}
       </figure>
     );
     const palette = (cols: number, sz: number) => (
@@ -647,7 +653,7 @@ export default function HeroPatterns() {
     const W = geo.vw, H = geo.vh, header = headerHeight();
     // Desktop: the image circle never overlaps the text or the palette, at any width. The text's width is what is
     // left of the circle's left edge across the text's height; if that is too narrow, the circle shrinks.
-    const textL = geo.cx - geo.r, textT = Math.max(header + 8, geo.cy - geo.r - 250), TEXT_H = 210, GAP = 32;
+    const textL = geo.cx - geo.r, textT = Math.max(header + 8, geo.cy - geo.r - 250), TEXT_H = gTextH, GAP = 32, CAP = 60;
     const palT = geo.cy + geo.r * 0.2;
     let imgS = Math.round(W * 0.52), imgL = W * 0.5, imgT = -W * 0.17, textW = 640;
     for (let k = 0; k < 40; k++) {
@@ -659,7 +665,7 @@ export default function HeroPatterns() {
         minLeft = Math.min(minLeft, ccx - Math.sqrt(r * r - dy * dy));
       }
       textW = Math.min(640, (minLeft === Infinity ? W - 80 : minLeft) - GAP - textL);
-      const clearsPalette = imgT + imgS <= palT - 16 || imgL >= W - 80;
+      const clearsPalette = imgT + imgS + CAP <= palT - 12; // the circle and its credit line stay above the palette
       if (textW >= 340 && clearsPalette) break;
       // shrink toward the top-right corner
       imgS = Math.round(imgS * 0.94); imgL = W - imgS * 0.96 + (W * 0.5 + W * 0.52 * 0.96 - W) * 0; imgT = -imgS * 0.33;
