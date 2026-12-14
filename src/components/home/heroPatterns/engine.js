@@ -546,7 +546,10 @@ let INK = '#0A0A0A', MIRU = '#596327';
   }
 
 // the patterns the hero cycles through (liked + the tea masters' fabrics)
-export const HERO_PATTERN_IDS = PATTERNS.filter(function (q) { return q.g === 'liked' || q.g === 'chajin'; }).map(function (q) { return q.id; });
+export const HERO_PATTERN_IDS_ALL = PATTERNS.filter(function (q) { return q.g === 'liked' || q.g === 'chajin'; }).map(function (q) { return q.id; });
+// PROTOTYPE (2026-12-14, owner: 「枠のある10に絞りたい」 on Figma 'ideas'): the hero rotates only the 10 framed patterns, starting with 青海波.
+export const HERO_PATTERN_IDS = ['seigaiha', 'ichimatsu', 'komochi', 'shippo', 'samekomon', 'kuruwa', 'sankuzushi', 'kasumi', 'mandala', 'karakusa'];
+export const HERO_FIRST = HERO_PATTERN_IDS[0];
 
 /**
  * Start the hero on a canvas. Returns { next, show, destroy }.
@@ -558,7 +561,7 @@ export function mountHeroPatterns(canvas, opts) {
   opts = opts || {};
   var css = getComputedStyle(document.documentElement);
   INK = css.getPropertyValue('--ink').trim() || INK;
-  var g = canvas.getContext('2d'), sim = null, current = opts.initial || 'asanoha', raf = 0, visible = true, alive = true;
+  var g = canvas.getContext('2d'), sim = null, current = opts.initial || HERO_FIRST, raf = 0, visible = true, alive = true;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Reduced motion: the steps still run (the still frame must show the pattern), but a few at a time across frames,
   // never in one block (1400 steps at once froze the page for ~2 s). The frame is drawn once, when they are done.

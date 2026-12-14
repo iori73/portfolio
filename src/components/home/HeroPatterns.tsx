@@ -6,7 +6,7 @@ import { PATTERN_IMAGES } from './heroPatterns/protoPatternImages';
 import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
-import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
+import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS, HERO_FIRST } from './heroPatterns/engine';
 
 /**
  * The home hero's moving area: slime-mold particles spread under the headline, fill the area,
@@ -140,8 +140,8 @@ export default function HeroPatterns() {
   const closingRef = useRef(false);
 
   const [phase, setPhase] = useState(1);
-  const [patternId, setPatternId] = useState('asanoha');
-  const [seen, setSeen] = useState<Set<string>>(() => new Set(['asanoha']));
+  const [patternId, setPatternId] = useState<string>(HERO_FIRST);
+  const [seen, setSeen] = useState<Set<string>>(() => new Set([HERO_FIRST]));
   const [open, setOpen] = useState(false);
   const [geo, setGeo] = useState<Geo | null>(null);
   const [paused, setPaused] = useState(false);
