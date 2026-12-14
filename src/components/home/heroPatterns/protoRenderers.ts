@@ -121,6 +121,50 @@ const sen: Renderer = (g, S, scale) => {
   g.drawImage(img, 0, 0, W, H);
 };
 
+/** density per cell (same map as trailImage, without painting), cached on the sim */
+function densityMap(S: Sim, passes = 2) {
+  trailImage(S, () => [0, 0, 0, 0], passes);
+  return S._da as Float32Array;
+}
+
+/**
+ * 点描 — evenly spaced round dots (a jittered hex lattice ≈ blue noise, so dots never clump), shown where the
+ * particles are dense. More density → more dots and a warmer colour: blue at the thin edge, orange in the body,
+ * yellow-green at the core. Each dot keeps its own random threshold and tint, so the mix shimmers but stays put.
+ */
+const tenbyo: Renderer = (g, S, scale, CS) => {
+  const { W, H } = size(g, S, scale);
+  g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over';
+  g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, W, H);
+  const GW = S.GW, GH = S.GH, SP = 3.2; // lattice spacing, in cells
+  if (!S._dots) {
+    const pts: number[] = [];
+    let row = 0;
+    for (let y = SP / 2; y < GH; y += SP * 0.866, row++) {
+      for (let x = (row % 2 ? SP : SP / 2); x < GW; x += SP) {
+        pts.push(x + (Math.random() - 0.5) * SP * 0.3, y + (Math.random() - 0.5) * SP * 0.3, Math.random(), Math.random(), Math.random());
+      }
+    }
+    S._dots = new Float32Array(pts);
+  }
+  const D = S._dots as Float32Array, A = densityMap(S, 3);
+  const k = CS * scale, r = SP * 0.27 * k;
+  const blue = new Path2D(), orange = new Path2D(), green = new Path2D(), yellow = new Path2D();
+  for (let i = 0; i < D.length; i += 5) {
+    const x = D[i], y = D[i + 1];
+    const c = Math.min(GW - 1, x | 0) + Math.min(GH - 1, y | 0) * GW;
+    const v = Math.min(1, A[c] * 3.2);
+    if (v < 0.03 + D[i + 2] * 0.62) continue;              // denser → more of the lattice is lit (never all of it)
+    const u = v + (D[i + 3] - 0.5) * 0.35;                 // tint by density, with per-dot jitter
+    const p = u < 0.4 ? blue : u < 0.78 ? orange : D[i + 4] < 0.5 ? green : yellow;
+    const px = x * k, py = y * k; p.moveTo(px + r, py); p.arc(px, py, r, 0, Math.PI * 2);
+  }
+  g.fillStyle = '#5b8df2'; g.fill(blue);
+  g.fillStyle = '#f0773f'; g.fill(orange);
+  g.fillStyle = '#7fd36a'; g.fill(green);
+  g.fillStyle = '#dbe45c'; g.fill(yellow);
+};
+
 export type Variant = { id: string; title: string; en: string; renderer?: Renderer; body: string; refs: { label: string; url: string }[] };
 
 export const VARIANTS: Variant[] = [
@@ -143,4 +187,7 @@ export const VARIANTS: Variant[] = [
   { id: 'sen', title: '線', en: 'Hairline', renderer: sen,
     body: '強く通った道だけを、細く鋭い線で描く。広がる間はほとんど見えず、網が強くなるほど線が「結晶する」。ペン画のような静けさ。いちばんミニマルで、サイトの白とも合う。',
     refs: [{ label: 'Sage Jenson — Physarum（パラメータで線の太さ・形が変わる）', url: 'https://sagejenson.com/physarum' }] },
+  { id: 'tenbyo', title: '点描', en: 'Pointillist', renderer: tenbyo,
+    body: '黒の地に、同じ大きさの丸い点を、ほぼ等間隔に置く（少し揺らした六角の格子＝ブルーノイズなので、点どうしが重ならず、群れにも見えない）。粒子が濃い所ほど点が増え、色が温かくなる。薄い縁は青、中ほどは橙、芯は黄緑。網も文様も、色の粒の集まりとして現れる。可愛く、遠目にも美しい。',
+    refs: [{ label: '参考にした作品（Pinterest）', url: 'https://jp.pinterest.com/pin/257690409914689559/' }, { label: 'Mike Bostock — Poisson-Disc Sampling（点を等間隔に散らす方法）', url: 'https://bost.ocks.org/mike/algorithms/' }, { label: 'Pointillism（点描）', url: 'https://en.wikipedia.org/wiki/Pointillism' }] },
 ];
