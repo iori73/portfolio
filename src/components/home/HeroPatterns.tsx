@@ -653,7 +653,8 @@ export default function HeroPatterns() {
         </svg>
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="hero-patterns-title" onKeyDown={trapTab} className="absolute inset-0" style={{ pointerEvents: 'none' }}>
           <div className="contents [&>*]:pointer-events-auto">
-            {lens}
+            {/* the window shows the live particles (owner, 12-14: the clean lines in Figma were a placeholder) */}
+            {new URLSearchParams(window.location.search).get('lens') === '1' && lens}
             {geo.side ? (
               <>
                 <div data-hero-fade className="absolute" style={{ left: geo.cx - geo.r, top: Math.max(header + 8, geo.cy - geo.r - 250), width: Math.min(640, W * 0.46) }}>{title('lg')}</div>
