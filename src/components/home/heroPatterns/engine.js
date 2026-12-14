@@ -482,6 +482,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
       if (S.phase < 3) { S.fullAt = S.step - 240; S.setPhase(3); }
     };
     S.draw = function (g, scale) {
+      if (opts.renderer) { opts.renderer(g, S, scale || 1, CS); return; }   // PROTOTYPE: render variants
       scale = scale || 1; var k2 = CS * scale, W = S.w * scale, H = S.h * scale;
       var ink = S.ink || INK;   // one ink per sim, so a second copy can draw in white
       g.clearRect(0, 0, W, H); g.fillStyle = ink;
@@ -573,7 +574,7 @@ export function mountHeroPatterns(canvas, opts) {
     if (w < 10 || h < 10) return;
     var wasFormed = sim && sim.phase >= 3;   // a resize keeps a formed pattern formed (no 7 s spread again)
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sim = createSim(w, h, current, { onPhase: onPhase, ink: opts.ink });
+    sim = createSim(w, h, current, { onPhase: onPhase, ink: opts.ink, renderer: opts.renderer });
     onPhase(1); opts.onPattern && opts.onPattern(current);
     if (opts.formed || wasFormed) sim.skip();
     wake();
