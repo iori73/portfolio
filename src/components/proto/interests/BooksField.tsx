@@ -108,13 +108,13 @@ export default function BooksField({ href }: { href: string }) {
       g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       const r = mulberry(7);
       if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
-      const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)', edgeC = 'hsla(30 25% 40% / 0.32)';
+      const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)', edgeC = 'hsla(30 25% 40% / 0.14)';
       for (const b of beds) { // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
         const [hh, ss] = GENRES[b.genre].paint;
         g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fillRect(b.x, b.y, b.w, b.h);
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
-        stroke(g, x0, y0, x1, y0, 0.8, r, edgeC); stroke(g, x1, y0, x1, y1, 0.8, r, edgeC);
-        stroke(g, x1, y1, x0, y1, 0.8, r, edgeC); stroke(g, x0, y1, x0, y0, 0.8, r, edgeC);
+        stroke(g, x0, y0, x1, y0, 0.6, r, edgeC); stroke(g, x1, y0, x1, y1, 0.6, r, edgeC);
+        stroke(g, x1, y1, x0, y1, 0.6, r, edgeC); stroke(g, x0, y1, x0, y0, 0.6, r, edgeC);
         for (let c = 0; c < b.cols; c++) { const x = x0 + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
         for (let k = 0; k < b.rows; k++) { const y = y0 + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
         for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, x0 + (c + 0.5) * b.sx, y0 + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
