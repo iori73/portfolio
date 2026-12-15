@@ -14,42 +14,58 @@ import { GENRES, ORDER, STATUS, PAPER, MAX_DAYS, daysOn, mulberry, jit, hash, da
 import { isVectorMode, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
-type Placed = Bed & { x: number; y: number; w: number; h: number };
+type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number };
 type Tree = { book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
 
 const BEDS: Bed[] = ORDER.map((k) => {
   const books = BOOKS.filter((b) => b.category === k || b.also.includes(k)).sort((a, b) => a.date.localeCompare(b.date));
-  const cols = Math.max(1, Math.ceil(Math.sqrt(books.length)));
-  return { genre: k, books, cols, rows: Math.max(1, Math.ceil(books.length / cols)) };
-}).filter((b) => b.books.length).sort((a, b) => (a.genre === 'none' ? 1 : b.genre === 'none' ? -1 : b.books.length - a.books.length));
+  return { genre: k, books, cols: 0, rows: 0 };
+}).filter((b) => b.books.length).sort((a, b) => b.books.length - a.books.length);
 
-/** pack the square beds in rows (largest first) at the biggest tree spacing that fits the canvas */
-function pack(W: number, H: number) {
-  const pad = Math.max(10, Math.min(W, H) * 0.035);
-  const tryPack = (sp: number) => {
-    const m = sp * 0.6, gap = sp * 0.7, out: Placed[] = [], rows: Placed[][] = [[]];
-    let x = pad, y = pad, rowH = 0;
-    for (const b of BEDS) {
-      const w = 2 * m + (b.cols - 1) * sp, h = 2 * m + (b.rows - 1) * sp;
-      if (x > pad && x + w > W - pad) { y += rowH + gap; x = pad; rowH = 0; rows.push([]); }
-      const p = { ...b, x, y, w, h };
-      out.push(p); rows[rows.length - 1].push(p);
-      x += w + gap; rowH = Math.max(rowH, h);
-    }
-    return { ok: y + rowH <= H - pad && out.every((p) => p.w <= W - 2 * pad), out, rows, bottom: y + rowH, m };
-  };
-  let lo = 2, hi = 200;
-  for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (tryPack(mid).ok) lo = mid; else hi = mid; }
-  const sp = lo, P = tryPack(sp);
-  // centre each row, then the whole block
-  for (const row of P.rows) {
-    if (!row.length) continue;
-    const last = row[row.length - 1], shift = (W - pad - (last.x + last.w)) / 2;
-    for (const p of row) p.x += shift;
+type Cell = { bed: Bed; x: number; y: number; w: number; h: number };
+
+/** squarified treemap: rectangles with area ∝ book count, as close to square as the canvas allows */
+function squarify(beds: Bed[], x: number, y: number, w: number, h: number): Cell[] {
+  // a bed is given at least 4 books' room, so a genre with one book is a small bed, not a sliver
+  const weight = (b: Bed) => Math.max(4, b.books.length);
+  const total = beds.reduce((a, b) => a + weight(b), 0), k = (w * h) / total;
+  let rest = beds.map((bed) => ({ bed, a: weight(bed) * k }));
+  const out: Cell[] = [];
+  while (rest.length) {
+    const side = Math.min(w, h);
+    const worst = (row: typeof rest) => {
+      const s = row.reduce((t, q) => t + q.a, 0), mx = Math.max(...row.map((q) => q.a)), mn = Math.min(...row.map((q) => q.a));
+      return Math.max((side * side * mx) / (s * s), (s * s) / (side * side * mn));
+    };
+    let n = 1;
+    while (n < rest.length && worst(rest.slice(0, n + 1)) <= worst(rest.slice(0, n))) n++;
+    const row = rest.slice(0, n), s = row.reduce((t, q) => t + q.a, 0);
+    if (w >= h) { const cw = s / h; let yy = y; for (const q of row) { const ch = q.a / cw; out.push({ bed: q.bed, x, y: yy, w: cw, h: ch }); yy += ch; } x += cw; w -= cw; }
+    else { const ch = s / w; let xx = x; for (const q of row) { const cw = q.a / ch; out.push({ bed: q.bed, x: xx, y, w: cw, h: ch }); xx += cw; } y += ch; h -= ch; }
+    rest = rest.slice(n);
   }
-  const dy = (H - pad - P.bottom) / 2;
-  for (const p of P.out) p.y += dy;
-  return { beds: P.out, sp, m: P.m };
+  return out;
+}
+
+/** lay the beds out as one garden plan: a treemap with even paths between beds, one tree spacing for all */
+function pack(W: number, H: number) {
+  const pad = Math.max(8, Math.min(W, H) * 0.02), gap = Math.max(6, Math.min(W, H) * 0.018);
+  const cells = squarify(BEDS, pad - gap / 2, pad - gap / 2, W - 2 * pad + gap, H - 2 * pad + gap)
+    .map((c) => ({ ...c, x: c.x + gap / 2, y: c.y + gap / 2, w: c.w - gap, h: c.h - gap }));
+  // area ∝ book count, so every bed has the same room per book: that is the one tree spacing.
+  // Each bed takes the lattice (cols × rows) closest to it, stretched a little to fill the bed edge to edge.
+  const sp = Math.sqrt(cells.reduce((t, c) => t + c.w * c.h, 0) / cells.reduce((t, c) => t + Math.max(4, c.bed.books.length), 0));
+  const beds: Placed[] = cells.map((c) => {
+    const n = c.bed.books.length;
+    let best = { c: 1, r: n, e: Infinity };
+    for (let cc = 1; cc <= n; cc++) {
+      const r = Math.ceil(n / cc), sx = c.w / cc, sy = c.h / r;
+      const e = Math.abs(Math.log(sx / sp)) + Math.abs(Math.log(sy / sp)) + 0.15 * (cc * r - n) / n;
+      if (e < best.e) best = { c: cc, r, e };
+    }
+    return { ...c.bed, cols: best.c, rows: best.r, x: c.x, y: c.y, w: c.w, h: c.h, sx: c.w / best.c, sy: c.h / best.r };
+  });
+  return { beds, sp };
 }
 
 export default function BooksField({ href }: { href: string }) {
@@ -75,19 +91,24 @@ export default function BooksField({ href }: { href: string }) {
       lastKey = `${W}x${H}`;
       const vec = isVectorMode();
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
-      const { beds, sp, m } = pack(W, H);
-      const Rmax = sp * 0.62;
+      const { beds, sp } = pack(W, H);
+      const Rmax = sp * 0.6;
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
       const g = bg.getContext('2d') as CanvasRenderingContext2D;
       g.scale(dpr, dpr);
       g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       const r = mulberry(7);
       if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
-      const lineC = 'hsla(30 22% 45% / 0.2)', dotC = 'hsla(30 20% 40% / 0.4)';
-      for (const b of beds) { // each bed: its own little planting grid, drawn by hand
-        for (let c = 0; c < b.cols; c++) { const x = b.x + m + c * sp; stroke(g, x + jit(r, 0.8), b.y + m * 0.4, x + jit(r, 0.8), b.y + b.h - m * 0.4, 0.7, r, lineC); }
-        for (let k = 0; k < b.rows; k++) { const y = b.y + m + k * sp; stroke(g, b.x + m * 0.4, y + jit(r, 0.8), b.x + b.w - m * 0.4, y + jit(r, 0.8), 0.7, r, lineC); }
-        for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, b.x + m + c * sp, b.y + m + k * sp, Math.max(0.8, sp * 0.05), r, dotC);
+      const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)', edgeC = 'hsla(30 25% 40% / 0.32)';
+      for (const b of beds) { // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
+        const [hh, ss] = GENRES[b.genre].paint;
+        g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fillRect(b.x, b.y, b.w, b.h);
+        const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
+        stroke(g, x0, y0, x1, y0, 0.8, r, edgeC); stroke(g, x1, y0, x1, y1, 0.8, r, edgeC);
+        stroke(g, x1, y1, x0, y1, 0.8, r, edgeC); stroke(g, x0, y1, x0, y0, 0.8, r, edgeC);
+        for (let c = 0; c < b.cols; c++) { const x = x0 + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
+        for (let k = 0; k < b.rows; k++) { const y = y0 + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
+        for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, x0 + (c + 0.5) * b.sx, y0 + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
       }
       const total = beds.reduce((a, b) => a + b.books.length, 0), step = 3.2 / total;
       let n = 0;
@@ -95,7 +116,7 @@ export default function BooksField({ href }: { href: string }) {
       for (const b of beds) b.books.forEach((book, i) => {
         const R = radiusFor(daysOn(book), Rmax);
         const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
-        trees.push({ book, R, x: b.x + m + (i % b.cols) * sp, y: b.y + m + Math.floor(i / b.cols) * sp, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
+        trees.push({ book, R, x: b.x + ((i % b.cols) + 0.5) * b.sx, y: b.y + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
       });
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
@@ -194,9 +215,9 @@ export default function BooksField({ href }: { href: string }) {
       </div>
 
       <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <ul className="flex min-w-0 flex-wrap gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
+        <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
           {legend.map((k) => (
-            <li key={k} className="grid w-[68px] justify-items-center gap-0.5 text-center">
+            <li key={k} className="grid justify-items-center gap-0.5 text-center sm:w-[68px]">
               <Mini genre={k} days={MAX_DAYS} Rmax={18} size={40} label={GENRES[k].en} />
               <span className="text-[14px] leading-tight text-ink-secondary">{en ? GENRES[k].en : GENRES[k].jp}</span>
             </li>
