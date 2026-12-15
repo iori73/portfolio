@@ -115,7 +115,7 @@ import { AP_STEPS, AP_TAGS } from '@/src/data/articlePipeline';
 import ArticlePipelineDiagram from '@/components/article-pipeline/ProcessDiagram';
 import BooksField from '@/src/components/proto/interests/BooksField';
 
-// 読書は森: tags shown under the title, like the other experiments
+// Reading Log: tags shown under the title, like the other experiments
 const RF_TAGS = ['Data Visualization', 'Canvas', 'Notion API'] as const;
 
 const ExperimentPage: React.FC = () => {
@@ -224,8 +224,8 @@ const ExperimentPage: React.FC = () => {
         <h1 className="text-display mb-2">Experiment</h1>
         <p className={`max-w-full text-body-lg ${getBodyFontClass()}`}>{t('description')}</p>
       </section>
-      {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): 読書は森 (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
-      {/* 読書は森 (2026-12): the reading list as a garden. Square thumbnail = the garden drawn 2x, top-left crop; the button opens the full page */}
+      {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
+      {/* Reading Log (2026-12), made by treating reading as a forest: the reading list as a garden. Square thumbnail = the garden drawn 2x, top-left crop; the button opens the full page */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
         <div className="lg:col-span-6">
           <div className="mx-auto w-full max-w-[240px] md:max-w-sm">
@@ -333,7 +333,7 @@ const ExperimentPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 3件目: Article Pipeline（note / Medium の記事づくり）。同じ2分割ブロック。内容は src/data/articlePipeline.ts */}
+      {/* Podcast Notes (2026-03): the oldest, so it comes last */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 pt-12 border-t border-line-subtle">
         <div className="lg:col-span-6 relative">
           <div className="absolute inset-0 -z-10"></div>
@@ -414,8 +414,6 @@ const ExperimentPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* 2件目: Bilingual Books（podcast）。1件目と同じ2分割ブロック。内容は src/data/bilingualBooks.ts */}
 
       {/* Favorite Visuals: personal collection, intentionally hidden from the live site (code kept for potential reuse) */}
     </div>
