@@ -11,6 +11,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DAILY, SNAPSHOT_DATE } from './data/github';
+import { isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
 
 type Mode = 'paper' | 'night';
 type Cell = { date: string; count: number; level: number; x: number; y: number; s: number; order: number };
@@ -54,11 +55,11 @@ function paintTiles(mode: Mode, px: number) {
   for (let lv = 0; lv < 5; lv++) {
     const row: HTMLCanvasElement[] = [];
     for (let v = 0; v < 8; v++) {
-      const cv = document.createElement('canvas'); cv.width = cv.height = size;
+      const cv = makeCanvas(size, size);
       const g = cv.getContext('2d') as CanvasRenderingContext2D;
       const [h, s, l] = PALETTE[mode].levels[lv];
       const hh = h + (R() - 0.5) * 10, ss = s + (R() - 0.5) * 10, ll = l + (R() - 0.5) * (lv ? 8 : 4);
-      const path = new Path2D();
+      const path = makePath();
       if (mode === 'paper') {
         // a square painted with a brush: corners pulled a little, edges that wander
         const half = px * 0.46, pts: [number, number][] = [];
@@ -114,7 +115,7 @@ function paintTiles(mode: Mode, px: number) {
 }
 
 function grain(mode: Mode, w: number, h: number) {
-  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cv = makeCanvas(w, h);
   const g = cv.getContext('2d') as CanvasRenderingContext2D;
   g.fillStyle = PALETTE[mode].ground; g.fillRect(0, 0, w, h);
   const img = g.getImageData(0, 0, w, h), d = img.data, R = rng(3);
@@ -153,6 +154,7 @@ export default function GithubCalendar() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [frameW, setFrameW] = useState(0);
   const [mode, setMode] = useState<Mode>('paper');
+  const [svg, setSvg] = useState<string | null>(null);
   const [hover, setHover] = useState<{ cell: Cell; left: number; top: number } | null>(null);
   const [locale, setLocale] = useState<'jp' | 'en'>('jp');
   const progress = useRef(0);
@@ -191,11 +193,14 @@ export default function GithubCalendar() {
   useEffect(() => { const el = scrollRef.current; if (!el || !layout) return; requestAnimationFrame(() => { el.scrollLeft = el.scrollWidth > el.clientWidth + 2 ? el.scrollWidth : 0; }); }, [layout]);
 
   const draw = useCallback((p: number) => {
-    const cv = canvasRef.current; if (!cv || !layout) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const real = canvasRef.current; if (!real || !layout) return;
+    const vec = isVectorMode();
+    const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
     const W = layout.width, H = layout.height;
+    const vc = vec ? new VecCanvas(W, H) : null; // vectors for Figma: record the drawing as SVG
+    const cv = real;
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = `${W}px`; cv.style.height = `${H}px`; }
-    const g = cv.getContext('2d') as CanvasRenderingContext2D;
+    const g = vc ? vc.getContext() : (cv.getContext('2d') as CanvasRenderingContext2D);
     const key = `${mode}:${W}:${H}:${layout.s}:${dpr}`;
     const store = cv as unknown as { _k?: string; _grain?: HTMLCanvasElement; _tiles?: HTMLCanvasElement[][] };
     if (store._k !== key) { store._k = key; store._grain = grain(mode, Math.round(W * dpr), Math.round(H * dpr)); store._tiles = paintTiles(mode, layout.s * (1 - layout.gapR) * dpr); }
@@ -220,6 +225,7 @@ export default function GithubCalendar() {
     letter(g, 'Less', kx, fy, 12, P.muted, 5, 0.02);
     for (let lv = 0; lv < 5; lv++) g.drawImage(tiles[lv][lv], kx + 34 + lv * s + (s - tSize) / 2, fy - s * 0.78 + (s - tSize) / 2, tSize, tSize);
     letter(g, 'More', kx + 40 + 5 * s, fy, 12, P.muted, 6, 0.02);
+    if (vc) setSvg(vc.ctx.svg(W, H));
   }, [layout, mode, frameW, locale, days.length]);
 
   // paint in once, slowly (week by week), the first time it is seen; reduced motion = all at once
@@ -257,18 +263,20 @@ export default function GithubCalendar() {
     <section aria-labelledby="gh-cal-title" className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
       <header className="grid gap-2">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 id="gh-cal-title" className="text-title">積み重なる経験</h2>
-          <span className="text-body-sm text-ink-muted">Contributions</span>
+          <h2 id="gh-cal-title" className="text-title">{locale === 'jp' ? '積み重なる経験' : 'Contributions'}</h2>
+          {locale === 'jp' && <span className="text-body-sm text-ink-muted">Contributions</span>}
         </div>
-        <p className="text-body-sm">GitHub の草を、手で塗った絵の具のマスで。1マスが1日、色が濃いほど多く作業した日。<br /><span className="text-ink-muted">GitHub&rsquo;s contribution calendar, painted by hand. One square a day; the deeper the colour, the more I committed.</span></p>
+        {locale === 'jp'
+          ? <p className="text-body-sm">GitHub の草を、手で塗った絵の具のマスで。1マスが1日、色が濃いほど多く作業した日。<br /><span className="text-ink-muted">GitHub&rsquo;s contribution calendar, painted by hand. One square a day; the deeper the colour, the more I committed.</span></p>
+          : <p className="text-body-sm">GitHub&rsquo;s contribution calendar, painted by hand. One square a day; the deeper the colour, the more I committed.</p>}
       </header>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <p className="text-body">{locale === 'jp' ? <>直近1年で <b>{yearTotal.toLocaleString()}</b> 件のコントリビューション</> : <><b>{yearTotal.toLocaleString()}</b> contributions in the last year</>}</p>
-        <div className="flex items-center gap-2" role="group" aria-label="描き方 / Style">
+        <div className="flex items-center gap-2" role="group" aria-label={locale === 'jp' ? '描き方' : 'Style'}>
           {(['paper', 'night'] as const).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
               className={`rounded-full border px-3 py-1 text-body-sm transition-colors ${mode === m ? 'border-ink bg-ink text-white' : 'border-line-section text-ink hover:bg-surface-muted'}`}>
-              {m === 'paper' ? '紙 · Gouache' : '夜 · Pointillist'}
+              {m === 'paper' ? (locale === 'jp' ? '紙 · Gouache' : 'Paper · Gouache') : (locale === 'jp' ? '夜 · Pointillist' : 'Night · Pointillist')}
             </button>
           ))}
         </div>
@@ -276,8 +284,9 @@ export default function GithubCalendar() {
       <div className="relative min-w-0">
         <div ref={scrollRef} className="w-full overflow-x-auto rounded-[6px] border" onScroll={() => { setHover(null); draw(progress.current); }}
           style={{ background: night ? '#15110e' : '#f2eadb', borderColor: night ? '#3a322b' : '#ddd2bc' }}>
-          <canvas ref={canvasRef} className="block" onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}
-            role="img" aria-label={`GitHub の公開コントリビューション、直近1年で ${yearTotal} 件（${SNAPSHOT_DATE} まで）`} />
+          {svg && <div className="[&>svg]:block" dangerouslySetInnerHTML={{ __html: svg }} />}
+          <canvas ref={canvasRef} className={svg ? 'hidden' : 'block'} onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}
+            role="img" aria-label={locale === 'jp' ? `GitHub の公開コントリビューション、直近1年で ${yearTotal} 件（${SNAPSHOT_DATE} まで）` : `Public GitHub contributions: ${yearTotal} in the last year (to ${SNAPSHOT_DATE})`} />
         </div>
         {hover && (
           <div className="pointer-events-none absolute z-10 w-[180px] rounded-[4px] px-3 py-2 text-body-sm shadow-sm"
@@ -287,7 +296,7 @@ export default function GithubCalendar() {
           </div>
         )}
       </div>
-      <p className="text-body-sm text-ink-muted">データ: github.com/iori73 の公開分（{SNAPSHOT_DATE} 時点）。GitHub の画面の数は非公開のリポジトリの分も含むので、これより多い。</p>
+      <p className="text-body-sm text-ink-muted">{locale === 'jp' ? <>データ: github.com/iori73 の公開分（{SNAPSHOT_DATE} 時点）。GitHub の画面の数は非公開のリポジトリの分も含むので、これより多い。</> : <>Data: public contributions on github.com/iori73 (as of {SNAPSHOT_DATE}). GitHub&apos;s own count also includes private repositories, so it is higher.</>}</p>
     </section>
   );
 }

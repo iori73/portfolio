@@ -13,6 +13,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
+import { isVectorMode, VecCanvas } from './vectorCanvas';
 import { activity, type ActivitySummary } from './data/activity';
 import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 
@@ -299,7 +300,8 @@ function drawGarden(g: CanvasRenderingContext2D, W: number, H: number, months: {
 /* ------------------------------------------------------------------ component */
 
 function makeGrain() {
-  // a tiny paper-fibre noise tile, made in the browser
+  // a tiny paper-fibre noise tile, made in the browser (left out of the vectors for Figma)
+  if (isVectorMode()) return '';
   const cv = document.createElement('canvas');
   cv.width = cv.height = 160;
   const x = cv.getContext('2d');
@@ -373,7 +375,15 @@ export default function ActivityBloom() {
 
   const G = useMemo(() => (size ? geometry(size) : null), [size]);
 
-  const setup = (cv: HTMLCanvasElement, w: number, h: number) => {
+  // vectors for Figma (?vector=1): each canvas is recorded as SVG and shown in its place
+  const [svgs, setSvgs] = useState<Record<string, string>>({});
+  const vecs = useRef<Record<string, VecCanvas>>({});
+  const pub = (key: string) => { const v = vecs.current[key]; if (v) { const out = v.ctx.svg(); setSvgs((o) => ({ ...o, [key]: out })); } };
+  const setup = (cv: HTMLCanvasElement, w: number, h: number, key = '') => {
+    if (isVectorMode()) {
+      cv.style.width = `${w}px`; cv.style.height = `${h}px`;
+      const v = new VecCanvas(w, h); vecs.current[key] = v; return v.getContext();
+    }
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(h * dpr);
@@ -388,8 +398,9 @@ export default function ActivityBloom() {
   useEffect(() => {
     const cv = baseRef.current;
     if (!cv || !G) return;
-    const g = setup(cv, G.S, G.S);
+    const g = setup(cv, G.S, G.S, 'base');
     drawGuides(g, G, days, locale);
+    if (isVectorMode()) { paintDays(g, G, days, 0, N); pub('base'); return; }
     const done = painted.current;
     if (done > 0) paintDays(g, G, days, 0, done);
     if (done >= N) return;
@@ -416,11 +427,11 @@ export default function ActivityBloom() {
   useEffect(() => {
     const cv = markRef.current;
     if (!cv || !G) return;
-    const g = setup(cv, G.S, G.S);
+    const g = setup(cv, G.S, G.S, 'mark');
     // the goal (100 %) of each band: a pencil circle drawn over the paint
     const RG = rng(11);
     ORDER.forEach((_, k) => pencilCircle(g, G.cx, G.cy, G.base[k] + G.bw, RG, 0.62, G.S < 500 ? 0.8 : 1));
-    if (sel == null) return;
+    if (sel == null) { pub('mark'); return; }
     const a = dayAngle(sel, N), R = rng(sel);
     const r0 = G.hole + 2, r1 = G.rOuter + 6;
     pencilLine(g, G.cx + Math.cos(a) * r0, G.cy + Math.sin(a) * r0, G.cx + Math.cos(a) * r1, G.cy + Math.sin(a) * r1, R, 0.85, 1.2);
@@ -428,6 +439,7 @@ export default function ActivityBloom() {
     g.arc(G.cx + Math.cos(a) * (r1 + 5), G.cy + Math.sin(a) * (r1 + 5), 3, 0, Math.PI * 2);
     g.fillStyle = `rgb(${PENCIL} / 0.85)`;
     g.fill();
+    pub('mark');
   }, [sel, G, N]);
 
   // the garden
@@ -437,9 +449,10 @@ export default function ActivityBloom() {
     const cols = gardenW < 560 ? 6 : 12;
     const rowH = cols === 6 ? Math.min(190, gardenW / cols * 2.6) : Math.min(210, gardenW / cols * 2.2);
     const H = Math.ceil(months.length / cols) * rowH;
-    const g = setup(cv, gardenW, H);
+    const g = setup(cv, gardenW, H, 'garden');
     const fs = gardenW < 560 ? 12 : 13;
     drawGarden(g, gardenW, H, months, cols, `${fs}px "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif`);
+    pub('garden');
   }, [gardenW, months]);
 
   const pick = useCallback((clientX: number, clientY: number, clearOutside: boolean) => {
@@ -515,8 +528,10 @@ export default function ActivityBloom() {
           onPointerDown={(e) => pick(e.clientX, e.clientY, true)}
           onPointerLeave={(e) => { if (e.pointerType === 'mouse') setSel(null); }}
         >
-          <canvas ref={baseRef} aria-hidden className="absolute inset-0 block" />
-          <canvas ref={markRef} aria-hidden className="pointer-events-none absolute inset-0 block" />
+          <canvas ref={baseRef} aria-hidden className={`absolute inset-0 block ${svgs.base ? 'opacity-0' : ''}`} />
+          {svgs.base && <div aria-hidden className="pointer-events-none absolute inset-0 [&>svg]:block" dangerouslySetInnerHTML={{ __html: svgs.base }} />}
+          <canvas ref={markRef} aria-hidden className={`pointer-events-none absolute inset-0 block ${svgs.mark ? 'opacity-0' : ''}`} />
+          {svgs.mark && <div aria-hidden className="pointer-events-none absolute inset-0 [&>svg]:block" dangerouslySetInnerHTML={{ __html: svgs.mark }} />}
           {G && (
             <div
               aria-live="polite"
@@ -560,7 +575,8 @@ export default function ActivityBloom() {
       <section ref={gardenBoxRef} className="relative mx-auto mt-12 max-w-[900px]">
         <h2 className={`text-center text-title text-[#3a322a] ${getHeadingFontClass()}`}>月ごとの花</h2>
         <p className="mt-1 text-center font-serif text-[15px] italic text-[#5a4f44]">A garden by month — one blossom for each day all three rings closed</p>
-        <canvas ref={gardenRef} className="mt-6 block" role="img" aria-label={months.map((m) => `${m.label} ${m.n}`).join(', ')} />
+        {svgs.garden && <div className="mt-6 [&>svg]:block" dangerouslySetInnerHTML={{ __html: svgs.garden }} />}
+        <canvas ref={gardenRef} className={svgs.garden ? 'hidden' : 'mt-6 block'} role="img" aria-label={months.map((m) => `${m.label} ${m.n}`).join(', ')} />
       </section>
     </div>
   );
