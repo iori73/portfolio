@@ -1,21 +1,34 @@
 'use client';
 /**
- * PROTOTYPE — public GitHub contributions laid out like GitHub's own calendar (weeks across, days down, one block a
- * year, newest first), but every day is painted by hand:
+ * PROTOTYPE — public GitHub contributions in GitHub's own calendar format (the owner's Figma 837:2750): the last
+ * 12 months in one framed block, weeks across (Sunday-first), Mon/Wed/Fri down the side, month names on top,
+ * "N contributions in the last year" above and "Less ▢▢▢▢▢ More" below. Only the paint is different:
  *  - 紙 (paper): opaque gouache squares on warm paper, five greens from cream to deep — after the owner's gouache
  *    bingo-poster reference: matte paint, uneven edges, visible brush strokes, hand-lettered labels.
  *  - 夜 (night): the 点描 look — lumpy dabs on a warm grainy black, blue → orange → yellow-green as the count rises.
  * Levels follow GitHub's idea (0 = none, then quartiles of the non-zero days), taken over all years so they compare.
- * On narrow screens each year wraps into two rows of ~6 months so cells stay tappable without sideways scrolling.
+ * On narrow screens the block scrolls sideways inside its frame (as on GitHub), opening at the latest week.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DAILY, SNAPSHOT_DATE, TOTAL, YEAR_TOTALS } from './data/github';
+import { DAILY, SNAPSHOT_DATE } from './data/github';
 
 type Mode = 'paper' | 'night';
-type Cell = { year: number; doy: number; count: number; level: number; x: number; y: number; s: number; order: number };
+type Cell = { date: string; count: number; level: number; x: number; y: number; s: number; order: number };
 
-const YEARS = Object.keys(DAILY).map(Number).sort((a, b) => b - a);
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** The last 365 days up to the snapshot, padded back to a Sunday, as [date, count] in order. */
+function lastYear() {
+  const end = new Date(SNAPSHOT_DATE + 'T00:00:00Z');
+  const start = new Date(end); start.setUTCDate(start.getUTCDate() - 364);
+  const first = new Date(start); first.setUTCDate(first.getUTCDate() - first.getUTCDay());
+  const out: { date: string; count: number; inRange: boolean }[] = [];
+  for (const d = new Date(first); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    const y = d.getUTCFullYear(), doy = Math.round((d.getTime() - Date.UTC(y, 0, 1)) / 86400000);
+    out.push({ date: d.toISOString().slice(0, 10), count: DAILY[y]?.[doy] ?? 0, inRange: d >= start });
+  }
+  return out;
+}
 
 // seeded random, so the "hand" is the same on every visit
 function rng(seed: number) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -130,15 +143,15 @@ function letter(g: CanvasRenderingContext2D, text: string, x: number, y: number,
   return cx - x;
 }
 
-const fmt = (year: number, doy: number, locale: 'jp' | 'en') => {
-  const d = new Date(Date.UTC(year, 0, 1 + doy));
+const fmt = (date: string, locale: 'jp' | 'en') => {
+  const d = new Date(date + 'T00:00:00Z');
   return locale === 'jp' ? `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日` : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
 
 export default function GithubCalendar() {
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [width, setWidth] = useState(0);
+  const [frameW, setFrameW] = useState(0);
   const [mode, setMode] = useState<Mode>('paper');
   const [hover, setHover] = useState<{ cell: Cell; left: number; top: number } | null>(null);
   const [locale, setLocale] = useState<'jp' | 'en'>('jp');
@@ -146,105 +159,88 @@ export default function GithubCalendar() {
 
   useEffect(() => { setLocale(location.pathname.startsWith('/en') ? 'en' : 'jp'); }, []);
   useEffect(() => {
-    const el = wrapRef.current; if (!el) return;
-    const ro = new ResizeObserver(() => setWidth(Math.floor(el.clientWidth)));
-    ro.observe(el); setWidth(Math.floor(el.clientWidth));
+    const el = scrollRef.current; if (!el) return;
+    const ro = new ResizeObserver(() => setFrameW(Math.floor(el.clientWidth)));
+    ro.observe(el); setFrameW(Math.floor(el.clientWidth));
     return () => ro.disconnect();
   }, []);
 
-  const level = useMemo(() => levelsFrom(Object.values(DAILY).flat()), []);
+  const days = useMemo(() => lastYear(), []);
+  const level = useMemo(() => levelsFrom(days.filter((d) => d.inRange).map((d) => d.count)), [days]);
+  const yearTotal = useMemo(() => days.filter((d) => d.inRange).reduce((a, d) => a + d.count, 0), [days]);
 
-  // geometry: one block per year; wide = 53 week columns in one row, narrow = two rows (Jan–Jun, Jul–Dec)
+  // GitHub's proportions: square ≈ 10 + gap 3 at 722 px; here the square grows to fill the frame (11–18 px).
   const layout = useMemo(() => {
-    if (!width) return null;
-    const wide = width >= 860;
-    const labelW = wide ? 34 : 26, padX = wide ? 28 : 14;
-    const colsPerRow = wide ? 54 : 27;
-    const s = Math.floor((width - padX * 2 - labelW) / colsPerRow);
-    const cells: Cell[] = [], heads: { year: number; y: number }[] = [], months: { t: string; x: number; y: number }[] = [], dayLabels: { t: string; x: number; y: number }[] = [];
-    let y = 28, order = 0;
-    for (const year of YEARS) {
-      heads.push({ year, y: y + 18 }); y += 34;
-      const jan1 = new Date(Date.UTC(year, 0, 1)).getUTCDay();
-      const days = DAILY[year];
-      const totalCols = Math.ceil((days.length + jan1) / 7);
-      const split = wide ? totalCols : 27;
-      const rowsOfWeeks = Math.ceil(totalCols / split);
-      for (let r = 0; r < rowsOfWeeks; r++) {
-        const top = y + 16;
-        ['MON', 'WED', 'FRI'].forEach((t, i) => dayLabels.push({ t, x: padX, y: top + (1 + i * 2) * s + s * 0.72 }));
-        let lastMonth = -1;
-        for (let doy = 0; doy < days.length; doy++) {
-          const col = Math.floor((doy + jan1) / 7), row = (doy + jan1) % 7;
-          if (Math.floor(col / split) !== r) continue;
-          const cx = padX + labelW + (col - r * split) * s, cy = top + row * s;
-          const m = new Date(Date.UTC(year, 0, 1 + doy)).getUTCMonth();
-          if (m !== lastMonth && row === 0) { months.push({ t: MONTHS[m], x: cx, y: top - 5 }); lastMonth = m; }
-          else if (m !== lastMonth && doy === 0) { months.push({ t: MONTHS[m], x: cx, y: top - 5 }); lastMonth = m; }
-          cells.push({ year, doy, count: days[doy], level: level(days[doy]), x: cx, y: cy, s, order: order++ });
-        }
-        y = top + 7 * s + 12;
-      }
-      y += wide ? 18 : 14;
-    }
-    return { cells, heads, months, dayLabels, s, padX, labelW, height: y + 34, wide };
-  }, [width, level]);
+    if (!frameW) return null;
+    const weeks = Math.ceil(days.length / 7);
+    const labelW = 36, padX = 18, padTop = 30, gapR = 0.22;
+    const s = Math.max(13, Math.min(20, Math.floor((frameW - padX * 2 - labelW) / weeks)));
+    const width = Math.max(frameW, padX * 2 + labelW + weeks * s);
+    const cells: Cell[] = []; const months: { t: string; x: number }[] = [];
+    let lastM = -1;
+    days.forEach((d, i) => {
+      const col = Math.floor(i / 7), row = i % 7;
+      const x = padX + labelW + col * s, y = padTop + row * s;
+      if (row === 0) { const m = Number(d.date.slice(5, 7)) - 1; if (m !== lastM) { if (col < weeks - 1) months.push({ t: MONTHS[m], x }); lastM = m; } }
+      if (d.inRange) cells.push({ date: d.date, count: d.count, level: level(d.count), x, y, s, order: col * 7 + row });
+    });
+    return { cells, months, s, gapR, padX, labelW, padTop, width, height: padTop + 7 * s + 38 };
+  }, [frameW, days, level]);
+
+  // open scrolled to the latest week when the frame is narrower than the calendar
+  useEffect(() => { const el = scrollRef.current; if (!el || !layout) return; requestAnimationFrame(() => { el.scrollLeft = el.scrollWidth > el.clientWidth + 2 ? el.scrollWidth : 0; }); }, [layout]);
 
   const draw = useCallback((p: number) => {
     const cv = canvasRef.current; if (!cv || !layout) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = width, H = layout.height;
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = `${H}px`; }
+    const W = layout.width, H = layout.height;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = `${W}px`; cv.style.height = `${H}px`; }
     const g = cv.getContext('2d') as CanvasRenderingContext2D;
     const key = `${mode}:${W}:${H}:${layout.s}:${dpr}`;
     const store = cv as unknown as { _k?: string; _grain?: HTMLCanvasElement; _tiles?: HTMLCanvasElement[][] };
-    if (store._k !== key) { store._k = key; store._grain = grain(mode, Math.round(W * dpr), Math.round(H * dpr)); store._tiles = paintTiles(mode, layout.s * dpr); }
+    if (store._k !== key) { store._k = key; store._grain = grain(mode, Math.round(W * dpr), Math.round(H * dpr)); store._tiles = paintTiles(mode, layout.s * (1 - layout.gapR) * dpr); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(store._grain!, 0, 0);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const P = PALETTE[mode], tiles = store._tiles!, tSize = tiles[0][0].width / dpr;
-    for (const h of layout.heads) {
-      const wTxt = letter(g, String(h.year), layout.padX, h.y, layout.wide ? 18 : 15, P.ink, h.year, 0.08);
-      const t = (locale === 'jp' ? `${YEAR_TOTALS[h.year] ?? 0} CONTRIBUTIONS（公開分）` : `${YEAR_TOTALS[h.year] ?? 0} CONTRIBUTIONS (PUBLIC)`);
-      letter(g, t, layout.padX + wTxt + 12, h.y, layout.wide ? 11 : 10, P.muted, h.year + 1);
-    }
-    for (const m of layout.months) letter(g, m.t, m.x, m.y, layout.wide ? 10 : 8.5, P.muted, m.x | 0);
-    for (const d of layout.dayLabels) letter(g, d.t, d.x, d.y, layout.wide ? 9 : 8, P.muted, d.y | 0, 0.06);
-    const n = layout.cells.length, upto = p * n;
+    const P = PALETTE[mode], tiles = store._tiles!, tSize = tiles[0][0].width / dpr, s = layout.s;
+    for (const m of layout.months) letter(g, m.t, m.x, layout.padTop - 9, 12, P.ink, m.x | 0, 0.02);
+    ['Mon', 'Wed', 'Fri'].forEach((t, i) => letter(g, t, layout.padX, layout.padTop + (1 + i * 2) * s + s * 0.7, 12, P.ink, 40 + i, 0.02));
+    const upto = p * days.length;
     for (const c of layout.cells) {
-      if (c.order > upto) break;
-      const R = rng(c.year * 1000 + c.doy);
+      if (c.order > upto) continue;
+      const R = rng(Number(c.date.replace(/-/g, '')));
       const v = (R() * 8) | 0, rot = (R() - 0.5) * (mode === 'paper' ? 0.08 : 0.6);
-      g.save(); g.translate(c.x + c.s / 2, c.y + c.s / 2); g.rotate(rot);
+      g.save(); g.translate(c.x + s / 2, c.y + s / 2); g.rotate(rot);
       g.drawImage(tiles[c.level][v], -tSize / 2, -tSize / 2, tSize, tSize);
       g.restore();
     }
-    // key: Less ▢▢▢▢▢ More
-    const ky = layout.height - 16, kx = W - layout.padX - layout.s * 5 - 80;
-    letter(g, locale === 'jp' ? '少ない' : 'LESS', kx - (locale === 'jp' ? 34 : 30), ky + layout.s * 0.15, 10, P.muted, 5);
-    for (let lv = 0; lv < 5; lv++) g.drawImage(tiles[lv][lv], kx + lv * layout.s * 1.05 - (tSize - layout.s) / 2, ky - layout.s * 0.65 - (tSize - layout.s) / 2, tSize, tSize);
-    letter(g, locale === 'jp' ? '多い' : 'MORE', kx + layout.s * 5.4, ky + layout.s * 0.15, 10, P.muted, 6);
-  }, [layout, mode, width, locale]);
+    // footer, as on GitHub: a note on the left, "Less ▢▢▢▢▢ More" on the right (kept inside the visible frame)
+    const fy = layout.padTop + 7 * s + 24, right = Math.min(W, (scrollRef.current?.scrollLeft ?? 0) + frameW) - layout.padX;
+    letter(g, locale === 'jp' ? '公開リポジトリの分だけ' : 'Public repositories only', layout.padX + layout.labelW, fy, 12, P.muted, 9, 0.02);
+    const keyW = 5 * s + 76, kx = right - keyW;
+    letter(g, 'Less', kx, fy, 12, P.muted, 5, 0.02);
+    for (let lv = 0; lv < 5; lv++) g.drawImage(tiles[lv][lv], kx + 34 + lv * s + (s - tSize) / 2, fy - s * 0.78 + (s - tSize) / 2, tSize, tSize);
+    letter(g, 'More', kx + 40 + 5 * s, fy, 12, P.muted, 6, 0.02);
+  }, [layout, mode, frameW, locale, days.length]);
 
-  // paint in once, slowly (column by column), when it first comes into view; reduced motion = all at once
+  // paint in once, slowly (week by week), the first time it is seen; reduced motion = all at once
   useEffect(() => {
     if (!layout) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || progress.current >= 1) { progress.current = 1; draw(1); return; }
     draw(progress.current);
     let raf = 0, start = 0;
-    const el = canvasRef.current!;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || start) return;
       const from = progress.current;
       const step = (t: number) => {
         if (!start) start = t;
-        const k = Math.min(1, (t - start) / 3200), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const k = Math.min(1, (t - start) / 2600), ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         progress.current = from + (1 - from) * ease; draw(progress.current);
         if (k < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
-    }, { threshold: 0.15 });
-    io.observe(el);
+    }, { threshold: 0.2 });
+    io.observe(canvasRef.current!);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [layout, draw]);
 
@@ -252,20 +248,23 @@ export default function GithubCalendar() {
     if (!layout) return;
     const r = e.currentTarget.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     const c = layout.cells.find((q) => x >= q.x && x < q.x + q.s && y >= q.y && y < q.y + q.s);
-    setHover(c ? { cell: c, left: Math.min(width - 190, Math.max(0, c.x + c.s / 2 - 90)), top: c.y - 46 } : null);
+    const sl = scrollRef.current?.scrollLeft ?? 0;
+    setHover(c ? { cell: c, left: Math.min(frameW - 186, Math.max(4, c.x - sl + c.s / 2 - 90)), top: c.y - 50 } : null);
   };
 
   const night = mode === 'night';
   return (
-    <section aria-labelledby="gh-cal-title" className="grid gap-5">
+    <section aria-labelledby="gh-cal-title" className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
       <header className="grid gap-2">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 id="gh-cal-title" className="text-title">積み重なる経験</h2>
-          <span className="text-body-sm text-ink-muted">Contributions, day by day</span>
+          <span className="text-body-sm text-ink-muted">Contributions</span>
         </div>
-        <p className="text-body-sm">GitHub の草（1日1マス）を、手で塗った絵の具のマスで。色が濃いほど、その日に多く作業した日。公開分 {TOTAL.toLocaleString()} 件（2022年7月〜）。</p>
-        <p className="text-body-sm text-ink-muted">GitHub&rsquo;s contribution calendar, one square a day, painted by hand. The deeper the colour, the more I committed that day. {TOTAL.toLocaleString()} public contributions since July 2022.</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2" role="group" aria-label="描き方 / Style">
+        <p className="text-body-sm">GitHub の草を、手で塗った絵の具のマスで。1マスが1日、色が濃いほど多く作業した日。<br /><span className="text-ink-muted">GitHub&rsquo;s contribution calendar, painted by hand. One square a day; the deeper the colour, the more I committed.</span></p>
+      </header>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <p className="text-body">{locale === 'jp' ? <>直近1年で <b>{yearTotal.toLocaleString()}</b> 件のコントリビューション</> : <><b>{yearTotal.toLocaleString()}</b> contributions in the last year</>}</p>
+        <div className="flex items-center gap-2" role="group" aria-label="描き方 / Style">
           {(['paper', 'night'] as const).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
               className={`rounded-full border px-3 py-1 text-body-sm transition-colors ${mode === m ? 'border-ink bg-ink text-white' : 'border-line-section text-ink hover:bg-surface-muted'}`}>
@@ -273,19 +272,22 @@ export default function GithubCalendar() {
             </button>
           ))}
         </div>
-      </header>
-      <div ref={wrapRef} className="relative w-full overflow-hidden rounded-[6px]" style={{ background: night ? '#15110e' : '#f2eadb' }}>
-        <canvas ref={canvasRef} className="block w-full" onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}
-          role="img" aria-label={`GitHub の公開コントリビューション ${TOTAL} 件の暦。年ごとの合計: ${YEARS.map((y) => `${y}年 ${YEAR_TOTALS[y] ?? 0}件`).join('、')}`} />
+      </div>
+      <div className="relative min-w-0">
+        <div ref={scrollRef} className="w-full overflow-x-auto rounded-[6px] border" onScroll={() => { setHover(null); draw(progress.current); }}
+          style={{ background: night ? '#15110e' : '#f2eadb', borderColor: night ? '#3a322b' : '#ddd2bc' }}>
+          <canvas ref={canvasRef} className="block" onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}
+            role="img" aria-label={`GitHub の公開コントリビューション、直近1年で ${yearTotal} 件（${SNAPSHOT_DATE} まで）`} />
+        </div>
         {hover && (
           <div className="pointer-events-none absolute z-10 w-[180px] rounded-[4px] px-3 py-2 text-body-sm shadow-sm"
             style={{ left: hover.left, top: Math.max(4, hover.top), background: night ? '#2a241f' : '#fffaf0', color: night ? '#ece5d6' : '#2c2a25', border: `1px solid ${night ? '#4a4038' : '#d8cdb5'}` }}>
-            <div>{fmt(hover.cell.year, hover.cell.doy, locale)}</div>
+            <div>{fmt(hover.cell.date, locale)}</div>
             <div className="font-fira-mono">{hover.cell.count} {locale === 'jp' ? '件' : hover.cell.count === 1 ? 'contribution' : 'contributions'}</div>
           </div>
         )}
       </div>
-      <p className="text-body-sm text-ink-muted">データ: github.com/iori73 の公開分（{SNAPSHOT_DATE} 時点）。非公開のリポジトリの分は含まない。</p>
+      <p className="text-body-sm text-ink-muted">データ: github.com/iori73 の公開分（{SNAPSHOT_DATE} 時点）。GitHub の画面の数は非公開のリポジトリの分も含むので、これより多い。</p>
     </section>
   );
 }
