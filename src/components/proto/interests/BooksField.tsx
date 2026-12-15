@@ -81,7 +81,8 @@ function pack(W: number, H: number) {
   return { beds, sp };
 }
 
-export default function BooksField({ href }: { href: string }) {
+/** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
+export default function BooksField({ href, bleed = false }: { href: string; bleed?: boolean }) {
   const en = useLocale() === 'en';
   const wrapRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
@@ -213,18 +214,18 @@ export default function BooksField({ href }: { href: string }) {
       <div
         ref={wrapRef}
         data-books-field
-        className="relative aspect-square w-full overflow-visible md:aspect-[16/6.5]"
+        className={`relative aspect-square overflow-visible md:aspect-[16/6.5] ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}
         onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') leave(); }}
       >
-        {svg && <div aria-hidden className="absolute inset-0 overflow-hidden rounded-media [&>svg]:block [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && <div aria-hidden className={`absolute inset-0 overflow-hidden ${bleed ? '' : 'rounded-media'} [&>svg]:block [&>svg]:h-full [&>svg]:w-full`} dangerouslySetInnerHTML={{ __html: svg }} />}
         {svg && tip && <style>{`[data-books-field] .tree:not([data-title="${CSS.escape(tip.t.book.title)}"]){opacity:.28}`}</style>}
         <canvas
           ref={cvRef}
           role="img"
           aria-label={en ? `My reading list as a garden: ${BOOKS.length} books, one tree each, in ${BEDS.length} beds by genre.` : `読書リストを庭として：${BOOKS.length}冊を1冊1本の木で、ジャンルごとの ${BEDS.length} の区画に。`}
-          className={`absolute inset-0 h-full w-full touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent] ${svg ? 'opacity-0' : ''}`}
+          className={`absolute inset-0 h-full w-full touch-manipulation select-none ${bleed ? '' : 'rounded-media'} [-webkit-tap-highlight-color:transparent] ${svg ? 'opacity-0' : ''}`}
           style={{ background: PAPER }}
         />
         {tip && (() => {

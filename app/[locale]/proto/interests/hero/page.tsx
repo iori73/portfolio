@@ -20,6 +20,8 @@ export default async function HeroBooksPage({ searchParams }: { searchParams: Pr
   const books = multiply(live ?? SNAPSHOT_DATA, Number(sp.x));
   return (
     <div className="mt-24 md:mt-28 md:mb-16">
+      {/* the garden bleeds to the screen edges; clip so a desktop scrollbar never adds a sideways scroll */}
+      <style>{'html,body{overflow-x:clip}'}</style>
       <section className="pb-16 md:py-24">
         <div className="flex-1">
           <h1 className="text-display mb-4">{enHero.name}</h1>
@@ -27,7 +29,7 @@ export default async function HeroBooksPage({ searchParams }: { searchParams: Pr
           <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description2}</p>
         </div>
         <div className="mt-10 md:mt-14">
-          <BookDataProvider data={books}><BooksField href={`/${locale}/proto/interests/books`} /></BookDataProvider>
+          <BookDataProvider data={books}><BooksField bleed href={`/${locale}/proto/interests/books`} /></BookDataProvider>
         </div>
       </section>
     </div>
