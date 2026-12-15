@@ -159,12 +159,18 @@ export class SvgCtx {
     const fm = this.st.font.match(/(\d+(?:\.\d+)?)px\s+(.+)$/), weight = /\b(500|600|700|bold)\b/.exec(this.st.font)?.[1];
     this.out.push(`<text x="${f(x)}" y="${f(y)}" transform="${mstr(this.st.m)}" font-size="${fm ? fm[1] : 10}" font-family="${esc(fm ? fm[2] : 'sans-serif')}"${weight ? ` font-weight="${weight}"` : ''} text-anchor="${anchor}" dominant-baseline="${base}" ${this.paint('fill')}>${esc(t)}</text>`);
   }
+  /** a named group: becomes a named layer in Figma (the SVG id is the layer name) */
+  private ids = new Map<string, number>();
+  private gid(name: string) { const n = (this.ids.get(name) ?? 0) + 1; this.ids.set(name, n); return esc(n > 1 ? `${name} ${n}` : name); }
+  beginGroup(name: string) { this.out.push(`<g id="${this.gid(name)}">`); }
+  endGroup() { this.out.push('</g>'); }
   drawImage(img: CanvasImageSource | VecCanvas, ...a: number[]) {
     if (!(img instanceof VecCanvas)) return; // real bitmaps (grain) are left out of the vectors
     const [dx, dy, dw = img.width, dh = img.height] = a.length >= 8 ? a.slice(4) : a;
     const m = mul(this.st.m, [dw / img.width, 0, 0, dh / img.height, dx, dy]);
     this.defs.push(...img.ctx.defs);
-    this.out.push(`<g transform="${mstr(m)}"${this.st.alpha < 1 ? ` opacity="${f(this.st.alpha)}"` : ''}>${img.ctx.out.join('')}</g>`);
+    const id = (img.name ? ` id="${this.gid(img.name)}"` : '') + (img.attrs ?? '');
+    this.out.push(`<g${id} transform="${mstr(m)}"${this.st.alpha < 1 ? ` opacity="${f(this.st.alpha)}"` : ''}>${img.ctx.out.join('')}</g>`);
   }
   getImageData(_x: number, _y: number, w: number, h: number) { return { data: new Uint8ClampedArray(w * h * 4), width: w, height: h }; }
   createImageData(w: number, h: number) { return { data: new Uint8ClampedArray(w * h * 4), width: w, height: h }; }
@@ -178,6 +184,10 @@ export class SvgCtx {
 /** a stand-in for an offscreen canvas that records instead of painting */
 export class VecCanvas {
   width: number; height: number; ctx: SvgCtx;
+  /** layer name for this drawing when it is placed with drawImage */
+  name?: string;
+  /** extra attributes for that group (already escaped), e.g. data-title for hover in vector mode */
+  attrs?: string;
   constructor(w = 300, h = 150) { this.width = w; this.height = h; this.ctx = new SvgCtx(w, h); }
   getContext() { this.ctx.canvas = { width: this.width, height: this.height }; return this.ctx as unknown as CanvasRenderingContext2D; }
 }
@@ -187,3 +197,10 @@ export function makeCanvas(w = 300, h = 150): HTMLCanvasElement {
   if (isVectorMode()) return new VecCanvas(w, h) as unknown as HTMLCanvasElement;
   const c = document.createElement('canvas'); c.width = w; c.height = h; return c;
 }
+
+/** run draw() inside a named group when recording vectors; a plain call on a real canvas */
+export function layer(g: CanvasRenderingContext2D, name: string, draw: () => void) {
+  const v = g as unknown as Partial<SvgCtx>;
+  if (typeof v.beginGroup === 'function') { v.beginGroup(name); draw(); v.endGroup!(); } else draw();
+}
+export const escAttr = (s: string) => esc(s);

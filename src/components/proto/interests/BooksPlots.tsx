@@ -16,7 +16,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useHeadingFont } from '@/src/hooks/useFonts';
 import { EN_TITLES } from './data/books-en';
-import { isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
+import { layer, isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
 import { BOOKS_ARE_SAMPLE, bookData, type Book, type BookData, type BookStatus, type Genre } from './data/books';
 
 /* ------------------------------------------------------------------ vocabulary */
@@ -247,20 +247,24 @@ function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r
 /** one book in one plot, centred on (0,0) */
 export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number) {
   const r = mulberry(seed), S = STATUS[status], fade = S.muted ? 0.55 : 0, base = GENRES[genre].paint;
-  if (S.stage === 'tree') crown(g, R, genre, also, r, fade);
-  else if (S.stage === 'young') { outline(g, R, base, 0.45, r, fade); crown(g, R * 0.56, genre, also, r, fade); }
-  else if (S.stage === 'sketch') { // a pale pencil sketch of the crown it will become
+  // each part is a named layer when recorded as vectors (Figma): 樹冠 Crown, 輪郭 Outline, 下描き Sketch, 切り株 Stump
+  if (S.stage === 'tree') layer(g, '樹冠 Crown', () => crown(g, R, genre, also, r, fade));
+  else if (S.stage === 'young') {
+    layer(g, '輪郭 Outline (full size)', () => outline(g, R, base, 0.45, r, fade));
+    layer(g, '樹冠 Crown (young)', () => crown(g, R * 0.56, genre, also, r, fade));
+  } else if (S.stage === 'sketch') layer(g, '下描き Sketch', () => { // a pale pencil sketch of the crown it will become
     g.fillStyle = col(base, 18, 0.16); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
     outline(g, R * 0.95, base, 0.4, r, 0.2);
     const papers = [base, ...also.map((k) => GENRES[k].paint)];
     const n = Math.max(4, Math.round(R * 0.5));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.75, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 4, 0.4)); }
-  } else { // stump: a cut trunk with its rings
+  });
+  else layer(g, '切り株 Stump', () => { // a cut trunk with its rings
     const sr = Math.max(1.5, R * 0.3); // in step with the trees, so it stays small when the garden gets dense
     g.fillStyle = col(BARK, 26, 0.9); g.fill(lumpy(0, 0, sr, sr * 0.92, r, 0.8));
     g.lineWidth = Math.max(0.6, sr * 0.08);
     for (const k of [1, 0.66, 0.34]) { g.strokeStyle = col(BARK, k === 1 ? -6 : 6, 0.75); g.stroke(lumpy(0, 0, sr * k, sr * k * 0.92, r, 0.7)); }
-  }
+  });
 }
 
 /** crown radius for the days a book has been on the list: the longer, the bigger (never smaller than a third) */

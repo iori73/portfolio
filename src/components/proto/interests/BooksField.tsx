@@ -11,11 +11,11 @@ import { useLocale } from 'next-intl';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { EN_TITLES } from './data/books-en';
 import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
-import { isVectorMode, makeCanvas, VecCanvas } from './vectorCanvas';
+import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number };
-type Tree = { book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
+type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
 
 const bedCache = new WeakMap<BookData, Bed[]>();
 /** the genre beds for whichever data is current (snapshot or live Notion) */
@@ -112,29 +112,48 @@ export default function BooksField({ href }: { href: string }) {
       const r = mulberry(7);
       if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)', edgeC = 'hsla(30 25% 40% / 0.14)';
-      for (const b of beds) { // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
+      // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
+      const ground = (g: CanvasRenderingContext2D, b: Placed) => {
         const [hh, ss] = GENRES[b.genre].paint;
-        g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fillRect(b.x, b.y, b.w, b.h);
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
-        stroke(g, x0, y0, x1, y0, 0.6, r, edgeC); stroke(g, x1, y0, x1, y1, 0.6, r, edgeC);
-        stroke(g, x1, y1, x0, y1, 0.6, r, edgeC); stroke(g, x0, y1, x0, y0, 0.6, r, edgeC);
-        for (let c = 0; c < b.cols; c++) { const x = x0 + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
-        for (let k = 0; k < b.rows; k++) { const y = y0 + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
-        for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, x0 + (c + 0.5) * b.sx, y0 + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
-      }
+        layer(g, '色 Wash', () => { g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fillRect(b.x, b.y, b.w, b.h); });
+        layer(g, '縁 Edge', () => {
+          stroke(g, x0, y0, x1, y0, 0.6, r, edgeC); stroke(g, x1, y0, x1, y1, 0.6, r, edgeC);
+          stroke(g, x1, y1, x0, y1, 0.6, r, edgeC); stroke(g, x0, y1, x0, y0, 0.6, r, edgeC);
+        });
+        layer(g, '畝 Planting lines', () => {
+          for (let c = 0; c < b.cols; c++) { const x = x0 + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
+          for (let k = 0; k < b.rows; k++) { const y = y0 + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
+        });
+        layer(g, '植え穴 Planting spots', () => {
+          for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, x0 + (c + 0.5) * b.sx, y0 + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
+        });
+      };
+      if (!vec) for (const b of beds) ground(g, b);
       const total = beds.reduce((a, b) => a + b.books.length, 0), step = 3.2 / total;
       let n = 0;
       const trees: Tree[] = [];
       for (const b of beds) b.books.forEach((book, i) => {
         const R = radiusFor(daysOn(book), Rmax);
         const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
-        trees.push({ book, R, x: b.x + ((i % b.cols) + 0.5) * b.sx, y: b.y + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
+        trees.push({ bed: b.genre, book, R, x: b.x + ((i % b.cols) + 0.5) * b.sx, y: b.y + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
       });
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
-        const v = new VecCanvas(W, H), vg = v.getContext();
-        vg.drawImage(bg, 0, 0, W, H);
-        for (const t of trees) vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
+        // vectors for Figma, as named layers: Paper, then one group per bed (its ground, then its trees by title)
+        const v = new VecCanvas(W, H), vg = v.getContext(), sv = v.ctx;
+        sv.beginGroup('紙 Paper'); vg.drawImage(bg, 0, 0, W, H); sv.endGroup();
+        for (const b of beds) {
+          sv.beginGroup(`花壇 ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
+          sv.beginGroup('地面 Ground'); ground(vg, b); sv.endGroup();
+          sv.beginGroup('木 Trees');
+          for (const t of trees) if (t.bed === b.genre) {
+            (t.spr as unknown as VecCanvas).name = `${t.book.title} — ${STATUS[t.book.status].jp}`;
+            (t.spr as unknown as VecCanvas).attrs = ` class="tree" data-title="${escAttr(t.book.title)}"`;
+            vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
+          }
+          sv.endGroup(); sv.endGroup();
+        }
         setSvg(v.ctx.svg(W, H));
       }
       cv.width = bg.width; cv.height = bg.height;
@@ -195,12 +214,14 @@ export default function BooksField({ href }: { href: string }) {
     <div className="grid min-w-0 gap-4">
       <div
         ref={wrapRef}
+        data-books-field
         className="relative aspect-square w-full overflow-visible md:aspect-[16/6.5]"
         onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') leave(); }}
       >
         {svg && <div aria-hidden className="absolute inset-0 overflow-hidden rounded-media [&>svg]:block [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && tip && <style>{`[data-books-field] .tree:not([data-title="${CSS.escape(tip.t.book.title)}"]){opacity:.28}`}</style>}
         <canvas
           ref={cvRef}
           role="img"
