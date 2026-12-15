@@ -417,8 +417,8 @@ function Plot({ genre, books, hover, setHover, en }: {
           {!en && <span className="truncate text-[14px] text-ink-tertiary">{G.en}</span>}
         </span>
         <span className="text-[14px] text-ink-secondary">{en
-          ? <>{books.length} {books.length === 1 ? 'book' : 'books'} · {read} read{reading > 0 && ` · ${reading} reading`}{shared > 0 && <span className="text-ink-tertiary"> · {shared} also in other genres</span>}</>
-          : <>{books.length}冊 · 読了 {read}{reading > 0 && ` · 読書中 ${reading}`}{shared > 0 && <span className="text-ink-tertiary"> · 他ジャンルにも {shared}</span>}</>}</span>
+          ? <>{books.length} {books.length === 1 ? 'book' : 'books'} · {read} read{reading > 0 && ` · ${reading} reading`}{shared > 0 && <span className="block text-ink-tertiary">{shared} also in other genres</span>}</>
+          : <>{books.length}冊 · 読了 {read}{reading > 0 && ` · 読書中 ${reading}`}{shared > 0 && <span className="block text-ink-tertiary">他ジャンルにも {shared}冊</span>}</>}</span>
       </figcaption>
       <div
         ref={wrapRef}
@@ -491,7 +491,7 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
 
 function Legend({ en }: { en: boolean }) {
   return (
-    <div className="grid min-w-0 content-start gap-4 rounded-media bg-[#f4eee2] p-4 text-[14px] text-ink">
+    <div className="grid min-w-0 items-start gap-x-8 gap-y-5 rounded-media bg-[#f4eee2] p-4 text-[14px] text-ink md:grid-cols-[auto_minmax(0,1fr)] md:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(15rem,19rem)]">
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ <span className="font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
         <div className="flex items-center gap-2">
@@ -502,13 +502,13 @@ function Legend({ en }: { en: boolean }) {
       </div>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Painting = status' : <>塗り方＝状態 <span className="font-normal text-ink-tertiary">Painting = status</span></>}</p>
-        <ul className="grid grid-cols-2 gap-x-2 gap-y-1">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
           {(['Read', 'Reading', 'To Read', 'Paused', 'Archived'] as BookStatus[]).map((s) => (
             <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} /><span className="leading-tight">{en ? STATUS[s].en : <>{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></>}</span></li>
           ))}
         </ul>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 md:col-span-2 lg:col-span-1 lg:self-center">
         <Mini genre="design" also={['psychology']} label="Two genres" />
         <p className="leading-[1.6]">{en ? 'Mixed paint: a book in two genres, planted in both plots.' : <>絵の具が混ざった木は、2つのジャンルの本。どちらの区画にも植えてある。<br /><span className="text-ink-tertiary">Mixed paint: a book in two genres, planted in both plots.</span></>}</p>
       </div>
@@ -558,8 +558,9 @@ export default function BooksPlots() {
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
         {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} en={en} />)}
-        <div className="col-span-2 min-w-0 md:col-span-3 lg:col-span-1"><Legend en={en} /></div>
       </div>
+      {/* the legend is a band across the full width, its three parts side by side (owner: 縦並びじゃなくて横並びに…無駄な余白を生み出さない) */}
+      <Legend en={en} />
 
       <p className="text-[14px] text-ink-secondary">
         {en
