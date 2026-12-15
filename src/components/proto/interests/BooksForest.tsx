@@ -11,7 +11,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHeadingFont } from '@/src/hooks/useFonts';
-import { BOOKS, BOOKS_ARE_SAMPLE, type Book, type BookStatus, type Genre } from './data/books';
+import { BOOKS, BOOKS_ARE_SAMPLE, type Book, type BookStatus, type Genre } from './data/books-sample';
 
 /* ------------------------------------------------------------------ vocabulary */
 

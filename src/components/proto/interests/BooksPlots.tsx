@@ -4,46 +4,59 @@
 // seen from above (owner's Figma 860:2687: "genre ごとに small multiples、大小さまざまな rendering、
 // ただの丸でなく樹冠を上から見て手描きした形").
 //   genre  → its own plot, and the crown's shape and paint
-//   pages  → crown size (area grows with the page count; one scale for every plot so plots compare)
-//   status → growth: read = full crown, reading = young crown inside the outline it will fill,
-//            want to read = seeds inside that outline, let go = a stump
-//   date   → planting order: oldest at the top left, newest at the bottom right
+//   time on the list → crown size (planted earlier, grown bigger; one scale for every plot so plots compare).
+//            Not pages: Notion has a page count for only 12 of 313 books.
+//   status → paint: read = a fully painted crown, reading = a young painted crown inside the outline it will fill,
+//            want to read = a pale pencil sketch of the crown, paused = faded paint, let go = a stump
+//   date   → planting order (completed date if read, else the date added): oldest top left, newest bottom right
 //   several genres → the book is planted in each of its genres' plots, and its crown mixes their paints
 // Painted by hand in code, as in BooksForest / the 点描 renderer: lumpy dots, paint that varies dab by dab, warm paper.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHeadingFont } from '@/src/hooks/useFonts';
-import { BOOKS, BOOKS_ARE_SAMPLE, type Book, type BookStatus, type Genre } from './data/books';
+import { BOOKS, BOOKS_ARE_SAMPLE, BOOKS_SNAPSHOT, type Book, type BookStatus, type Genre } from './data/books';
 
 /* ------------------------------------------------------------------ vocabulary */
 
 type HSL = [number, number, number];
 type Crown = 'cluster' | 'needles' | 'burst' | 'blossom' | 'disc' | 'berry' | 'bush';
-type Stage = 'tree' | 'young' | 'seed' | 'stump';
+type Stage = 'tree' | 'young' | 'sketch' | 'stump';
 
 const GENRES: Record<Genre, { jp: string; en: string; crown: Crown; paint: HSL }> = {
   design: { jp: 'デザイン', en: 'Design', crown: 'cluster', paint: [78, 34, 42] },
-  business: { jp: 'ビジネス', en: 'Business', crown: 'needles', paint: [152, 30, 31] },
   science: { jp: '科学', en: 'Science', crown: 'burst', paint: [174, 52, 40] },
-  fiction: { jp: '小説', en: 'Fiction', crown: 'blossom', paint: [340, 50, 68] },
-  humanities: { jp: '哲学・歴史', en: 'Humanities', crown: 'disc', paint: [43, 74, 54] },
-  mind: { jp: 'こころ', en: 'Mind', crown: 'berry', paint: [318, 30, 40] },
-  essay: { jp: 'エッセイ', en: 'Essays', crown: 'bush', paint: [92, 36, 62] },
+  business: { jp: 'ビジネス', en: 'Business', crown: 'needles', paint: [152, 30, 31] },
+  selfdev: { jp: '自己成長', en: 'Self development', crown: 'bush', paint: [92, 36, 56] },
+  technology: { jp: 'テクノロジー', en: 'Technology', crown: 'burst', paint: [208, 42, 46] },
+  psychology: { jp: '心理学', en: 'Psychology', crown: 'berry', paint: [318, 30, 40] },
+  nature: { jp: '自然', en: 'Nature', crown: 'cluster', paint: [128, 38, 33] },
+  productivity: { jp: '生産性', en: 'Productivity', crown: 'disc', paint: [43, 74, 54] },
+  finance: { jp: 'お金', en: 'Finance', crown: 'disc', paint: [24, 58, 50] },
+  language: { jp: '言語', en: 'Language', crown: 'blossom', paint: [258, 30, 62] },
+  history: { jp: '歴史', en: 'History', crown: 'needles', paint: [28, 32, 38] },
+  culture: { jp: '文化', en: 'Culture', crown: 'blossom', paint: [340, 50, 68] },
+  society: { jp: '社会', en: 'Society', crown: 'berry', paint: [6, 50, 50] },
+  philosophy: { jp: '哲学', en: 'Philosophy', crown: 'bush', paint: [205, 18, 52] },
+  relationships: { jp: '人間関係', en: 'Relationships', crown: 'blossom', paint: [12, 62, 70] },
+  fiction: { jp: '小説', en: 'Fiction', crown: 'blossom', paint: [296, 34, 62] },
+  none: { jp: '未分類', en: 'No genre yet', crown: 'bush', paint: [38, 10, 58] },
 };
-const ORDER: Genre[] = ['design', 'business', 'science', 'fiction', 'humanities', 'mind', 'essay'];
+const ORDER = Object.keys(GENRES) as Genre[];
 
 const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; muted?: boolean }> = {
   Read: { jp: '読了', en: 'Read', stage: 'tree' },
   Reading: { jp: '読書中', en: 'Reading', stage: 'young' },
   Paused: { jp: '中断中', en: 'Paused', stage: 'young', muted: true },
-  'To Read': { jp: '読みたい', en: 'Want to read', stage: 'seed' },
+  'To Read': { jp: '読みたい', en: 'Want to read', stage: 'sketch' },
   Archived: { jp: '手放した', en: 'Let go', stage: 'stump' },
 };
 
 const PAPER = '#f4eee2';
 const BARK: HSL = [28, 26, 38];
-const COLS = 4;
-const MAX_PAGES = Math.max(...BOOKS.map((b) => b.pages));
+const COLS = 8;
+const DAY = 86400000;
+const daysOn = (b: Book) => Math.max(0, (Date.parse(BOOKS_SNAPSHOT) - Date.parse(b.added)) / DAY);
+const MAX_DAYS = Math.max(...BOOKS.map(daysOn));
 
 /* ------------------------------------------------------------------ hand-painting helpers */
 
@@ -219,10 +232,12 @@ function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], stat
   const r = mulberry(seed), S = STATUS[status], fade = S.muted ? 0.55 : 0, base = GENRES[genre].paint;
   if (S.stage === 'tree') crown(g, R, genre, also, r, fade);
   else if (S.stage === 'young') { outline(g, R, base, 0.45, r, fade); crown(g, R * 0.56, genre, also, r, fade); }
-  else if (S.stage === 'seed') {
-    outline(g, R, base, 0.3, r, 0);
+  else if (S.stage === 'sketch') { // a pale pencil sketch of the crown it will become
+    g.fillStyle = col(base, 18, 0.16); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
+    outline(g, R * 0.95, base, 0.4, r, 0.2);
     const papers = [base, ...also.map((k) => GENRES[k].paint)];
-    for (let i = 0; i < 3; i++) dab(g, jit(r, R * 0.14), jit(r, R * 0.14), Math.max(1.2, R * 0.07), r, col(papers[i % papers.length], -8, 0.9));
+    const n = Math.max(4, Math.round(R * 0.5));
+    for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.75, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 4, 0.4)); }
   } else { // stump: a cut trunk with its rings
     const sr = Math.max(4, R * 0.3);
     g.fillStyle = col(BARK, 26, 0.9); g.fill(lumpy(0, 0, sr, sr * 0.92, r, 0.8));
@@ -231,8 +246,8 @@ function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], stat
   }
 }
 
-/** crown radius for a page count: area grows with pages */
-const radiusFor = (pages: number, Rmax: number) => Rmax * Math.sqrt(pages / MAX_PAGES);
+/** crown radius for the days a book has been on the list: the longer, the bigger (never smaller than a third) */
+const radiusFor = (days: number, Rmax: number) => Rmax * (0.36 + 0.64 * Math.sqrt(days / MAX_DAYS));
 
 function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number) {
   const half = R * 1.3 + 3, S = Math.ceil(half * 2 * dpr);
@@ -245,12 +260,11 @@ function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed
 
 /* ------------------------------------------------------------------ one plot */
 
-type Planted = { book: Book & { sample: true }; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
+type Planted = { book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
 
-function Plot({ genre, books, rows, hover, setHover }: {
+function Plot({ genre, books, hover, setHover }: {
   genre: Genre;
-  books: (Book & { sample: true })[];
-  rows: number;
+  books: Book[];
   hover: string | null;
   setHover: (t: string | null) => void;
 }) {
@@ -275,8 +289,9 @@ function Plot({ genre, books, rows, hover, setHover }: {
       if (!W || W === lastW) return;
       lastW = W;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const m = W * 0.14, sp = (W - 2 * m) / (COLS - 1), H = Math.round(2 * m + (rows - 1) * sp);
-      const Rmax = sp * 0.66;
+      const rows = Math.max(1, Math.ceil(books.length / COLS));
+      const sp = W / (COLS - 1 + 1.3), m = sp * 0.65, H = Math.round(2 * m + (rows - 1) * sp);
+      const Rmax = sp * 0.62;
       // the ground: paper, grain, and the planting grid drawn by hand
       const bg = document.createElement('canvas'); bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr);
       const g = bg.getContext('2d') as CanvasRenderingContext2D;
@@ -289,10 +304,11 @@ function Plot({ genre, books, rows, hover, setHover }: {
       for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), W - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }
       for (let c = 0; c < COLS; c++) for (let k = 0; k < rows; k++) dab(g, m + c * sp, m + k * sp, 1.6, r, 'hsla(30 20% 40% / 0.45)');
       // plant the books, oldest first
+      const step = Math.min(0.16, 3 / Math.max(1, books.length));
       const trees = books.map((b, i) => {
-        const R = radiusFor(b.pages, Rmax);
+        const R = radiusFor(daysOn(b), Rmax);
         const s = sprite(genre, [b.category, ...b.also].filter((k) => k !== genre), b.status, R, hash(b.title + genre), dpr);
-        return { book: b, R, x: m + (i % COLS) * sp, y: m + Math.floor(i / COLS) * sp, spr: s.c, half: s.half, delay: 0.15 + i * 0.16 };
+        return { book: b, R, x: m + (i % COLS) * sp, y: m + Math.floor(i / COLS) * sp, spr: s.c, half: s.half, delay: 0.15 + i * step };
       });
       state.current = { bg, trees, W, H, dpr };
       cv.width = bg.width; cv.height = bg.height; cv.style.height = `${H}px`;
@@ -323,7 +339,7 @@ function Plot({ genre, books, rows, hover, setHover }: {
     const loop = (now: number) => {
       draw(now);
       const S = state.current;
-      const growing = S && (start < 0 || (now - start) / 1000 < S.trees.length * 0.16 + 1.2);
+      const growing = S && (start < 0 || (now - start) / 1000 < (S.trees.at(-1)?.delay ?? 0) + 1.2);
       raf = visible && !document.hidden && !reduce.matches && growing ? requestAnimationFrame(loop) : 0;
     };
     const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
@@ -334,7 +350,7 @@ function Plot({ genre, books, rows, hover, setHover }: {
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }, { threshold: 0.2 });
     io.observe(cv);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(timer); };
-  }, [books, genre, rows]);
+  }, [books, genre]);
 
   // a book hovered in another plot lights up here too
   useEffect(() => {
@@ -349,7 +365,7 @@ function Plot({ genre, books, rows, hover, setHover }: {
     const b = cv.getBoundingClientRect(), x = clientX - b.left, y = clientY - b.top;
     let best: Planted | null = null, bd = Infinity;
     for (const p of S.trees) {
-      const dd = Math.hypot(x - p.x, y - p.y), reach = Math.max(p.R, 12) + (touch ? 10 : 2);
+      const dd = Math.hypot(x - p.x, y - p.y), reach = Math.max(p.R, 8) + (touch ? 6 : 1);
       if (dd < reach && dd < bd) { bd = dd; best = p; }
     }
     setHover(best ? best.book.title : null);
@@ -358,6 +374,7 @@ function Plot({ genre, books, rows, hover, setHover }: {
 
   const read = books.filter((b) => b.status === 'Read').length;
   const shared = books.filter((b) => b.category !== genre || b.also.length).length;
+  const reading = books.filter((b) => b.status === 'Reading').length;
 
   return (
     <figure className="grid min-w-0 content-start gap-2">
@@ -366,7 +383,7 @@ function Plot({ genre, books, rows, hover, setHover }: {
           <span className="text-[17px] font-medium text-ink">{G.jp}</span>
           <span className="truncate text-[14px] text-ink-tertiary">{G.en}</span>
         </span>
-        <span className="text-[14px] text-ink-secondary">{books.length}冊 · 読了 {read}{shared > 0 && <span className="text-ink-tertiary"> · 他ジャンルにも {shared}</span>}</span>
+        <span className="text-[14px] text-ink-secondary">{books.length}冊 · 読了 {read}{reading > 0 && ` · 読書中 ${reading}`}{shared > 0 && <span className="text-ink-tertiary"> · 他ジャンルにも {shared}</span>}</span>
       </figcaption>
       <div
         ref={wrapRef}
@@ -394,7 +411,8 @@ function Plot({ genre, books, rows, hover, setHover }: {
             >
               <p className="text-[15px] font-medium leading-[1.45] text-ink">{b.title}</p>
               <p className="text-[14px] text-ink-secondary">{b.author}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{genres} · {b.pages}ページ · {STATUS[b.status].jp}</p>
+              <p className="mt-1 text-[14px] text-ink-secondary">{genres}{b.pages ? ` · ${b.pages}ページ` : ''} · {STATUS[b.status].jp}</p>
+              <p className="text-[14px] text-ink-tertiary">{b.status === 'Read' && b.date !== b.added ? `読了 ${b.date}` : `追加 ${b.added}`}</p>
             </div>
           );
         })()}
@@ -405,8 +423,8 @@ function Plot({ genre, books, rows, hover, setHover }: {
 
 /* ------------------------------------------------------------------ legend */
 
-function Mini({ genre, also = [], status = 'Read', pages = 420, Rmax = 20, size = 46, label }: {
-  genre: Genre; also?: Genre[]; status?: BookStatus; pages?: number; Rmax?: number; size?: number; label: string;
+function Mini({ genre, also = [], status = 'Read', days = MAX_DAYS * 0.5, Rmax = 20, size = 46, label }: {
+  genre: Genre; also?: Genre[]; status?: BookStatus; days?: number; Rmax?: number; size?: number; label: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -416,8 +434,8 @@ function Mini({ genre, also = [], status = 'Read', pages = 420, Rmax = 20, size 
     const g = cv.getContext('2d') as CanvasRenderingContext2D;
     g.clearRect(0, 0, cv.width, cv.height);
     g.setTransform(dpr, 0, 0, dpr, size / 2 * dpr, size / 2 * dpr);
-    drawBook(g, genre, also, status, radiusFor(pages, Rmax), hash(label));
-  }, [genre, also, status, pages, Rmax, size, label]);
+    drawBook(g, genre, also, status, radiusFor(days, Rmax), hash(label));
+  }, [genre, also, status, days, Rmax, size, label]);
   return <canvas ref={ref} role="img" aria-label={label} style={{ width: size, height: size }} className="shrink-0" />;
 }
 
@@ -425,23 +443,23 @@ function Legend() {
   return (
     <div className="grid min-w-0 content-start gap-4 rounded-media bg-[#f4eee2] p-4 text-[14px] text-ink">
       <div className="grid gap-1.5">
-        <p className="font-medium">大きさ＝ページ数 <span className="font-normal text-ink-tertiary">Size = pages</span></p>
-        <div className="flex items-center gap-1">
-          {[160, 400, 700].map((pg) => (
-            <span key={pg} className="grid justify-items-center"><Mini genre="design" pages={pg} label={`${pg}ページ`} /><span className="text-ink-secondary">{pg}</span></span>
+        <p className="font-medium">大きさ＝リストに入れてからの長さ <span className="font-normal text-ink-tertiary">Size = time on the list</span></p>
+        <div className="flex items-center gap-2">
+          {([[30, '1か月', '1 month'], [180, '半年', '6 months'], [730, '2年', '2 years']] as const).map(([d, jp, en]) => (
+            <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, MAX_DAYS)} label={en} /><span className="text-ink-secondary">{jp}</span></span>
           ))}
         </div>
       </div>
       <div className="grid gap-1.5">
         <p className="font-medium">育ち方＝状態 <span className="font-normal text-ink-tertiary">Growth = status</span></p>
         <ul className="grid grid-cols-2 gap-x-2 gap-y-1">
-          {(['Read', 'Reading', 'To Read', 'Archived'] as BookStatus[]).map((s) => (
+          {(['Read', 'Reading', 'To Read', 'Paused', 'Archived'] as BookStatus[]).map((s) => (
             <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} /><span className="leading-tight">{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></span></li>
           ))}
         </ul>
       </div>
       <div className="flex items-center gap-2">
-        <Mini genre="essay" also={['mind']} label="Two genres" />
+        <Mini genre="design" also={['psychology']} label="Two genres" />
         <p className="leading-[1.6]">絵の具が混ざった木は、2つのジャンルの本。どちらの区画にも植えてある。<br /><span className="text-ink-tertiary">Mixed paint: a book in two genres, planted in both plots.</span></p>
       </div>
     </div>
@@ -457,8 +475,12 @@ export default function BooksPlots() {
   const plots = useMemo(() => ORDER.map((k) => ({
     genre: k,
     books: BOOKS.filter((b) => b.category === k || b.also.includes(k)).sort((a, b) => a.date.localeCompare(b.date)),
-  })), []);
-  const rows = Math.max(...plots.map((p) => Math.ceil(p.books.length / COLS)));
+  })).filter((p) => p.books.length).sort((a, b) => (a.genre === 'none' ? 1 : b.genre === 'none' ? -1 : b.books.length - a.books.length)), []);
+  const counts = useMemo(() => {
+    const c = { read: 0, reading: 0, want: 0 };
+    BOOKS.forEach((b) => { if (b.status === 'Read') c.read++; else if (b.status === 'Reading') c.reading++; else if (b.status === 'To Read') c.want++; });
+    return c;
+  }, []);
   const multi = BOOKS.filter((b) => b.also.length).length;
 
   return (
@@ -472,24 +494,24 @@ export default function BooksPlots() {
           )}
         </div>
         <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">
-          ジャンルごとの区画に、1冊を1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさがページ数、育ち方が状態。左上から古い順。
+          Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
           <br />
-          <span className="text-[14px] text-ink-secondary">One plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the page count, growth the status. Planted oldest first, from the top left.</span>
+          <span className="text-[14px] text-ink-secondary">My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</span>
         </p>
       </header>
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-        {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} rows={rows} hover={hover} setHover={setHover} />)}
+        {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} />)}
         <div className="col-span-2 min-w-0 md:col-span-3 lg:col-span-1"><Legend /></div>
       </div>
 
       <p className="text-[14px] text-ink-secondary">
-        {BOOKS.length}冊（うち {multi}冊は2つ以上のジャンル）　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出て、同じ本が他の区画でも光ります / Hover or tap a tree to see the book; the same book lights up in its other plots.</span>
+        {BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出て、同じ本が他の区画でも光ります / Hover or tap a tree to see the book; the same book lights up in its other plots.</span>
       </p>
 
       <ul className="sr-only">
         {BOOKS.map((b) => (
-          <li key={b.title}>{b.title} — {b.author}. {[b.category, ...b.also].map((k) => GENRES[k].en).join(', ')}, {b.pages} pages, {STATUS[b.status].en}, {b.date}.</li>
+          <li key={b.title}>{b.title} — {b.author}. {[b.category, ...b.also].map((k) => GENRES[k].en).join(', ')}, {STATUS[b.status].en}, {b.date}.</li>
         ))}
       </ul>
     </section>
