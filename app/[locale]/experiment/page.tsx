@@ -225,11 +225,11 @@ const ExperimentPage: React.FC = () => {
         <p className={`max-w-full text-body-lg ${getBodyFontClass()}`}>{t('description')}</p>
       </section>
       {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
-      {/* Reading Log (2026-12), made by treating reading as a forest: the reading list as a garden. Square thumbnail = the garden drawn 2x, top-left crop; the button opens the full page */}
+      {/* Reading Log (2026-12), made by treating reading as a forest: the reading list as a garden. Square thumbnail = the garden at 1.3x, top-left crop (owner: デザインだけがドミネート→スケールダウン); the button opens the full page */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
         <div className="lg:col-span-6">
           <div className="mx-auto w-full max-w-[240px] md:max-w-sm">
-            <BooksField thumb zoom={2} href={`/${locale}/experiment/reading-forest`} />
+            <BooksField thumb zoom={1.3} href={`/${locale}/experiment/reading-forest`} />
           </div>
         </div>
         <div className="lg:col-span-6">
