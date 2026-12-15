@@ -405,31 +405,26 @@ function Plot({ genre, books, hover, setHover, en }: {
     setTip(best ? { p: best, W: S.CW } : null);
   }, [setHover]);
 
-  const read = books.filter((b) => b.status === 'Read').length;
-  const shared = books.filter((b) => b.category !== genre || b.also.length).length;
-  const reading = books.filter((b) => b.status === 'Reading').length;
 
   return (
     <figure className="grid min-w-0 content-start gap-2">
-      <figcaption className="grid min-w-0 gap-0.5">
-        <span className="flex min-w-0 items-baseline gap-2 whitespace-nowrap">
-          <span className="text-[17px] font-medium text-ink">{en ? G.en : G.jp}</span>
-          {!en && <span className="truncate text-[14px] text-ink-tertiary">{G.en}</span>}
-        </span>
-        <span className="text-[14px] text-ink-secondary">{en
-          ? <>{books.length} {books.length === 1 ? 'book' : 'books'} · {read} read{reading > 0 && ` · ${reading} reading`}{shared > 0 && <span className="block text-ink-tertiary">{shared} also in other genres</span>}</>
-          : <>{books.length}冊 · 読了 {read}{reading > 0 && ` · 読書中 ${reading}`}{shared > 0 && <span className="block text-ink-tertiary">他ジャンルにも {shared}冊</span>}</>}</span>
+      {/* one line: the genre and how many books it holds; read / reading show in the trees themselves (owner: 数字が多すぎ…冊数はジャンルの右横に) */}
+      <figcaption className="flex min-w-0 items-baseline gap-2 whitespace-nowrap">
+        <span className="text-[17px] font-medium text-ink">{en ? G.en : G.jp}</span>
+        {/* on a phone the column is too narrow for the English name too: show the name and the count only */}
+        {!en && <span className="hidden truncate text-[14px] text-ink-tertiary sm:inline">{G.en}</span>}
+        <span className="shrink-0 text-[14px] tabular-nums text-ink-secondary">{en ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : `${books.length}冊`}</span>
       </figcaption>
       <div
         ref={wrapRef}
         className="relative min-w-0"
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') { setHover(null); setTip(null); } }}
       >
-        {svg && <div className="w-fit max-w-full overflow-hidden rounded-media [&>svg]:block [&>svg]:h-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && <div className="w-fit max-w-full overflow-hidden rounded-[min(24px,22%)] [&>svg]:block [&>svg]:h-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
         <canvas
           ref={cvRef}
           aria-hidden
-          className={`${svg ? 'hidden' : 'block'} w-full touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent]`}
+          className={`${svg ? 'hidden' : 'block'} w-full touch-manipulation select-none rounded-[min(24px,22%)] [-webkit-tap-highlight-color:transparent]`}
           style={{ background: PAPER, height: 240 }}
           onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
           onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
@@ -491,9 +486,9 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
 
 function Legend({ en }: { en: boolean }) {
   return (
-    <div className="grid min-w-0 items-start gap-x-8 gap-y-5 rounded-media bg-[#f2efe8] p-4 text-[14px] text-ink md:grid-cols-[auto_minmax(0,1fr)] md:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(15rem,19rem)]">
+    <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] bg-[#f2efe8] p-5 text-[14px] text-ink md:grid-cols-3 md:p-6">
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ <span className="font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
+        <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ<span className="block font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
         <div className="flex items-center gap-2">
           {([[30, '1か月', '1 month'], [180, '半年', '6 months'], [730, '2年', '2 years']] as const).map(([d, jp, en_]) => (
             <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, maxDays())} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
@@ -501,16 +496,20 @@ function Legend({ en }: { en: boolean }) {
         </div>
       </div>
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Painting = status' : <>塗り方＝状態 <span className="font-normal text-ink-tertiary">Painting = status</span></>}</p>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+        <p className="font-medium">{en ? 'Painting = status' : <>塗り方＝状態<span className="block font-normal text-ink-tertiary">Painting = status</span></>}</p>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
           {(['Read', 'Reading', 'To Read', 'Paused', 'Archived'] as BookStatus[]).map((s) => (
             <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} /><span className="leading-tight">{en ? STATUS[s].en : <>{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></>}</span></li>
           ))}
         </ul>
       </div>
-      <div className="flex items-center gap-2 md:col-span-2 lg:col-span-1 lg:self-center">
-        <Mini genre="design" also={['psychology']} label="Two genres" />
-        <p className="leading-[1.6]">{en ? 'Mixed paint: a book in two genres, planted in both plots.' : <>絵の具が混ざった木は、2つのジャンルの本。どちらの区画にも植えてある。<br /><span className="text-ink-tertiary">Mixed paint: a book in two genres, planted in both plots.</span></>}</p>
+      {/* three equal columns, each a heading and then its key, all aligned to the top (owner: 3つ目だけtop alignedじゃない / 幅がそれぞれ異なる) */}
+      <div className="grid gap-1.5">
+        <p className="font-medium">{en ? 'Mixed paint = two genres' : <>絵の具が混ざる＝2つのジャンル<span className="block font-normal text-ink-tertiary">Mixed paint = two genres</span></>}</p>
+        <div className="flex items-center gap-2">
+          <Mini genre="design" also={['psychology']} label="Two genres" />
+          <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in two genres is planted in both plots.' : <>2つのジャンルの本は、どちらの区画にも植えてある。<br /><span className="text-ink-tertiary">Planted in both plots.</span></>}</p>
+        </div>
       </div>
     </div>
   );
@@ -556,11 +555,12 @@ export default function BooksPlots() {
         )}
       </header>
 
+      {/* how to read it comes first, then the genres to wander through (owner: レジェンドはページの上のほうに) */}
+      <Legend en={en} />
+
       <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
         {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} en={en} />)}
       </div>
-      {/* the legend is a band across the full width, its three parts side by side (owner: 縦並びじゃなくて横並びに…無駄な余白を生み出さない) */}
-      <Legend en={en} />
 
       <p className="text-[14px] text-ink-secondary">
         {en
