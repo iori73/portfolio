@@ -14,7 +14,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { useHeadingFont } from '@/src/hooks/useFonts';
+import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { EN_TITLES } from './data/books-en';
 import { layer, isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
 import { BOOKS_ARE_SAMPLE, bookData, type Book, type BookData, type BookStatus, type Genre } from './data/books';
@@ -411,10 +411,10 @@ function Plot({ genre, books, hover, setHover, en }: {
       {/* one line: the genre and how many books it holds; read / reading show in the trees themselves (owner: 数字が多すぎ…冊数はジャンルの右横に) */}
       <figcaption className="flex min-w-0 items-baseline gap-2">
         {/* the name may wrap in a narrow column (e.g. "Relationships" at 320px), so the count never pushes the page sideways */}
-        <span className="min-w-0 break-words text-[17px] font-medium text-ink">{en ? G.en : G.jp}</span>
+        <span className="min-w-0 break-words text-body font-medium text-ink">{en ? G.en : G.jp}</span>
         {/* on a phone the column is too narrow for the English name too: show the name and the count only */}
-        {!en && <span className="hidden truncate text-[14px] text-ink-tertiary sm:inline">{G.en}</span>}
-        <span className="shrink-0 text-[14px] tabular-nums text-ink-secondary">{/* the number alone reads as the count here (one tree per book); the unit stays for screen readers (owner: 数字だけでも伝わる) */}{books.length}<span className="sr-only">{en ? (books.length === 1 ? ' book' : ' books') : '冊'}</span></span>
+        {!en && <span className="hidden truncate text-body-sm text-ink-tertiary sm:inline">{G.en}</span>}
+        <span className="shrink-0 text-body-sm tabular-nums text-ink-secondary">{/* the number alone reads as the count here (one tree per book); the unit stays for screen readers (owner: 数字だけでも伝わる) */}{books.length}<span className="sr-only">{en ? (books.length === 1 ? ' book' : ' books') : '冊'}</span></span>
       </figcaption>
       <div
         ref={wrapRef}
@@ -487,7 +487,7 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
 
 function Legend({ en }: { en: boolean }) {
   return (
-    <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] bg-[#f2efe8] p-5 text-[14px] text-ink md:grid-cols-3 md:p-6">
+    <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] p-5 text-body-sm text-ink md:grid-cols-3 md:p-6" style={{ backgroundColor: PAPER }}>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ<span className="block font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
         <div className="flex items-center gap-2">
@@ -526,6 +526,7 @@ export function ByPointer({ mouse, touch }: { mouse: React.ReactNode; touch: Rea
 
 export default function BooksPlots() {
   const { getHeadingFontClass } = useHeadingFont();
+  const { getBodyFontClass } = useBodyFont();
   const [hover, setHover] = useState<string | null>(null);
   const en = useLocale() === 'en';
   const { books: BOOKS, asOf: BOOKS_SNAPSHOT } = bookData();
@@ -546,15 +547,15 @@ export default function BooksPlots() {
       {/* JP page: English stays only beside headings and labels; body text is Japanese only (owner: 本文の英語は冗長なので削除) */}
       <header className="grid gap-3">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 id="books-plots-title" className={`text-title-lg ${getHeadingFontClass()}`}>Reading Log</h1>
+          <h1 id="books-plots-title" className={`text-headline ${getHeadingFontClass()}`}>Reading Log</h1>
           {BOOKS_ARE_SAMPLE && (
-            <span className="rounded-pill border border-[#d9a441] bg-[#fff6df] px-2.5 py-0.5 text-[14px] text-[#7a5413]">サンプルデータ · Sample data</span>
+            <span className="rounded-pill border border-[#d9a441] bg-[#fff6df] px-2.5 py-0.5 text-body-sm text-[#7a5413]">サンプルデータ · Sample data</span>
           )}
         </div>
         {en ? (
-          <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
+          <p className={`max-w-[860px] text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
         ) : (
-          <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">
+          <p className={`max-w-[860px] text-body text-ink ${getBodyFontClass()}`}>
             読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
           </p>
         )}
@@ -567,10 +568,10 @@ export default function BooksPlots() {
         {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} en={en} />)}
       </div>
 
-      <p className="text-[14px] text-ink-secondary">
+      <p className={`text-body-sm text-ink-secondary ${getBodyFontClass()}`}>
         {en
-          ? <>{BOOKS.length} books · {counts.read} read · {counts.reading} reading · {counts.want} want to read ({multi} in two or more genres; as of {BOOKS_SNAPSHOT}). <span className="text-ink-tertiary"><ByPointer mouse="Hover over a tree to see the book; the same book lights up in its other plots." touch="Tap a tree to see the book; the same book lights up in its other plots." /></span></>
-          : <>{BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）　<span className="text-ink-tertiary"><ByPointer mouse="木にカーソルを当てると本の名前が出て、同じ本が他の区画でも光ります" touch="木をタップすると本の名前が出て、同じ本が他の区画でも光ります" /></span></>}
+          ? <>{BOOKS.length} books · {counts.read} read · {counts.reading} reading · {counts.want} want to read ({multi} in two or more genres; as of {BOOKS_SNAPSHOT}). <span className="block text-ink-tertiary"><ByPointer mouse="Hover over a tree to see the book; the same book lights up in its other plots." touch="Tap a tree to see the book; the same book lights up in its other plots." /></span></>
+          : <>{BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）<span className="block text-ink-tertiary"><ByPointer mouse="木にカーソルを当てると本の名前が出て、同じ本が他の区画でも光ります" touch="木をタップすると本の名前が出て、同じ本が他の区画でも光ります" /></span></>}
       </p>
 
       <ul className="sr-only">
