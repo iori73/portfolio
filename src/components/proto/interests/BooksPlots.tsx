@@ -508,7 +508,7 @@ function Legend({ en }: { en: boolean }) {
         <p className="font-medium">{en ? 'Mixed paint = two genres' : <>絵の具が混ざる＝2つのジャンル<span className="block font-normal text-ink-tertiary">Mixed paint = two genres</span></>}</p>
         <div className="flex items-center gap-2">
           <Mini genre="design" also={['psychology']} label="Two genres" />
-          <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in two genres is planted in both plots.' : <>2つのジャンルの本は、どちらの区画にも植えてある。<br /><span className="text-ink-tertiary">Planted in both plots.</span></>}</p>
+          <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in two genres is planted in both plots.' : <>2つのジャンルの本は、どちらの区画にも植えてある。</>}</p>
         </div>
       </div>
     </div>
@@ -536,6 +536,7 @@ export default function BooksPlots() {
 
   return (
     <section className="grid min-w-0 gap-6" aria-labelledby="books-plots-title">
+      {/* JP page: English stays only beside headings and labels; body text is Japanese only (owner: 本文の英語は冗長なので削除) */}
       <header className="grid gap-3">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h1 id="books-plots-title" className={`text-title-lg ${getHeadingFontClass()}`}>{en ? 'Reading is a forest' : '読書は森'}</h1>
@@ -549,8 +550,6 @@ export default function BooksPlots() {
         ) : (
           <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">
             Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
-            <br />
-            <span className="text-[14px] text-ink-secondary">My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</span>
           </p>
         )}
       </header>
@@ -565,7 +564,7 @@ export default function BooksPlots() {
       <p className="text-[14px] text-ink-secondary">
         {en
           ? <>{BOOKS.length} books · {counts.read} read · {counts.reading} reading · {counts.want} want to read ({multi} in two or more genres; as of {BOOKS_SNAPSHOT}). <span className="text-ink-tertiary">Hover or tap a tree to see the book; the same book lights up in its other plots.</span></>
-          : <>{BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出て、同じ本が他の区画でも光ります / Hover or tap a tree to see the book; the same book lights up in its other plots.</span></>}
+          : <>{BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出て、同じ本が他の区画でも光ります</span></>}
       </p>
 
       <ul className="sr-only">
