@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useHeadingFont } from '@/src/hooks/useFonts';
+import { EN_TITLES } from './data/books-en';
 import { isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
 import { BOOKS, BOOKS_ARE_SAMPLE, BOOKS_SNAPSHOT, type Book, type BookStatus, type Genre } from './data/books';
 
@@ -424,6 +425,11 @@ function Plot({ genre, books, hover, setHover, en }: {
               style={{ left, top: above ? p.y - p.R - 6 : p.y + p.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
             >
               <p className="text-[15px] font-medium leading-[1.45] text-ink">{b.title}</p>
+              {en && EN_TITLES[b.title]?.en && (() => {
+                const t = EN_TITLES[b.title];
+                const label = t.kind === 'original' ? 'Original title' : t.kind === 'english-edition' ? 'Published in English as' : t.kind === 'translated' ? 'Title translated by me' : null;
+                return <p className="text-[14px] leading-[1.45] text-ink-secondary">{label && <span className="text-ink-tertiary">{label}: </span>}<i>{t.en}</i></p>;
+              })()}
               <p className="text-[14px] text-ink-secondary">{b.author}</p>
               <p className="mt-1 text-[14px] text-ink-secondary">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
               <p className="text-[14px] text-ink-tertiary">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
