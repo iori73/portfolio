@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
+import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { EN_TITLES } from './data/books-en';
 import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
@@ -218,6 +219,7 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
 
   const legend = useMemo(() => currentBeds().map((b) => b.genre), []);
   const BOOKS = bookData().books, BEDS = currentBeds();
+  const { getBodyFontClass } = useBodyFont();
   // the fade ends in the page's own colour (the body's, which is not the --background token)
   const [pageBg, setPageBg] = useState('rgb(239, 241, 241)');
   useEffect(() => { setPageBg(getComputedStyle(document.body).backgroundColor); }, []);
@@ -274,7 +276,8 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
             </li>
           ))}
         </ul>
-        <a href={href} className="shrink-0 text-[14px] text-ink-secondary underline decoration-line-section underline-offset-4 hover:text-ink">
+        {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
+        <a href={href} className={`shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
           {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
           {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
         </a>
