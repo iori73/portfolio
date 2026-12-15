@@ -1,0 +1,290 @@
+'use client';
+
+// PROTOTYPE (not for main): 読書は森 as a hero teaser (owner's Figma 861:4170, 2026-12-15).
+// The hero canvas (16:6.5 on PC, square on phones) holds one square plot per genre (17), packed like beds in a
+// garden: one tree spacing for every plot, so a genre with more books is a bigger square. Under it, a legend of each
+// genre's crown in full growth, and a small link to the full explanation (an Experiment entry, like the podcast DB).
+// Hover or tap a tree for the book; the same book lights up in its other plots. Painting is shared with BooksPlots.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
+import { useBodyFont } from '@/src/hooks/useFonts';
+import { bookData, type Book, type BookData, type Genre } from './data/books';
+import { EN_TITLES } from './data/books-en';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
+import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
+
+type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
+type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
+type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
+
+const bedCache = new WeakMap<BookData, Bed[]>();
+/** the genre beds for whichever data is current (snapshot or live Notion) */
+function currentBeds(): Bed[] {
+  const d = bookData(), hit = bedCache.get(d);
+  if (hit) return hit;
+  const v = makeBeds(d.books);
+  bedCache.set(d, v);
+  return v;
+}
+const makeBeds = (BOOKS: Book[]): Bed[] => ORDER.map((k) => {
+  const books = BOOKS.filter((b) => b.category === k || b.also.includes(k)).sort((a, b) => a.date.localeCompare(b.date));
+  return { genre: k, books, cols: 0, rows: 0 };
+}).filter((b) => b.books.length).sort((a, b) => b.books.length - a.books.length);
+
+type Cell = { bed: Bed; x: number; y: number; w: number; h: number };
+
+/** squarified treemap: rectangles with area ∝ book count, as close to square as the canvas allows */
+function squarify(beds: Bed[], x: number, y: number, w: number, h: number): Cell[] {
+  // a bed is given at least 2% of the garden (and 4 books' room), so a small genre is a small bed, not a sliver,
+  // however long the list grows
+  const all = beds.reduce((a, b) => a + b.books.length, 0);
+  const weight = (b: Bed) => Math.max(4, all * 0.02, b.books.length);
+  const total = beds.reduce((a, b) => a + weight(b), 0), k = (w * h) / total;
+  let rest = beds.map((bed) => ({ bed, a: weight(bed) * k }));
+  const out: Cell[] = [];
+  while (rest.length) {
+    const side = Math.min(w, h);
+    const worst = (row: typeof rest) => {
+      const s = row.reduce((t, q) => t + q.a, 0), mx = Math.max(...row.map((q) => q.a)), mn = Math.min(...row.map((q) => q.a));
+      return Math.max((side * side * mx) / (s * s), (s * s) / (side * side * mn));
+    };
+    let n = 1;
+    while (n < rest.length && worst(rest.slice(0, n + 1)) <= worst(rest.slice(0, n))) n++;
+    const row = rest.slice(0, n), s = row.reduce((t, q) => t + q.a, 0);
+    if (w >= h) { const cw = s / h; let yy = y; for (const q of row) { const ch = q.a / cw; out.push({ bed: q.bed, x, y: yy, w: cw, h: ch }); yy += ch; } x += cw; w -= cw; }
+    else { const ch = s / w; let xx = x; for (const q of row) { const cw = q.a / ch; out.push({ bed: q.bed, x: xx, y, w: cw, h: ch }); xx += cw; } y += ch; h -= ch; }
+    rest = rest.slice(n);
+  }
+  return out;
+}
+
+/** lay the beds out as one garden plan: a treemap with even paths between beds, one tree spacing for all */
+function pack(W: number, H: number) {
+  const pad = Math.max(20, Math.min(W, H) * 0.045) /* more room around the garden (owner: もっとパディングが欲しい) */, gap = Math.max(8, Math.min(W, H) * 0.03);
+  const cells = squarify(currentBeds(), pad - gap / 2, pad - gap / 2, W - 2 * pad + gap, H - 2 * pad + gap)
+    .map((c) => ({ ...c, x: c.x + gap / 2, y: c.y + gap / 2, w: c.w - gap, h: c.h - gap }));
+  // area ∝ book count, so every bed has the same room per book: that is the one tree spacing.
+  // Each bed takes the lattice (cols × rows) closest to it, stretched a little to fill the bed edge to edge.
+  const all = cells.reduce((t, c) => t + c.bed.books.length, 0);
+  const sp = Math.sqrt(cells.reduce((t, c) => t + c.w * c.h, 0) / cells.reduce((t, c) => t + Math.max(4, all * 0.02, c.bed.books.length), 0));
+  const inset = sp * 0.3; // a margin inside each bed, so the trees do not touch its edge
+  const beds: Placed[] = cells.map((c) => {
+    const n = c.bed.books.length;
+    let best = { c: 1, r: n, e: Infinity };
+    for (let cc = 1; cc <= n; cc++) {
+      const r = Math.ceil(n / cc), sx = (c.w - 2 * inset) / cc, sy = (c.h - 2 * inset) / r;
+      const e = Math.abs(Math.log(sx / sp)) + Math.abs(Math.log(sy / sp)) + 0.15 * (cc * r - n) / n;
+      if (e < best.e) best = { c: cc, r, e };
+    }
+    return { ...c.bed, cols: best.c, rows: best.r, x: c.x, y: c.y, w: c.w, h: c.h, sx: (c.w - 2 * inset) / best.c, sy: (c.h - 2 * inset) / best.r, ix: c.x + inset, iy: c.y + inset };
+  });
+  return { beds, sp };
+}
+
+/** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
+/** zoom: draw the garden this many times larger and show only its top-left part, so a few beds read as trees and the rest invites a click (owner: 全てを見せないことで好奇心を) */
+/** thumb: a square crop with no legend or link, for the /experiment list (owner: 一覧のサムネイルは正方形) */
+export default function BooksField({ href, bleed = false, zoom = 1, thumb = false }: { href: string; bleed?: boolean; zoom?: number; thumb?: boolean }) {
+  const en = useLocale() === 'en';
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const cvRef = useRef<HTMLCanvasElement>(null);
+  const state = useRef<{ bg: HTMLCanvasElement; trees: Tree[]; W: number; H: number; dpr: number } | null>(null);
+  const hoverRef = useRef<string | null>(null);
+  const drawRef = useRef<() => void>(() => {});
+  const [tip, setTip] = useState<{ t: Tree; W: number; H: number } | null>(null);
+  const [svg, setSvg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current, cv = cvRef.current;
+    if (!wrap || !cv) return;
+    const ctx = cv.getContext('2d') as CanvasRenderingContext2D;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0, start = -1, visible = false, lastKey = '', timer = 0;
+
+    const build = () => {
+      const W = Math.round(wrap.clientWidth), H = Math.round(wrap.clientHeight);
+      if (!W || !H || `${W}x${H}` === lastKey) return;
+      lastKey = `${W}x${H}`;
+      const vec = isVectorMode();
+      const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      const { beds, sp } = pack(W, H);
+      const Rmax = sp * 0.47; // a little room between crowns
+      const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
+      const g = bg.getContext('2d') as CanvasRenderingContext2D;
+      g.scale(dpr, dpr);
+      g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+      const r = mulberry(7);
+      if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
+      const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)';
+      // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
+      const ground = (g: CanvasRenderingContext2D, b: Placed) => {
+        const [hh, ss] = GENRES[b.genre].paint;
+        const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
+        layer(g, '色 Wash', () => {
+          // rounded corners, 24px (owner: 24 corner radius)
+          const rr = Math.min(24, b.w / 2, b.h / 2), X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
+          g.beginPath();
+          g.moveTo(X0 + rr, Y0); g.lineTo(X1 - rr, Y0); g.quadraticCurveTo(X1, Y0, X1, Y0 + rr);
+          g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);
+          g.lineTo(X0 + rr, Y1); g.quadraticCurveTo(X0, Y1, X0, Y1 - rr);
+          g.lineTo(X0, Y0 + rr); g.quadraticCurveTo(X0, Y0, X0 + rr, Y0); g.closePath();
+          g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fill();
+        });
+        // no edge line: a bed is told apart by its wash of colour and the paths around it (owner: 外枠無くしてみて)
+        layer(g, '畝 Planting lines', () => {
+          for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
+          for (let k = 0; k < b.rows; k++) { const y = b.iy + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
+        });
+        layer(g, '植え穴 Planting spots', () => {
+          for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, b.ix + (c + 0.5) * b.sx, b.iy + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
+        });
+      };
+      if (!vec) for (const b of beds) ground(g, b);
+      const total = beds.reduce((a, b) => a + b.books.length, 0), step = 3.2 / total;
+      let n = 0;
+      const trees: Tree[] = [];
+      for (const b of beds) b.books.forEach((book, i) => {
+        const R = radiusFor(daysOn(book), Rmax);
+        const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
+        trees.push({ bed: b.genre, book, R, x: b.ix + ((i % b.cols) + 0.5) * b.sx, y: b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
+      });
+      state.current = { bg, trees, W, H, dpr };
+      if (vec) {
+        // vectors for Figma, as named layers: Paper, then one group per bed (its ground, then its trees by title)
+        const v = new VecCanvas(W, H), vg = v.getContext(), sv = v.ctx;
+        sv.beginGroup('紙 Paper'); vg.drawImage(bg, 0, 0, W, H); sv.endGroup();
+        for (const b of beds) {
+          sv.beginGroup(`花壇 ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
+          sv.beginGroup('地面 Ground'); ground(vg, b); sv.endGroup();
+          sv.beginGroup('木 Trees');
+          for (const t of trees) if (t.bed === b.genre) {
+            (t.spr as unknown as VecCanvas).name = `${t.book.title} — ${STATUS[t.book.status].jp}`;
+            (t.spr as unknown as VecCanvas).attrs = ` class="tree" data-title="${escAttr(t.book.title)}"`;
+            vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
+          }
+          sv.endGroup(); sv.endGroup();
+        }
+        setSvg(v.ctx.svg(W, H));
+      }
+      cv.width = bg.width; cv.height = bg.height;
+      setTip(null);
+      draw(); kick();
+    };
+
+    const draw = (now = performance.now()) => {
+      const S = state.current; if (!S || isVectorMode()) return;
+      if (start < 0 && visible) start = now;
+      const t = reduce.matches ? 1e9 : start < 0 ? 0 : (now - start) / 1000;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+      ctx.drawImage(S.bg, 0, 0);
+      const hv = hoverRef.current;
+      for (const p of S.trees) {
+        const k = Math.max(0, Math.min(1, (t - p.delay) / 0.9));
+        if (k <= 0) continue;
+        const e = 1 - (1 - k) ** 3, rot = (1 - e) * -0.5, sc = 0.25 + 0.75 * e;
+        ctx.globalAlpha = (hv && hv !== p.book.title ? 0.28 : 1) * Math.min(1, k * 2);
+        const cs = Math.cos(rot) * sc * S.dpr, sn = Math.sin(rot) * sc * S.dpr;
+        ctx.setTransform(cs, sn, -sn, cs, p.x * S.dpr, p.y * S.dpr);
+        ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    };
+    drawRef.current = () => draw();
+    const loop = (now: number) => {
+      draw(now);
+      const S = state.current;
+      const growing = S && (start < 0 || (now - start) / 1000 < (S.trees.at(-1)?.delay ?? 0) + 1.2);
+      raf = visible && !document.hidden && !reduce.matches && growing ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+
+    build();
+    const ro = new ResizeObserver(() => { clearTimeout(timer); timer = window.setTimeout(build, 120); });
+    ro.observe(wrap);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { threshold: 0.15 });
+    io.observe(wrap);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(timer); };
+  }, []);
+
+  const pick = useCallback((clientX: number, clientY: number, touch: boolean) => {
+    const S = state.current, wrap = wrapRef.current; if (!S || !wrap) return;
+    const b = wrap.getBoundingClientRect(), x = clientX - b.left, y = clientY - b.top;
+    let best: Tree | null = null, bd = Infinity;
+    for (const t of S.trees) { const d = Math.hypot(x - t.x, y - t.y); if (d < Math.max(t.R, 6) + (touch ? 6 : 1) && d < bd) { bd = d; best = t; } }
+    const next = best ? best.book.title : null;
+    if (next !== hoverRef.current) { hoverRef.current = next; drawRef.current(); }
+    setTip(best ? { t: best, W: S.W, H: S.H } : null);
+  }, []);
+  const leave = useCallback(() => { hoverRef.current = null; drawRef.current(); setTip(null); }, []);
+
+  const legend = useMemo(() => currentBeds().map((b) => b.genre), []);
+  const BOOKS = bookData().books, BEDS = currentBeds();
+  const { getBodyFontClass } = useBodyFont();
+  // the fade ends in the page's own colour (the body's, which is not the --background token)
+  const [pageBg, setPageBg] = useState('rgb(239, 241, 241)');
+  useEffect(() => { setPageBg(getComputedStyle(document.body).backgroundColor); }, []);
+
+  return (
+    <div className="grid min-w-0 gap-4">
+      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : 'md:aspect-[16/6.5]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
+      <div
+        ref={wrapRef}
+        data-books-field
+        className={`absolute left-0 top-0 aspect-square ${thumb ? '' : 'md:aspect-[16/6.5]'}`}
+        style={{ width: `${zoom * 100}%` }}
+        onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
+        onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
+        onPointerLeave={(e) => { if (e.pointerType === 'mouse') leave(); }}
+      >
+        {svg && <div aria-hidden className={`absolute inset-0 overflow-hidden ${bleed ? '' : 'rounded-media'} [&>svg]:block [&>svg]:h-full [&>svg]:w-full`} dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && tip && <style>{`[data-books-field] .tree:not([data-title="${CSS.escape(tip.t.book.title)}"]){opacity:.28}`}</style>}
+        <canvas
+          ref={cvRef}
+          role="img"
+          aria-label={en ? `My reading list as a garden: ${BOOKS.length} books, one tree each, in ${BEDS.length} beds by genre.` : `読書リストを庭として：${BOOKS.length}冊を1冊1本の木で、ジャンルごとの ${BEDS.length} の区画に。`}
+          className={`absolute inset-0 h-full w-full touch-manipulation select-none ${bleed ? '' : 'rounded-media'} [-webkit-tap-highlight-color:transparent] ${svg ? 'opacity-0' : ''}`}
+          style={{ background: PAPER }}
+        />
+        {tip && (() => {
+          // keep the card inside the visible part of a zoomed garden
+          const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(240, W - 8);
+          const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
+          const above = t.y - t.R > H * 0.45;
+          const et = en ? EN_TITLES[b.title] : undefined;
+          const label = et?.kind === 'original' ? 'Original title' : et?.kind === 'english-edition' ? 'Published in English as' : et?.kind === 'translated' ? 'Title translated by me' : null;
+          const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
+          return (
+            <div role="status" className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
+              style={{ left, top: above ? t.y - t.R - 6 : t.y + t.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}>
+              <p className="text-body-sm font-medium leading-relaxed">{b.title}</p>
+              {et?.en && <p className="text-body-sm leading-relaxed text-white/80">{label && <span className="text-white/60">{label}: </span>}<i>{et.en}</i></p>}
+              <p className="text-body-sm text-white/80">{b.author}</p>
+              <p className="mt-1 text-body-sm text-white/80">{genres} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
+            </div>
+          );
+        })()}
+      </div>
+      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to bottom, transparent, ${pageBg})` }} />}
+      </div>
+
+      {!thumb && (
+      <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
+          {legend.map((k) => (
+            <li key={k} className="grid justify-items-center gap-0.5 text-center sm:w-[68px]">
+              <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
+              <span className="text-[14px] leading-tight text-ink-secondary">{en ? GENRES[k].en : GENRES[k].jp}</span>
+            </li>
+          ))}
+        </ul>
+        {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
+        <a href={href} className={`shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
+          {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
+          {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
+        </a>
+      </div>
+      )}
+    </div>
+  );
+}
