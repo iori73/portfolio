@@ -84,7 +84,8 @@ function pack(W: number, H: number) {
 
 /** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
 /** zoom: draw the garden this many times larger and show only its top-left part, so a few beds read as trees and the rest invites a click (owner: 全てを見せないことで好奇心を) */
-export default function BooksField({ href, bleed = false, zoom = 1 }: { href: string; bleed?: boolean; zoom?: number }) {
+/** thumb: a square crop with no legend or link, for the /experiment list (owner: 一覧のサムネイルは正方形) */
+export default function BooksField({ href, bleed = false, zoom = 1, thumb = false }: { href: string; bleed?: boolean; zoom?: number; thumb?: boolean }) {
   const en = useLocale() === 'en';
   const wrapRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
@@ -226,11 +227,11 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
 
   return (
     <div className="grid min-w-0 gap-4">
-      <div className={`relative aspect-square overflow-hidden md:aspect-[16/6.5] ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
+      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : 'md:aspect-[16/6.5]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
       <div
         ref={wrapRef}
         data-books-field
-        className="absolute left-0 top-0 aspect-square md:aspect-[16/6.5]"
+        className={`absolute left-0 top-0 aspect-square ${thumb ? '' : 'md:aspect-[16/6.5]'}`}
         style={{ width: `${zoom * 100}%` }}
         onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
@@ -264,9 +265,10 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
           );
         })()}
       </div>
-      {zoom > 1 && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to bottom, transparent, ${pageBg})` }} />}
+      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to bottom, transparent, ${pageBg})` }} />}
       </div>
 
+      {!thumb && (
       <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
           {legend.map((k) => (
@@ -282,6 +284,7 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
           {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
         </a>
       </div>
+      )}
     </div>
   );
 }
