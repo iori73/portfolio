@@ -413,7 +413,7 @@ function Plot({ genre, books, hover, setHover, en }: {
         <span className="text-[17px] font-medium text-ink">{en ? G.en : G.jp}</span>
         {/* on a phone the column is too narrow for the English name too: show the name and the count only */}
         {!en && <span className="hidden truncate text-[14px] text-ink-tertiary sm:inline">{G.en}</span>}
-        <span className="shrink-0 text-[14px] tabular-nums text-ink-secondary">{en ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : `${books.length}冊`}</span>
+        <span className="shrink-0 text-[14px] tabular-nums text-ink-secondary">{/* the number alone reads as the count here (one tree per book); the unit stays for screen readers (owner: 数字だけでも伝わる) */}{books.length}<span className="sr-only">{en ? (books.length === 1 ? ' book' : ' books') : '冊'}</span></span>
       </figcaption>
       <div
         ref={wrapRef}
