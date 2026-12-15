@@ -1,4 +1,4 @@
-// PROTOTYPE: the owner's Notion "Books" database, read once a day for the reading pictures (/proto/interests).
+// The owner's Notion "Books" database, read once a day for the Reading Log experiment (/experiment/reading-forest).
 // Needs NOTION_BOOKS_TOKEN: a read-only Notion integration that the owner shares with the Books database only
 // (set in Vercel, never in the repo). Without it, or if Notion fails, the pages draw the 2026-12-15 snapshot.
 // Only these fields are read into the site: Name, Author, Genre, Status, Total Pages, Completed, Acquired (else created).

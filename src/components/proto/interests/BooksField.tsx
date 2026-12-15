@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE (not for main): 読書は森 as a hero teaser (owner's Figma 861:4170, 2026-12-15).
+// The garden view of the reading list; powers the Reading Log thumbnail on /experiment (links to /experiment/reading-forest). Owner's Figma 861:4170, 2026-12-15.
 // The hero canvas (16:6.5 on PC, square on phones) holds one square plot per genre (17), packed like beds in a
 // garden: one tree spacing for every plot, so a genre with more books is a bigger square. Under it, a legend of each
 // genre's crown in full growth, and a small link to the full explanation (an Experiment entry, like the podcast DB).
@@ -123,7 +123,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
         layer(g, '色 Wash', () => {
           // rounded corners, 24px (owner: 24 corner radius)
-          const rr = Math.min(24, b.w / 2, b.h / 2), X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
+          const rr = Math.min(thumb ? 12 : 24, b.w / 2, b.h / 2) /* the small square thumbnail reads too round at 24 (owner: 丸みがありすぎる) */, X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
           g.beginPath();
           g.moveTo(X0 + rr, Y0); g.lineTo(X1 - rr, Y0); g.quadraticCurveTo(X1, Y0, X1, Y0 + rr);
           g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);

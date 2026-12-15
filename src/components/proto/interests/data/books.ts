@@ -1,9 +1,9 @@
-// PROTOTYPE data for the reading plots (/proto/interests/books).
+// Data for the Reading Log experiment (/experiment/reading-forest) and its thumbnail on /experiment.
 //
 // REAL DATA: a snapshot of the owner's Notion "Books" database, read from its public Notion Site on 2026-12-15
 // (the Notion connector can read that workspace's schema but not its rows). Only these fields are kept:
 // Name, Author, Genre (a relation, so a book can have several), Status, Total Pages, Completed, Acquired (else the
-// page's created date). Books entered more than once are merged into one. Recommenders, tags, notes, ratings and links are left out on purpose.
+// page's created date). Books entered more than once (same title, or listed in SAME_BOOK) are merged into one; HIDDEN rows are not shown. Recommenders, tags, notes, ratings and links are left out on purpose.
 // Regenerate with the same fields when the list changes; the component reads nothing else.
 
 export type BookStatus = 'To Read' | 'Reading' | 'Read' | 'Paused' | 'Archived';
@@ -360,12 +360,41 @@ export const STATUS_BY_OWNER: Record<string, { status: BookStatus; completed?: s
 export type BookRow = [string, string, Genre[], BookStatus, number | null, string | null, string];
 const RANK: Record<BookStatus, number> = { Read: 4, Reading: 3, Paused: 2, Archived: 1, 'To Read': 0 };
 
+/** One book entered under different titles (Kindle and paper editions, typos, romanised) → one tree. Matched on the start of the title. (bug review of #309) */
+const SAME_BOOK: [string, string][] = [
+  ['はじめてのUIデザイン', 'はじめてのUIデザイン 改訂版'], ['Hajimete no UI design', 'はじめてのUIデザイン 改訂版'],
+  ['The Elements of User Experience', 'The Elements of User Experience'],
+  ['AI 2041', 'AI 2041'], ['Al 2041', 'AI 2041'],
+  ['オブジェクト指向UIデザイン', 'オブジェクト指向UIデザイン'],
+  ['Build', 'Build'], ['デザイン、学びのしくみ', 'デザイン、学びのしくみ'], ['About Face', 'About Face'],
+  ['イシューからはじめよ', 'イシューからはじめよ'],
+  ['UIザインの教科書', 'UIデザインの教科書 [新版]'], ['UIデザインの教科書', 'UIデザインの教科書 [新版]'],
+  ['システムを作らせる技術', 'システムを作らせる技術'], ['未来を築くデザインの思想', '未来を築くデザインの思想'],
+  ['夢を叶えるために脳はある', '夢を叶えるために脳はある'], ['データ視覚化の人類史', 'データ視覚化の人類史'],
+  ['【草蕾龍瑞朗読】反応しない練習', '反応しない練習'], ['【限定特典付き】 反応しない練習', '反応しない練習'], ['反応しない練習', '反応しない練習'],
+  ['コンサル一年目が学ぶこと', 'コンサル一年目が学ぶこと'],
+];
+/** Not shown on the public page: personal topics and things that are not books (radio episodes, a placeholder). The rows stay in the data; the owner decides. (bug review of #309) */
+const HIDDEN: string[] = [
+  '自分を傷つけずにはいられない', '心の病気はどう治す', '完全改訂版 起きてから寝るまで 子育て英語表現',
+  'のんさん：', 'New Book', '朗読街道', '第14回 ウェルビーイング', '今週のスゴい人',
+];
+/** Author names garbled when the list was read (character mix-ups); corrected by hand. */
+const AUTHOR_FIX: [string, string][] = [
+  ['成毛眜', '成毛眞'], ['草薳龍瞬', '草薙龍瞬'], ['瀬本哲史', '瀧本哲史'], ['廃瀬敲', '廣瀬敬'], ['震目恭夫', '鎮目恭夫'],
+  ['西條玢奈', '西條玲奈'], ['椒進', '椿進'], ['冗田和成', '冨田和成'], ['演本佳史', '濵本佳史'],
+];
+const fixAuthor = (a: string) => AUTHOR_FIX.reduce((x, [bad, good]) => x.split(bad).join(good), a);
+
 /** rows (from the snapshot or from Notion) → books: merge books entered twice, then apply the two override lists */
 export function toBooks(rows: BookRow[]): Book[] {
   const byTitle = new Map<string, BookRow>();
   for (const r0 of rows) {
+    if (HIDDEN.some((h) => r0[0].trim().startsWith(h))) continue;
     // the title keeps its own spacing (full-width spaces included); only the merge key is folded
-    const r: BookRow = [r0[0].replace(/\s*\n\s*/g, ' ').replace(/ *Kindle版$/, '').trim(), r0[1].trim(), r0[2], r0[3], r0[4], r0[5], r0[6]];
+    const r: BookRow = [r0[0].replace(/\s*\n\s*/g, ' ').replace(/ *Kindle版$/, '').trim(), fixAuthor(r0[1].trim()), r0[2], r0[3], r0[4], r0[5], r0[6]];
+    const same = SAME_BOOK.find(([start]) => r[0].startsWith(start));
+    if (same) r[0] = same[1];
     const key = r[0].replace(/\s+/g, ' ');
     const cur = byTitle.get(key);
     if (!cur) { byTitle.set(key, r); continue; }

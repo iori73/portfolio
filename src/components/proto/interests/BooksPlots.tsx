@@ -1,6 +1,6 @@
 'use client';
 
-// PROTOTYPE (not for main): the reading list as small multiples — one planting plot per genre, every book a tree
+// Powers /experiment/reading-forest (Reading Log): the reading list as small multiples — one planting plot per genre, every book a tree
 // seen from above (owner's Figma 860:2687: "genre ごとに small multiples、大小さまざまな rendering、
 // ただの丸でなく樹冠を上から見て手描きした形").
 //   genre  → its own plot, and the crown's shape and paint
@@ -490,7 +490,8 @@ function Legend({ en }: { en: boolean }) {
     <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] p-5 text-body-sm text-ink md:grid-cols-3 md:p-6" style={{ backgroundColor: PAPER }}>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ<span className="block font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
-        <div className="flex items-center gap-2">
+        {/* room between the three so the captions don't run together (owner: キャプションがつながっているように見える) */}
+        <div className="flex items-end gap-8">
           {([[30, '1か月', '1 month'], [180, '半年', '6 months'], [730, '2年', '2 years']] as const).map(([d, jp, en_]) => (
             <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, maxDays())} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
           ))}
@@ -553,10 +554,10 @@ export default function BooksPlots() {
           )}
         </div>
         {en ? (
-          <p className={`max-w-[860px] text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
         ) : (
-          <p className={`max-w-[860px] text-body text-ink ${getBodyFontClass()}`}>
-            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>
+            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>
