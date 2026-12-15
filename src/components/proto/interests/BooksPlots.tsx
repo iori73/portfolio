@@ -490,7 +490,8 @@ function Legend({ en }: { en: boolean }) {
     <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] p-5 text-body-sm text-ink md:grid-cols-3 md:p-6" style={{ backgroundColor: PAPER }}>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ<span className="block font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
-        <div className="flex items-center gap-2">
+        {/* room between the three so the captions don't run together (owner: キャプションがつながっているように見える) */}
+        <div className="flex items-end gap-8">
           {([[30, '1か月', '1 month'], [180, '半年', '6 months'], [730, '2年', '2 years']] as const).map(([d, jp, en_]) => (
             <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, maxDays())} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
           ))}
