@@ -82,7 +82,8 @@ function pack(W: number, H: number) {
 }
 
 /** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
-export default function BooksField({ href, bleed = false }: { href: string; bleed?: boolean }) {
+/** zoom: draw the garden this many times larger and show only its top-left part, so a few beds read as trees and the rest invites a click (owner: 全てを見せないことで好奇心を) */
+export default function BooksField({ href, bleed = false, zoom = 1 }: { href: string; bleed?: boolean; zoom?: number }) {
   const en = useLocale() === 'en';
   const wrapRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
@@ -208,13 +209,18 @@ export default function BooksField({ href, bleed = false }: { href: string; blee
 
   const legend = useMemo(() => currentBeds().map((b) => b.genre), []);
   const BOOKS = bookData().books, BEDS = currentBeds();
+  // the fade ends in the page's own colour (the body's, which is not the --background token)
+  const [pageBg, setPageBg] = useState('rgb(239, 241, 241)');
+  useEffect(() => { setPageBg(getComputedStyle(document.body).backgroundColor); }, []);
 
   return (
     <div className="grid min-w-0 gap-4">
+      <div className={`relative aspect-square overflow-hidden md:aspect-[16/6.5] ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
       <div
         ref={wrapRef}
         data-books-field
-        className={`relative aspect-square overflow-visible md:aspect-[16/6.5] ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}
+        className="absolute left-0 top-0 aspect-square md:aspect-[16/6.5]"
+        style={{ width: `${zoom * 100}%` }}
         onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') leave(); }}
@@ -229,7 +235,8 @@ export default function BooksField({ href, bleed = false }: { href: string; blee
           style={{ background: PAPER }}
         />
         {tip && (() => {
-          const { t, W, H } = tip, b = t.book, cw = Math.min(240, W - 8);
+          // keep the card inside the visible part of a zoomed garden
+          const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(240, W - 8);
           const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
           const above = t.y - t.R > H * 0.45;
           const et = en ? EN_TITLES[b.title] : undefined;
@@ -246,6 +253,8 @@ export default function BooksField({ href, bleed = false }: { href: string; blee
           );
         })()}
       </div>
+      {zoom > 1 && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to bottom, transparent, ${pageBg})` }} />}
+      </div>
 
       <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
@@ -257,7 +266,8 @@ export default function BooksField({ href, bleed = false }: { href: string; blee
           ))}
         </ul>
         <a href={href} className="shrink-0 text-[14px] text-ink-secondary underline decoration-line-section underline-offset-4 hover:text-ink">
-          {en ? `Reading is a forest — ${BOOKS.length} books, how to read it →` : `読書は森 — ${BOOKS.length}冊の読み方 →`}
+          {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
+          {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
         </a>
       </div>
     </div>

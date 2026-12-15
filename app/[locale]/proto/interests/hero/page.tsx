@@ -29,7 +29,7 @@ export default async function HeroBooksPage({ searchParams }: { searchParams: Pr
           <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description2}</p>
         </div>
         <div className="mt-10 md:mt-14">
-          <BookDataProvider data={books}><BooksField bleed href={`/${locale}/proto/interests/books`} /></BookDataProvider>
+          <BookDataProvider data={books}><BooksField bleed zoom={1.6} href={`/${locale}/proto/interests/books`} /></BookDataProvider>
         </div>
       </section>
     </div>
