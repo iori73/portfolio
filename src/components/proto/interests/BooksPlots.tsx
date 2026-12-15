@@ -546,17 +546,16 @@ export default function BooksPlots() {
       {/* JP page: English stays only beside headings and labels; body text is Japanese only (owner: 本文の英語は冗長なので削除) */}
       <header className="grid gap-3">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 id="books-plots-title" className={`text-title-lg ${getHeadingFontClass()}`}>{en ? 'Reading is a forest' : '読書は森'}</h1>
-          {!en && <span className="text-[18px] text-ink-secondary">Reading is a forest</span>}
+          <h1 id="books-plots-title" className={`text-title-lg ${getHeadingFontClass()}`}>Reading Log</h1>
           {BOOKS_ARE_SAMPLE && (
             <span className="rounded-pill border border-[#d9a441] bg-[#fff6df] px-2.5 py-0.5 text-[14px] text-[#7a5413]">サンプルデータ · Sample data</span>
           )}
         </div>
         {en ? (
-          <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
+          <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
         ) : (
           <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">
-            Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
+            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
           </p>
         )}
       </header>

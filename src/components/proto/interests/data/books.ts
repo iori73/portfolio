@@ -281,7 +281,7 @@ const ROWS: BookRow[] = [
   ["自律神経の科学　「身体が整う」とはどういうことか","鈴木郁子",["science"],"To Read",null,null,"2026-08-31"],
   ["Articulating Design Decisions","Tom Greever",["design"],"To Read",null,null,"2026-08-31"],
   ["あなたという習慣を断つ ― 脳科学が教える新しい自分になる方法","ジョー・ディスペンザ",["selfdev"],"To Read",null,null,"2026-08-31"],
-  ["陰翳礼讃","谷崎潤一郎",["design"],"To Read",null,null,"2026-08-31"],
+  ["陰翳礼讃","谷崎潤一郎",["design"],"Reading",null,null,"2026-08-31"],
   ["どう生きるか つらかったときの話をしよう 自分らしく生きていくために必要な22のこと","野口聡一",["selfdev"],"To Read",null,null,"2026-08-31"],
   ["Software Engineering at Google","Titus Winters, Tom Manshreck, Hyrum Wright",["technology"],"To Read",null,null,"2026-08-31"],
   ["アースダイバー　神社編","中沢新一",["culture"],"Reading",null,null,"2026-08-31"],
