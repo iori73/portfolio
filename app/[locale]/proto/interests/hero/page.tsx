@@ -3,13 +3,21 @@
 import { getLocale } from 'next-intl/server';
 import BookDataProvider from '@/src/components/proto/interests/BookDataProvider';
 import { getLiveBookData } from '@/src/lib/notionBooks';
+import { SNAPSHOT_DATA, type BookData } from '@/src/components/proto/interests/data/books';
+
+/** stress test for growth: ?x=3 draws every book three times (made-up copies), to check the layout as the list grows */
+function multiply(d: BookData, x: number): BookData {
+  if (!(x > 1)) return d;
+  return { ...d, books: Array.from({ length: Math.min(20, Math.floor(x)) }, (_, k) => d.books.map((b) => (k ? { ...b, title: `${b.title} #${k + 1}` } : b))).flat() };
+}
 import enMessages from '@/messages/en.json';
 import BooksField from '@/src/components/proto/interests/BooksField';
 
 const enHero = enMessages.hero;
 
-export default async function HeroBooksPage() {
-  const [locale, books] = await Promise.all([getLocale(), getLiveBookData()]);
+export default async function HeroBooksPage({ searchParams }: { searchParams: Promise<{ x?: string }> }) {
+  const [locale, live, sp] = await Promise.all([getLocale(), getLiveBookData(), searchParams]);
+  const books = multiply(live ?? SNAPSHOT_DATA, Number(sp.x));
   return (
     <div className="mt-24 md:mt-28 md:mb-16">
       <section className="pb-16 md:py-24">

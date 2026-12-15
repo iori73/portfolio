@@ -35,8 +35,10 @@ type Cell = { bed: Bed; x: number; y: number; w: number; h: number };
 
 /** squarified treemap: rectangles with area ∝ book count, as close to square as the canvas allows */
 function squarify(beds: Bed[], x: number, y: number, w: number, h: number): Cell[] {
-  // a bed is given at least 4 books' room, so a genre with one book is a small bed, not a sliver
-  const weight = (b: Bed) => Math.max(4, b.books.length);
+  // a bed is given at least 2% of the garden (and 4 books' room), so a small genre is a small bed, not a sliver,
+  // however long the list grows
+  const all = beds.reduce((a, b) => a + b.books.length, 0);
+  const weight = (b: Bed) => Math.max(4, all * 0.02, b.books.length);
   const total = beds.reduce((a, b) => a + weight(b), 0), k = (w * h) / total;
   let rest = beds.map((bed) => ({ bed, a: weight(bed) * k }));
   const out: Cell[] = [];
@@ -63,7 +65,8 @@ function pack(W: number, H: number) {
     .map((c) => ({ ...c, x: c.x + gap / 2, y: c.y + gap / 2, w: c.w - gap, h: c.h - gap }));
   // area ∝ book count, so every bed has the same room per book: that is the one tree spacing.
   // Each bed takes the lattice (cols × rows) closest to it, stretched a little to fill the bed edge to edge.
-  const sp = Math.sqrt(cells.reduce((t, c) => t + c.w * c.h, 0) / cells.reduce((t, c) => t + Math.max(4, c.bed.books.length), 0));
+  const all = cells.reduce((t, c) => t + c.bed.books.length, 0);
+  const sp = Math.sqrt(cells.reduce((t, c) => t + c.w * c.h, 0) / cells.reduce((t, c) => t + Math.max(4, all * 0.02, c.bed.books.length), 0));
   const beds: Placed[] = cells.map((c) => {
     const n = c.bed.books.length;
     let best = { c: 1, r: n, e: Infinity };

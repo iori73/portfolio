@@ -256,7 +256,7 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
     const n = Math.max(4, Math.round(R * 0.5));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.75, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 4, 0.4)); }
   } else { // stump: a cut trunk with its rings
-    const sr = Math.max(4, R * 0.3);
+    const sr = Math.max(1.5, R * 0.3); // in step with the trees, so it stays small when the garden gets dense
     g.fillStyle = col(BARK, 26, 0.9); g.fill(lumpy(0, 0, sr, sr * 0.92, r, 0.8));
     g.lineWidth = Math.max(0.6, sr * 0.08);
     for (const k of [1, 0.66, 0.34]) { g.strokeStyle = col(BARK, k === 1 ? -6 : 6, 0.75); g.stroke(lumpy(0, 0, sr * k, sr * k * 0.92, r, 0.7)); }
