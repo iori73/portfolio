@@ -1,4 +1,5 @@
 'use client';
+import { ByPointer } from './BooksPlots';
 
 /**
  * PROTOTYPE — "動いた日々 / A year of moving".
@@ -568,7 +569,9 @@ export default function ActivityBloom() {
           )}
         </div>
         <p className="mt-3 text-center text-[13px] text-[#6a5e52]">
-          {locale === 'jp' ? 'なぞる・タップすると、その日の数字（矢印キーでも）' : 'Hover or tap a day to read its numbers (arrow keys work too)'}
+          {locale === 'jp'
+            ? <ByPointer mouse="カーソルを当てると、その日の数字（矢印キーでも）" touch="タップすると、その日の数字" />
+            : <ByPointer mouse="Hover over a day to read its numbers (arrow keys work too)" touch="Tap a day to read its numbers" />}
         </p>
       </div>
 

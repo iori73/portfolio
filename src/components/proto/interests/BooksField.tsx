@@ -254,12 +254,12 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
           const label = et?.kind === 'original' ? 'Original title' : et?.kind === 'english-edition' ? 'Published in English as' : et?.kind === 'translated' ? 'Title translated by me' : null;
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
-            <div role="status" className="pointer-events-none absolute z-10 rounded-[14px] border border-[#e3d9c6] bg-[#fffaf0]/95 px-3.5 py-2.5 shadow-[0_6px_24px_rgba(80,60,30,0.14)]"
+            <div role="status" className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
               style={{ left, top: above ? t.y - t.R - 6 : t.y + t.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}>
-              <p className="text-[15px] font-medium leading-[1.45] text-ink">{b.title}</p>
-              {et?.en && <p className="text-[14px] leading-[1.45] text-ink-secondary">{label && <span className="text-ink-tertiary">{label}: </span>}<i>{et.en}</i></p>}
-              <p className="text-[14px] text-ink-secondary">{b.author}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{genres} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
+              <p className="text-body-sm font-medium leading-relaxed">{b.title}</p>
+              {et?.en && <p className="text-body-sm leading-relaxed text-white/80">{label && <span className="text-white/60">{label}: </span>}<i>{et.en}</i></p>}
+              <p className="text-body-sm text-white/80">{b.author}</p>
+              <p className="mt-1 text-body-sm text-white/80">{genres} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
             </div>
           );
         })()}

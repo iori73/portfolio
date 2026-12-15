@@ -1,4 +1,5 @@
 'use client';
+import { ByPointer } from './BooksPlots';
 
 // PROTOTYPE (not for main): the reading list drawn as a forest — one book, one tree.
 //   genre  → species (crown shape) and paint colour
@@ -550,7 +551,7 @@ export default function BooksForest() {
         </ul>
       </div>
       <p className="text-[14px] text-ink-secondary">
-        {BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出ます / Hover or tap a tree to see the book.</span>
+        {BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}　<span className="text-ink-tertiary"><ByPointer mouse="木にカーソルを当てると本の名前が出ます" touch="木をタップすると本の名前が出ます" /></span>
       </p>
 
       <ul className="sr-only">

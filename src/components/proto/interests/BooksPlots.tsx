@@ -437,18 +437,18 @@ function Plot({ genre, books, hover, setHover, en }: {
           return (
             <div
               role="status"
-              className="pointer-events-none absolute z-10 rounded-[14px] border border-[#e3d9c6] bg-[#fffaf0]/95 px-3.5 py-2.5 shadow-[0_6px_24px_rgba(80,60,30,0.14)]"
+              className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
               style={{ left, top: above ? p.y - p.R - 6 : p.y + p.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
             >
-              <p className="text-[15px] font-medium leading-[1.45] text-ink">{b.title}</p>
+              <p className="text-body-sm font-medium leading-relaxed">{b.title}</p>
               {en && EN_TITLES[b.title]?.en && (() => {
                 const t = EN_TITLES[b.title];
                 const label = t.kind === 'original' ? 'Original title' : t.kind === 'english-edition' ? 'Published in English as' : t.kind === 'translated' ? 'Title translated by me' : null;
-                return <p className="text-[14px] leading-[1.45] text-ink-secondary">{label && <span className="text-ink-tertiary">{label}: </span>}<i>{t.en}</i></p>;
+                return <p className="text-body-sm leading-relaxed text-white/80">{label && <span className="text-white/60">{label}: </span>}<i>{t.en}</i></p>;
               })()}
-              <p className="text-[14px] text-ink-secondary">{b.author}</p>
-              <p className="mt-1 text-[14px] text-ink-secondary">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
-              <p className="text-[14px] text-ink-tertiary">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
+              <p className="text-body-sm text-white/80">{b.author}</p>
+              <p className="mt-1 text-body-sm text-white/80">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
+              <p className="text-body-sm text-white/60">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
             </div>
           );
         })()}
@@ -515,6 +515,12 @@ function Legend({ en }: { en: boolean }) {
   );
 }
 
+
+/** Shows the words that fit the device: hover wording with a mouse, tap wording on a touch screen (owner: デバイスを考慮した表現に) */
+export function ByPointer({ mouse, touch }: { mouse: React.ReactNode; touch: React.ReactNode }) {
+  return (<><span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">{mouse}</span><span className="[@media(hover:hover)_and_(pointer:fine)]:hidden">{touch}</span></>);
+}
+
 /* ------------------------------------------------------------------ component */
 
 export default function BooksPlots() {
@@ -563,8 +569,8 @@ export default function BooksPlots() {
 
       <p className="text-[14px] text-ink-secondary">
         {en
-          ? <>{BOOKS.length} books · {counts.read} read · {counts.reading} reading · {counts.want} want to read ({multi} in two or more genres; as of {BOOKS_SNAPSHOT}). <span className="text-ink-tertiary">Hover or tap a tree to see the book; the same book lights up in its other plots.</span></>
-          : <>{BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出て、同じ本が他の区画でも光ります</span></>}
+          ? <>{BOOKS.length} books · {counts.read} read · {counts.reading} reading · {counts.want} want to read ({multi} in two or more genres; as of {BOOKS_SNAPSHOT}). <span className="text-ink-tertiary"><ByPointer mouse="Hover over a tree to see the book; the same book lights up in its other plots." touch="Tap a tree to see the book; the same book lights up in its other plots." /></span></>
+          : <>{BOOKS.length}冊 · 読了 {counts.read} · 読書中 {counts.reading} · 読みたい {counts.want}（うち {multi}冊は2つ以上のジャンル。{BOOKS_SNAPSHOT} 時点）　<span className="text-ink-tertiary"><ByPointer mouse="木にカーソルを当てると本の名前が出て、同じ本が他の区画でも光ります" touch="木をタップすると本の名前が出て、同じ本が他の区画でも光ります" /></span></>}
       </p>
 
       <ul className="sr-only">
