@@ -14,7 +14,7 @@ import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
-type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number };
+type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
 type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
 
 const bedCache = new WeakMap<BookData, Bed[]>();
@@ -60,22 +60,23 @@ function squarify(beds: Bed[], x: number, y: number, w: number, h: number): Cell
 
 /** lay the beds out as one garden plan: a treemap with even paths between beds, one tree spacing for all */
 function pack(W: number, H: number) {
-  const pad = Math.max(8, Math.min(W, H) * 0.02), gap = Math.max(6, Math.min(W, H) * 0.018);
+  const pad = Math.max(8, Math.min(W, H) * 0.02), gap = Math.max(8, Math.min(W, H) * 0.03);
   const cells = squarify(currentBeds(), pad - gap / 2, pad - gap / 2, W - 2 * pad + gap, H - 2 * pad + gap)
     .map((c) => ({ ...c, x: c.x + gap / 2, y: c.y + gap / 2, w: c.w - gap, h: c.h - gap }));
   // area ∝ book count, so every bed has the same room per book: that is the one tree spacing.
   // Each bed takes the lattice (cols × rows) closest to it, stretched a little to fill the bed edge to edge.
   const all = cells.reduce((t, c) => t + c.bed.books.length, 0);
   const sp = Math.sqrt(cells.reduce((t, c) => t + c.w * c.h, 0) / cells.reduce((t, c) => t + Math.max(4, all * 0.02, c.bed.books.length), 0));
+  const inset = sp * 0.3; // a margin inside each bed, so the trees do not touch its edge
   const beds: Placed[] = cells.map((c) => {
     const n = c.bed.books.length;
     let best = { c: 1, r: n, e: Infinity };
     for (let cc = 1; cc <= n; cc++) {
-      const r = Math.ceil(n / cc), sx = c.w / cc, sy = c.h / r;
+      const r = Math.ceil(n / cc), sx = (c.w - 2 * inset) / cc, sy = (c.h - 2 * inset) / r;
       const e = Math.abs(Math.log(sx / sp)) + Math.abs(Math.log(sy / sp)) + 0.15 * (cc * r - n) / n;
       if (e < best.e) best = { c: cc, r, e };
     }
-    return { ...c.bed, cols: best.c, rows: best.r, x: c.x, y: c.y, w: c.w, h: c.h, sx: c.w / best.c, sy: c.h / best.r };
+    return { ...c.bed, cols: best.c, rows: best.r, x: c.x, y: c.y, w: c.w, h: c.h, sx: (c.w - 2 * inset) / best.c, sy: (c.h - 2 * inset) / best.r, ix: c.x + inset, iy: c.y + inset };
   });
   return { beds, sp };
 }
@@ -104,7 +105,7 @@ export default function BooksField({ href }: { href: string }) {
       const vec = isVectorMode();
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
       const { beds, sp } = pack(W, H);
-      const Rmax = sp * 0.6;
+      const Rmax = sp * 0.47; // a little room between crowns
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
       const g = bg.getContext('2d') as CanvasRenderingContext2D;
       g.scale(dpr, dpr);
@@ -122,11 +123,11 @@ export default function BooksField({ href }: { href: string }) {
           stroke(g, x1, y1, x0, y1, 0.6, r, edgeC); stroke(g, x0, y1, x0, y0, 0.6, r, edgeC);
         });
         layer(g, '畝 Planting lines', () => {
-          for (let c = 0; c < b.cols; c++) { const x = x0 + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
-          for (let k = 0; k < b.rows; k++) { const y = y0 + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
+          for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
+          for (let k = 0; k < b.rows; k++) { const y = b.iy + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
         });
         layer(g, '植え穴 Planting spots', () => {
-          for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, x0 + (c + 0.5) * b.sx, y0 + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
+          for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, b.ix + (c + 0.5) * b.sx, b.iy + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
         });
       };
       if (!vec) for (const b of beds) ground(g, b);
@@ -136,7 +137,7 @@ export default function BooksField({ href }: { href: string }) {
       for (const b of beds) b.books.forEach((book, i) => {
         const R = radiusFor(daysOn(book), Rmax);
         const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
-        trees.push({ bed: b.genre, book, R, x: b.x + ((i % b.cols) + 0.5) * b.sx, y: b.y + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
+        trees.push({ bed: b.genre, book, R, x: b.ix + ((i % b.cols) + 0.5) * b.sx, y: b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
       });
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
