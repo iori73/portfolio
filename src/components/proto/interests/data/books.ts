@@ -351,7 +351,15 @@ export const GENRE_BY_CLAUDE: Record<string, Genre[]> = {
   '48 Laws of Power': ['relationships', 'society'],
 };
 
-export const BOOKS: Book[] = ROWS.map(([title, author, g0, status, pages, completed, added]) => {
+// Status changes the owner told me after the snapshot, kept apart from ROWS until Notion is updated.
+// completed: the day the owner said so when no date was given.
+export const STATUS_BY_OWNER: Record<string, { status: BookStatus; completed?: string }> = {
+  'センスの哲学': { status: 'Read', completed: '2026-12-15' }, // owner, 2026-12-15: 「センスの哲学は読み終わりました」
+};
+
+export const BOOKS: Book[] = ROWS.map(([title, author, g0, status0, pages, completed0, added]) => {
   const g = g0[0] === 'none' && GENRE_BY_CLAUDE[title] ? GENRE_BY_CLAUDE[title] : g0;
+  const up = STATUS_BY_OWNER[title];
+  const status = up?.status ?? status0, completed = up?.completed ?? completed0;
   return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added };
 });
