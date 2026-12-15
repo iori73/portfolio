@@ -25,7 +25,7 @@ type HSL = [number, number, number];
 type Crown = 'cluster' | 'needles' | 'burst' | 'blossom' | 'disc' | 'berry' | 'bush';
 type Stage = 'tree' | 'young' | 'sketch' | 'stump';
 
-const GENRES: Record<Genre, { jp: string; en: string; crown: Crown; paint: HSL }> = {
+export const GENRES: Record<Genre, { jp: string; en: string; crown: Crown; paint: HSL }> = {
   design: { jp: 'デザイン', en: 'Design', crown: 'cluster', paint: [78, 34, 42] },
   science: { jp: '科学', en: 'Science', crown: 'burst', paint: [174, 52, 40] },
   business: { jp: 'ビジネス', en: 'Business', crown: 'needles', paint: [152, 30, 31] },
@@ -44,9 +44,9 @@ const GENRES: Record<Genre, { jp: string; en: string; crown: Crown; paint: HSL }
   fiction: { jp: '小説', en: 'Fiction', crown: 'blossom', paint: [296, 34, 62] },
   none: { jp: '未分類', en: 'No genre yet', crown: 'bush', paint: [38, 10, 58] },
 };
-const ORDER = Object.keys(GENRES) as Genre[];
+export const ORDER = Object.keys(GENRES) as Genre[];
 
-const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; muted?: boolean }> = {
+export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; muted?: boolean }> = {
   Read: { jp: '読了', en: 'Read', stage: 'tree' },
   Reading: { jp: '読書中', en: 'Reading', stage: 'young' },
   Paused: { jp: '中断中', en: 'Paused', stage: 'young', muted: true },
@@ -54,16 +54,18 @@ const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; muted?:
   Archived: { jp: '手放した', en: 'Let go', stage: 'stump' },
 };
 
-const PAPER = '#f4eee2';
+export const PAPER = '#f4eee2';
 const BARK: HSL = [28, 26, 38];
-const COLS = 8;
 const DAY = 86400000;
-const daysOn = (b: Book) => Math.max(0, (Date.parse(BOOKS_SNAPSHOT) - Date.parse(b.added)) / DAY);
-const MAX_DAYS = Math.max(...BOOKS.map(daysOn));
+export const daysOn = (b: Book) => Math.max(0, (Date.parse(BOOKS_SNAPSHOT) - Date.parse(b.added)) / DAY);
+export const MAX_DAYS = Math.max(...BOOKS.map(daysOn));
+/** trees a side in the biggest genre's square plot: sets one tree spacing for all plots */
+const MAX_COLS = Math.max(...(Object.keys({ ...Object.fromEntries(BOOKS.flatMap((b) => [b.category, ...b.also]).map((k) => [k, 1])) }) as Genre[])
+  .map((k) => Math.ceil(Math.sqrt(BOOKS.filter((b) => b.category === k || b.also.includes(k)).length))));
 
 /* ------------------------------------------------------------------ hand-painting helpers */
 
-function mulberry(seed: number) {
+export function mulberry(seed: number) {
   let a = seed | 0;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -73,10 +75,10 @@ function mulberry(seed: number) {
   };
 }
 type RNG = () => number;
-const jit = (r: RNG, a: number) => (r() - 0.5) * 2 * a;
+export const jit = (r: RNG, a: number) => (r() - 0.5) * 2 * a;
 const TAU = Math.PI * 2;
 
-function hash(s: string) {
+export function hash(s: string) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
@@ -108,13 +110,13 @@ function lumpy(cx: number, cy: number, rx: number, ry: number, r: RNG, amp = 1, 
 }
 
 /** one dab of paint */
-function dab(g: CanvasRenderingContext2D, x: number, y: number, d: number, r: RNG, fill: string) {
+export function dab(g: CanvasRenderingContext2D, x: number, y: number, d: number, r: RNG, fill: string) {
   g.fillStyle = fill;
   g.fill(lumpy(x, y, d * (0.75 + r() * 0.5), d * (0.6 + r() * 0.4), r, 1.5, r() * Math.PI));
 }
 
 /** a thin hand-drawn stroke from a to b, bending a little */
-function stroke(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, w: number, r: RNG, c: string) {
+export function stroke(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, w: number, r: RNG, c: string) {
   const mx = (x0 + x1) / 2 + jit(r, Math.hypot(x1 - x0, y1 - y0) * 0.08), my = (y0 + y1) / 2 + jit(r, Math.hypot(x1 - x0, y1 - y0) * 0.08);
   g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1);
   g.lineWidth = w; g.lineCap = 'round'; g.strokeStyle = c; g.stroke();
@@ -231,7 +233,7 @@ function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r
 }
 
 /** one book in one plot, centred on (0,0) */
-function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number) {
+export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number) {
   const r = mulberry(seed), S = STATUS[status], fade = S.muted ? 0.55 : 0, base = GENRES[genre].paint;
   if (S.stage === 'tree') crown(g, R, genre, also, r, fade);
   else if (S.stage === 'young') { outline(g, R, base, 0.45, r, fade); crown(g, R * 0.56, genre, also, r, fade); }
@@ -250,9 +252,9 @@ function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], stat
 }
 
 /** crown radius for the days a book has been on the list: the longer, the bigger (never smaller than a third) */
-const radiusFor = (days: number, Rmax: number) => Rmax * (0.36 + 0.64 * Math.sqrt(days / MAX_DAYS));
+export const radiusFor = (days: number, Rmax: number) => Rmax * (0.36 + 0.64 * Math.sqrt(days / MAX_DAYS));
 
-function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number) {
+export function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number) {
   const half = R * 1.3 + 3, S = Math.ceil(half * 2 * dpr);
   const c = makeCanvas(S, S);
   const g = c.getContext('2d') as CanvasRenderingContext2D;
@@ -275,7 +277,7 @@ function Plot({ genre, books, hover, setHover, en }: {
   const G = GENRES[genre];
   const wrapRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
-  const state = useRef<{ bg: HTMLCanvasElement; trees: Planted[]; W: number; H: number; dpr: number } | null>(null);
+  const state = useRef<{ bg: HTMLCanvasElement; trees: Planted[]; W: number; CW: number; H: number; dpr: number } | null>(null);
   const hoverRef = useRef(hover);
   const drawRef = useRef<() => void>(() => {});
   const [tip, setTip] = useState<{ p: Planted; W: number } | null>(null);
@@ -295,35 +297,38 @@ function Plot({ genre, books, hover, setHover, en }: {
       lastW = W;
       const vec = isVectorMode();
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
-      const rows = Math.max(1, Math.ceil(books.length / COLS));
-      const sp = W / (COLS - 1 + 1.3), m = sp * 0.65, H = Math.round(2 * m + (rows - 1) * sp);
+      // as square as it can be: √n trees a side. One tree spacing for every plot (set by the biggest genre),
+      // so a genre with more books is simply a bigger square
+      const cols = Math.max(1, Math.ceil(Math.sqrt(books.length))), rows = Math.max(1, Math.ceil(books.length / cols));
+      const sp = W / (MAX_COLS - 1 + 1.3), m = sp * 0.65;
+      const H = Math.round(2 * m + (rows - 1) * sp), PW = Math.round(2 * m + (cols - 1) * sp);
       const Rmax = sp * 0.62;
       // the ground: paper, grain, and the planting grid drawn by hand
-      const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
+      const bg = makeCanvas(Math.round(PW * dpr), Math.round(H * dpr));
       const g = bg.getContext('2d') as CanvasRenderingContext2D;
       g.scale(dpr, dpr);
-      g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+      g.fillStyle = PAPER; g.fillRect(0, 0, PW, H);
       const r = mulberry(hash(genre));
-      if (!vec) for (let i = 0; i < W * H * 0.012; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
+      if (!vec) for (let i = 0; i < PW * H * 0.012; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * PW, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.22)';
-      for (let c = 0; c < COLS; c++) { const x = m + c * sp; stroke(g, x + jit(r, 1), m * 0.45, x + jit(r, 1), H - m * 0.45, 0.8, r, lineC); }
-      for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), W - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }
-      for (let c = 0; c < COLS; c++) for (let k = 0; k < rows; k++) dab(g, m + c * sp, m + k * sp, 1.6, r, 'hsla(30 20% 40% / 0.45)');
+      for (let c = 0; c < cols; c++) { const x = m + c * sp; stroke(g, x + jit(r, 1), m * 0.45, x + jit(r, 1), H - m * 0.45, 0.8, r, lineC); }
+      for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), PW - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }
+      for (let c = 0; c < cols; c++) for (let k = 0; k < rows; k++) dab(g, m + c * sp, m + k * sp, 1.6, r, 'hsla(30 20% 40% / 0.45)');
       // plant the books, oldest first
       const step = Math.min(0.16, 3 / Math.max(1, books.length));
       const trees = books.map((b, i) => {
         const R = radiusFor(daysOn(b), Rmax);
         const s = sprite(genre, [b.category, ...b.also].filter((k) => k !== genre), b.status, R, hash(b.title + genre), dpr);
-        return { book: b, R, x: m + (i % COLS) * sp, y: m + Math.floor(i / COLS) * sp, spr: s.c, half: s.half, delay: 0.15 + i * step };
+        return { book: b, R, x: m + (i % cols) * sp, y: m + Math.floor(i / cols) * sp, spr: s.c, half: s.half, delay: 0.15 + i * step };
       });
-      state.current = { bg, trees, W, H, dpr };
+      state.current = { bg, trees, W: PW, CW: W, H, dpr };
       if (vec) { // vectors for Figma: the finished plot, drawn once as SVG
-        const v = new VecCanvas(W, H), vg = v.getContext();
-        vg.drawImage(bg, 0, 0, W, H);
+        const v = new VecCanvas(PW, H), vg = v.getContext();
+        vg.drawImage(bg, 0, 0, PW, H);
         for (const p of trees) vg.drawImage(p.spr, p.x - p.half, p.y - p.half, p.half * 2, p.half * 2);
-        setSvg(v.ctx.svg(W, H));
+        setSvg(v.ctx.svg(PW, H));
       }
-      cv.width = bg.width; cv.height = bg.height; cv.style.height = `${H}px`;
+      cv.width = bg.width; cv.height = bg.height; cv.style.height = `${H}px`; cv.style.width = `${PW}px`;
       setTip(null);
       draw(); kick();
     };
@@ -381,7 +386,7 @@ function Plot({ genre, books, hover, setHover, en }: {
       if (dd < reach && dd < bd) { bd = dd; best = p; }
     }
     setHover(best ? best.book.title : null);
-    setTip(best ? { p: best, W: S.W } : null);
+    setTip(best ? { p: best, W: S.CW } : null);
   }, [setHover]);
 
   const read = books.filter((b) => b.status === 'Read').length;
@@ -404,7 +409,7 @@ function Plot({ genre, books, hover, setHover, en }: {
         className="relative min-w-0"
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') { setHover(null); setTip(null); } }}
       >
-        {svg && <div className="overflow-hidden rounded-media [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && <div className="w-fit max-w-full overflow-hidden rounded-media [&>svg]:block [&>svg]:h-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: svg }} />}
         <canvas
           ref={cvRef}
           aria-hidden
@@ -443,7 +448,7 @@ function Plot({ genre, books, hover, setHover, en }: {
 
 /* ------------------------------------------------------------------ legend */
 
-function Mini({ genre, also = [], status = 'Read', days = MAX_DAYS * 0.5, Rmax = 20, size = 46, label }: {
+export function Mini({ genre, also = [], status = 'Read', days = MAX_DAYS * 0.5, Rmax = 20, size = 46, label }: {
   genre: Genre; also?: Genre[]; status?: BookStatus; days?: number; Rmax?: number; size?: number; label: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);

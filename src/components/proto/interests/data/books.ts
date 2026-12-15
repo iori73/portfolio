@@ -319,6 +319,39 @@ const ROWS: [string, string, Genre[], BookStatus, number | null, string | null, 
   ["48 Laws of Power","Robert Greene",["none"],"To Read",null,null,"2026-12-13"],
 ];
 
-export const BOOKS: Book[] = ROWS.map(([title, author, g, status, pages, completed, added]) => ({
-  title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added,
-}));
+// Books with no genre in Notion: genres chosen by Claude from the title and author, at the owner's request
+// (2026-12-15: 「まだジャンルが決まっていない本は、あなたがカテゴリー付けできるでしょう？」). Kept apart from ROWS
+// so the Notion snapshot stays as it is; the list has no "brain science" genre, so brain books are science + psychology.
+// Not written back to Notion.
+export const GENRE_BY_CLAUDE: Record<string, Genre[]> = {
+  '日本・中国の文様事典 みみずく アート シリーズ': ['design', 'culture'],
+  '頭のよさとは何か': ['science', 'psychology'],
+  '「本当の教科書」シリーズ１―「脳科学／脳科学が教える日本社会で賢く生き残る方法」': ['science', 'psychology'],
+  '遊廓と日本人': ['history', 'culture'],
+  '森林ビジネス': ['business', 'nature'],
+  '人間の建設（新潮文庫）': ['philosophy'],
+  '慶應MCC夕学セレクション 「話が通じない人の思考」': ['psychology', 'society'],
+  'Inspired (2nd Edition): How to Create Tech Products Customers Love': ['business', 'technology'],
+  '茶の本(和文・英文セット)': ['culture', 'philosophy'],
+  'Never Split the Difference': ['relationships', 'business'],
+  '経理以外の人のための日本一やさしくて使える会計の本 (ディスカヴァー携書)': ['finance'],
+  '新版　人は、なぜ他人を許せないのか？': ['psychology', 'science'],
+  'The Brain': ['science', 'psychology'],
+  '入門 シュンペーター': ['business', 'society'],
+  '女性脳の特性と行動': ['science', 'psychology'],
+  '感情に振り回されないレッスン': ['psychology', 'selfdev'],
+  '今週のスゴい人（2011年12月　エンジェル投資家・瀧本哲史） 新刊ラジオ第2部プレミアム': ['finance', 'business'],
+  '頭に来てもアホとは戦うな! 人間関係を思い通りにし、最高のパフォーマンスを実現する方法': ['relationships', 'selfdev'],
+  '世界観をつくる 「感性×知性」の仕事術': ['design', 'business'],
+  'The Strategy of Conflict': ['society', 'philosophy'],
+  'みんなの高校地学　おもしろくて役に立つ、地球と宇宙の全常識': ['science', 'nature'],
+  'クリティカル・ビジネス・パラダイム：社会運動とビジネスの交わるところ': ['business', 'society'],
+  'キレる！': ['psychology', 'science'],
+  '失敗の科学 失敗から学習する組織、学習できない組織': ['psychology', 'business'],
+  '48 Laws of Power': ['relationships', 'society'],
+};
+
+export const BOOKS: Book[] = ROWS.map(([title, author, g0, status, pages, completed, added]) => {
+  const g = g0[0] === 'none' && GENRE_BY_CLAUDE[title] ? GENRE_BY_CLAUDE[title] : g0;
+  return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added };
+});
