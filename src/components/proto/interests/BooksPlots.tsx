@@ -17,7 +17,7 @@ import { useLocale } from 'next-intl';
 import { useHeadingFont } from '@/src/hooks/useFonts';
 import { EN_TITLES } from './data/books-en';
 import { isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
-import { BOOKS, BOOKS_ARE_SAMPLE, BOOKS_SNAPSHOT, type Book, type BookStatus, type Genre } from './data/books';
+import { BOOKS_ARE_SAMPLE, bookData, type Book, type BookData, type BookStatus, type Genre } from './data/books';
 
 /* ------------------------------------------------------------------ vocabulary */
 
@@ -57,11 +57,23 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
 export const PAPER = '#f4eee2';
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
-export const daysOn = (b: Book) => Math.max(0, (Date.parse(BOOKS_SNAPSHOT) - Date.parse(b.added)) / DAY);
-export const MAX_DAYS = Math.max(...BOOKS.map(daysOn));
-/** trees a side in the biggest genre's square plot: sets one tree spacing for all plots */
-const MAX_COLS = Math.max(...(Object.keys({ ...Object.fromEntries(BOOKS.flatMap((b) => [b.category, ...b.also]).map((k) => [k, 1])) }) as Genre[])
-  .map((k) => Math.ceil(Math.sqrt(BOOKS.filter((b) => b.category === k || b.also.includes(k)).length))));
+export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
+// derived from whichever data is current (snapshot or live Notion), worked out once per data set
+const derived = new WeakMap<BookData, { maxDays: number; maxCols: number }>();
+function derive() {
+  const d = bookData();
+  let v = derived.get(d);
+  if (!v) {
+    const keys = [...new Set(d.books.flatMap((b) => [b.category, ...b.also]))];
+    v = {
+      maxDays: Math.max(1, ...d.books.map(daysOn)),
+      maxCols: Math.max(1, ...keys.map((k) => Math.ceil(Math.sqrt(d.books.filter((b) => b.category === k || b.also.includes(k)).length)))),
+    };
+    derived.set(d, v);
+  }
+  return v;
+}
+export const maxDays = () => derive().maxDays;
 
 /* ------------------------------------------------------------------ hand-painting helpers */
 
@@ -252,7 +264,7 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
 }
 
 /** crown radius for the days a book has been on the list: the longer, the bigger (never smaller than a third) */
-export const radiusFor = (days: number, Rmax: number) => Rmax * (0.36 + 0.64 * Math.sqrt(days / MAX_DAYS));
+export const radiusFor = (days: number, Rmax: number) => Rmax * (0.36 + 0.64 * Math.sqrt(days / maxDays()));
 
 export function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number) {
   const half = R * 1.3 + 3, S = Math.ceil(half * 2 * dpr);
@@ -300,7 +312,7 @@ function Plot({ genre, books, hover, setHover, en }: {
       // as square as it can be: √n trees a side. One tree spacing for every plot (set by the biggest genre),
       // so a genre with more books is simply a bigger square
       const cols = Math.max(1, Math.ceil(Math.sqrt(books.length))), rows = Math.max(1, Math.ceil(books.length / cols));
-      const sp = W / (MAX_COLS - 1 + 1.3), m = sp * 0.65;
+      const sp = W / (derive().maxCols - 1 + 1.3), m = sp * 0.65;
       const H = Math.round(2 * m + (rows - 1) * sp), PW = Math.round(2 * m + (cols - 1) * sp);
       const Rmax = sp * 0.62;
       // the ground: paper, grain, and the planting grid drawn by hand
@@ -448,9 +460,10 @@ function Plot({ genre, books, hover, setHover, en }: {
 
 /* ------------------------------------------------------------------ legend */
 
-export function Mini({ genre, also = [], status = 'Read', days = MAX_DAYS * 0.5, Rmax = 20, size = 46, label }: {
+export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20, size = 46, label }: {
   genre: Genre; also?: Genre[]; status?: BookStatus; days?: number; Rmax?: number; size?: number; label: string;
 }) {
+  const days = days0 ?? maxDays() * 0.5;
   const ref = useRef<HTMLCanvasElement>(null);
   const [svg, setSvg] = useState<string | null>(null);
   useEffect(() => {
@@ -479,7 +492,7 @@ function Legend({ en }: { en: boolean }) {
         <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ <span className="font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
         <div className="flex items-center gap-2">
           {([[30, '1か月', '1 month'], [180, '半年', '6 months'], [730, '2年', '2 years']] as const).map(([d, jp, en_]) => (
-            <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, MAX_DAYS)} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
+            <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, maxDays())} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
           ))}
         </div>
       </div>
@@ -505,6 +518,7 @@ export default function BooksPlots() {
   const { getHeadingFontClass } = useHeadingFont();
   const [hover, setHover] = useState<string | null>(null);
   const en = useLocale() === 'en';
+  const { books: BOOKS, asOf: BOOKS_SNAPSHOT } = bookData();
 
   const plots = useMemo(() => ORDER.map((k) => ({
     genre: k,

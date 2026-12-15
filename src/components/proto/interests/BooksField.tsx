@@ -8,16 +8,25 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { BOOKS, type Book, type Genre } from './data/books';
+import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { EN_TITLES } from './data/books-en';
-import { GENRES, ORDER, STATUS, PAPER, MAX_DAYS, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
 import { isVectorMode, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number };
 type Tree = { book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
 
-const BEDS: Bed[] = ORDER.map((k) => {
+const bedCache = new WeakMap<BookData, Bed[]>();
+/** the genre beds for whichever data is current (snapshot or live Notion) */
+function currentBeds(): Bed[] {
+  const d = bookData(), hit = bedCache.get(d);
+  if (hit) return hit;
+  const v = makeBeds(d.books);
+  bedCache.set(d, v);
+  return v;
+}
+const makeBeds = (BOOKS: Book[]): Bed[] => ORDER.map((k) => {
   const books = BOOKS.filter((b) => b.category === k || b.also.includes(k)).sort((a, b) => a.date.localeCompare(b.date));
   return { genre: k, books, cols: 0, rows: 0 };
 }).filter((b) => b.books.length).sort((a, b) => b.books.length - a.books.length);
@@ -50,7 +59,7 @@ function squarify(beds: Bed[], x: number, y: number, w: number, h: number): Cell
 /** lay the beds out as one garden plan: a treemap with even paths between beds, one tree spacing for all */
 function pack(W: number, H: number) {
   const pad = Math.max(8, Math.min(W, H) * 0.02), gap = Math.max(6, Math.min(W, H) * 0.018);
-  const cells = squarify(BEDS, pad - gap / 2, pad - gap / 2, W - 2 * pad + gap, H - 2 * pad + gap)
+  const cells = squarify(currentBeds(), pad - gap / 2, pad - gap / 2, W - 2 * pad + gap, H - 2 * pad + gap)
     .map((c) => ({ ...c, x: c.x + gap / 2, y: c.y + gap / 2, w: c.w - gap, h: c.h - gap }));
   // area ∝ book count, so every bed has the same room per book: that is the one tree spacing.
   // Each bed takes the lattice (cols × rows) closest to it, stretched a little to fill the bed edge to edge.
@@ -176,7 +185,8 @@ export default function BooksField({ href }: { href: string }) {
   }, []);
   const leave = useCallback(() => { hoverRef.current = null; drawRef.current(); setTip(null); }, []);
 
-  const legend = useMemo(() => BEDS.map((b) => b.genre), []);
+  const legend = useMemo(() => currentBeds().map((b) => b.genre), []);
+  const BOOKS = bookData().books, BEDS = currentBeds();
 
   return (
     <div className="grid min-w-0 gap-4">
@@ -218,7 +228,7 @@ export default function BooksField({ href }: { href: string }) {
         <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
           {legend.map((k) => (
             <li key={k} className="grid justify-items-center gap-0.5 text-center sm:w-[68px]">
-              <Mini genre={k} days={MAX_DAYS} Rmax={18} size={40} label={GENRES[k].en} />
+              <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
               <span className="text-[14px] leading-tight text-ink-secondary">{en ? GENRES[k].en : GENRES[k].jp}</span>
             </li>
           ))}

@@ -31,7 +31,7 @@ export type Book = {
 export const BOOKS_ARE_SAMPLE = false;
 export const BOOKS_SNAPSHOT = '2026-12-15';
 
-const ROWS: [string, string, Genre[], BookStatus, number | null, string | null, string][] = [
+const ROWS: BookRow[] = [
   ["UXデザインの法則 ―最高のプロダクトとサービスを支える心理学","Jon Yablonski",["design"],"Read",null,"2024-02-01","2024-05-09"],
   ["データ と デザイン　人とデータのつなぎかた","櫻井稔",["design","technology"],"Read",null,null,"2024-02-18"],
   ["はじめてのUIデザイン 改訂版","",["design"],"Read",null,null,"2024-03-02"],
@@ -351,15 +351,47 @@ export const GENRE_BY_CLAUDE: Record<string, Genre[]> = {
   '48 Laws of Power': ['relationships', 'society'],
 };
 
-// Status changes the owner told me after the snapshot, kept apart from ROWS until Notion is updated.
-// completed: the day the owner said so when no date was given.
+// Status changes the owner told me after the snapshot. Applied only while Notion is behind (a less advanced status),
+// so once Notion says the same thing they do nothing. completed: the day the owner said so when no date was given.
 export const STATUS_BY_OWNER: Record<string, { status: BookStatus; completed?: string }> = {
   'センスの哲学': { status: 'Read', completed: '2026-12-15' }, // owner, 2026-12-15: 「センスの哲学は読み終わりました」
 };
 
-export const BOOKS: Book[] = ROWS.map(([title, author, g0, status0, pages, completed0, added]) => {
-  const g = g0[0] === 'none' && GENRE_BY_CLAUDE[title] ? GENRE_BY_CLAUDE[title] : g0;
-  const up = STATUS_BY_OWNER[title];
-  const status = up?.status ?? status0, completed = up?.completed ?? completed0;
-  return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added };
-});
+export type BookRow = [string, string, Genre[], BookStatus, number | null, string | null, string];
+const RANK: Record<BookStatus, number> = { Read: 4, Reading: 3, Paused: 2, Archived: 1, 'To Read': 0 };
+
+/** rows (from the snapshot or from Notion) → books: merge books entered twice, then apply the two override lists */
+export function toBooks(rows: BookRow[]): Book[] {
+  const byTitle = new Map<string, BookRow>();
+  for (const r0 of rows) {
+    // the title keeps its own spacing (full-width spaces included); only the merge key is folded
+    const r: BookRow = [r0[0].replace(/\s*\n\s*/g, ' ').replace(/ *Kindle版$/, '').trim(), r0[1].trim(), r0[2], r0[3], r0[4], r0[5], r0[6]];
+    const key = r[0].replace(/\s+/g, ' ');
+    const cur = byTitle.get(key);
+    if (!cur) { byTitle.set(key, r); continue; }
+    cur[2] = [...new Set([...cur[2].filter((g) => g !== 'none'), ...r[2].filter((g) => g !== 'none')])];
+    if (!cur[2].length) cur[2] = ['none'];
+    if (RANK[r[3]] > RANK[cur[3]]) cur[3] = r[3];
+    cur[1] = cur[1] || r[1]; cur[4] = cur[4] ?? r[4];
+    cur[5] = [cur[5], r[5]].filter((x): x is string => !!x).sort().at(-1) ?? null;
+    cur[6] = [cur[6], r[6]].sort()[0];
+  }
+  return [...byTitle.values()].map(([title, author, g0, status0, pages, completed0, added]) => {
+    const g = (!g0.length || g0[0] === 'none') && GENRE_BY_CLAUDE[title] ? GENRE_BY_CLAUDE[title] : g0.length ? g0 : (['none'] as Genre[]);
+    const up = STATUS_BY_OWNER[title];
+    const ahead = up && RANK[up.status] > RANK[status0];
+    const status = ahead ? up.status : status0, completed = ahead ? up.completed ?? completed0 : completed0;
+    return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added };
+  }).sort((x, y) => x.date.localeCompare(y.date));
+}
+
+export type BookData = { books: Book[]; asOf: string; live: boolean };
+
+/** the snapshot above: used when the live Notion read is not set up or fails */
+export const SNAPSHOT_DATA: BookData = { books: toBooks(ROWS), asOf: BOOKS_SNAPSHOT, live: false };
+
+// The data the pictures draw. The page reads Notion on the server (cached a day) and hands the result to
+// <BookDataProvider>, which sets it here before the pictures render, on the server and in the browser alike.
+let current: BookData = SNAPSHOT_DATA;
+export const bookData = () => current;
+export function setBookData(d: BookData) { current = d; }

@@ -3,11 +3,14 @@
 import BooksPlots from '@/src/components/proto/interests/BooksPlots';
 import GithubCalendar from '@/src/components/proto/interests/GithubCalendar';
 import ActivityBloom from '@/src/components/proto/interests/ActivityBloom';
+import BookDataProvider from '@/src/components/proto/interests/BookDataProvider';
+import { getLiveBookData } from '@/src/lib/notionBooks';
 
-export default function InterestsProtoPage() {
+export default async function InterestsProtoPage() {
+  const books = await getLiveBookData(); // Notion, read at most once a day; null → the snapshot
   return (
     <main className="mx-auto mt-[var(--site-header-height)] flex w-full max-w-[1280px] flex-col gap-24 px-4 pb-24 pt-10 md:px-8 md:pt-14">
-      <section id="books" className="scroll-mt-28"><BooksPlots /></section>
+      <section id="books" className="scroll-mt-28"><BookDataProvider data={books}><BooksPlots /></BookDataProvider></section>
       <section id="github" className="scroll-mt-28"><GithubCalendar /></section>
       <section id="activity" className="scroll-mt-28"><ActivityBloom /></section>
     </main>
