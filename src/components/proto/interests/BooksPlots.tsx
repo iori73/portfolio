@@ -553,10 +553,10 @@ export default function BooksPlots() {
           )}
         </div>
         {en ? (
-          <p className={`max-w-[860px] text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = a pencil sketch). Oldest first, from the top left.</p>
         ) : (
-          <p className={`max-w-[860px] text-body text-ink ${getBodyFontClass()}`}>
-            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。左上から古い順。
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>
+            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝鉛筆の下描き）。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>
