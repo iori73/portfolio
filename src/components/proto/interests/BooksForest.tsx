@@ -38,7 +38,7 @@ const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; muted?:
   Archived: { jp: '手放した', en: 'Let go', stage: 'stump' },
 };
 
-const PAPER = '#f4eee2';
+const PAPER = '#f2efe8';
 
 /* ------------------------------------------------------------------ hand-painting helpers */
 

@@ -60,7 +60,7 @@ function squarify(beds: Bed[], x: number, y: number, w: number, h: number): Cell
 
 /** lay the beds out as one garden plan: a treemap with even paths between beds, one tree spacing for all */
 function pack(W: number, H: number) {
-  const pad = Math.max(8, Math.min(W, H) * 0.02), gap = Math.max(8, Math.min(W, H) * 0.03);
+  const pad = Math.max(20, Math.min(W, H) * 0.045) /* more room around the garden (owner: もっとパディングが欲しい) */, gap = Math.max(8, Math.min(W, H) * 0.03);
   const cells = squarify(currentBeds(), pad - gap / 2, pad - gap / 2, W - 2 * pad + gap, H - 2 * pad + gap)
     .map((c) => ({ ...c, x: c.x + gap / 2, y: c.y + gap / 2, w: c.w - gap, h: c.h - gap }));
   // area ∝ book count, so every bed has the same room per book: that is the one tree spacing.
@@ -119,7 +119,16 @@ export default function BooksField({ href, bleed = false, zoom = 1 }: { href: st
       const ground = (g: CanvasRenderingContext2D, b: Placed) => {
         const [hh, ss] = GENRES[b.genre].paint;
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
-        layer(g, '色 Wash', () => { g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fillRect(b.x, b.y, b.w, b.h); });
+        layer(g, '色 Wash', () => {
+          // rounded corners, 24px (owner: 24 corner radius)
+          const rr = Math.min(24, b.w / 2, b.h / 2), X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
+          g.beginPath();
+          g.moveTo(X0 + rr, Y0); g.lineTo(X1 - rr, Y0); g.quadraticCurveTo(X1, Y0, X1, Y0 + rr);
+          g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);
+          g.lineTo(X0 + rr, Y1); g.quadraticCurveTo(X0, Y1, X0, Y1 - rr);
+          g.lineTo(X0, Y0 + rr); g.quadraticCurveTo(X0, Y0, X0 + rr, Y0); g.closePath();
+          g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fill();
+        });
         // no edge line: a bed is told apart by its wash of colour and the paths around it (owner: 外枠無くしてみて)
         layer(g, '畝 Planting lines', () => {
           for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }

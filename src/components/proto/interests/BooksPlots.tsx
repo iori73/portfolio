@@ -54,7 +54,7 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
   Archived: { jp: '手放した', en: 'Let go', stage: 'stump' },
 };
 
-export const PAPER = '#f4eee2';
+export const PAPER = '#f2efe8'; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -491,7 +491,7 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
 
 function Legend({ en }: { en: boolean }) {
   return (
-    <div className="grid min-w-0 items-start gap-x-8 gap-y-5 rounded-media bg-[#f4eee2] p-4 text-[14px] text-ink md:grid-cols-[auto_minmax(0,1fr)] md:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(15rem,19rem)]">
+    <div className="grid min-w-0 items-start gap-x-8 gap-y-5 rounded-media bg-[#f2efe8] p-4 text-[14px] text-ink md:grid-cols-[auto_minmax(0,1fr)] md:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(15rem,19rem)]">
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ <span className="font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
         <div className="flex items-center gap-2">
