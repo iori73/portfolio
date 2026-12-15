@@ -1,0 +1,497 @@
+'use client';
+
+// PROTOTYPE (not for main): the reading list as small multiples — one planting plot per genre, every book a tree
+// seen from above (owner's Figma 860:2687: "genre ごとに small multiples、大小さまざまな rendering、
+// ただの丸でなく樹冠を上から見て手描きした形").
+//   genre  → its own plot, and the crown's shape and paint
+//   pages  → crown size (area grows with the page count; one scale for every plot so plots compare)
+//   status → growth: read = full crown, reading = young crown inside the outline it will fill,
+//            want to read = seeds inside that outline, let go = a stump
+//   date   → planting order: oldest at the top left, newest at the bottom right
+//   several genres → the book is planted in each of its genres' plots, and its crown mixes their paints
+// Painted by hand in code, as in BooksForest / the 点描 renderer: lumpy dots, paint that varies dab by dab, warm paper.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useHeadingFont } from '@/src/hooks/useFonts';
+import { BOOKS, BOOKS_ARE_SAMPLE, type Book, type BookStatus, type Genre } from './data/books';
+
+/* ------------------------------------------------------------------ vocabulary */
+
+type HSL = [number, number, number];
+type Crown = 'cluster' | 'needles' | 'burst' | 'blossom' | 'disc' | 'berry' | 'bush';
+type Stage = 'tree' | 'young' | 'seed' | 'stump';
+
+const GENRES: Record<Genre, { jp: string; en: string; crown: Crown; paint: HSL }> = {
+  design: { jp: 'デザイン', en: 'Design', crown: 'cluster', paint: [78, 34, 42] },
+  business: { jp: 'ビジネス', en: 'Business', crown: 'needles', paint: [152, 30, 31] },
+  science: { jp: '科学', en: 'Science', crown: 'burst', paint: [174, 52, 40] },
+  fiction: { jp: '小説', en: 'Fiction', crown: 'blossom', paint: [340, 50, 68] },
+  humanities: { jp: '哲学・歴史', en: 'Humanities', crown: 'disc', paint: [43, 74, 54] },
+  mind: { jp: 'こころ', en: 'Mind', crown: 'berry', paint: [318, 30, 40] },
+  essay: { jp: 'エッセイ', en: 'Essays', crown: 'bush', paint: [92, 36, 62] },
+};
+const ORDER: Genre[] = ['design', 'business', 'science', 'fiction', 'humanities', 'mind', 'essay'];
+
+const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; muted?: boolean }> = {
+  Read: { jp: '読了', en: 'Read', stage: 'tree' },
+  Reading: { jp: '読書中', en: 'Reading', stage: 'young' },
+  Paused: { jp: '中断中', en: 'Paused', stage: 'young', muted: true },
+  'To Read': { jp: '読みたい', en: 'Want to read', stage: 'seed' },
+  Archived: { jp: '手放した', en: 'Let go', stage: 'stump' },
+};
+
+const PAPER = '#f4eee2';
+const BARK: HSL = [28, 26, 38];
+const COLS = 4;
+const MAX_PAGES = Math.max(...BOOKS.map((b) => b.pages));
+
+/* ------------------------------------------------------------------ hand-painting helpers */
+
+function mulberry(seed: number) {
+  let a = seed | 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+type RNG = () => number;
+const jit = (r: RNG, a: number) => (r() - 0.5) * 2 * a;
+const TAU = Math.PI * 2;
+
+function hash(s: string) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/** paint colour: lightness shift, alpha, a fade toward the paper (paused books), a hue nudge */
+function col([h, s, l]: HSL, dl = 0, a = 1, fade = 0, dh = 0) {
+  const ll = Math.max(4, Math.min(97, l + dl));
+  const L = ll + (90 - ll) * fade, S = s * (1 - fade * 0.7);
+  return `hsla(${(h + dh).toFixed(1)} ${S.toFixed(1)}% ${L.toFixed(1)}% / ${a})`;
+}
+
+/** a slightly broken circle */
+function lumpy(cx: number, cy: number, rx: number, ry: number, r: RNG, amp = 1, rot = 0) {
+  const p = new Path2D();
+  const n = 16, ph = [r() * TAU, r() * TAU, r() * TAU], cs = Math.cos(rot), sn = Math.sin(rot);
+  const pts: [number, number][] = [];
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * TAU;
+    const m = 1 + amp * (0.1 * Math.sin(2 * a + ph[0]) + 0.07 * Math.sin(3 * a + ph[1]) + 0.04 * Math.sin(5 * a + ph[2]));
+    const x = Math.cos(a) * rx * m, y = Math.sin(a) * ry * m;
+    pts.push([cx + x * cs - y * sn, cy + x * sn + y * cs]);
+  }
+  const mid = (i: number) => { const A = pts[i % n], B = pts[(i + 1) % n]; return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; };
+  const m0 = mid(n - 1); p.moveTo(m0[0], m0[1]);
+  for (let k = 0; k < n; k++) { const m = mid(k); p.quadraticCurveTo(pts[k][0], pts[k][1], m[0], m[1]); }
+  p.closePath();
+  return p;
+}
+
+/** one dab of paint */
+function dab(g: CanvasRenderingContext2D, x: number, y: number, d: number, r: RNG, fill: string) {
+  g.fillStyle = fill;
+  g.fill(lumpy(x, y, d * (0.75 + r() * 0.5), d * (0.6 + r() * 0.4), r, 1.5, r() * Math.PI));
+}
+
+/** a thin hand-drawn stroke from a to b, bending a little */
+function stroke(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, w: number, r: RNG, c: string) {
+  const mx = (x0 + x1) / 2 + jit(r, Math.hypot(x1 - x0, y1 - y0) * 0.08), my = (y0 + y1) / 2 + jit(r, Math.hypot(x1 - x0, y1 - y0) * 0.08);
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1);
+  g.lineWidth = w; g.lineCap = 'round'; g.strokeStyle = c; g.stroke();
+}
+
+/** a point in the crown, denser toward the middle */
+function inside(r: RNG, R: number, bias = 0.75): [number, number] {
+  const a = r() * TAU, d = R * Math.pow(r(), bias);
+  return [Math.cos(a) * d, Math.sin(a) * d];
+}
+
+/* ------------------------------------------------------------------ crowns, seen from above */
+
+/** paint one crown of radius R centred on (0,0). Paint from `also` genres is mixed into the dabs. */
+function crown(g: CanvasRenderingContext2D, R: number, genre: Genre, also: Genre[], r: RNG, fade: number) {
+  const G = GENRES[genre];
+  const base = G.paint;
+  const mix = (): HSL => (also.length && r() < 0.36 ? GENRES[also[Math.floor(r() * also.length)]].paint : base);
+  // light from the top left: dabs up-left are lighter, down-right darker
+  const shade = (x: number, y: number) => -((x + y) / R) * 9 + jit(r, 8);
+  const d = Math.max(1, R * 0.08);
+
+  // its shadow on the ground, down and to the right
+  const sparse = G.crown === 'burst' || G.crown === 'berry';
+  g.fillStyle = `hsla(30 20% 30% / ${sparse ? 0.07 : 0.13})`;
+  g.fill(lumpy(R * 0.12, R * 0.15, R * 0.95, R * 0.9, r, 1.1));
+
+  switch (G.crown) {
+    case 'cluster': { // a mossy round of small dots
+      const n = Math.min(320, Math.round((R / d) ** 2 * 1.5));
+      for (let i = 0; i < n; i++) { const [x, y] = inside(r, R, 0.62); dab(g, x, y, d * (0.55 + r() * 0.5), r, col(mix(), shade(x, y), 0.55 + r() * 0.35, fade, jit(r, 6))); }
+      break;
+    }
+    case 'needles': { // a conifer from above: rings of short needles, dark outside, light toward the tip
+      for (const L of [1, 0.74, 0.48, 0.24]) {
+        const n = Math.round(14 + 46 * L * (R / 30));
+        for (let i = 0; i < n; i++) {
+          const a = r() * TAU, r0 = R * L * (0.25 + r() * 0.3), r1 = R * L * (0.82 + r() * 0.22);
+          const c = mix();
+          stroke(g, Math.cos(a) * r0, Math.sin(a) * r0, Math.cos(a + jit(r, 0.12)) * r1, Math.sin(a + jit(r, 0.12)) * r1, Math.max(0.7, R * 0.045), r, col(c, -12 + (1 - L) * 26 + jit(r, 6), 0.7, fade));
+        }
+      }
+      break;
+    }
+    case 'burst': { // a starburst: spokes from the middle, a knot of leaves at each tip
+      const n = 9 + Math.floor(r() * 5);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * TAU + jit(r, 0.18), len = R * (0.72 + r() * 0.28), c = mix();
+        const tx = Math.cos(a) * len, ty = Math.sin(a) * len;
+        stroke(g, 0, 0, tx, ty, Math.max(0.6, R * 0.04), r, col(c, -6, 0.75, fade));
+        for (let k = 0; k < 4; k++) dab(g, tx + jit(r, R * 0.1), ty + jit(r, R * 0.1), d * (0.5 + r() * 0.5), r, col(c, shade(tx, ty), 0.75, fade));
+        const mt = 0.45 + r() * 0.2;
+        dab(g, tx * mt, ty * mt, d * 0.5, r, col(c, 6, 0.6, fade));
+      }
+      dab(g, 0, 0, d * 0.9, r, col(base, -14, 0.9, fade));
+      break;
+    }
+    case 'blossom': { // a flowering crown: clumps of pink and white with a few leaves
+      const clumps = 5 + Math.floor(r() * 3);
+      for (let c = 0; c < clumps; c++) {
+        const [cx, cy] = inside(r, R * 0.62, 0.6), n = Math.round((R / d) ** 2 * 0.35);
+        for (let i = 0; i < n; i++) {
+          const x = cx + jit(r, R * 0.38), y = cy + jit(r, R * 0.38);
+          if (x * x + y * y > R * R) continue;
+          const roll = r();
+          const fill = roll < 0.18 ? col([110, 26, 52], 0, 0.6, fade) : roll < 0.38 ? col([base[0], 30, 94], 0, 0.85, fade) : col(mix(), shade(x, y), 0.6 + r() * 0.3, fade, jit(r, 8));
+          dab(g, x, y, d * (0.6 + r() * 0.5), r, fill);
+        }
+      }
+      break;
+    }
+    case 'disc': { // a full round crown with a petal-like rim
+      const rim = Math.round(30 + R * 1.2);
+      for (let i = 0; i < rim; i++) {
+        const a = r() * TAU;
+        stroke(g, Math.cos(a) * R * 0.55, Math.sin(a) * R * 0.55, Math.cos(a) * R * (0.92 + r() * 0.12), Math.sin(a) * R * (0.92 + r() * 0.12), Math.max(0.8, R * 0.07), r, col(mix(), shade(Math.cos(a), Math.sin(a)) - 4, 0.7, fade));
+      }
+      g.fillStyle = col(base, 0, 0.92, fade); g.fill(lumpy(0, 0, R * 0.7, R * 0.68, r, 1));
+      const n = Math.min(160, Math.round((R / d) ** 2 * 0.6));
+      for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.66, 0.9); dab(g, x, y, d * 0.6, r, col(mix(), shade(x, y) - 6, 0.5, fade, jit(r, 6))); }
+      dab(g, 0, 0, R * 0.16, r, col(base, -22, 0.7, fade));
+      break;
+    }
+    case 'berry': { // a loose crown: twigs from the middle, berries of different sizes
+      const twigs = 6 + Math.floor(r() * 4);
+      for (let i = 0; i < twigs; i++) { const a = r() * TAU, l = R * (0.55 + r() * 0.35); stroke(g, 0, 0, Math.cos(a) * l, Math.sin(a) * l, Math.max(0.5, R * 0.025), r, col(BARK, 0, 0.5, fade)); }
+      const n = Math.min(120, Math.round((R / d) ** 2 * 0.55));
+      for (let i = 0; i < n; i++) { const [x, y] = inside(r, R, 0.85); dab(g, x, y, d * (0.45 + r() * 0.9), r, col(mix(), shade(x, y), 0.65 + r() * 0.3, fade, jit(r, 8))); }
+      break;
+    }
+    case 'bush': { // soft overlapping puffs
+      const puffs = 5 + Math.floor(r() * 3);
+      for (let i = 0; i < puffs; i++) {
+        const [x, y] = inside(r, R * 0.45, 0.8), pr = R * (0.42 + r() * 0.2);
+        g.fillStyle = col(mix(), shade(x, y), 0.5, fade); g.fill(lumpy(x, y, pr, pr * 0.92, r, 1.2));
+      }
+      const n = Math.min(160, Math.round((R / d) ** 2 * 0.5));
+      for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.9, 0.8); dab(g, x, y, d * 0.6, r, col(mix(), shade(x, y) + 4, 0.45, fade, jit(r, 6))); }
+      break;
+    }
+  }
+
+  // paint of a second genre also lands on crowns drawn with strokes or puffs
+  if (also.length && (G.crown === 'needles' || G.crown === 'disc' || G.crown === 'bush')) {
+    const n = Math.round((R / d) ** 2 * 0.22);
+    for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.85, 0.8); const c = GENRES[also[Math.floor(r() * also.length)]].paint; dab(g, x, y, d * 0.7, r, col(c, shade(x, y), 0.85, fade)); }
+  }
+}
+
+/** the outline a crown will grow into (reading / want to read) */
+function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r: RNG, fade: number) {
+  g.lineWidth = Math.max(0.8, R * 0.03); g.strokeStyle = col(base, -12, a, fade);
+  g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8));
+}
+
+/** one book in one plot, centred on (0,0) */
+function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number) {
+  const r = mulberry(seed), S = STATUS[status], fade = S.muted ? 0.55 : 0, base = GENRES[genre].paint;
+  if (S.stage === 'tree') crown(g, R, genre, also, r, fade);
+  else if (S.stage === 'young') { outline(g, R, base, 0.45, r, fade); crown(g, R * 0.56, genre, also, r, fade); }
+  else if (S.stage === 'seed') {
+    outline(g, R, base, 0.3, r, 0);
+    const papers = [base, ...also.map((k) => GENRES[k].paint)];
+    for (let i = 0; i < 3; i++) dab(g, jit(r, R * 0.14), jit(r, R * 0.14), Math.max(1.2, R * 0.07), r, col(papers[i % papers.length], -8, 0.9));
+  } else { // stump: a cut trunk with its rings
+    const sr = Math.max(4, R * 0.3);
+    g.fillStyle = col(BARK, 26, 0.9); g.fill(lumpy(0, 0, sr, sr * 0.92, r, 0.8));
+    g.lineWidth = Math.max(0.6, sr * 0.08);
+    for (const k of [1, 0.66, 0.34]) { g.strokeStyle = col(BARK, k === 1 ? -6 : 6, 0.75); g.stroke(lumpy(0, 0, sr * k, sr * k * 0.92, r, 0.7)); }
+  }
+}
+
+/** crown radius for a page count: area grows with pages */
+const radiusFor = (pages: number, Rmax: number) => Rmax * Math.sqrt(pages / MAX_PAGES);
+
+function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number) {
+  const half = R * 1.3 + 3, S = Math.ceil(half * 2 * dpr);
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d') as CanvasRenderingContext2D;
+  g.translate(S / 2, S / 2); g.scale(dpr, dpr);
+  drawBook(g, genre, also, status, R, seed);
+  return { c, half };
+}
+
+/* ------------------------------------------------------------------ one plot */
+
+type Planted = { book: Book & { sample: true }; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
+
+function Plot({ genre, books, rows, hover, setHover }: {
+  genre: Genre;
+  books: (Book & { sample: true })[];
+  rows: number;
+  hover: string | null;
+  setHover: (t: string | null) => void;
+}) {
+  const G = GENRES[genre];
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const cvRef = useRef<HTMLCanvasElement>(null);
+  const state = useRef<{ bg: HTMLCanvasElement; trees: Planted[]; W: number; H: number; dpr: number } | null>(null);
+  const hoverRef = useRef(hover);
+  const drawRef = useRef<() => void>(() => {});
+  const [tip, setTip] = useState<{ p: Planted; W: number } | null>(null);
+  hoverRef.current = hover;
+
+  useEffect(() => {
+    const wrap = wrapRef.current, cv = cvRef.current;
+    if (!wrap || !cv) return;
+    const ctx = cv.getContext('2d') as CanvasRenderingContext2D;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0, start = -1, visible = false, lastW = 0, timer = 0;
+
+    const build = () => {
+      const W = Math.round(wrap.clientWidth);
+      if (!W || W === lastW) return;
+      lastW = W;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const m = W * 0.14, sp = (W - 2 * m) / (COLS - 1), H = Math.round(2 * m + (rows - 1) * sp);
+      const Rmax = sp * 0.66;
+      // the ground: paper, grain, and the planting grid drawn by hand
+      const bg = document.createElement('canvas'); bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr);
+      const g = bg.getContext('2d') as CanvasRenderingContext2D;
+      g.scale(dpr, dpr);
+      g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+      const r = mulberry(hash(genre));
+      for (let i = 0; i < W * H * 0.012; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
+      const lineC = 'hsla(30 22% 45% / 0.22)';
+      for (let c = 0; c < COLS; c++) { const x = m + c * sp; stroke(g, x + jit(r, 1), m * 0.45, x + jit(r, 1), H - m * 0.45, 0.8, r, lineC); }
+      for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), W - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }
+      for (let c = 0; c < COLS; c++) for (let k = 0; k < rows; k++) dab(g, m + c * sp, m + k * sp, 1.6, r, 'hsla(30 20% 40% / 0.45)');
+      // plant the books, oldest first
+      const trees = books.map((b, i) => {
+        const R = radiusFor(b.pages, Rmax);
+        const s = sprite(genre, [b.category, ...b.also].filter((k) => k !== genre), b.status, R, hash(b.title + genre), dpr);
+        return { book: b, R, x: m + (i % COLS) * sp, y: m + Math.floor(i / COLS) * sp, spr: s.c, half: s.half, delay: 0.15 + i * 0.16 };
+      });
+      state.current = { bg, trees, W, H, dpr };
+      cv.width = bg.width; cv.height = bg.height; cv.style.height = `${H}px`;
+      setTip(null);
+      draw(); kick();
+    };
+
+    const draw = (now = performance.now()) => {
+      const S = state.current; if (!S) return;
+      if (start < 0 && visible) start = now;
+      const t = reduce.matches ? 1e9 : start < 0 ? 0 : (now - start) / 1000;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+      ctx.drawImage(S.bg, 0, 0);
+      const hv = hoverRef.current;
+      for (const p of S.trees) {
+        const k = Math.max(0, Math.min(1, (t - p.delay) / 0.9));
+        if (k <= 0) continue;
+        const e = 1 - (1 - k) ** 3, rot = (1 - e) * -0.5, sc = 0.25 + 0.75 * e;
+        ctx.globalAlpha = (hv && hv !== p.book.title ? 0.3 : 1) * Math.min(1, k * 2);
+        const cs = Math.cos(rot) * sc * S.dpr, sn = Math.sin(rot) * sc * S.dpr;
+        ctx.setTransform(cs, sn, -sn, cs, p.x * S.dpr, p.y * S.dpr);
+        ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    };
+    drawRef.current = () => draw();
+
+    const loop = (now: number) => {
+      draw(now);
+      const S = state.current;
+      const growing = S && (start < 0 || (now - start) / 1000 < S.trees.length * 0.16 + 1.2);
+      raf = visible && !document.hidden && !reduce.matches && growing ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+
+    build();
+    const ro = new ResizeObserver(() => { clearTimeout(timer); timer = window.setTimeout(build, 120); });
+    ro.observe(wrap);
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }, { threshold: 0.2 });
+    io.observe(cv);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(timer); };
+  }, [books, genre, rows]);
+
+  // a book hovered in another plot lights up here too
+  useEffect(() => {
+    drawRef.current();
+    const S = state.current;
+    if (!hover || !S) { setTip(null); return; }
+    setTip((cur) => (cur && cur.p.book.title === hover ? cur : null));
+  }, [hover]);
+
+  const pick = useCallback((clientX: number, clientY: number, touch: boolean) => {
+    const S = state.current, cv = cvRef.current; if (!S || !cv) return;
+    const b = cv.getBoundingClientRect(), x = clientX - b.left, y = clientY - b.top;
+    let best: Planted | null = null, bd = Infinity;
+    for (const p of S.trees) {
+      const dd = Math.hypot(x - p.x, y - p.y), reach = Math.max(p.R, 12) + (touch ? 10 : 2);
+      if (dd < reach && dd < bd) { bd = dd; best = p; }
+    }
+    setHover(best ? best.book.title : null);
+    setTip(best ? { p: best, W: S.W } : null);
+  }, [setHover]);
+
+  const read = books.filter((b) => b.status === 'Read').length;
+  const shared = books.filter((b) => b.category !== genre || b.also.length).length;
+
+  return (
+    <figure className="grid min-w-0 content-start gap-2">
+      <figcaption className="grid min-w-0 gap-0.5">
+        <span className="flex min-w-0 items-baseline gap-2 whitespace-nowrap">
+          <span className="text-[17px] font-medium text-ink">{G.jp}</span>
+          <span className="truncate text-[14px] text-ink-tertiary">{G.en}</span>
+        </span>
+        <span className="text-[14px] text-ink-secondary">{books.length}冊 · 読了 {read}{shared > 0 && <span className="text-ink-tertiary"> · 他ジャンルにも {shared}</span>}</span>
+      </figcaption>
+      <div
+        ref={wrapRef}
+        className="relative min-w-0"
+        onPointerLeave={(e) => { if (e.pointerType === 'mouse') { setHover(null); setTip(null); } }}
+      >
+        <canvas
+          ref={cvRef}
+          aria-hidden
+          className="block w-full touch-manipulation select-none rounded-media [-webkit-tap-highlight-color:transparent]"
+          style={{ background: PAPER, height: 240 }}
+          onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
+          onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
+        />
+        {tip && (() => {
+          const { p, W } = tip, b = p.book, cw = Math.min(232, W - 8);
+          const left = Math.max(4, Math.min(W - cw - 4, p.x - cw / 2));
+          const above = p.y - p.R > 90;
+          const genres = [b.category, ...b.also].map((k) => GENRES[k].jp).join(' · ');
+          return (
+            <div
+              role="status"
+              className="pointer-events-none absolute z-10 rounded-[14px] border border-[#e3d9c6] bg-[#fffaf0]/95 px-3.5 py-2.5 shadow-[0_6px_24px_rgba(80,60,30,0.14)]"
+              style={{ left, top: above ? p.y - p.R - 6 : p.y + p.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
+            >
+              <p className="text-[15px] font-medium leading-[1.45] text-ink">{b.title}</p>
+              <p className="text-[14px] text-ink-secondary">{b.author}</p>
+              <p className="mt-1 text-[14px] text-ink-secondary">{genres} · {b.pages}ページ · {STATUS[b.status].jp}</p>
+            </div>
+          );
+        })()}
+      </div>
+    </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ legend */
+
+function Mini({ genre, also = [], status = 'Read', pages = 420, Rmax = 20, size = 46, label }: {
+  genre: Genre; also?: Genre[]; status?: BookStatus; pages?: number; Rmax?: number; size?: number; label: string;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current; if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = cv.height = Math.round(size * dpr);
+    const g = cv.getContext('2d') as CanvasRenderingContext2D;
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.setTransform(dpr, 0, 0, dpr, size / 2 * dpr, size / 2 * dpr);
+    drawBook(g, genre, also, status, radiusFor(pages, Rmax), hash(label));
+  }, [genre, also, status, pages, Rmax, size, label]);
+  return <canvas ref={ref} role="img" aria-label={label} style={{ width: size, height: size }} className="shrink-0" />;
+}
+
+function Legend() {
+  return (
+    <div className="grid min-w-0 content-start gap-4 rounded-media bg-[#f4eee2] p-4 text-[14px] text-ink">
+      <div className="grid gap-1.5">
+        <p className="font-medium">大きさ＝ページ数 <span className="font-normal text-ink-tertiary">Size = pages</span></p>
+        <div className="flex items-center gap-1">
+          {[160, 400, 700].map((pg) => (
+            <span key={pg} className="grid justify-items-center"><Mini genre="design" pages={pg} label={`${pg}ページ`} /><span className="text-ink-secondary">{pg}</span></span>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-1.5">
+        <p className="font-medium">育ち方＝状態 <span className="font-normal text-ink-tertiary">Growth = status</span></p>
+        <ul className="grid grid-cols-2 gap-x-2 gap-y-1">
+          {(['Read', 'Reading', 'To Read', 'Archived'] as BookStatus[]).map((s) => (
+            <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} /><span className="leading-tight">{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></span></li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex items-center gap-2">
+        <Mini genre="essay" also={['mind']} label="Two genres" />
+        <p className="leading-[1.6]">絵の具が混ざった木は、2つのジャンルの本。どちらの区画にも植えてある。<br /><span className="text-ink-tertiary">Mixed paint: a book in two genres, planted in both plots.</span></p>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ component */
+
+export default function BooksPlots() {
+  const { getHeadingFontClass } = useHeadingFont();
+  const [hover, setHover] = useState<string | null>(null);
+
+  const plots = useMemo(() => ORDER.map((k) => ({
+    genre: k,
+    books: BOOKS.filter((b) => b.category === k || b.also.includes(k)).sort((a, b) => a.date.localeCompare(b.date)),
+  })), []);
+  const rows = Math.max(...plots.map((p) => Math.ceil(p.books.length / COLS)));
+  const multi = BOOKS.filter((b) => b.also.length).length;
+
+  return (
+    <section className="grid min-w-0 gap-6" aria-labelledby="books-plots-title">
+      <header className="grid gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h1 id="books-plots-title" className={`text-title-lg ${getHeadingFontClass()}`}>読書は森</h1>
+          <span className="text-[18px] text-ink-secondary">Reading is a forest</span>
+          {BOOKS_ARE_SAMPLE && (
+            <span className="rounded-pill border border-[#d9a441] bg-[#fff6df] px-2.5 py-0.5 text-[14px] text-[#7a5413]">サンプルデータ · Sample data</span>
+          )}
+        </div>
+        <p className="max-w-[860px] text-[16px] leading-[1.8] text-ink">
+          ジャンルごとの区画に、1冊を1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさがページ数、育ち方が状態。左上から古い順。
+          <br />
+          <span className="text-[14px] text-ink-secondary">One plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the page count, growth the status. Planted oldest first, from the top left.</span>
+        </p>
+      </header>
+
+      <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+        {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} rows={rows} hover={hover} setHover={setHover} />)}
+        <div className="col-span-2 min-w-0 md:col-span-3 lg:col-span-1"><Legend /></div>
+      </div>
+
+      <p className="text-[14px] text-ink-secondary">
+        {BOOKS.length}冊（うち {multi}冊は2つ以上のジャンル）　<span className="text-ink-tertiary">木にカーソルを当てる（スマホはタップ）と本の名前が出て、同じ本が他の区画でも光ります / Hover or tap a tree to see the book; the same book lights up in its other plots.</span>
+      </p>
+
+      <ul className="sr-only">
+        {BOOKS.map((b) => (
+          <li key={b.title}>{b.title} — {b.author}. {[b.category, ...b.also].map((k) => GENRES[k].en).join(', ')}, {b.pages} pages, {STATUS[b.status].en}, {b.date}.</li>
+        ))}
+      </ul>
+    </section>
+  );
+}

@@ -13,6 +13,8 @@ export type Book = {
   title: string;
   author: string;
   category: Genre;
+  /** further genres, when a book belongs to more than one (Notion's Genre is a multi-select) */
+  also: Genre[];
   status: BookStatus;
   pages: number;
   /** Completed date if read, otherwise when it was added (YYYY-MM-DD) */
@@ -20,6 +22,20 @@ export type Book = {
 };
 
 export const BOOKS_ARE_SAMPLE = true;
+
+/** sample books that sit in more than one genre */
+const ALSO: Record<string, Genre[]> = {
+  '手で考える道具たち': ['humanities'],
+  '画面の向こうの人': ['mind'],
+  '数字の裏の物語': ['science'],
+  '森の地下の会話': ['essay'],
+  '計算する植物': ['design'],
+  '鳥の名前を知らない': ['essay'],
+  '道具と文明': ['design', 'science'],
+  '習慣は庭に似ている': ['business'],
+  '散歩の効用': ['mind'],
+  '二拠点の暮らし帖': ['design'],
+};
 
 export const BOOKS: (Book & { sample: true })[] = (
   [
@@ -66,4 +82,4 @@ export const BOOKS: (Book & { sample: true })[] = (
     ['旅の途中の朝ごはん', '仮名 朝子', 'essay', 'Archived', 176, '2023-02-07'],
     ['ゆっくり書く', '見本 筆', 'essay', 'To Read', 208, '2026-10-21'],
   ] as const
-).map(([title, author, category, status, pages, date]) => ({ title, author, category, status, pages, date, sample: true as const }));
+).map(([title, author, category, status, pages, date]) => ({ title, author, category, also: ALSO[title] ?? [], status, pages, date, sample: true as const }));
