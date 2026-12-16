@@ -160,9 +160,8 @@ export const AUTHOR_EN: Record<string, string> = {
 
 /** readings Claude is not certain of; listed for the owner to check */
 // readings checked against library records (CiNii Books / NDL) on 2026-12-16; these two have no source that settles them
-export const AUTHOR_EN_UNSURE = new Set<string>([
-  '佐々木亮', 'カリン・シールズ', '原田秀司',
-]);
+// 2026-12-16: the owner accepted the remaining readings (佐々木亮 Ryo Sasaki, カリン・シールズ Karin Shields, 原田秀司 Hideshi Harada) — 「今のでok」
+export const AUTHOR_EN_UNSURE = new Set<string>([]);
 
 /** the author as shown on /en: the English spelling when there is one, else as entered (already in Latin letters) */
 export const enAuthorFor = (a: string) => AUTHOR_EN[a] ?? a;
