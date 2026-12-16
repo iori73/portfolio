@@ -55,7 +55,16 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
   Archived: { jp: 'アーカイブ', en: 'Archived', stage: 'stump' }, // owner 12-16: 手放したは違和感、アーカイブが自然
 };
 
-export const PAPER = '#f2efe8'; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
+/** Colour trial (owner 12-16: 色を再考したい。もう少し expressive で lively に。genres の色は好き): ?palette=a|b|c on the prototype.
+ *  The genre hues stay; what changes is how "want to read" (78% of the books) is drawn, the ground, and how strong the paint is.
+ *  a = ink drawing (lines in the genre colour), b = watercolour garden (washes, tinted plots), c = bold poster (hatching, saturated),
+ *  d = painted tiles: each plot an opaque block of its genre colour, like a gouache bingo card (owner's Pinterest, 12-16). */
+export const PAL: '' | 'a' | 'b' | 'c' | 'd' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
+const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10 }[PAL];
+export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1 }[PAL];
+/** the ground of a plot: a faint wash of the genre colour, or (d) an opaque painted block of it */
+export const bedFill = ([h, s]: HSL) => PAL === 'd' ? `hsl(${h} ${Math.min(68, s + 18)}% 76%)` : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
+export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -99,8 +108,8 @@ export function hash(s: string) {
 
 /** paint colour: lightness shift, alpha, a fade toward the paper (paused books), a hue nudge */
 function col([h, s, l]: HSL, dl = 0, a = 1, fade = 0, dh = 0) {
-  const ll = Math.max(4, Math.min(97, l + dl));
-  const L = ll + (90 - ll) * fade, S = s * (1 - fade * 0.7);
+  const ll = Math.max(4, Math.min(97, l + dl + DL));
+  const L = ll + (90 - ll) * fade, S = Math.min(100, s * SAT) * (1 - fade * 0.7);
   return `hsla(${(h + dh).toFixed(1)} ${S.toFixed(1)}% ${L.toFixed(1)}% / ${a})`;
 }
 
@@ -253,7 +262,8 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   else if (S.stage === 'young') {
     layer(g, '輪郭 Outline (full size)', () => outline(g, R, base, 0.45, r, fade));
     layer(g, '樹冠 Crown (young)', () => crown(g, R * 0.56, genre, also, r, fade));
-  } else if (S.stage === 'sketch') layer(g, '下描き Sketch', () => { // a pale pencil sketch of the crown it will become
+  } else if (S.stage === 'sketch' && PAL) layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
+  else if (S.stage === 'sketch') layer(g, '下描き Sketch', () => { // a pale pencil sketch of the crown it will become
     g.fillStyle = col(base, 18, 0.16); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
     outline(g, R * 0.95, base, 0.4, r, 0.2);
     const papers = [base, ...also.map((k) => GENRES[k].paint)];
@@ -266,6 +276,32 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
     g.lineWidth = Math.max(0.6, sr * 0.08);
     for (const k of [1, 0.66, 0.34]) { g.strokeStyle = col(BARK, k === 1 ? -6 : 6, 0.75); g.stroke(lumpy(0, 0, sr * k, sr * k * 0.92, r, 0.7)); }
   });
+}
+
+/** "want to read" in the colour trial (PAL): a = an ink drawing, b = a watercolour wash, c = hatching under a firm outline */
+function sketchTrial(g: CanvasRenderingContext2D, R: number, base: HSL, papers: HSL[], r: RNG) {
+  if (PAL === 'a') {
+    g.lineWidth = Math.max(1, R * 0.05); g.strokeStyle = col(base, -10, 0.85); g.stroke(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
+    const n = Math.max(5, Math.round(R * 0.4));
+    for (let i = 0; i < n; i++) { const t = (i / n) * TAU + jit(r, 0.3), r0 = R * 0.15, r1 = R * (0.55 + r() * 0.25);
+      stroke(g, Math.cos(t) * r0, Math.sin(t) * r0, Math.cos(t) * r1, Math.sin(t) * r1, Math.max(0.8, R * 0.035), r, col(papers[i % papers.length], -6, 0.8)); }
+  } else if (PAL === 'b') {
+    g.fillStyle = col(base, 14, 0.42); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
+    g.fillStyle = col(base, 4, 0.28); g.fill(lumpy(-R * 0.1, -R * 0.08, R * 0.6, R * 0.55, r, 1));
+    const n = Math.max(5, Math.round(R * 0.6));
+    for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.75, 0.8); dab(g, x, y, Math.max(0.9, R * 0.07), r, col(papers[i % papers.length], 0, 0.65)); }
+  } else if (PAL === 'd') { // a white shape with an ink edge on the painted ground
+    g.fillStyle = 'hsla(40 30% 97% / 0.92)'; g.fill(lumpy(0, 0, R * 0.9, R * 0.86, r, 1));
+    g.lineWidth = Math.max(0.9, R * 0.04); g.strokeStyle = col(base, -22, 0.85); g.stroke(lumpy(0, 0, R * 0.9, R * 0.86, r, 1));
+    const n = Math.max(3, Math.round(R * 0.35));
+    for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.6, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 0, 0.8)); }
+  } else {
+    g.lineWidth = Math.max(1, R * 0.045); g.strokeStyle = col(base, -10, 0.9); g.stroke(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
+    const rr = R * 0.8, step = Math.max(2.2, R * 0.2), c = Math.SQRT1_2;
+    for (let k = -rr + step / 2, i = 0; k < rr; k += step, i++) { const h = Math.sqrt(rr * rr - k * k);
+      // a diagonal chord of the circle: (k, ±h) turned 45°
+      stroke(g, (k - h) * c, (k + h) * c, (k + h) * c, (k - h) * c, Math.max(0.7, R * 0.03), r, col(papers[i % papers.length], -2, 0.75)); }
+  }
 }
 
 /** crown radius for the days a book has been on the list: the longer, the bigger (never smaller than a third) */

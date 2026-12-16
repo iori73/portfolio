@@ -12,7 +12,7 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
@@ -130,7 +130,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);
           g.lineTo(X0 + rr, Y1); g.quadraticCurveTo(X0, Y1, X0, Y1 - rr);
           g.lineTo(X0, Y0 + rr); g.quadraticCurveTo(X0, Y0, X0 + rr, Y0); g.closePath();
-          g.fillStyle = `hsla(${hh} ${ss}% 60% / 0.07)`; g.fill();
+          g.fillStyle = bedFill(GENRES[b.genre].paint); g.fill();
         });
         // no edge line: a bed is told apart by its wash of colour and the paths around it (owner: 外枠無くしてみて)
         layer(g, '畝 Planting lines', () => {
