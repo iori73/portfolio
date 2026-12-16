@@ -303,7 +303,19 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   } else if (S.stage === 'sketch' && PAL === 'j') layer(g, '下描き Sketch', () => { // solid light tint of its hue, a darker line of the same hue
     const shape = lumpy(0, 0, R * 0.92, R * 0.88, r, 1);
     // see-through, laid on like a glaze: where two crowns overlap the colour deepens a little and neither hides the other (owner: 本物の canopy は境がはっきりしていない)
-    g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = ok(0.875, 0.04, base, 0.45); g.fill(shape); g.restore();
+    // painted, not flat: a thin glaze, then dry gouache strokes all leaning one way in slightly different values of the hue,
+    // then specks of paper left showing through (owner: flat fill から、gouache の筆跡・粒子・不均一な色面に)
+    g.save(); g.clip(shape); g.globalCompositeOperation = 'multiply';
+    g.fillStyle = ok(0.9, 0.03, base, 0.3); g.fill(shape);
+    const lean = -0.6 + jit(r, 0.25), ns = Math.max(6, Math.round(R * 0.9));
+    for (let i = 0; i < ns; i++) {
+      const cx = jit(r, R), cy = jit(r, R), a = lean + jit(r, 0.35), len = R * (0.45 + r() * 0.5);
+      const dx = (Math.cos(a) * len) / 2, dy = (Math.sin(a) * len) / 2;
+      stroke(g, cx - dx, cy - dy, cx + dx, cy + dy, R * (0.16 + r() * 0.16), r, ok(0.86 + jit(r, 0.035), 0.045 + jit(r, 0.012), base, 0.16 + r() * 0.16));
+    }
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0, nd = Math.round(R * R * 0.12); i < nd; i++) dab(g, jit(r, R), jit(r, R), Math.max(0.5, R * (0.012 + r() * 0.02)), r, ok(0.95, 0.012, base, 0.35 + r() * 0.3));
+    g.restore();
     g.lineWidth = Math.max(1.2, R * 0.05); g.strokeStyle = ok(0.5, 0.07, base, 0.5); g.stroke(shape); // owner: 周りの線は opacity 低く、主張が強すぎ
     const papers = [base, ...also.map((k) => GENRES[k].paint)], n = Math.max(4, Math.round(R * 0.5));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.7, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 0, 0.6)); }
