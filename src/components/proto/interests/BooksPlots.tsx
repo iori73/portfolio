@@ -445,7 +445,7 @@ function Plot({ genre, books, hover, setHover, en }: {
               <p className="text-body-sm font-medium leading-relaxed">{b.title}</p>
               {en && enTitleFor(b)?.en && (() => {
                 const t = enTitleFor(b)!;
-                const label = t.kind === 'original' ? 'Original title' : t.kind === 'english-edition' ? 'Published in English as' : t.kind === 'translated' ? 'Title translated by me' : null;
+                const label = t.kind === 'original' ? 'Original title' : t.kind === 'english-edition' ? 'Published in English as' : null;
                 return <p className="text-body-sm leading-relaxed text-white/80">{label && <span className="text-white/60">{label}: </span>}<i>{t.en}</i></p>;
               })()}
               <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>
