@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { User, Smartphone, Cloud, Calendar, Github, BarChart3 } from 'lucide-react';
+import { User, Smartphone, Cloud, Calendar, GitBranch, BarChart3 } from 'lucide-react';
 
 interface SectionData {
   id: number;
@@ -57,7 +57,7 @@ const GymSystemDiagram: React.FC = () => {
       id: 5,
       title: 'GitHub Actions',
       subtitle: 'CI/CD自動化',
-      icon: <Github className="w-6 h-6" />,
+      icon: <GitBranch className="w-6 h-6" />,
       x: 50.6348,
       y: 327.519,
       tooltip: 'GitHub Actionsによる継続的インテグレーション',
