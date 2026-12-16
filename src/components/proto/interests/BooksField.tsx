@@ -230,6 +230,12 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const { getBodyFontClass } = useBodyFont();
   // the fade ends in the page's own colour (the body's, which is not the --background token)
   const [pageBg, setPageBg] = useState('rgb(239, 241, 241)');
+  // an eased fade (no visible starting line), shorter, so the last row of plots still reads (owner 12-17: Figma の方が良い)
+  const fadeTo = (c: string) => {
+    const m = c.match(/\d+(\.\d+)?/g) ?? ['239', '241', '241'];
+    const rgb = m.slice(0, 3).join(' ');
+    return `linear-gradient(to bottom, ${[0, 0.06, 0.2, 0.42, 0.68, 0.88, 1].map((a, i) => `rgb(${rgb} / ${a}) ${Math.round((i / 6) * 100)}%`).join(', ')})`;
+  };
   useEffect(() => { setPageBg(getComputedStyle(document.body).backgroundColor); }, []);
 
   return (
@@ -270,7 +276,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           );
         })()}
       </div>
-      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to bottom, transparent, ${pageBg})` }} />}
+      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20" style={{ background: fadeTo(pageBg) }} />}
       </div>
 
       {!thumb && (
