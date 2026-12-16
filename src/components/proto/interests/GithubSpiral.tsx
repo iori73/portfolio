@@ -82,7 +82,7 @@ function paintLeaf(
   const path = new Path2D();
   const m = pts.length;
   const mid = (a: [number, number], b: [number, number]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  let p0 = mid(pts[m - 1], pts[0]); path.moveTo(p0[0], p0[1]);
+  const p0 = mid(pts[m - 1], pts[0]); path.moveTo(p0[0], p0[1]);
   for (let k = 0; k < m; k++) { const p = mid(pts[k], pts[(k + 1) % m]); path.quadraticCurveTo(pts[k][0], pts[k][1], p[0], p[1]); }
 
 
