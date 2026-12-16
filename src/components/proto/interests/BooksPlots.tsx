@@ -52,7 +52,7 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
   Reading: { jp: '読書中', en: 'Reading', stage: 'young' },
   Paused: { jp: '中断中', en: 'Paused', stage: 'young', muted: true },
   'To Read': { jp: '読みたい', en: 'Want to read', stage: 'sketch' },
-  Archived: { jp: '手放した', en: 'Let go', stage: 'stump' },
+  Archived: { jp: 'アーカイブ', en: 'Archived', stage: 'stump' }, // owner 12-16: 手放したは違和感、アーカイブが自然
 };
 
 export const PAPER = '#f2efe8'; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
