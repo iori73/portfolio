@@ -9,6 +9,7 @@ export const AUTHOR_EN: Record<string, string> = {
   '平石大祐': 'Daisuke Hiraishi',
   '森岡毅': 'Tsuyoshi Morioka',
   'ソシオメディア株式会社': 'Sociomedia, Inc.',
+  '岡田斗司夫, FREEex': 'Toshio Okada, FREEex',
   '筒井美希': 'Miki Tsutsui',
   '松村圭一郎': 'Keiichiro Matsumura',
   '遠藤大輔': 'Daisuke Endo',

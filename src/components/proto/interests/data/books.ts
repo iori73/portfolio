@@ -381,7 +381,9 @@ const SAME_BOOK: [string, string][] = [
   ['植物はそこまで知っている', '植物はそこまで知っている 感覚に満ちた世界に生きる植物たち'],
   ['プロダクトマネジメントのすべて', 'プロダクトマネジメントのすべて 事業戦略・IT開発・UXデザイン・マーケティングからチーム・組織運営まで'],
   ['会計クイズを解くだけで財務3表がわかる', '会計クイズを解くだけで財務3表がわかる 世界一楽しい決算書の読み方'],
-  ['Hontoni zero karano bokisankyuu', 'Hontoni Zero kara no Boki 3-kyu: Fukushima Masayuki no Boki Nyumon'],
+  // entered in romaji; the Japanese title as the National Diet Library lists it (owner 12-16: 公開して良いクオリティ？)
+  ['Hontoni zero karano bokisankyuu', 'ホントにゼロからの簿記3級'],
+  ['ChoZyouhouSyakaiNi Okeru SabaibaruZyutu', '超情報化社会におけるサバイバル術 いいひと戦略'],
   ['はじめてのUXリサーチ', 'はじめてのUXリサーチ ユーザーとともに価値あるサービスを作り続けるために'],
   ['メタ思考トレーニング', 'メタ思考トレーニング 発想力が飛躍的にアップする34問'],
   ['仕事が速い人は、「これ」しかやらない', '仕事が速い人は、「これ」しかやらない ラクして速く成果を出す「7つの原則」'],
@@ -418,6 +420,7 @@ const AUTHOR_FIX: [string, string][] = [
   ['シュレーディンガー, 岡小天, 鎮目恭夫', 'シュレーディンガー'],
   ['ジャレド ダイアモンド, 倉骨 彰 (翻訳)', 'ジャレド・ダイアモンド'],
   ['Stephen Wendel (著), 武山 政直 (監修)', 'Stephen Wendel'],
+  ['Toshio Okada FREEex', '岡田斗司夫, FREEex'],
 ];
 /** Amazon listing text stuck to the end of a title: binding and date, "(Japanese Edition)" */
 const tidyTitle = (t: string) => t.replace(/\s*(単行本（ソフトカバー）|単行本|ペーパーバック)\s*–\s*\d{4}\/\d{1,2}\/\d{1,2}$/, '').replace(/\s*\(Japanese Edition\)$/, '')
