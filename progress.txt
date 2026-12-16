@@ -2683,3 +2683,6 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 追記（同日・実装）: 河野さんが A（SF）を選択。ブランチ worktree-font-reconsider-notes で 3 書体に差し替え: EN＝font-system（-apple-system, 'Segoe UI', system-ui, Roboto…。Apple では SF Pro）、JP＝Noto Sans JP（next/font）、ラベル＝Space Mono（next/font、400/700）。Google Fonts の @import と :root のフォント変数を削除（二重読み込み解消）。Fira Mono（ヒーローの窓）も Space Mono に統合。PDF（app/print）は Switzer（PDF Head）・Space Grotesk のまま（print-fonts.css に .font-system を追加、出力は不変を確認）。Space Grotesk は preload: false
 - 確認: pnpm build 成功。本番ビルドで /en /jp /en/cv /jp/cv /en/work/ukiyoe の computed font・Google Fonts 通信なし・横スクロールなし。qa:responsive は podcast-notes の API 503（ワークツリーに env が無いため）以外は通過。PDF は dev で見出し・EN 本文＝PDF Head、ラベル＝Space Grotesk を確認
 - 残り: 河野さんの merge → 本番確認（jp/en × PC/SP）→ Figma portfolio_v6 のラベルを Space Mono に（EN の text style は既に SF Pro）。public/fonts の Merriweather_Sans・Space_Mono（ttf、未使用）の削除は河野さんの許可待ち。Switzer は PDF が使うので残す
+
+## 2026-12-15 CV の中初を「公開済み」に（PR #308）
+- /cv の中初が「進行中・未公開」「2026年 - 現在」のままだった → 「2026年11月に公開。」「2026年」に。ケーススタディ側は launched フラグで切り替わり済みで問題なし。merge 後、レジュメ PDF（Drive）にこの項目が入っていれば作り直す。
