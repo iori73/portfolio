@@ -1148,3 +1148,9 @@ JP で 16px、デッキで 138px あふれた。
 - 事象: Reading Log のツールチップに「マイケル フレンドリ...」。Notion の読書リストは Amazon から取り込まれていて、著者名・書名が決まった文字数で切られ「...」が付いていた（著者13、書名10）。私は加工せずに表示した。河野さん「なんで1人なのに機械的に最大文字数で切れるの？…human centered じゃない」。
 - 直し: 全部を元の名前に戻す（確かでない続きは推測せず「ほか / and others」）。Amazon の付け足し（単行本 – 日付、(Japanese Edition)）も外す。`node scripts/check-books-data.mjs` で、切れた文字・付け足し・英語の欠けを全件数え、0 でなければ失敗にした。
 - 一般則: 外から取り込んだ文字を人に見せる前に、切れ（...／…）・販売ページの付け足し・文字化けを全件で探す。画面の幅で省略するのも、人名と書名ではしない（折り返す）。
+
+### [2026-12-16] A second-language line must add something, or not be shown
+- What happened: on Reading Log, a book whose title was already English ("100 Things Every Designer Needs to Know About People First Edition") showed the same title again as its "English title". 15 books were like this, and Amazon text ("First Edition", "(English Edition)") was still in the shown title. The owner asked: なんで同じタイトルが2回表示なの？
+- Cause: the tooltip added the English line whenever an English entry existed. It never asked whether the title was already English.
+- Fix: one function decides what is shown (`titleLines`): an English title is shown once, clean; a Japanese title that already contains its English title shows only the English part on /en; the check script fails on a title shown twice or edition text in a shown title.
+- Next time: when adding a translation line, check the case where the original is already in the target language, and list every case in the data before showing the owner.
