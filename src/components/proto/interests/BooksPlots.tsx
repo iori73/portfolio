@@ -61,19 +61,23 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
  *  d = painted tiles: each plot an opaque block of its genre colour, like a gouache bingo card (owner's Pinterest, 12-16),
  *  e = fresh fields: d with fresher, stronger tile colours and a print grain (seasonal posters, Paper Routes guides),
  *  f = the owner's colour taste put into words (memory user_color_preferences, owner: これで作って): white paper, light flat tiles
- *      with grain, deep read trees, white "want to read" shapes with an ink edge, and a coral ring on the books being read now. */
-export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
-const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18 }[PAL];
-export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1 }[PAL];
-export const TILES = PAL === 'd' || PAL === 'e' || PAL === 'f';
-export const GRAIN = PAL === 'e' || PAL === 'f';
+ *      with grain, deep read trees, white "want to read" shapes with an ink edge, and a coral ring on the books being read now,
+ *  g = today's colours with a thicker, darker outer line (owner: 外の線を少し太く), h = f toned down (owner: f は vivid すぎ). */
+export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
+const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8 }[PAL];
+export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1 }[PAL];
+export const TILES = PAL === 'd' || PAL === 'e' || PAL === 'f' || PAL === 'h';
+export const GRAIN = PAL === 'e' || PAL === 'f' || PAL === 'h';
+/** g, h: the outer line of a crown, thicker and a little darker (owner: 外の線を少し太く) */
+const THICK = PAL === 'g' || PAL === 'h';
 /** f: the one warm accent, coral, on the books being read now */
 const CORAL: HSL = [8, 78, 58];
 /** the ground of a plot: a faint wash of the genre colour, or (d) an opaque painted block of it */
 export const bedFill = ([h, s, l]: HSL) => PAL === 'd' ? `hsl(${h} ${Math.min(68, s + 18)}% 76%)`
   : PAL === 'e' ? `hsl(${h} ${Math.min(78, s + 30)}% ${Math.max(58, Math.min(70, l + 16))}%)`
-  : PAL === 'f' ? `hsl(${h} ${Math.min(62, s + 20)}% ${Math.max(72, Math.min(80, l + 26))}%)` : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
-export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
+  : PAL === 'f' ? `hsl(${h} ${Math.min(62, s + 20)}% ${Math.max(72, Math.min(80, l + 26))}%)`
+  : PAL === 'h' ? `hsl(${h} ${Math.min(36, s + 4)}% ${Math.max(85, Math.min(89, l + 36))}%)` : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
+export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -259,7 +263,7 @@ function crown(g: CanvasRenderingContext2D, R: number, genre: Genre, also: Genre
 
 /** the outline a crown will grow into (reading / want to read) */
 function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r: RNG, fade: number) {
-  g.lineWidth = Math.max(0.8, R * 0.03); g.strokeStyle = col(base, -12, a, fade);
+  g.lineWidth = THICK ? Math.max(1.3, R * 0.058) : Math.max(0.8, R * 0.03); g.strokeStyle = THICK ? col(base, -20, Math.min(1, a + 0.25), fade) : col(base, -12, a, fade);
   g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8));
 }
 
@@ -271,9 +275,10 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   else if (S.stage === 'young') {
     layer(g, '輪郭 Outline (full size)', () => PAL === 'f' && status === 'Reading'
       ? (g.lineWidth = Math.max(1.2, R * 0.06), g.strokeStyle = col(CORAL, 0, 0.95), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
+      : PAL === 'h' && status === 'Reading' ? (g.lineWidth = Math.max(1.3, R * 0.06), g.strokeStyle = col(CORAL, 6, 0.8), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : outline(g, R, base, 0.45, r, fade));
     layer(g, '樹冠 Crown (young)', () => crown(g, R * 0.56, genre, also, r, fade));
-  } else if (S.stage === 'sketch' && PAL) layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
+  } else if (S.stage === 'sketch' && PAL && PAL !== 'g') layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
   else if (S.stage === 'sketch') layer(g, '下描き Sketch', () => { // a pale pencil sketch of the crown it will become
     g.fillStyle = col(base, 18, 0.16); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
     outline(g, R * 0.95, base, 0.4, r, 0.2);
@@ -301,10 +306,10 @@ function sketchTrial(g: CanvasRenderingContext2D, R: number, base: HSL, papers: 
     g.fillStyle = col(base, 4, 0.28); g.fill(lumpy(-R * 0.1, -R * 0.08, R * 0.6, R * 0.55, r, 1));
     const n = Math.max(5, Math.round(R * 0.6));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.75, 0.8); dab(g, x, y, Math.max(0.9, R * 0.07), r, col(papers[i % papers.length], 0, 0.65)); }
-  } else if (PAL === 'd' || PAL === 'e' || PAL === 'f') { // a white shape with an ink edge on the painted ground
+  } else if (PAL === 'd' || PAL === 'e' || PAL === 'f' || PAL === 'h') { // a white shape with an ink edge on the painted ground
     const shape = lumpy(0, 0, R * 0.9, R * 0.86, r, 1); // one shape for the fill and its edge, so they line up
     g.fillStyle = 'hsla(40 30% 97% / 0.92)'; g.fill(shape);
-    g.lineWidth = Math.max(0.9, R * 0.04); g.strokeStyle = col(base, PAL === 'f' ? -34 : -22, PAL === 'f' ? 0.9 : 0.85); g.stroke(shape);
+    g.lineWidth = Math.max(PAL === 'h' ? 1.3 : 0.9, R * (PAL === 'h' ? 0.06 : 0.04)); g.strokeStyle = col(base, PAL === 'f' ? -34 : -24, PAL === 'f' ? 0.9 : PAL === 'h' ? 0.7 : 0.85); g.stroke(shape);
     const n = Math.max(3, Math.round(R * 0.35));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.6, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 0, 0.8)); }
   } else {
