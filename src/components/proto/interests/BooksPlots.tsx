@@ -67,7 +67,8 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
  *      spread in the crown, the grey shadow lighter and tinted with the tree's colour (owner: foggy な感じ？木の contrast をわずかに),
  *  j = i, plus lightness set per role in OKLCH from the colour research (12-16): plots and want-to-read fills are solid light
  *      tints of the genre hue (a 7% wash loses blue and mauve), want-to-read gets a darker line of its own hue, reading = coral ring. */
-export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
+export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' = typeof window === 'undefined' ? 'j' : (({ old: '', a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? 'j');
+// 2026-12-16: the owner chose j (tree-ring strokes, edge from value) — it is now the default on server and client. ?palette=old shows the earlier look.
 const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05, j: 1.05 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2, j: -2 }[PAL];
 const CRISP = PAL === 'i' || PAL === 'j';
 /** the OKLCH hue angle of a genre paint (HSL), so a role can get its own lightness and chroma with the hue kept */
