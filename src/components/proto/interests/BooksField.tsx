@@ -123,8 +123,8 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         const [hh, ss] = GENRES[b.genre].paint;
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
         layer(g, '色 Wash', () => {
-          // rounded corners, 24px (owner: 24 corner radius)
-          const rr = Math.min(thumb ? 12 : 24, b.w / 2, b.h / 2) /* the small square thumbnail reads too round at 24 (owner: 丸みがありすぎる) */, X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
+          // square corners (owner 12-17: ここ角0にして; was 24, and 12 on the thumbnail)
+          const rr = 0, X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
           g.beginPath();
           g.moveTo(X0 + rr, Y0); g.lineTo(X1 - rr, Y0); g.quadraticCurveTo(X1, Y0, X1, Y0 + rr);
           g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);
