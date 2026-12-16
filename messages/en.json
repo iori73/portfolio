@@ -23,7 +23,7 @@
     "step3": "Pattern",
     "now": "Now: {name}",
     "nowLabel": "Now",
-    "another": "Another pattern",
+    "another": "Swap pattern",
     "orCircle": "Or click inside the circle.",
     "orCircleTap": "Or tap inside the circle.",
     "hint": "Click the pattern for another one.",
@@ -179,12 +179,6 @@
       "skills": "UI",
       "deliverables": "Interactive Website"
     },
-    "clientCaseStudies": {
-      "title": "Client Work Case Studies",
-      "meta": "Dec 2025–Nov 2026 · UI/UX Designer, as part of a team",
-      "description1": "Three projects, transit, airline and entertainment, told through decisions and reasons",
-      "description2": "Current-state analysis and UI for a proposal, the early phase of a design system, and support for user research. Each decision is marked as mine, joint or the team's, and only what the records support is written down."
-    },
     "nakahatsu": {
       "title": "Nakahatsu Shoten Website",
       "meta": "2026–present · Personal contract: proposal to build, on my own",
@@ -209,6 +203,8 @@
     "bilingualBooks": "Bilingual Books",
     "bilingualBooksDescription": "A podcast that reads public-domain classics in Japanese and English, sentence by sentence. Thirty episodes across The Book of Tea, Representative Men of Japan and Bushido, built as one repeatable pipeline: source selection, translation, synthesized audio, cover design and scheduled release.",
     "articlePipeline": "Article Pipeline",
+    "readingForest": "Reading Log",
+    "readingForestDescription": "A data visualization of my reading list, made by treating reading as a forest. Each book on my Notion list is a tree, planted in a bed for its genre. A tree grows with how long the book has been on the list, and its painting shows whether I have read it, am reading it, or want to.",
     "articlePipelineDescription": "A setup that takes my rough notes to a draft on note and Medium, using AI agents with separate roles. On Claude Code, one role drafts, five roles review style, depth, voice, staying power and AI-sounding phrasing, and a script checks the format. Pressing publish is left to me.",
     "favoriteVisuals": "Favorite Visuals",
     "favoriteVisualsDescription": "A collection of visuals organized into two Notion databases: Favorite Image Database and Data Visualization Database.",

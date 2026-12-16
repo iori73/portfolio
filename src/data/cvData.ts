@@ -820,10 +820,10 @@ export const cvData: CVData = {
         jp: '醤油・味噌の醸造元のECサイト制作（個人受託）',
       },
       description: {
-        en: 'Taken on personally and handled end to end by one person: proposal, design, Shopify implementation, Japanese/English/French content, and coordination with the client. In progress and not yet public.',
-        jp: '個人で受託し、提案・デザイン・Shopify 実装・日英仏の多言語対応・先方との進行まで 1 人で担当。進行中・未公開。',
+        en: 'Taken on personally and handled end to end by one person: proposal, design, Shopify implementation, Japanese/English/French content, and coordination with the client. Launched in November 2026.',
+        jp: '個人で受託し、提案・デザイン・Shopify 実装・日英仏の多言語対応・先方との進行まで 1 人で担当。2026年11月に公開。',
       },
-      period: { en: '2026 - Present', jp: '2026年 - 現在' },
+      period: { en: '2026', jp: '2026年' },
       technologies: ['Shopify', 'Design System', 'Multilingual'],
       link: '/work/nakahatsu',
     },

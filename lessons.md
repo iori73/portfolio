@@ -1138,3 +1138,34 @@ JP で 16px、デッキで 138px あふれた。
 ## 2026-12-07 Figma への取り込みで、残った言語の cookie が日英を混ぜた
 - 事象: JP を撮ったあと、cookie を en に足して /en を撮ったら、NEXT_LOCALE=jp が残っていて、英語の本文に「紹介記事」が混ざったフレームができた。
 - 直し: 撮る前に `clearCookies()` してから言語の cookie を入れ、ページの文字（ここでは「Articles」）を確かめてから captureForDesign を呼ぶ。
+
+## 2026-12-14 「おすすめで進めて」は、外に出すことには使わない
+- 事象: 12-09 に「全部おすすめやって」を、仕事の案件のケーススタディの公開にまで広げて #280 で本番に出した。12-12 に「まだレビューしていない、センシティブ」で #297 で取り下げ。
+- 一般則: 公開・送信・投稿など外に出す操作は、河野さんが中身を読んで「公開して」と言うまで行わない。特に仕事・取引先に関わる内容。
+
+## 2026-12-14 段階の図は「絵を並べる」より「1 つのものが変形する」
+- 事象: 段階の 4 つの絵（生成・手描き）を順に出す動きは「4 枚をつないだだけ」と言われた。輪郭の補間（SVG モーフィング）でも同じになる。
+- 一般則: 変化を見せる動きは、1 つの形が自分で変わる手続き生成（SDF＋smooth-min、エージェントのシミュレーション）で作る。合体は本当に融合して見え、網は体から育つ。
+
+## 2026-12-14 Canvas で setTransform すると、画面の解像度の拡大が消える
+- 事象: 点描の点を 1 つずつ回すのに `g.setTransform(...)` を使ったら、絵が左上の 4 分の 1 にしか描かれなかった。canvas には画面の解像度（DPR）の拡大が先にかかっていた。
+- 直し: 先に `const B = g.getTransform()` を取り、B に掛け合わせた行列を setTransform する。最後は `g.setTransform(B)` に戻す。
+
+## 2026-12-14 重ならない配置は、文字の高さを決め打ちせず実際に測る
+- 事象: 説明の窓（layout=g）で、画像の丸が文様のパレットに重なった。文字の高さを 210px と決め打ちし、画像の下の出典の行も数えていなかった。河野さんの画面（約 1490×810）で文字が想定より高かった。
+- 直し: 文字の高さを描画後に測って（useLayoutEffect）計算に使い、出典の行の分（60px）も空ける。出典は 2 行まで。全ての文様 × 10 サイズで、距離を数値で確かめる。
+
+## 2026-12-14 全体のスクリーンショット（fullPage）は、見えたときに描く canvas を写さない
+- 事象: /proto/interests を fullPage で撮ると「動いた日々」の円が空だった。画面に入ってから描く canvas なので、実際の表示では問題なかった。
+- 一般則: canvas の確認は、その部分までスクロールして普通のスクリーンショットで撮る。
+
+## 2026-12-16 取り込んだデータの「...」は、そのまま出さない
+- 事象: Reading Log のツールチップに「マイケル フレンドリ...」。Notion の読書リストは Amazon から取り込まれていて、著者名・書名が決まった文字数で切られ「...」が付いていた（著者13、書名10）。私は加工せずに表示した。河野さん「なんで1人なのに機械的に最大文字数で切れるの？…human centered じゃない」。
+- 直し: 全部を元の名前に戻す（確かでない続きは推測せず「ほか / and others」）。Amazon の付け足し（単行本 – 日付、(Japanese Edition)）も外す。`node scripts/check-books-data.mjs` で、切れた文字・付け足し・英語の欠けを全件数え、0 でなければ失敗にした。
+- 一般則: 外から取り込んだ文字を人に見せる前に、切れ（...／…）・販売ページの付け足し・文字化けを全件で探す。画面の幅で省略するのも、人名と書名ではしない（折り返す）。
+
+### [2026-12-16] A second-language line must add something, or not be shown
+- What happened: on Reading Log, a book whose title was already English ("100 Things Every Designer Needs to Know About People First Edition") showed the same title again as its "English title". 15 books were like this, and Amazon text ("First Edition", "(English Edition)") was still in the shown title. The owner asked: なんで同じタイトルが2回表示なの？
+- Cause: the tooltip added the English line whenever an English entry existed. It never asked whether the title was already English.
+- Fix: one function decides what is shown (`titleLines`): an English title is shown once, clean; a Japanese title that already contains its English title shows only the English part on /en; the check script fails on a title shown twice or edition text in a shown title.
+- Next time: when adding a translation line, check the case where the original is already in the target language, and list every case in the data before showing the owner.
