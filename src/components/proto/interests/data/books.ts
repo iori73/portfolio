@@ -421,6 +421,8 @@ const AUTHOR_FIX: [string, string][] = [
   ['ジャレド ダイアモンド, 倉骨 彰 (翻訳)', 'ジャレド・ダイアモンド'],
   ['Stephen Wendel (著), 武山 政直 (監修)', 'Stephen Wendel'],
   ['Toshio Okada FREEex', '岡田斗司夫, FREEex'],
+  // wrong characters in the entered names, checked against library records (CiNii Books, 2026-12-16)
+  ['ハック大学 ぼそ', 'ハック大学 ぺそ'], ['安藤幸夫', '安藤幸央'], ['金谷啟之', '金谷啓之'], ['古舘恆介', '古舘恒介'], ['亀井聰彦', '亀井聡彦'],
 ];
 /** Amazon listing text stuck to the end of a title: binding and date, "(Japanese Edition)" */
 const tidyTitle = (t: string) => t.replace(/\s*(単行本（ソフトカバー）|単行本|ペーパーバック)\s*–\s*\d{4}\/\d{1,2}\/\d{1,2}$/, '').replace(/\s*\(Japanese Edition\)$/, '')
