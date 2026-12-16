@@ -270,11 +270,12 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
 
       {!thumb && (
       <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
+        {/* each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる) */}
+        <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-4 sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
           {legend.map((k) => (
-            <li key={k} className="grid justify-items-center gap-0.5 text-center sm:w-[68px]">
+            <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]">
               <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
-              <span className="text-[14px] leading-tight text-ink-secondary">{en ? GENRES[k].en : GENRES[k].jp}</span>
+              <span className="text-[14px] leading-tight text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
             </li>
           ))}
         </ul>
