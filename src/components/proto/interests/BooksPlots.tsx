@@ -437,10 +437,12 @@ function Plot({ genre, books, hover, setHover, en }: {
           const above = p.y - p.R > 90;
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
+            <>
+            <TipTail x={Math.max(left + 18, Math.min(left + cw - 18, p.x))} y={above ? p.y - p.R - 3 : p.y + p.R + 3} up={!above} />
             <div
               role="status"
-              className="pointer-events-none absolute z-10 rounded-xl border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
-              style={{ left, top: above ? p.y - p.R - 6 : p.y + p.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
+              className="pointer-events-none absolute z-10 rounded-xl bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
+              style={{ left, top: above ? p.y - p.R - 11 : p.y + p.R + 11, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
             >
               {(() => {
                 const tl = titleLines(b, en);
@@ -453,6 +455,7 @@ function Plot({ genre, books, hover, setHover, en }: {
               <p className="mt-1 text-body-sm text-white/80">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
               <p className="text-body-sm text-white/60">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
             </div>
+            </>
           );
         })()}
       </div>
@@ -519,6 +522,13 @@ function Legend({ en }: { en: boolean }) {
   );
 }
 
+
+/** The pointed tail of a tooltip (owner 12-16: 形だけ、吹き出しの modern な感じに。色は今のまま). Drawn beside the box, not inside it,
+ *  so it gets the same blur of the page behind; x = where it points, y = its tip, up = it points up (the box is below). */
+export function TipTail({ x, y, up }: { x: number; y: number; up: boolean }) {
+  return <div aria-hidden className="pointer-events-none absolute z-10 bg-black/50 backdrop-blur-md"
+    style={{ left: x - 8, top: up ? y : y - 8, width: 16, height: 8, clipPath: up ? 'polygon(50% 0, 100% 100%, 0 100%)' : 'polygon(0 0, 100% 0, 50% 100%)' }} />;
+}
 
 /** Shows the words that fit the device: hover wording with a mouse, tap wording on a touch screen (owner: デバイスを考慮した表現に) */
 export function ByPointer({ mouse, touch }: { mouse: React.ReactNode; touch: React.ReactNode }) {

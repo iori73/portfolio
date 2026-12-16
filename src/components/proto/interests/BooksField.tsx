@@ -12,7 +12,7 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, TipTail } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
@@ -255,13 +255,16 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           const tl = titleLines(b, en);
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
-            <div role="status" className="pointer-events-none absolute z-10 rounded-xl border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
-              style={{ left, top: above ? t.y - t.R - 6 : t.y + t.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}>
+            <>
+            <TipTail x={Math.max(left + 18, Math.min(left + cw - 18, t.x))} y={above ? t.y - t.R - 3 : t.y + t.R + 3} up={!above} />
+            <div role="status" className="pointer-events-none absolute z-10 rounded-xl bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
+              style={{ left, top: above ? t.y - t.R - 11 : t.y + t.R + 11, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}>
               <p className="text-body-sm font-medium leading-relaxed">{tl.main}</p>
               {tl.sub && <p className="text-body-sm leading-relaxed text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
               {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
               <p className="mt-1 text-body-sm text-white/80">{genres} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
             </div>
+            </>
           );
         })()}
       </div>
