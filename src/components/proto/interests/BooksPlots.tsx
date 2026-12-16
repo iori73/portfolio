@@ -296,7 +296,7 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   else if (S.stage === 'young') {
     layer(g, '輪郭 Outline (full size)', () => PAL === 'f' && status === 'Reading'
       ? (g.lineWidth = Math.max(1.2, R * 0.06), g.strokeStyle = col(CORAL, 0, 0.95), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
-      : PAL === 'j' && status === 'Reading' ? (g.lineWidth = Math.max(1.1, R * 0.045), g.strokeStyle = 'oklch(0.64 0.14 35 / 0.95)', g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
+      : PAL === 'j' && status === 'Reading' ? (g.lineWidth = Math.max(1.1, R * 0.045), g.strokeStyle = ok(0.42, 0.07, base, 0.9) /* own hue, not coral (owner: 赤は違和感) */, g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : PAL === 'h' && status === 'Reading' ? (g.lineWidth = Math.max(1.3, R * 0.06), g.strokeStyle = col(CORAL, 6, 0.8), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : outline(g, R, base, 0.45, r, fade));
     layer(g, '樹冠 Crown (young)', () => crown(g, R * 0.56, genre, also, r, fade));
