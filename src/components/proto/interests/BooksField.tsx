@@ -12,7 +12,7 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
@@ -131,6 +131,11 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           g.lineTo(X0 + rr, Y1); g.quadraticCurveTo(X0, Y1, X0, Y1 - rr);
           g.lineTo(X0, Y0 + rr); g.quadraticCurveTo(X0, Y0, X0 + rr, Y0); g.closePath();
           g.fillStyle = bedFill(GENRES[b.genre].paint); g.fill();
+          if (GRAIN) { // a fine print grain on the painted plot (seasonal posters)
+            g.save(); g.clip();
+            for (let i = 0; i < b.w * b.h * 0.05; i++) { g.fillStyle = r() < 0.5 ? 'hsla(0 0% 100% / 0.14)' : 'hsla(0 0% 0% / 0.07)'; g.fillRect(b.x + r() * b.w, b.y + r() * b.h, 1.2, 1.2); }
+            g.restore();
+          }
         });
         // no edge line: a bed is told apart by its wash of colour and the paths around it (owner: 外枠無くしてみて)
         layer(g, '畝 Planting lines', () => {
