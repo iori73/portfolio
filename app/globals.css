@@ -1,6 +1,3 @@
-/* Google Fonts Import — @import must come before every other rule (Turbopack rejects it otherwise) */
-@import url('https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&family=Noto+Sans+JP:wght@100..900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -16,86 +13,15 @@
   }
 }
 
-/* Switzer - Neo-grotesk heading font from Fontshare (OFL license) */
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer/Switzer-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer/Switzer-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer/Switzer-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Local Fonts - SF fonts removed due to licensing */
-
-/* SPACE GROTESK */
-.space-grotesk-regular {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.space-grotesk-medium {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.space-grotesk-semibold {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-style: normal;
-}
-
-.space-grotesk-bold {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-style: normal;
-}
-
-/* Merriweather Sans */
-.merriweather-sans {
-  font-family: 'Merriweather Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Merriweather Sans Local';
-  src: url('/fonts/MerriweatherSans-VariableFont_wght.ttf') format('truetype');
-  font-weight: 300 800;
-  font-style: normal;
-}
-
-/* イタリック用（必要な場合） */
-@font-face {
-  font-family: 'Merriweather Sans Local';
-  src: url('/fonts/MerriweatherSans-Italic-VariableFont_wght.ttf') format('truetype');
-  font-weight: 300 800;
-  font-style: italic;
-}
-
-/* NOTO SANS JP */
-.noto-sans-jp {
-  font-family: 'Noto Sans JP', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-}
+/* Fonts (2026-12-14): three families only.
+   - EN text: the device's UI font via the `font-system` stack — SF Pro on Apple
+     devices, Segoe UI on Windows, Roboto on Android. Apple's SF license forbids
+     web embedding, so it is requested from the OS, never self-hosted.
+   - JP text: Noto Sans JP, self-hosted by next/font (app/layout.tsx).
+   - Labels / tags / captions ("code" feel): Space Mono, self-hosted by next/font.
+   Switzer, Helvetica Neue, Merriweather Sans, Space Grotesk and Fira Mono were
+   retired from the site. Switzer and Space Grotesk remain only in the PDF tree
+   (app/print/print-fonts.css) so generated PDFs stay byte-stable. */
 
 /* iOS のラバーバンドを止める。フッター下端 = document.scrollHeight なので余白の実体は
    無いが、バウンスで body 背景が見えるとフッターの下にまだページが続くように読める。 */
@@ -105,7 +31,7 @@ html {
 
 body {
   /* Default system font stack */
-  font-family: 'Helvetica Neue', 'Helvetica', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: -apple-system, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* var(--surface), not a literal: body previously duplicated the hex directly,
@@ -175,11 +101,7 @@ body {
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    /* Font family variables */
-    --font-space-grotesk: 'Space Grotesk', sans-serif;
-    --font-noto-sans-jp: 'Noto Sans JP', sans-serif;
-
-    /* Typography size tokens — mobile-first, overridden at 768px.
+      /* Typography size tokens — mobile-first, overridden at 768px.
        Raised to align with Apple HIG (Body 17 / Callout 16 / Subheadline 15 / Caption 12–13). */
     --text-size-xs: 14px;
     --text-size-sm: 14px;
@@ -326,19 +248,11 @@ body {
   h4,
   h5,
   h6 {
-    @apply font-switzer font-medium;
+    @apply font-system font-medium;
   }
 
   /* Focus indication uses the browser default (no custom ring). */
 
-  /* Apply font families using CSS variables */
-  .font-space-grotesk {
-    font-family: var(--font-space-grotesk);
-  }
-
-  .font-noto-sans-jp {
-    font-family: var(--font-noto-sans-jp);
-  }
 }
 
 /* Global reduced-motion — honor OS preference across all animations/transitions.

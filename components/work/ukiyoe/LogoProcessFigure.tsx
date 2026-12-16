@@ -82,7 +82,7 @@ export default function LogoProcessFigure({ locale }: { locale: string }) {
           <ol className="mt-3 grid gap-1.5">
             {FEATURES.map((f, i) => (
               <li key={f.ja} className="flex items-baseline gap-x-2 text-body-sm leading-snug text-ink">
-                <span className="w-4 shrink-0 font-fira-mono tabular-nums text-ink-tertiary">{i + 1}</span>
+                <span className="w-4 shrink-0 font-space-mono tabular-nums text-ink-tertiary">{i + 1}</span>
                 <span>{jp ? f.ja : f.en}</span>
               </li>
             ))}

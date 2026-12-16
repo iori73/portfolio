@@ -34,7 +34,7 @@ export default function TopPageEvolutionGrid() {
               className="relative overflow-hidden rounded-md bg-[#F8F5F0] text-left cursor-zoom-in active:scale-[0.97] transition-transform"
             >
               <span
-                className="absolute left-2 top-2 z-10 flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-white/95 text-caption font-semibold font-space-grotesk text-ink shadow-sm"
+                className="absolute left-2 top-2 z-10 flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-white/95 text-caption font-semibold font-space-mono text-ink shadow-sm"
                 aria-hidden
               >
                 {step.number}

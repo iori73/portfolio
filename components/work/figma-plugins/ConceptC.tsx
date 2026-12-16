@@ -183,7 +183,7 @@ export default function ConceptC() {
     <section>
       {/* Published plugins */}
       <div className="mt-12">
-        <h3 className="font-space-grotesk text-label tracking-wider uppercase text-ink-tertiary mb-6">
+        <h3 className="font-space-mono text-label tracking-wider uppercase text-ink-tertiary mb-6">
           Published: {publishedPlugins.length} tools
           {comingSoonPlugins.length > 0 && <> · {comingSoonPlugins.length} in review</>}
         </h3>

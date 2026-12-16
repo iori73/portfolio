@@ -380,7 +380,7 @@ const GymDashboardHero: React.FC<GymDashboardHeroProps> = ({ gymStats: propGymSt
               <div className="flex items-start gap-3 p-5">
                 <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                   <h4
-                    className={`text-body-base font-merriweather leading-[1.2] transition-colors duration-5000 ease-in-out ${
+                    className={`text-body-base font-system leading-[1.2] transition-colors duration-5000 ease-in-out ${
                       animationState.darkMode ? 'text-gray-200' : 'text-gray-600'
                     }`}
                   >

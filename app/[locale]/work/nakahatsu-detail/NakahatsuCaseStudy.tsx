@@ -77,7 +77,7 @@ function FullSizeImage({
       className="group relative block w-full overflow-hidden rounded-media focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
     >
       <Image src={src} alt={alt} width={width} height={height} className="w-full h-auto" />
-      <span className="pointer-events-none absolute bottom-2 right-3 font-space-grotesk text-body-sm text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100">
+      <span className="pointer-events-none absolute bottom-2 right-3 font-space-mono text-body-sm text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100">
         {visibleLabel} ↗
       </span>
     </a>
@@ -99,7 +99,7 @@ function ColorStop({ hex, label }: { hex: string; label: string }) {
       />
       <div className="min-w-0">
         <p className="text-body-sm text-ink">{label}</p>
-        <p className="font-space-grotesk text-caption-lg text-ink-tertiary">{hex}</p>
+        <p className="font-space-mono text-caption-lg text-ink-tertiary">{hex}</p>
       </div>
     </div>
   );
@@ -173,11 +173,11 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
   const sidebarButtonClass = (sectionId: string) =>
     activeSection === sectionId
-      ? 'text-left text-title font-switzer transition-transform duration-900 scale-110'
-      : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50';
+      ? 'text-left text-title font-system transition-transform duration-900 scale-110'
+      : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50';
 
   const bodyTextClass = `${getBodyFontClass()} tracking-[0.2px] text-body-lg`;
-  const captionClass = 'mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk';
+  const captionClass = 'mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono';
 
   return (
     <div className="font-sans mt-[var(--site-header-height)] mb-24 md:mb-16">
@@ -575,7 +575,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
                 <ol className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                   {SURVEYED_SITES.map((site, i) => (
                     <li key={site.url} className="flex gap-2 text-body-sm">
-                      <span className="font-space-grotesk text-ink-tertiary tabular-nums">
+                      <span className="font-space-mono text-ink-tertiary tabular-nums">
                         {i + 1}.
                       </span>
                       <a

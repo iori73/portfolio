@@ -217,7 +217,7 @@ export default function Footer() {
                 <div className="w-9 h-3 bg-black/70" />
               </div>
               <span
-                className="tracking-[-0.4px] font-space-grotesk text-caption text-ink"
+                className="tracking-[-0.4px] font-space-mono text-caption text-ink"
                 style={{ lineHeight: '1.164' }}
               >
                 {t('legendSize')}
@@ -233,7 +233,7 @@ export default function Footer() {
                 <div className="w-3 h-3 bg-black/10" />
               </div>
               <span
-                className="tracking-[-0.4px] font-space-grotesk text-caption text-ink"
+                className="tracking-[-0.4px] font-space-mono text-caption text-ink"
                 style={{ lineHeight: '1.164' }}
               >
                 {t('legendColor')}

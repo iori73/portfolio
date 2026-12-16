@@ -154,7 +154,7 @@ export default function EpisodeDetailPage() {
         </p>
         <Link
           href={`/${locale}/experiment/podcast-notes/all`}
-          className="text-body-sm font-space-grotesk text-ink-tertiary hover:text-ink-secondary transition-colors"
+          className="text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors"
         >
           {t('backToAllEpisodes')}
         </Link>
@@ -168,7 +168,7 @@ export default function EpisodeDetailPage() {
 
       {/* Breadcrumb */}
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-grotesk">
+        <BreadcrumbList className="text-body font-space-mono">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
@@ -196,7 +196,7 @@ export default function EpisodeDetailPage() {
       {/* Back link */}
       <Link
         href={`/${locale}/experiment/podcast-notes/all`}
-        className="inline-flex items-center gap-1.5 text-body-sm font-space-grotesk text-ink-tertiary hover:text-ink-secondary transition-colors mb-8"
+        className="inline-flex items-center gap-1.5 text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors mb-8"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         {t('backToAllEpisodes')}
@@ -228,13 +228,13 @@ export default function EpisodeDetailPage() {
             {detail.title}
           </h1>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-space-grotesk text-body-sm text-ink-tertiary">
+            <span className="font-space-mono text-body-sm text-ink-tertiary">
               {detail.podcast}
             </span>
             {detail.date && (
               <>
                 <span className="text-ink-tertiary">·</span>
-                <span className="font-space-grotesk text-body-sm text-ink-tertiary">
+                <span className="font-space-mono text-body-sm text-ink-tertiary">
                   {detail.date}
                 </span>
               </>
@@ -242,7 +242,7 @@ export default function EpisodeDetailPage() {
             {detail.durationMinutes > 0 && (
               <>
                 <span className="text-ink-tertiary">·</span>
-                <span className="inline-flex items-center gap-1 font-space-grotesk text-body-sm text-ink-tertiary">
+                <span className="inline-flex items-center gap-1 font-space-mono text-body-sm text-ink-tertiary">
                   <Clock className="w-3.5 h-3.5" />
                   {formatDuration(detail.durationMinutes)}
                 </span>
@@ -262,7 +262,7 @@ export default function EpisodeDetailPage() {
                 href={detail.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-body-sm font-space-grotesk text-ink-tertiary hover:text-ink-secondary transition-colors"
+                className="inline-flex items-center gap-1.5 text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 Listen on Spotify
@@ -289,7 +289,7 @@ export default function EpisodeDetailPage() {
             <h2 className={`text-title-lg text-ink ${headingFontClass}`}>
               {t('summarySection')}
             </h2>
-            <span className="font-space-grotesk text-caption text-ink-tertiary">
+            <span className="font-space-mono text-caption text-ink-tertiary">
               {t('autoSummarizedLabel')}
             </span>
           </div>
@@ -306,7 +306,7 @@ export default function EpisodeDetailPage() {
             <h2 className={`text-title-lg text-ink ${headingFontClass}`}>
               {t('keyPointsSection')}
             </h2>
-            <span className="font-space-grotesk text-caption text-ink-tertiary">
+            <span className="font-space-mono text-caption text-ink-tertiary">
               {t('autoSummarizedLabel')}
             </span>
           </div>
@@ -341,7 +341,7 @@ export default function EpisodeDetailPage() {
                   i < detail.chapters.length - 1 ? 'border-b border-line-subtle' : ''
                 }`}
               >
-                <span className="font-space-grotesk text-body-sm text-ink-tertiary shrink-0 w-14 tabular-nums">
+                <span className="font-space-mono text-body-sm text-ink-tertiary shrink-0 w-14 tabular-nums">
                   {chapter.timestamp}
                 </span>
                 <span className={`text-body text-ink-secondary ${bodyFontClass}`}>

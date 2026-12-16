@@ -55,7 +55,7 @@ export default function PluginArticleLinks({ articles }: { articles?: PluginArti
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-4">
-      <span className="font-space-grotesk text-caption text-ink-tertiary">{t('articles')}</span>
+      <span className="font-space-mono text-caption text-ink-tertiary">{t('articles')}</span>
       {articles.map((article) => (
         <a
           key={article.url}

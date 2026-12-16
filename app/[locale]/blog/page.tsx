@@ -131,7 +131,7 @@ export default function BlogPage() {
           <img src={thumbnail} alt={title} className="w-full aspect-video object-cover" />
         ) : (
           <div className="w-full aspect-video bg-surface-muted flex items-center justify-center rounded-sm">
-            <span className="font-space-grotesk text-caption-lg text-ink-tertiary px-4 text-center line-clamp-3">
+            <span className="font-space-mono text-caption-lg text-ink-tertiary px-4 text-center line-clamp-3">
               {title}
             </span>
           </div>

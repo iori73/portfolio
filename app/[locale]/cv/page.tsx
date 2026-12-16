@@ -20,10 +20,10 @@ const WorkProjectCard: React.FC<{ project: WorkProject; lang: 'en' | 'jp' }> = (
   const bodyClass = `text-body-sm ${getBodyFontClass()} text-ink-secondary leading-[1.6]`;
   const meta = (
     <div className="flex items-baseline gap-3">
-      <span className="font-space-grotesk text-label font-semibold text-ink uppercase tracking-caps">
+      <span className="font-space-mono text-label font-semibold text-ink uppercase tracking-caps">
         {project.label[lang]}
       </span>
-      <span className="font-space-grotesk text-caption text-ink-tertiary">
+      <span className="font-space-mono text-caption text-ink-tertiary">
         {formatProjectPeriod(project.period, lang)}
       </span>
     </div>
@@ -66,7 +66,7 @@ const WorkProjectCard: React.FC<{ project: WorkProject; lang: 'en' | 'jp' }> = (
         <div className="flex flex-col gap-4 pt-4 pb-2">
           {blocks.map(({ labelKey, items }) => (
             <div key={labelKey} className="flex flex-col gap-1.5">
-              <h4 className="font-space-grotesk text-label font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+              <h4 className="font-space-mono text-label font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
                 {t(labelKey)}
               </h4>
               <ul className="flex flex-col gap-1.5">
@@ -105,7 +105,7 @@ const WorkExperienceItem: React.FC<{ work: WorkExperience; lang: 'en' | 'jp' }> 
           <p className={`text-body-lg ${getBodyFontClass()} text-ink-secondary`}>{work.company[lang]}</p>
           <p className={`text-body ${getBodyFontClass()} text-ink-tertiary`}>{work.location[lang]}</p>
         </div>
-        <p className="text-body-sm font-space-grotesk text-ink-tertiary shrink-0 pt-1">
+        <p className="text-body-sm font-space-mono text-ink-tertiary shrink-0 pt-1">
           {formatDateRange(work.startDate, work.endDate, lang)}
         </p>
       </div>
@@ -128,7 +128,7 @@ const WorkExperienceItem: React.FC<{ work: WorkExperience; lang: 'en' | 'jp' }> 
           {work.technologies.map((tech) => (
             <span
               key={tech}
-              className="font-space-grotesk text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+              className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
             >
               {tech}
             </span>
@@ -160,7 +160,7 @@ const EducationItem: React.FC<{ education: Education; lang: 'en' | 'jp' }> = ({ 
             </p>
           )}
         </div>
-        <p className="text-body-sm font-space-grotesk">
+        <p className="text-body-sm font-space-mono">
           {formatDateRange(education.startDate, education.endDate, lang)}
         </p>
       </div>
@@ -177,7 +177,7 @@ const SkillCategoryItem: React.FC<{ category: SkillCategory; lang: 'en' | 'jp' }
         {category.items.map((item) => (
           <span
             key={item.en}
-            className="font-space-grotesk text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+            className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
           >
             {item[lang]}
           </span>
@@ -196,7 +196,7 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
     <div className="flex flex-col gap-4">
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
         <h3 className="text-title-lg">{project.title[lang]}</h3>
-        <p className="text-body-sm font-space-grotesk">
+        <p className="text-body-sm font-space-mono">
           {project.period[lang]}
         </p>
       </div>
@@ -208,7 +208,7 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="font-space-grotesk text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+              className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
             >
               {tech}
             </span>

@@ -13,10 +13,10 @@ const InterestsVisualization = dynamic(() => import('./InterestsVisualization'),
 import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
 
-// Section label: Space Grotesk uppercase with top border
+// Section label: Space Mono uppercase with top border
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="font-space-grotesk text-label font-semibold text-ink-tertiary uppercase tracking-[0.04em] mt-24 mb-6 border-t border-line-section pt-6">
+    <div className="font-space-mono text-label font-semibold text-ink-tertiary uppercase tracking-[0.04em] mt-24 mb-6 border-t border-line-section pt-6">
       {children}
     </div>
   );

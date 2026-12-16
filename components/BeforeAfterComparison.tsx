@@ -61,7 +61,7 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
     return (
       <div className="w-full">
         <div className="mb-4 text-center">
-          <p className="text-body-sm md:text-body-lg font-helvetica-neue text-gray-600 mb-2">
+          <p className="text-body-sm md:text-body-lg font-system text-gray-600 mb-2">
             {t('beforeAfterComparison') || 'Drag the slider to compare'}
           </p>
         </div>

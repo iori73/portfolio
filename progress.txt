@@ -2687,6 +2687,17 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 次（河野さん）: 説明の窓の案を決める（6 推し）／点描を本番に使うか／3 つの絵をどこに置くか（About の My Interests 案）／実データ（Books の CSV、Health の書き出し）。決まったら main 用に本実装（プロトタイプの分岐を消し、文言は messages へ）
 - 他の記録: memory project_hero_explainer_redesign.md、PR #301 の本文、artifact「丸窓ヒーロー 現在地」、二拠点デイリーボード
 
+## 2026-12-14 サイトの書体の見直し（検討のみ・コード変更なし。ヒーローの窓の節とは別の話題）
+- 現状（main）: 5 書体。Switzer（EN 見出し、public/fonts/Switzer）／Helvetica Neue（EN 本文、端末の書体のみ）／Noto Sans JP（JP、Google Fonts と next/font の二重読み込み）／Space Grotesk（タグ・ラベル約 20 ファイル、同じく二重）／Merriweather Sans（Header.tsx:240,281,290 のメニューだけ）。割り当ては src/cv/fontClasses.ts。使われていないもの: public/fonts/Space_Mono、Merriweather Sans Local の @font-face（パスも 404）
+- 河野さんの決定: Switzer は外す。Merriweather Sans も外す前提。日本語は Noto Sans JP のまま。「特定の端末や OS でしか表示されない書体は嫌」
+- 英語の本文: Helvetica Neue は Mac 以外で Arial・Roboto になり、Figma にもない → やめる方向。SF Pro は Apple のライセンスでウェブ不可（モックアップ専用）なので不可。候補は (1) Takram と同じ Theinhardt（Optimo、François Rappo、2009。Helvetica より古い独スイスのグロテスクの系統。有料、ウェブ用＋Figma 用のパソコン用ライセンスが要る。価格は optimo.ch が JS 表示で未確認）、(2) Inter（無料・OFL・Figma にあり）。takram.com の CSS で確認: 英語 Theinhardt、日本語 こぶりなゴシック（MFW-KoburinaGoStdN）、中国語 Noto Sans SC。真似に見えないよう、合わせるのは英語だけにする（日本語・ラベルは合わせない）と提案
+- ラベル: 目的は「コードの感じ」。Space Grotesk に特別な理由は無い → Space Mono（元の書体、ファイルは揃っている）でよいと合意。注意: 400/700 しかないので font-semibold（34 か所）は 700、タグは 400。等幅で幅が広がるのでスマホで折り返しを QA
+- 次: 河野さんが Theinhardt のライセンスを買うか決める（買う → woff2 を渡してもらう／買わない → Inter）。決まったら別ブランチで書体の差し替え（読み込みを1回にまとめる・不要ファイル整理は河野さんの許可を得て）→ Figma v6 の書体も揃える → pnpm qa:responsive → draft PR。docs/architecture/design-system.md §1.1 と CLAUDE.md の書体の記述も更新
+- 追記（同日）: 河野さんは Inter を却下（「default すぎる」）。SF 系を希望 → SF Pro / Compact / Mono / New York はライセンスでウェブに置けない。使うなら system-ui 指定で Apple の端末だけ SF（Windows は Segoe UI、Android は Roboto）。「特定の OS でしか表示されないのは嫌」と両立しないので、A: system-ui で SF（OS ごとの差を受け入れる）／B: Theinhardt（有料）の選択待ち
+- 追記（同日・実装）: 河野さんが A（SF）を選択。ブランチ worktree-font-reconsider-notes で 3 書体に差し替え: EN＝font-system（-apple-system, 'Segoe UI', system-ui, Roboto…。Apple では SF Pro）、JP＝Noto Sans JP（next/font）、ラベル＝Space Mono（next/font、400/700）。Google Fonts の @import と :root のフォント変数を削除（二重読み込み解消）。Fira Mono（ヒーローの窓）も Space Mono に統合。PDF（app/print）は Switzer（PDF Head）・Space Grotesk のまま（print-fonts.css に .font-system を追加、出力は不変を確認）。Space Grotesk は preload: false
+- 確認: pnpm build 成功。本番ビルドで /en /jp /en/cv /jp/cv /en/work/ukiyoe の computed font・Google Fonts 通信なし・横スクロールなし。qa:responsive は podcast-notes の API 503（ワークツリーに env が無いため）以外は通過。PDF は dev で見出し・EN 本文＝PDF Head、ラベル＝Space Grotesk を確認
+- 残り: 河野さんの merge → 本番確認（jp/en × PC/SP）→ Figma portfolio_v6 のラベルを Space Mono に（EN の text style は既に SF Pro）。public/fonts の Merriweather_Sans・Space_Mono（ttf、未使用）の削除は河野さんの許可待ち。Switzer は PDF が使うので残す
+
 ## 2026-12-15 CV の中初を「公開済み」に（PR #308）
 - /cv の中初が「進行中・未公開」「2026年 - 現在」のままだった → 「2026年11月に公開。」「2026年」に。ケーススタディ側は launched フラグで切り替わり済みで問題なし。merge 後、レジュメ PDF（Drive）にこの項目が入っていれば作り直す。
 

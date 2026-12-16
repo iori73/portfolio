@@ -21,7 +21,7 @@ export default function NotFound() {
         </div>
         <Link
           href="/"
-          className="inline-block px-8 py-3 border-2 border-ink rounded-[40px] hover:border-transparent hover:bg-ink hover:text-white transition-all duration-300 text-body-lg font-helvetica-neue font-medium"
+          className="inline-block px-8 py-3 border-2 border-ink rounded-[40px] hover:border-transparent hover:bg-ink hover:text-white transition-all duration-300 text-body-lg font-system font-medium"
         >
           {t('backToHome')}
         </Link>

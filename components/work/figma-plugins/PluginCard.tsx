@@ -91,7 +91,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
                 <MoveUpRight className="h-4 w-4 shrink-0 text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100" />
               )}
             </div>
-            <div className="mt-0.5 flex items-center gap-1.5 font-space-grotesk text-caption text-ink-tertiary">
+            <div className="mt-0.5 flex items-center gap-1.5 font-space-mono text-caption text-ink-tertiary">
               <span>{plugin.type}</span>
               {isComingSoon && (
                 <>
@@ -125,7 +125,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
           {plugin.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md px-2 py-0.5 font-space-grotesk text-caption"
+              className="rounded-md px-2 py-0.5 font-space-mono text-caption"
               style={{ backgroundColor: tagBg, color: tagText }}
             >
               {tag}
@@ -136,7 +136,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
         {plugin.category === 'client-ds' && (
           <div className="mt-3 flex items-center gap-1.5">
             <div className="h-px flex-1" style={{ backgroundColor: `${accent}30` }} />
-            <span className="font-space-grotesk text-caption text-ink-tertiary">
+            <span className="font-space-mono text-caption text-ink-tertiary">
               {t('enterpriseDS')}
             </span>
             <div className="h-px flex-1" style={{ backgroundColor: `${accent}30` }} />

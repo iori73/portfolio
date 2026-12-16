@@ -66,7 +66,7 @@ export default function BilingualBooksPage() {
   return (
     <div className="font-sans my-24 md:mt-28 md:mb-16">
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-grotesk">
+        <BreadcrumbList className="text-body font-space-mono">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
@@ -99,7 +99,7 @@ export default function BilingualBooksPage() {
             {BB_TAGS.map((tag) => (
               <li
                 key={tag}
-                className="font-space-grotesk text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+                className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
               >
                 {tag}
               </li>
@@ -128,7 +128,7 @@ export default function BilingualBooksPage() {
         <ol className="mt-12 md:mt-16 flex flex-col gap-10">
           {BB_STEPS.map((step, i) => (
             <li key={step.icon} className="grid grid-cols-[2.5rem_1fr] gap-x-2">
-              <span className="font-space-grotesk text-title-sm text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-space-mono text-title-sm text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className={`text-title mb-2 ${heading}`}>{step.title[lang]}</h3>
                 <p className={`text-body-lg ${body}`}>{step.body[lang]}</p>
@@ -153,7 +153,7 @@ export default function BilingualBooksPage() {
                 className="row-span-2 w-full aspect-square object-cover rounded-media"
               />
               <div>
-                <span className="font-space-grotesk text-label text-ink-tertiary">{s.season}</span>
+                <span className="font-space-mono text-label text-ink-tertiary">{s.season}</span>
                 <h3 className={`text-title-sm ${heading}`}>{s.title[lang]}</h3>
                 <p className={`text-body text-ink-secondary ${body}`}>{s.author[lang]}</p>
               </div>

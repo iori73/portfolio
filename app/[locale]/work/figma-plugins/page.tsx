@@ -46,7 +46,7 @@ export default function FigmaPluginsPage() {
 
         {/* Project Header */}
         <div className="mb-12 mt-6 md:mt-12">
-          <span className="font-space-grotesk text-label text-ink-tertiary">
+          <span className="font-space-mono text-label text-ink-tertiary">
             Work
           </span>
           <h1 className={`text-headline text-ink mt-2 ${getHeadingFontClass()}`}>
@@ -58,13 +58,13 @@ export default function FigmaPluginsPage() {
 
           <div className="grid grid-cols-2 gap-6 mt-8 max-w-md">
             <div>
-              <span className="text-body font-space-grotesk font-semibold text-ink-tertiary mb-2 block">
+              <span className="text-body font-space-mono font-semibold text-ink-tertiary mb-2 block">
                 Total tools
               </span>
               <p className="text-body-lg tracking-[0.2px]">{publishedPlugins.length}</p>
             </div>
             <div>
-              <span className="text-body font-space-grotesk font-semibold text-ink-tertiary mb-2 block">
+              <span className="text-body font-space-mono font-semibold text-ink-tertiary mb-2 block">
                 Users
               </span>
               <p className="text-body-lg tracking-[0.2px]">{formatUsers(totalUsers)}+</p>

@@ -9,12 +9,12 @@
 //   export function SplitImageSection({ heading, bullets, image }: SplitImageSectionProps) {
 //     return (
 //       <section className="py-8 bg-white text-[#002a38]">
-//         <h2 className="text-heading-xl md:text-heading-2xl font-helvetica-neue mb-6">{heading}</h2>
+//         <h2 className="text-heading-xl md:text-heading-2xl font-system mb-6">{heading}</h2>
 
 //         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-6">
 //           {/* 左側 */}
 //           <div className="lg:col-span-6">
-//             <p className="text-body-lg font-helvetica-neue mb-4">
+//             <p className="text-body-lg font-system mb-4">
 //               {/* 必要であれば追加の説明文 */}
 //               The project was inspired by the following hypothetical scenario...
 //             </p>
@@ -66,15 +66,15 @@ export function SplitImageSection({
   const HeadingTag = headingLevel === 'h3' ? 'h3' : 'h2';
   const headingClassName =
     headingLevel === 'h3'
-      ? 'text-title font-merriweather font-semibold mb-4'
-      : 'text-title-lg font-switzer mb-6';
+      ? 'text-title font-system font-semibold mb-4'
+      : 'text-title-lg font-system mb-6';
 
   return (
     <section className="py-8 bg-surface text-ink-secondary scroll-mt-32">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-6">
           <HeadingTag className={headingClassName}>{heading}</HeadingTag>
-          {description && <p className="text-body-lg font-helvetica-neue mb-4">{description}</p>}
+          {description && <p className="text-body-lg font-system mb-4">{description}</p>}
           {bullets && bullets.length > 0 && (
             <ul className="space-y-2 mb-6 text-body-lg">
               {bullets.map((bullet, idx) => (

@@ -41,7 +41,7 @@ function CardContent({ plugin }: { plugin: PluginData }) {
           <svg width="9" height="9" viewBox="0 0 24 24" fill="none">
             <path d="M15 18l-6-6 6-6" stroke="#aaa" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="font-space-grotesk text-[9px] leading-none text-ink-tertiary">{plugin.type}</span>
+          <span className="font-space-mono text-[9px] leading-none text-ink-tertiary">{plugin.type}</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-[18px] h-[18px] rounded-md bg-[#F2F2F2] flex items-center justify-center">
@@ -99,7 +99,7 @@ function CardContent({ plugin }: { plugin: PluginData }) {
             className="w-full h-full flex items-center justify-center"
             style={{ backgroundColor: plugin.accentColor + '22' }}
           >
-            <span className="font-space-grotesk text-[9px] font-medium" style={{ color: plugin.accentColor }}>
+            <span className="font-space-mono text-[9px] font-medium" style={{ color: plugin.accentColor }}>
               Coming Soon
             </span>
           </div>
@@ -110,17 +110,17 @@ function CardContent({ plugin }: { plugin: PluginData }) {
 
       <div style={{ paddingLeft: IMG_MARGIN, paddingRight: IMG_MARGIN, paddingBottom: IMG_MARGIN }}>
         <div className="flex items-start gap-2 mb-1.5">
-          <p className="font-space-grotesk text-[13px] font-semibold text-ink leading-snug flex-1">
+          <p className="font-space-mono text-[13px] font-semibold text-ink leading-snug flex-1">
             {plugin.name}
           </p>
           {isComingSoon(plugin) ? (
-            <span className="flex-shrink-0 pt-0.5 font-space-grotesk text-[9px] uppercase tracking-wider text-ink-tertiary whitespace-nowrap">
+            <span className="flex-shrink-0 pt-0.5 font-space-mono text-[9px] uppercase tracking-wider text-ink-tertiary whitespace-nowrap">
               {t('inReview')}
             </span>
           ) : (
           <div className="flex items-center gap-2 flex-shrink-0 pt-0.5">
-            <span className="font-space-grotesk text-[9px] text-ink-tertiary whitespace-nowrap">♡ {likes}</span>
-            <span className="flex items-center gap-[2px] font-space-grotesk text-[9px] text-ink-tertiary whitespace-nowrap">
+            <span className="font-space-mono text-[9px] text-ink-tertiary whitespace-nowrap">♡ {likes}</span>
+            <span className="flex items-center gap-[2px] font-space-mono text-[9px] text-ink-tertiary whitespace-nowrap">
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
                 <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -134,9 +134,9 @@ function CardContent({ plugin }: { plugin: PluginData }) {
           <div className="w-[14px] h-[14px] rounded-full bg-yellow-400 flex items-center justify-center text-[7px] font-bold text-gray-800 flex-shrink-0">
             I
           </div>
-          <span className="font-space-grotesk text-[9px] text-ink-tertiary">@io_73</span>
+          <span className="font-space-mono text-[9px] text-ink-tertiary">@io_73</span>
         </div>
-        <p className="font-space-grotesk text-[9px] text-ink-secondary leading-relaxed line-clamp-3">
+        <p className="font-space-mono text-[9px] text-ink-secondary leading-relaxed line-clamp-3">
           {plugin.description}
         </p>
       </div>

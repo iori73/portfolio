@@ -65,7 +65,7 @@ function CategoryBar({ name, count, total }: { name: string; count: number; tota
 
   return (
     <div ref={barRef} className="flex items-center gap-3">
-      <span className="font-space-grotesk text-body-lg text-ink-tertiary w-[120px] md:w-[140px] text-right shrink-0">
+      <span className="font-space-mono text-body-lg text-ink-tertiary w-[120px] md:w-[140px] text-right shrink-0">
         {name}
       </span>
       <div className="flex-1 h-3 bg-surface-muted rounded-full overflow-hidden">
@@ -77,7 +77,7 @@ function CategoryBar({ name, count, total }: { name: string; count: number; tota
           }}
         />
       </div>
-      <span className="font-space-grotesk text-body-lg text-ink-tertiary w-8 tabular-nums">
+      <span className="font-space-mono text-body-lg text-ink-tertiary w-8 tabular-nums">
         {count}
       </span>
     </div>
@@ -102,7 +102,7 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
           <div className="text-headline md:text-display text-ink tabular-nums">
             {episodeCounter.count}
           </div>
-          <div className="font-space-grotesk text-body-sm md:text-body-lg text-ink-tertiary mt-1">
+          <div className="font-space-mono text-body-sm md:text-body-lg text-ink-tertiary mt-1">
             episodes
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
           <div className="text-headline md:text-display text-ink tabular-nums">
             {podcastCounter.count}
           </div>
-          <div className="font-space-grotesk text-body-sm md:text-body-lg text-ink-tertiary mt-1">
+          <div className="font-space-mono text-body-sm md:text-body-lg text-ink-tertiary mt-1">
             podcasts
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
           <div className="text-headline md:text-display text-ink tabular-nums">
             {categoryCounter.count}
           </div>
-          <div className="font-space-grotesk text-body-sm md:text-body-lg text-ink-tertiary mt-1">
+          <div className="font-space-mono text-body-sm md:text-body-lg text-ink-tertiary mt-1">
             categories
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
                 <p className={`text-body-lg leading-tight text-ink-secondary line-clamp-2 ${bodyFontClass}`}>
                   {pod.name}
                 </p>
-                <p className="font-space-grotesk text-body text-ink-tertiary mt-1">
+                <p className="font-space-mono text-body text-ink-tertiary mt-1">
                   {pod.episodeCount} ep.
                 </p>
               </div>

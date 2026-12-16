@@ -113,7 +113,7 @@ export default function AllEpisodesPage() {
       <BackToTopButton />
       {/* Breadcrumb */}
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-grotesk">
+        <BreadcrumbList className="text-body font-space-mono">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
