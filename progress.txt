@@ -2696,3 +2696,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - /cv の中初が「進行中・未公開」「2026年 - 現在」のままだった → 「2026年11月に公開。」「2026年」に。ケーススタディ側は launched フラグで切り替わり済みで問題なし。merge 後、レジュメ PDF（Drive）にこの項目が入っていれば作り直す。
 - 2026-12-16 夜: 「PR の問題を全部解決」→ 開いている 10 件すべて CI 通過・衝突なし（MERGEABLE/CLEAN）。#301: main を取り込み＋lint 修正（446b4c8）。#288 lucide 1.x の Github アイコン→GitBranch。#286 Next 16（Turbopack）: globals.css の @import を先頭へ。#306: nakahatsu のメタ欄に overflow-wrap:anywhere、main 取り込み。#290/#305: progress の衝突解消。#284/#287 は next/font の一時エラーで再実行のみ
 - merge は auto mode で止められるので河野さん側で。#286（Next 16）は大きい更新なのでプレビュー確認の上で。#301・#306 は下書き（#301 は merge しない）
+
+## 2026-12-17 未明 — 依存の更新を全て本番へ（#313・#286）
+- #313（dependabot 36件、#284 の置き換え）を merge（704aa57）。lighthouse は next/font の既知の一時エラーで、再実行で通過
+- #286（Next 15.5 → 16.5.2）: main を merge して衝突を解消（a49dfa4、force-push なし）→ 全チェック緑 → merge（9f575c9）
+- 本番確認: 10ページ × 1440/390 × jp/en、全て 200・横スクロールなし・壊れた画像 0・コンソールエラー 0
+- 残り: #306（書体、draft）は河野さんの判断待ち。#301 は merge しない。
+  Next 16 の後始末: `pnpm lint`（next lint は廃止）を ESLint CLI へ、eslint-config-next を 16 へ、middleware → proxy の改名
