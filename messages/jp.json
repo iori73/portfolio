@@ -23,7 +23,7 @@
     "step3": "文様へ",
     "now": "いまの文様：{name}",
     "nowLabel": "いまの文様",
-    "another": "別の文様",
+    "another": "別の文様へ",
     "orCircle": "円の中をクリックしても変わります。",
     "orCircleTap": "円の中をタップしても変わります。",
     "hint": "クリックで文様が変わります。",
@@ -179,12 +179,6 @@
       "skills": "UI",
       "deliverables": "インタラクティブWebサイト"
     },
-    "clientCaseStudies": {
-      "title": "仕事の案件のケーススタディ",
-      "meta": "2025年12月〜2026年11月 · UI/UXデザイナー（チームの一員）",
-      "description1": "交通・航空・エンタメの3案件を、判断とその理由で振り返る",
-      "description2": "提案での現状分析とUI、デザインシステムの初期フェーズ、ユーザー調査の支援。判断ごとに、自分・共同・チームのどれが決めたかを分け、記録のある範囲だけを書いています。"
-    },
     "nakahatsu": {
       "title": "中初商店 ウェブサイト制作",
       "meta": "2026年〜 · 個人受託（提案から実装まで1人）",
@@ -209,6 +203,8 @@
     "bilingualBooks": "Bilingual Books",
     "bilingualBooksDescription": "公開ドメインの古典を、日本語と英語の対訳で聴くポッドキャストです。茶の本、代表的日本人、武士道の全30話を、原文の選定から翻訳、音声合成、カバー、配信の予約まで、ひとつの仕組みにしました。",
     "articlePipeline": "Article Pipeline",
+    "readingForest": "Reading Log",
+    "readingForestDescription": "読書を「森」として捉えて作ってみた、読書リストのデータビジュアライゼーション。Notion の読書リストの本を1冊1本の木として、ジャンルごとの花壇に植えています。木の大きさはリストに入れてからの長さ、塗り方は読了・読書中・読みたいといった状態を表します。",
     "articlePipelineDescription": "メモから note と Medium の下書きまでを、役割を分けた AI エージェントで進める仕組みです。下書きを書く役と、文体・内容の深さ・自分の声・古びにくさ・AI らしい言い回しの5点を点検する役、形式を確かめるスクリプトを、Claude Code で組みました。公開のボタンだけは私が押します。",
     "favoriteVisuals": "Favorite Visuals",
     "favoriteVisualsDescription": "ビジュアルのコレクション。2つのNotionデータベース（Favorite Image DatabaseとData Visualization Database）に整理しています。",

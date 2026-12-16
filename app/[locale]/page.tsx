@@ -19,7 +19,7 @@ export default function Home() {
   const router = useRouter();
   // 作品ページを、手が空いたときに先読みしておく。カードを押してからの待ちを短くする（2026-12-04 スマホの FB）
   useEffect(() => {
-    const go = () => ['client-case-studies', 'nakahatsu', 'figma-plugins', 'ukiyoe'].forEach((s) => router.prefetch(workCard.href(s)));
+    const go = () => ['nakahatsu', 'figma-plugins', 'ukiyoe'].forEach((s) => router.prefetch(workCard.href(s)));
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) { const id = w.requestIdleCallback(go); return () => w.cancelIdleCallback?.(id); }
     const id = setTimeout(go, 1500); return () => clearTimeout(id);
@@ -28,7 +28,6 @@ export default function Home() {
   const ukiyoeImageRef = useRef<HTMLDivElement>(null);
   const figmaPluginsImageRef = useRef<HTMLDivElement>(null);
   const nakahatsuImageRef = useRef<HTMLDivElement>(null);
-  const caseStudiesImageRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="mt-24 md:mt-28 md:mb-16">
@@ -58,27 +57,7 @@ export default function Home() {
         {/* h2: Heading/L_M_120 - 常に英語 */}
         <h2 className="text-headline mb-16">Work</h2>
 
-        {/* Work カード。全て WorkCard を通す（比率・枠・角丸・タグを1か所で決める）。新しい順 */}
-        <WorkCard
-          href={workCard.href('client-case-studies')}
-          onClick={workCard.onClick('client-case-studies', caseStudiesImageRef, {
-            type: 'image',
-            src: '/work/client-case-studies/thumbnail.webp',
-          })}
-          thumbRef={caseStudiesImageRef}
-          thumb={
-            <WorkCardImage
-              src="/work/client-case-studies/thumbnail.webp"
-              alt={locale === 'jp' ? '交通のアプリと航空の入力画面（一部を伏せた版）' : 'Transit app screens and an airline form (partly masked)'}
-            />
-          }
-          title={t('projects.clientCaseStudies.title')}
-          tags={['Proposal', 'Design System', 'User Research']}
-          meta={t('projects.clientCaseStudies.meta')}
-          description1={t('projects.clientCaseStudies.description1')}
-          description2={t('projects.clientCaseStudies.description2')}
-        />
-
+        {/* Work カード。3枚とも WorkCard を通す（比率・枠・角丸・タグを1か所で決める） */}
         <WorkCard
           href={workCard.href('nakahatsu')}
           onClick={workCard.onClick('nakahatsu', nakahatsuImageRef, {
