@@ -303,7 +303,7 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   } else if (S.stage === 'sketch' && PAL === 'j') layer(g, '下描き Sketch', () => { // solid light tint of its hue, a darker line of the same hue
     const shape = lumpy(0, 0, R * 0.92, R * 0.88, r, 1);
     g.fillStyle = ok(0.875, 0.04, base, 0.95); g.fill(shape);
-    g.lineWidth = Math.max(1.2, R * 0.05); g.strokeStyle = ok(0.5, 0.07, base, 0.9); g.stroke(shape);
+    g.lineWidth = Math.max(1.2, R * 0.05); g.strokeStyle = ok(0.5, 0.07, base, 0.5); g.stroke(shape); // owner: 周りの線は opacity 低く、主張が強すぎ
     const papers = [base, ...also.map((k) => GENRES[k].paint)], n = Math.max(4, Math.round(R * 0.5));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.7, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 0, 0.6)); }
   });
