@@ -353,7 +353,7 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
               <div key={label} className="flex flex-col gap-2">
                 <dt className={LABEL}>{label}</dt>
                 {values.map((v) => (
-                  <dd key={v} className={`${getBodyFontClass()} text-body-lg tracking-[0.2px] text-ink [text-wrap:balance]`}>{v}</dd>
+                  <dd key={v} className={`${getBodyFontClass()} text-body-lg tracking-[0.2px] text-ink [text-wrap:balance] [overflow-wrap:anywhere]`}>{v}</dd>
                 ))}
               </div>
             ))}
