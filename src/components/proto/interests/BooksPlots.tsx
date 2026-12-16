@@ -12,7 +12,7 @@
 //   several genres → the book is planted in each of its genres' plots, and its crown mixes their paints
 // Painted by hand in code, as in BooksForest / the 点描 renderer: lumpy dots, paint that varies dab by dab, warm paper.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { titleLines } from './data/books-en';
@@ -437,13 +437,7 @@ function Plot({ genre, books, hover, setHover, en }: {
           const above = p.y - p.R > 90;
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
-            <>
-            <TipTail x={Math.max(left + 18, Math.min(left + cw - 18, p.x))} y={above ? p.y - p.R - 3 : p.y + p.R + 3} up={!above} />
-            <div
-              role="status"
-              className="pointer-events-none absolute z-10 rounded-xl bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
-              style={{ left, top: above ? p.y - p.R - 11 : p.y + p.R + 11, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
-            >
+            <Bubble tipX={p.x} tipY={above ? p.y - p.R - 3 : p.y + p.R + 3} left={left} width={cw} above={above}>
               {(() => {
                 const tl = titleLines(b, en);
                 return (<>
@@ -454,8 +448,7 @@ function Plot({ genre, books, hover, setHover, en }: {
               {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
               <p className="mt-1 text-body-sm text-white/80">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
               <p className="text-body-sm text-white/60">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
-            </div>
-            </>
+            </Bubble>
           );
         })()}
       </div>
@@ -523,11 +516,25 @@ function Legend({ en }: { en: boolean }) {
 }
 
 
-/** The pointed tail of a tooltip (owner 12-16: 形だけ、吹き出しの modern な感じに。色は今のまま). Drawn beside the box, not inside it,
- *  so it gets the same blur of the page behind; x = where it points, y = its tip, up = it points up (the box is below). */
-export function TipTail({ x, y, up }: { x: number; y: number; up: boolean }) {
-  return <div aria-hidden className="pointer-events-none absolute z-10 bg-black/50 backdrop-blur-md"
-    style={{ left: x - 8, top: up ? y : y - 8, width: 16, height: 8, clipPath: up ? 'polygon(50% 0, 100% 100%, 0 100%)' : 'polygon(0 0, 100% 0, 50% 100%)' }} />;
+/** A tooltip as one speech bubble: box and pointed tail are a single shape, cut from the box's measured size, so there is
+ *  no seam between them (owner 12-16: 形だけ吹き出しの modern な感じに / 三角形の境目が見えてて sloppy). Colour as before.
+ *  tip = where the tail's point is (x, y in the parent); above = the bubble sits above that point. */
+export function Bubble({ tipX, tipY, left, width, above, children }: { tipX: number; tipY: number; left: number; width: number; above: boolean; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState(0);
+  useLayoutEffect(() => { const n = ref.current?.offsetHeight ?? 0; if (n !== h) setH(n); });
+  const T = 8, r = 12, W = width, tx = Math.max(r + T, Math.min(W - r - T, tipX - left));
+  const y0 = above ? 0 : T, y1 = above ? h - T : h; // the box part, without the tail
+  const d = above
+    ? `M${r},0 H${W - r} A${r},${r} 0 0 1 ${W},${r} V${y1 - r} A${r},${r} 0 0 1 ${W - r},${y1} H${tx + T} L${tx},${h} L${tx - T},${y1} H${r} A${r},${r} 0 0 1 0,${y1 - r} V${r} A${r},${r} 0 0 1 ${r},0 Z`
+    : `M${r},${y0} H${tx - T} L${tx},0 L${tx + T},${y0} H${W - r} A${r},${r} 0 0 1 ${W},${y0 + r} V${y1 - r} A${r},${r} 0 0 1 ${W - r},${y1} H${r} A${r},${r} 0 0 1 0,${y1 - r} V${y0 + r} A${r},${r} 0 0 1 ${r},${y0} Z`;
+  return (
+    <div ref={ref} role="status"
+      className={`pointer-events-none absolute z-10 bg-black/50 px-3 text-white backdrop-blur-md ${above ? 'pb-5 pt-3' : 'pb-3 pt-5'}`}
+      style={{ left, top: tipY, width, transform: above ? 'translateY(-100%)' : 'none', clipPath: h ? `path('${d}')` : undefined, visibility: h ? 'visible' : 'hidden' }}>
+      {children}
+    </div>
+  );
 }
 
 /** Shows the words that fit the device: hover wording with a mouse, tap wording on a touch screen (owner: デバイスを考慮した表現に) */
