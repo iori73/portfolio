@@ -1030,3 +1030,8 @@ export const EN_TITLES: Record<string, { kind: EnTitleKind; en: string }> = {
     "en": "The Elements of User Experience"
   }
 };
+
+/** the English line for a book: keyed by its shown title, or by any title it was entered under (merging and tidying change the shown title) */
+export function enTitleFor(b: { title: string; aliases?: string[] }) {
+  return EN_TITLES[b.title] ?? (b.aliases ?? []).map((a) => EN_TITLES[a]).find(Boolean);
+}
