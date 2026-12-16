@@ -100,7 +100,7 @@ export const bedFill = ([h, s, l]: HSL) => PAL === 'd' ? `hsl(${h} ${Math.min(68
   : PAL === 'f' ? `hsl(${h} ${Math.min(62, s + 20)}% ${Math.max(72, Math.min(80, l + 26))}%)`
   : PAL === 'h' ? `hsl(${h} ${Math.min(36, s + 4)}% ${Math.max(85, Math.min(89, l + 36))}%)`
   : PAL === 'j' ? ok(0.915, 0.03, [h, s, l]) : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
-export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8', j: '#f2efe8' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
+export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8', j: '#eff1f1' }[PAL]; // j = the page's own grey (owner 12-17: 黄色ぽいベージュは幼稚に見える); paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -433,7 +433,7 @@ function Plot({ genre, books, hover, setHover, en }: {
       g.scale(dpr, dpr);
       g.fillStyle = PAPER; g.fillRect(0, 0, PW, H);
       const r = mulberry(hash(genre));
-      if (!vec) for (let i = 0; i < PW * H * 0.012; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * PW, r() * H, 1, 1); }
+      if (!vec) for (let i = 0; i < PW * H * 0.012; i++) { g.fillStyle = `hsla(${PAL === "j" ? "180 6%" : "35 30%"} ${r() < 0.5 ? 72 : 99}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * PW, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.22)';
       for (let c = 0; c < cols; c++) { const x = m + c * sp; stroke(g, x + jit(r, 1), m * 0.45, x + jit(r, 1), H - m * 0.45, 0.8, r, lineC); }
       for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), PW - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }

@@ -116,7 +116,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       g.scale(dpr, dpr);
       g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       const r = mulberry(7);
-      if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
+      if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(180 6% ${r() < 0.5 ? 72 : 99}% / ${0.25 + r() * 0.3})` /* neutral specks on the grey ground (were warm, hue 35) */; g.fillRect(r() * W, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)';
       // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
       const ground = (g: CanvasRenderingContext2D, b: Placed) => {
