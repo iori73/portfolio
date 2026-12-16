@@ -439,7 +439,7 @@ function Plot({ genre, books, hover, setHover, en }: {
           return (
             <div
               role="status"
-              className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
+              className="pointer-events-none absolute z-10 rounded-xl border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
               style={{ left, top: above ? p.y - p.R - 6 : p.y + p.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}
             >
               {(() => {

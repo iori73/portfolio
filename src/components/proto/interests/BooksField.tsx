@@ -255,7 +255,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           const tl = titleLines(b, en);
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
-            <div role="status" className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
+            <div role="status" className="pointer-events-none absolute z-10 rounded-xl border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
               style={{ left, top: above ? t.y - t.R - 6 : t.y + t.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}>
               <p className="text-body-sm font-medium leading-relaxed">{tl.main}</p>
               {tl.sub && <p className="text-body-sm leading-relaxed text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
