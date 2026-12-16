@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
-import { enTitleFor } from './data/books-en';
+import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
 import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
@@ -252,15 +252,14 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(240, W - 8);
           const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
           const above = t.y - t.R > H * 0.45;
-          const et = en ? enTitleFor(b) : undefined;
-          const label = et?.kind === 'original' ? 'Original title' : et?.kind === 'english-edition' ? 'Published in English as' : null;
+          const tl = titleLines(b, en);
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
             <div role="status" className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
               style={{ left, top: above ? t.y - t.R - 6 : t.y + t.R + 6, width: cw, transform: above ? 'translateY(-100%)' : 'none' }}>
-              <p className="text-body-sm font-medium leading-relaxed">{b.title}</p>
-              {et?.en && <p className="text-body-sm leading-relaxed text-white/80">{label && <span className="text-white/60">{label}: </span>}<i>{et.en}</i></p>}
-              <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>
+              <p className="text-body-sm font-medium leading-relaxed">{tl.main}</p>
+              {tl.sub && <p className="text-body-sm leading-relaxed text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
+              {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
               <p className="mt-1 text-body-sm text-white/80">{genres} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
             </div>
           );

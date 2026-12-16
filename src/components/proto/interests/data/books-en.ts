@@ -146,7 +146,7 @@ export const EN_TITLES: Record<string, { kind: EnTitleKind; en: string }> = {
   },
   "Design Systems ―デジタルプロダクトのためのデザインシステム実践ガイド": {
     "kind": "original",
-    "en": "Design Systems"
+    "en": "Design Systems: A Practical Guide to Creating Design Languages for Digital Products"
   },
   "お金のむこうに人がいる――元ゴールドマン・サックス金利トレーダーが書いた": {
     "kind": "translated",
@@ -206,7 +206,7 @@ export const EN_TITLES: Record<string, { kind: EnTitleKind; en: string }> = {
   },
   "ABOUT FACE インタラクションデザインの本質": {
     "kind": "original",
-    "en": "About Face"
+    "en": "About Face: The Essentials of Interaction Design"
   },
   "The Elements of User Experience[固定版]: 5段階モデルで考えるUXデザイン (Japa...": {
     "kind": "original",
@@ -1034,4 +1034,26 @@ export const EN_TITLES: Record<string, { kind: EnTitleKind; en: string }> = {
 /** the English line for a book: keyed by its shown title, or by any title it was entered under (merging and tidying change the shown title) */
 export function enTitleFor(b: { title: string; aliases?: string[] }) {
   return EN_TITLES[b.title] ?? (b.aliases ?? []).map((a) => EN_TITLES[a]).find(Boolean);
+}
+
+const JAPANESE = /[぀-ヿ㐀-鿿＀-￯]/;
+
+/**
+ * What a tooltip or list shows for a book's title (owner 12-16: 同じタイトルが2回表示なの？).
+ * - A title already in English shows its clean English title once ("First Edition", "(English Edition)"
+ *   and other Amazon text gone), with no second line.
+ * - A Japanese title on /en shows the English title on a second line; "Original title" / "Published in
+ *   English as" mark where it comes from, and our own translation has no label.
+ * - A Japanese title that already contains its English title shows only the English part on /en.
+ * - A Japanese title written in romaji keeps the entered text on /jp, and on /en shows the English line.
+ */
+export function titleLines(b: { title: string; aliases?: string[] }, en: boolean): { main: string; sub?: string; label?: string } {
+  const t = enTitleFor(b);
+  if (!t?.en) return { main: b.title };
+  if (!JAPANESE.test(b.title) && t.kind !== 'translated') return { main: t.en };
+  if (!en) return { main: b.title };
+  // a Japanese title that already carries its English title: /en shows the English part once
+  if (b.title.toLowerCase().includes(t.en.toLowerCase())) return { main: t.en };
+  const label = t.kind === 'original' ? 'Original title' : t.kind === 'english-edition' ? 'Published in English as' : undefined;
+  return { main: b.title, sub: t.en, label };
 }
