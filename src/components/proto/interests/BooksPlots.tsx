@@ -62,14 +62,17 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
  *  e = fresh fields: d with fresher, stronger tile colours and a print grain (seasonal posters, Paper Routes guides),
  *  f = the owner's colour taste put into words (memory user_color_preferences, owner: これで作って): white paper, light flat tiles
  *      with grain, deep read trees, white "want to read" shapes with an ink edge, and a coral ring on the books being read now,
- *  g = today's colours with a thicker, darker outer line (owner: 外の線を少し太く), h = f toned down (owner: f は vivid すぎ). */
-export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
-const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8 }[PAL];
-export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1 }[PAL];
+ *  g = today's colours with a thicker, darker outer line (owner: 外の線を少し太く), h = f toned down (owner: f は vivid すぎ),
+ *  i = crisp: today's hues and ground, g's line, and each tree a little clearer — paint less see-through, a wider light-to-dark
+ *      spread in the crown, the grey shadow lighter and tinted with the tree's colour (owner: foggy な感じ？木の contrast をわずかに). */
+export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
+const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2 }[PAL];
+const CRISP = PAL === 'i';
+export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1, i: 0.07 }[PAL];
 export const TILES = PAL === 'd' || PAL === 'e' || PAL === 'f' || PAL === 'h';
 export const GRAIN = PAL === 'e' || PAL === 'f' || PAL === 'h';
 /** g, h: the outer line of a crown, thicker and a little darker (owner: 外の線を少し太く) */
-const THICK = PAL === 'g' || PAL === 'h';
+const THICK = PAL === 'g' || PAL === 'h' || PAL === 'i';
 /** f: the one warm accent, coral, on the books being read now */
 const CORAL: HSL = [8, 78, 58];
 /** the ground of a plot: a faint wash of the genre colour, or (d) an opaque painted block of it */
@@ -77,7 +80,7 @@ export const bedFill = ([h, s, l]: HSL) => PAL === 'd' ? `hsl(${h} ${Math.min(68
   : PAL === 'e' ? `hsl(${h} ${Math.min(78, s + 30)}% ${Math.max(58, Math.min(70, l + 16))}%)`
   : PAL === 'f' ? `hsl(${h} ${Math.min(62, s + 20)}% ${Math.max(72, Math.min(80, l + 26))}%)`
   : PAL === 'h' ? `hsl(${h} ${Math.min(36, s + 4)}% ${Math.max(85, Math.min(89, l + 36))}%)` : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
-export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
+export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -123,7 +126,9 @@ export function hash(s: string) {
 function col([h, s, l]: HSL, dl = 0, a = 1, fade = 0, dh = 0) {
   const ll = Math.max(4, Math.min(97, l + dl + DL));
   const L = ll + (90 - ll) * fade, S = Math.min(100, s * SAT) * (1 - fade * 0.7);
-  return `hsla(${(h + dh).toFixed(1)} ${S.toFixed(1)}% ${L.toFixed(1)}% / ${a})`;
+  // i: paint that was half see-through becomes nearly solid, so a crown stops looking misted
+  const A = CRISP && a >= 0.5 && a < 1 ? Math.min(1, a + 0.2) : a;
+  return `hsla(${(h + dh).toFixed(1)} ${S.toFixed(1)}% ${L.toFixed(1)}% / ${A})`;
 }
 
 /** a slightly broken circle */
@@ -171,12 +176,12 @@ function crown(g: CanvasRenderingContext2D, R: number, genre: Genre, also: Genre
   const base = G.paint;
   const mix = (): HSL => (also.length && r() < 0.36 ? GENRES[also[Math.floor(r() * also.length)]].paint : base);
   // light from the top left: dabs up-left are lighter, down-right darker
-  const shade = (x: number, y: number) => -((x + y) / R) * 9 + jit(r, 8);
+  const shade = (x: number, y: number) => -((x + y) / R) * (CRISP ? 14 : 9) + jit(r, 8);
   const d = Math.max(1, R * 0.08);
 
   // its shadow on the ground, down and to the right
   const sparse = G.crown === 'burst' || G.crown === 'berry';
-  g.fillStyle = `hsla(30 20% 30% / ${sparse ? 0.07 : 0.13})`;
+  g.fillStyle = CRISP ? col(base, -30, sparse ? 0.05 : 0.09) : `hsla(30 20% 30% / ${sparse ? 0.07 : 0.13})`;
   g.fill(lumpy(R * 0.12, R * 0.15, R * 0.95, R * 0.9, r, 1.1));
 
   switch (G.crown) {
@@ -278,7 +283,7 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
       : PAL === 'h' && status === 'Reading' ? (g.lineWidth = Math.max(1.3, R * 0.06), g.strokeStyle = col(CORAL, 6, 0.8), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : outline(g, R, base, 0.45, r, fade));
     layer(g, '樹冠 Crown (young)', () => crown(g, R * 0.56, genre, also, r, fade));
-  } else if (S.stage === 'sketch' && PAL && PAL !== 'g') layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
+  } else if (S.stage === 'sketch' && PAL && PAL !== 'g' && PAL !== 'i') layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
   else if (S.stage === 'sketch') layer(g, '下描き Sketch', () => { // a pale pencil sketch of the crown it will become
     g.fillStyle = col(base, 18, 0.16); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
     outline(g, R * 0.95, base, 0.4, r, 0.2);
