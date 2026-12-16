@@ -303,20 +303,24 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   } else if (S.stage === 'sketch' && PAL === 'j') layer(g, '下描き Sketch', () => { // solid light tint of its hue, a darker line of the same hue
     const shape = lumpy(0, 0, R * 0.92, R * 0.88, r, 1);
     // see-through, laid on like a glaze: where two crowns overlap the colour deepens a little and neither hides the other (owner: 本物の canopy は境がはっきりしていない)
-    // painted, not flat: a thin glaze, then dry gouache strokes all leaning one way in slightly different values of the hue,
-    // then specks of paper left showing through (owner: flat fill から、gouache の筆跡・粒子・不均一な色面に)
+    // painted, not flat, and no drawn outline: the edge comes from value — a glaze a step darker than the plot, then dry strokes
+    // that go round and round like tree rings, darkest at the rim and lighter toward the middle; paper specks show through
+    // (owner: 線ではなく塗りの差で境を / 筆跡はぐるぐる、年輪 inspiration)
     g.save(); g.clip(shape); g.globalCompositeOperation = 'multiply';
-    g.fillStyle = ok(0.9, 0.03, base, 0.3); g.fill(shape);
-    const lean = -0.6 + jit(r, 0.25), ns = Math.max(6, Math.round(R * 0.9));
-    for (let i = 0; i < ns; i++) {
-      const cx = jit(r, R), cy = jit(r, R), a = lean + jit(r, 0.35), len = R * (0.45 + r() * 0.5);
-      const dx = (Math.cos(a) * len) / 2, dy = (Math.sin(a) * len) / 2;
-      stroke(g, cx - dx, cy - dy, cx + dx, cy + dy, R * (0.16 + r() * 0.16), r, ok(0.86 + jit(r, 0.035), 0.045 + jit(r, 0.012), base, 0.16 + r() * 0.16));
+    g.fillStyle = ok(0.88, 0.04, base, 0.45); g.fill(shape);
+    const rings = Math.max(3, Math.round(R / 5)), rot = r() * TAU;
+    for (let k = 0; k < rings; k++) {
+      const t = k / rings, rr = R * (0.9 - t * 0.78), L = 0.79 + t * 0.09, w = Math.max(1, R * (0.14 - t * 0.05));
+      for (let arcs = 2 + Math.round(r() * 2), j = 0; j < arcs; j++) {
+        const a0 = r() * TAU, span = TAU * (0.35 + r() * 0.45), ry = rr * (0.92 + jit(r, 0.04));
+        g.beginPath(); g.ellipse(jit(r, R * 0.04), jit(r, R * 0.04), rr, ry, rot, a0, a0 + span);
+        g.lineWidth = w * (0.7 + r() * 0.6); g.lineCap = 'round'; g.strokeStyle = ok(L + jit(r, 0.02), 0.05 - t * 0.012, base, 0.22 + r() * 0.18); g.stroke();
+      }
     }
     g.globalCompositeOperation = 'source-over';
-    for (let i = 0, nd = Math.round(R * R * 0.12); i < nd; i++) dab(g, jit(r, R), jit(r, R), Math.max(0.5, R * (0.012 + r() * 0.02)), r, ok(0.95, 0.012, base, 0.35 + r() * 0.3));
+    for (let i = 0, nd = Math.round(R * R * 0.12); i < nd; i++) dab(g, jit(r, R), jit(r, R), Math.max(0.5, R * (0.012 + r() * 0.02)), r, ok(0.95, 0.012, base, 0.3 + r() * 0.3));
     g.restore();
-    g.lineWidth = Math.max(1.2, R * 0.05); g.strokeStyle = ok(0.5, 0.07, base, 0.5); g.stroke(shape); // owner: 周りの線は opacity 低く、主張が強すぎ
+    g.lineWidth = Math.max(1.2, R * 0.05); // no outline: the edge is made by the paint (owner: 周りの線ではなく塗りの差で境を)
     const papers = [base, ...also.map((k) => GENRES[k].paint)], n = Math.max(4, Math.round(R * 0.5));
     for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.7, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 0, 0.6)); }
   });
