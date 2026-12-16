@@ -42,7 +42,7 @@
 
 - ロケール: `en`, `jp`
 - 翻訳ファイル: `messages/en.json`, `messages/jp.json`
-- 設定: `i18n/routing.ts`, `middleware.ts`
+- 設定: `i18n/routing.ts`, `proxy.ts`（Next 16 で `middleware.ts` から改名）
 
 ---
 
@@ -100,7 +100,7 @@
 
 | パッケージ | バージョン | 用途 |
 |---|---|---|
-| eslint | ^8.57.1 | リンター |
+| eslint | ^9.39.5 | リンター（flat config: `eslint.config.mjs`、`eslint-config-next` 16） |
 | @figma/code-connect | ^1.3.1 | Figma Code Connect |
 | @types/node | ^22 | Node.js 型定義 |
 | @types/react | ^19 | React 型定義 |

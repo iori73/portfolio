@@ -31,7 +31,7 @@ Successfully migrated from custom i18n solution to [next-intl](https://next-intl
 ├── i18n/
 │   ├── request.ts           # Server-side configuration
 │   └── routing.ts           # Routing configuration
-├── middleware.ts            # Locale detection & routing
+├── proxy.ts                 # Locale detection & routing (was middleware.ts before Next 16)
 ├── src/
 │   ├── hooks/
 │   │   └── useFonts.ts      # Font-related hooks (separated from i18n)
@@ -132,13 +132,13 @@ const { getHeadingFontClass } = useHeadingFont();
 
 ## Configuration
 
-### Middleware (`middleware.ts`)
+### Proxy (`proxy.ts`, formerly `middleware.ts`)
 
 ```ts
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 
-export default createMiddleware(routing);
+export const proxy = createMiddleware(routing);
 
 export const config = {
   matcher: ['/', '/(en|jp)/:path*'],

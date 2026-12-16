@@ -13,9 +13,6 @@ try {
 const isDev = process.env.NODE_ENV !== 'production';
 
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: false,
-  },
   typescript: {
     ignoreBuildErrors: false,
   },
