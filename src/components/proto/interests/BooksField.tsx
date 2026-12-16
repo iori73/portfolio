@@ -130,7 +130,8 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);
           g.lineTo(X0 + rr, Y1); g.quadraticCurveTo(X0, Y1, X0, Y1 - rr);
           g.lineTo(X0, Y0 + rr); g.quadraticCurveTo(X0, Y0, X0 + rr, Y0); g.closePath();
-          g.fillStyle = bedFill(GENRES[b.genre].paint); g.fill();
+          // a thin wash: 30% (owner 12-17 in Figma: 地面はもっとこんな感じで薄くていいかも)
+          g.save(); g.globalAlpha = 0.3; g.fillStyle = bedFill(GENRES[b.genre].paint); g.fill(); g.restore();
           if (GRAIN) { // a fine print grain on the painted plot (seasonal posters)
             g.save(); g.clip();
             for (let i = 0; i < b.w * b.h * 0.05; i++) { g.fillStyle = r() < 0.5 ? 'hsla(0 0% 100% / 0.14)' : 'hsla(0 0% 0% / 0.07)'; g.fillRect(b.x + r() * b.w, b.y + r() * b.h, 1.2, 1.2); }
