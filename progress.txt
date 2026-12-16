@@ -2694,3 +2694,5 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 
 ## 2026-12-15 CV の中初を「公開済み」に（PR #308）
 - /cv の中初が「進行中・未公開」「2026年 - 現在」のままだった → 「2026年11月に公開。」「2026年」に。ケーススタディ側は launched フラグで切り替わり済みで問題なし。merge 後、レジュメ PDF（Drive）にこの項目が入っていれば作り直す。
+- 2026-12-16 夜: 「PR の問題を全部解決」→ 開いている 10 件すべて CI 通過・衝突なし（MERGEABLE/CLEAN）。#301: main を取り込み＋lint 修正（446b4c8）。#288 lucide 1.x の Github アイコン→GitBranch。#286 Next 16（Turbopack）: globals.css の @import を先頭へ。#306: nakahatsu のメタ欄に overflow-wrap:anywhere、main 取り込み。#290/#305: progress の衝突解消。#284/#287 は next/font の一時エラーで再実行のみ
+- merge は auto mode で止められるので河野さん側で。#286（Next 16）は大きい更新なのでプレビュー確認の上で。#301・#306 は下書き（#301 は merge しない）
