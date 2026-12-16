@@ -386,6 +386,8 @@ const SAME_BOOK: [string, string][] = [
   ['メタ思考トレーニング', 'メタ思考トレーニング 発想力が飛躍的にアップする34問'],
   ['仕事が速い人は、「これ」しかやらない', '仕事が速い人は、「これ」しかやらない ラクして速く成果を出す「7つの原則」'],
   ['イノベーション・スキルセット', 'イノベーション・スキルセット 世界が求めるBTC型人材とその手引き'],
+  // typos in the entered title (owner 12-16: 公開して良いクオリティ？)
+  ['学び直し高校物理', '学び直し高校物理　挫折者のための超入門'], ['VOAニュースフラッシ', 'VOAニュースフラッシュ 2021年度版'],
 ];
 /** Not shown on the public page: personal topics and things that are not books (radio episodes, a placeholder). The rows stay in the data; the owner decides. (bug review of #309) */
 const HIDDEN: string[] = [
@@ -409,10 +411,33 @@ const AUTHOR_FIX: [string, string][] = [
   ['Lee,Kai-Fu,Qiufan,...', 'Kai-Fu Lee, Chen Qiufan'],
   ['ソシオメディア株式...', 'ソシオメディア株式会社'],
   ['山崎 和彦,松原 幸行,...', '山崎和彦, 松原幸行 ほか'],
+  // translators of books written abroad are not the authors (the author is shown alone, as on the other translated books)
+  ['オードリー・タン, E・グレン・ワイル, 山形浩生', 'オードリー・タン, E・グレン・ワイル'],
+  ['ダニエル・リーバーマン, 中里京子', 'ダニエル・リーバーマン'],
+  ['デイヴィッド・ローベンハイマー, スティーヴン・J・シンプソン, 桜井祐子', 'デイヴィッド・ローベンハイマー, スティーヴン・J・シンプソン'],
+  ['シュレーディンガー, 岡小天, 鎮目恭夫', 'シュレーディンガー'],
+  ['ジャレド ダイアモンド, 倉骨 彰 (翻訳)', 'ジャレド・ダイアモンド'],
+  ['Stephen Wendel (著), 武山 政直 (監修)', 'Stephen Wendel'],
 ];
 /** Amazon listing text stuck to the end of a title: binding and date, "(Japanese Edition)" */
-const tidyTitle = (t: string) => t.replace(/\s*(単行本（ソフトカバー）|単行本|ペーパーバック)\s*–\s*\d{4}\/\d{1,2}\/\d{1,2}$/, '').replace(/\s*\(Japanese Edition\)$/, '').trim();
-const fixAuthor = (a: string) => AUTHOR_FIX.reduce((x, [bad, good]) => x.split(bad).join(good), a);
+const tidyTitle = (t: string) => t.replace(/\s*(単行本（ソフトカバー）|単行本|ペーパーバック)\s*–\s*\d{4}\/\d{1,2}\/\d{1,2}$/, '').replace(/\s*\(Japanese Edition\)$/, '')
+  // store text, not part of the title (owner 12-16: 公開して良いクオリティ？): sale labels, the paperback series at the end, an author name pasted after it
+  .replace(/^【限定特典付き?】\s*/, '').replace(/^文庫\s+/, '')
+  .replace(/\s*[（(][^（）()]*(文庫|新書|携書|SHINSHO|ブルーバックス|図書館|和文・英文セット|アルク)[^（）()]*[）)]$/, '')
+  .replace(/トップ5%シリーズ$/, '').replace(/^(データ入門)\s+佐々木亮$/, '$1').replace(/（イングリッシュジャーナル）/, '')
+  .trim();
+/** One way of writing every author list: no (著)/(監修)/(翻訳) tags, ", " between names, no space inside a Japanese name
+ *  (a name from abroad in katakana gets ・ instead: ジャレド ダイアモンド → ジャレド・ダイアモンド; before a word in hiragana, such as ほか, the space stays). Used for the /en lookup too. */
+export const tidyAuthor = (a: string) => a
+  .replace(/\s*[（(](著|監修|翻訳|訳|編)[）)]/g, '').replace(/\s*[、,，]\s*/g, ', ')
+  .replace(/([\u3040-\u9fff々]+)\s+(?=[\u3040-\u9fff々])/g, (m, w: string, off: number, all: string) => {
+    const next = all.slice(off + m.length).match(/^[\u3040-\u9fff々]+/)?.[0] ?? '';
+    const kata = (x: string) => /^[\u30a0-\u30ff]+$/.test(x);
+    if (/^[\u3040-\u309f]+$/.test(next)) return w + ' '; // "ほか" (and others), a pen name in hiragana: keep the space
+    return kata(w) && kata(next) ? w + '・' : w;
+  })
+  .trim();
+const fixAuthor = (a: string) => tidyAuthor(AUTHOR_FIX.reduce((x, [bad, good]) => x.split(bad).join(good), a));
 
 /** rows (from the snapshot or from Notion) → books: merge books entered twice, then apply the two override lists */
 export function toBooks(rows: BookRow[]): Book[] {
