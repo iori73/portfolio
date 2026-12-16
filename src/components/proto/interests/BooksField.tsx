@@ -17,7 +17,7 @@ import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCan
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
-type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
+type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number; dur: number; ph: number; lobes: number };
 
 const bedCache = new WeakMap<BookData, Bed[]>();
 /** the genre beds for whichever data is current (snapshot or live Notion) */
@@ -148,13 +148,20 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         });
       };
       if (!vec) for (const b of beds) ground(g, b);
-      const total = beds.reduce((a, b) => a + b.books.length, 0), step = 3.2 / total;
-      let n = 0;
+      // growth order (research 12-17, 木の成長とアニメーション): the plots first, then a front that spreads from one seed point
+      // across the garden in ~1.1s; trees in a plot within ±60ms of each other; ~3% sprout early (seeds that fly far);
+      // stumps a little later. Each tree grows for 0.5–0.9s, bigger crowns longer. All jitter is seeded by the title.
+      const sx0 = W * 0.12, sy0 = H * 0.3, far = Math.hypot(Math.max(sx0, W - sx0), Math.max(sy0, H - sy0));
       const trees: Tree[] = [];
       for (const b of beds) b.books.forEach((book, i) => {
         const R = radiusFor(daysOn(book), Rmax);
         const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
-        trees.push({ bed: b.genre, book, R, x: b.ix + ((i % b.cols) + 0.5) * b.sx, y: b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
+        const x = b.ix + ((i % b.cols) + 0.5) * b.sx, y = b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy;
+        const rr = mulberry(hash(book.title + 'grow'));
+        let delay = 0.3 + (Math.hypot(x - sx0, y - sy0) / far) * 1.1 + (rr() - 0.5) * 0.12;
+        if (rr() < 0.03) delay -= 0.15 + rr() * 0.1; // a seed that flew ahead of the front
+        if (book.status === 'Archived') delay += 0.15; // a cut stump shows late, as a ring face
+        trees.push({ bed: b.genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * (R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3) });
       });
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
@@ -184,16 +191,31 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       if (start < 0 && visible) start = now;
       const t = reduce.matches ? 1e9 : start < 0 ? 0 : (now - start) / 1000;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-      ctx.drawImage(S.bg, 0, 0);
+      // the ground is prepared first: the plots' washes come in over 0.3s (opacity only)
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.globalAlpha = Math.min(1, t / 0.3); ctx.drawImage(S.bg, 0, 0); ctx.globalAlpha = 1;
       const hv = hoverRef.current;
       for (const p of S.trees) {
-        const k = Math.max(0, Math.min(1, (t - p.delay) / 0.9));
-        if (k <= 0) continue;
-        const e = 1 - (1 - k) ** 3, rot = (1 - e) * -0.5, sc = 0.25 + 0.75 * e;
-        ctx.globalAlpha = (hv && hv !== p.book.title ? 0.28 : 1) * Math.min(1, k * 2);
-        const cs = Math.cos(rot) * sc * S.dpr, sn = Math.sin(rot) * sc * S.dpr;
-        ctx.setTransform(cs, sn, -sn, cs, p.x * S.dpr, p.y * S.dpr);
-        ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2);
+        const u = Math.max(0, Math.min(1, (t - p.delay) / p.dur));
+        if (u <= 0) continue;
+        const dim = hv && hv !== p.book.title ? 0.28 : 1;
+        ctx.setTransform(S.dpr, 0, 0, S.dpr, p.x * S.dpr, p.y * S.dpr);
+        if (u >= 1) { ctx.globalAlpha = dim; ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2); continue; }
+        // a crown grows from the centre outward, newest growth on the outside, along a Chapman–Richards curve
+        // (S-shaped, fastest near a quarter of the way, no overshoot); its edge is lobed, like branch clusters
+        const e = ((1 - Math.exp(-4 * u)) / (1 - Math.exp(-4))) ** 2.5;
+        const rc = p.half * (0.04 + 1.0 * e);
+        ctx.save();
+        ctx.beginPath();
+        for (let j = 0; j <= 36; j++) {
+          const a = (j / 36) * Math.PI * 2, r = rc * (1 + 0.1 * (1 - e) * Math.sin(p.lobes * a + p.ph));
+          if (j === 0) ctx.moveTo(r * Math.cos(a), r * Math.sin(a)); else ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+        }
+        ctx.clip();
+        const sc = 0.88 + 0.12 * e;
+        ctx.globalAlpha = dim * Math.min(1, u * 5);
+        ctx.drawImage(p.spr, -p.half * sc, -p.half * sc, p.half * 2 * sc, p.half * 2 * sc);
+        ctx.restore();
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
     };
@@ -201,7 +223,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
     const loop = (now: number) => {
       draw(now);
       const S = state.current;
-      const growing = S && (start < 0 || (now - start) / 1000 < (S.trees.at(-1)?.delay ?? 0) + 1.2);
+      const growing = S && (start < 0 || (now - start) / 1000 < S.trees.reduce((m, q) => Math.max(m, q.delay + q.dur), 0.3) + 0.1);
       raf = visible && !document.hidden && !reduce.matches && growing ? requestAnimationFrame(loop) : 0;
     };
     const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
