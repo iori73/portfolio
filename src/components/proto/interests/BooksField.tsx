@@ -253,7 +253,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
           const above = t.y - t.R > H * 0.45;
           const et = en ? enTitleFor(b) : undefined;
-          const label = et?.kind === 'original' ? 'Original title' : et?.kind === 'english-edition' ? 'Published in English as' : et?.kind === 'translated' ? 'Title translated by me' : null;
+          const label = et?.kind === 'original' ? 'Original title' : et?.kind === 'english-edition' ? 'Published in English as' : null;
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
             <div role="status" className="pointer-events-none absolute z-10 rounded-md border border-white/20 bg-black/50 p-3 text-white shadow-lg backdrop-blur-md"
