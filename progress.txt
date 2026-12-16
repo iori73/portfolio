@@ -2703,3 +2703,11 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 本番確認: 10ページ × 1440/390 × jp/en、全て 200・横スクロールなし・壊れた画像 0・コンソールエラー 0
 - 残り: #306（書体、draft）は河野さんの判断待ち。#301 は merge しない。
   Next 16 の後始末: `pnpm lint`（next lint は廃止）を ESLint CLI へ、eslint-config-next を 16 へ、middleware → proxy の改名
+
+## 2026-12-17 — 残りを全て解決（#316・#306）とヒーローの角
+- #316（Next 16 の後始末）merge（f88b17a）: lint を ESLint 9 + eslint.config.mjs（`eslint .`）、eslint-config-next 16、middleware.ts → proxy.ts、Dependabot #93（glob）は eslint 9 で解消し GitHub 上も fixed。
+  React Compiler 系の新ルール 40 件は warn に下げた（0 errors / 182 warnings。直すのは後日）
+- #306（書体: system-ui / Noto Sans JP / Space Mono）を河野さんの OK で merge（44ea11f）。Google Fonts の @import は不要になり削除
+- 本番確認: 10ページ × 1440/390 × jp/en、全て 200・横スクロールなし・壊れた画像 0・コンソールエラー 0。/en → 307 は従来どおり
+- ヒーローの花壇の角を 0 に（c61a7e7、proto のみ）。Figma の 9 フレーム（941/943/944/945/912/950–953）の 色 Wash も四角に
+- 開いている PR は #301（merge しない）だけ
