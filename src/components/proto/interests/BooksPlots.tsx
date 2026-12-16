@@ -79,7 +79,14 @@ export function okHue([h, s, l]: HSL) {
   const A = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_, Bb = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_;
   return ((Math.atan2(Bb, A) * 180) / Math.PI + 360) % 360;
 }
-const ok = (L: number, C: number, base: HSL, a = 1) => `oklch(${L} ${C} ${okHue(base).toFixed(1)} / ${a})`;
+/** an OKLCH colour written out as rgb(), so the vector (SVG → Figma) export reads it too (it does not understand oklch()) */
+const ok = (L: number, C: number, base: HSL, a = 1) => {
+  const h = (okHue(base) * Math.PI) / 180, A = C * Math.cos(h), B = C * Math.sin(h);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, q = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  const enc = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+  const r = enc(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q), g = enc(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q), b = enc(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+};
 export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1, i: 0.07, j: 1 }[PAL];
 export const TILES = PAL === 'd' || PAL === 'e' || PAL === 'f' || PAL === 'h';
 export const GRAIN = PAL === 'e' || PAL === 'f' || PAL === 'h';
@@ -673,7 +680,7 @@ export default function BooksPlots() {
           )}
         </div>
         {en ? (
-          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = pale rings, like a young tree's growth rings). Oldest first, from the top left.</p>
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = pale rings, like a young tree&apos;s growth rings). Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
             読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝年輪のような淡い塗り）。<span className="inline-block">左上から古い順。</span>
