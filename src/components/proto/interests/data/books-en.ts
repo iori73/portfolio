@@ -995,5 +995,38 @@ export const EN_TITLES: Record<string, { kind: EnTitleKind; en: string }> = {
   "48 Laws of Power": {
     "kind": "english",
     "en": "The 48 Laws of Power"
+  },
+  // The merged titles (SAME_BOOK in books.ts): the tree is shown under the shorter title, so the English line must be keyed by it too
+  "UIデザインの教科書 [新版]": {
+    "kind": "translated",
+    "en": "The UI Design Textbook: Interface Design for the Multi-Device Era"
+  },
+  "オブジェクト指向UIデザイン": {
+    "kind": "translated",
+    "en": "Object-Oriented UI Design: Principles of Usable Software"
+  },
+  "未来を築くデザインの思想": {
+    "kind": "translated",
+    "en": "Design Thinking for the Future: 24 Texts Toward Post-Human-Centered Design"
+  },
+  "夢を叶えるために脳はある": {
+    "kind": "translated",
+    "en": "The Brain Exists to Make Dreams Come True: Talking with High School Students About the Brain"
+  },
+  "データ視覚化の人類史": {
+    "kind": "original",
+    "en": "A History of Data Visualization and Graphic Communication"
+  },
+  "コンサル一年目が学ぶこと": {
+    "kind": "translated",
+    "en": "What First-Year Consultants Learn"
+  },
+  "反応しない練習": {
+    "kind": "translated",
+    "en": "The Practice of Not Reacting: The Buddha's Rational Way of Thinking"
+  },
+  "The Elements of User Experience": {
+    "kind": "original",
+    "en": "The Elements of User Experience"
   }
 };
