@@ -26,6 +26,8 @@ export type Book = {
   date: string;
   /** when it was added to the list (Acquired, else created) */
   added: string;
+  /** every title the book was entered under, before tidying and merging; the English line may be keyed by any of them */
+  aliases?: string[];
 };
 
 export const BOOKS_ARE_SAMPLE = false;
@@ -373,29 +375,60 @@ const SAME_BOOK: [string, string][] = [
   ['夢を叶えるために脳はある', '夢を叶えるために脳はある'], ['データ視覚化の人類史', 'データ視覚化の人類史'],
   ['【草蕾龍瑞朗読】反応しない練習', '反応しない練習'], ['【限定特典付き】 反応しない練習', '反応しない練習'], ['反応しない練習', '反応しない練習'],
   ['コンサル一年目が学ぶこと', 'コンサル一年目が学ぶこと'],
+  // titles that arrived cut off at a fixed length with "..." (from the Amazon import), restored in full (owner, 2026-12-16: 機械的に…で切れるのは human centered じゃない)
+  ['Introduction to Design Thinking for UX Beginners', 'Introduction to Design Thinking for UX Beginners'],
+  ['意識の脳科学', '意識の脳科学 「デジタル不老不死」の扉を開く'],
+  ['植物はそこまで知っている', '植物はそこまで知っている 感覚に満ちた世界に生きる植物たち'],
+  ['プロダクトマネジメントのすべて', 'プロダクトマネジメントのすべて 事業戦略・IT開発・UXデザイン・マーケティングからチーム・組織運営まで'],
+  ['会計クイズを解くだけで財務3表がわかる', '会計クイズを解くだけで財務3表がわかる 世界一楽しい決算書の読み方'],
+  ['Hontoni zero karano bokisankyuu', 'Hontoni Zero kara no Boki 3-kyu: Fukushima Masayuki no Boki Nyumon'],
+  ['はじめてのUXリサーチ', 'はじめてのUXリサーチ ユーザーとともに価値あるサービスを作り続けるために'],
+  ['メタ思考トレーニング', 'メタ思考トレーニング 発想力が飛躍的にアップする34問'],
+  ['仕事が速い人は、「これ」しかやらない', '仕事が速い人は、「これ」しかやらない ラクして速く成果を出す「7つの原則」'],
+  ['イノベーション・スキルセット', 'イノベーション・スキルセット 世界が求めるBTC型人材とその手引き'],
 ];
 /** Not shown on the public page: personal topics and things that are not books (radio episodes, a placeholder). The rows stay in the data; the owner decides. (bug review of #309) */
 const HIDDEN: string[] = [
   '自分を傷つけずにはいられない', '心の病気はどう治す', '完全改訂版 起きてから寝るまで 子育て英語表現',
   'のんさん：', 'New Book', '朗読街道', '第14回 ウェルビーイング', '今週のスゴい人',
 ];
-/** Author names garbled when the list was read (character mix-ups); corrected by hand. */
+/** Author names garbled when the list was read (character mix-ups), or cut off at a fixed length with "..." by the Amazon import; corrected by hand.
+ *  Where the rest of a cut list of names is not certain, it ends in ほか ("and others") instead of a guess. */
 const AUTHOR_FIX: [string, string][] = [
   ['成毛眜', '成毛眞'], ['草薳龍瞬', '草薙龍瞬'], ['瀬本哲史', '瀧本哲史'], ['廃瀬敲', '廣瀬敬'], ['震目恭夫', '鎮目恭夫'],
-  ['西條玢奈', '西條玲奈'], ['椒進', '椿進'], ['冗田和成', '冨田和成'], ['演本佳史', '濵本佳史'],
+  ['西條玢奈', '西條玲奈'], ['椒進', '椿進'], ['冗田和成', '冨田和成'], ['演本佳史', '濵本佳史'], ['荧原和樹', '荻原和樹'],
+  ['マイケル フレンドリ...', 'マイケル・フレンドリー, ハワード・ウェイナー'],
+  ['ヘレン・アームスト...', 'ヘレン・アームストロング'],
+  ['Alan Cooper,Robert ...', 'Alan Cooper, Robert Reimann, David Cronin, Christopher Noessel'],
+  ['Jesse James Garrett,...', 'Jesse James Garrett'],
+  ['ユクスキュル,クリサ...', 'ユクスキュル, クリサート'],
+  ['ダニエル・チャモヴ...', 'ダニエル・チャモヴィッツ'],
+  ['Ikeda Takuji,Uno Yu,...', '池田拓司, 宇野雄 ほか'],
+  ['及川 卓也,小城久美...', '及川卓也, 曽根原春樹, 小城久美子'],
+  ['大手町のランダムウ...', '大手町のランダムウォーカー'],
+  ['Lee,Kai-Fu,Qiufan,...', 'Kai-Fu Lee, Chen Qiufan'],
+  ['ソシオメディア株式...', 'ソシオメディア株式会社'],
+  ['山崎 和彦,松原 幸行,...', '山崎和彦, 松原幸行 ほか'],
 ];
+/** Amazon listing text stuck to the end of a title: binding and date, "(Japanese Edition)" */
+const tidyTitle = (t: string) => t.replace(/\s*(単行本（ソフトカバー）|単行本|ペーパーバック)\s*–\s*\d{4}\/\d{1,2}\/\d{1,2}$/, '').replace(/\s*\(Japanese Edition\)$/, '').trim();
 const fixAuthor = (a: string) => AUTHOR_FIX.reduce((x, [bad, good]) => x.split(bad).join(good), a);
 
 /** rows (from the snapshot or from Notion) → books: merge books entered twice, then apply the two override lists */
 export function toBooks(rows: BookRow[]): Book[] {
   const byTitle = new Map<string, BookRow>();
+  const aliases = new Map<string, Set<string>>();
   for (const r0 of rows) {
     if (HIDDEN.some((h) => r0[0].trim().startsWith(h))) continue;
     // the title keeps its own spacing (full-width spaces included); only the merge key is folded
-    const r: BookRow = [r0[0].replace(/\s*\n\s*/g, ' ').replace(/ *Kindle版$/, '').trim(), fixAuthor(r0[1].trim()), r0[2], r0[3], r0[4], r0[5], r0[6]];
+    const entered = r0[0].replace(/\s*\n\s*/g, ' ').trim();
+    const r: BookRow = [tidyTitle(entered.replace(/ *Kindle版$/, '')), fixAuthor(r0[1].replace(/[\s\u00a0\u3000]+/g, ' ').trim()), r0[2], r0[3], r0[4], r0[5], r0[6]];
+    const tidied = r[0];
     const same = SAME_BOOK.find(([start]) => r[0].startsWith(start));
     if (same) r[0] = same[1];
     const key = r[0].replace(/\s+/g, ' ');
+    if (!aliases.has(key)) aliases.set(key, new Set());
+    aliases.get(key)!.add(entered).add(entered.replace(/ *Kindle版$/, '')).add(tidied);
     const cur = byTitle.get(key);
     if (!cur) { byTitle.set(key, r); continue; }
     cur[2] = [...new Set([...cur[2].filter((g) => g !== 'none'), ...r[2].filter((g) => g !== 'none')])];
@@ -406,11 +439,15 @@ export function toBooks(rows: BookRow[]): Book[] {
     cur[6] = [cur[6], r[6]].sort()[0];
   }
   return [...byTitle.values()].map(([title, author, g0, status0, pages, completed0, added]) => {
-    const g = (!g0.length || g0[0] === 'none') && GENRE_BY_CLAUDE[title] ? GENRE_BY_CLAUDE[title] : g0.length ? g0 : (['none'] as Genre[]);
-    const up = STATUS_BY_OWNER[title];
+    const al = [...(aliases.get(title.replace(/\s+/g, ' ')) ?? [])];
+    // the lists below may be keyed by the shown title or by any title the book was entered under
+    const pick = <T,>(m: Record<string, T>) => m[title] ?? al.map((a) => m[a]).find((v) => v !== undefined);
+    const byClaude = pick(GENRE_BY_CLAUDE);
+    const g = (!g0.length || g0[0] === 'none') && byClaude ? byClaude : g0.length ? g0 : (['none'] as Genre[]);
+    const up = pick(STATUS_BY_OWNER);
     const ahead = up && RANK[up.status] > RANK[status0];
     const status = ahead ? up.status : status0, completed = ahead ? up.completed ?? completed0 : completed0;
-    return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added };
+    return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added, aliases: al };
   }).sort((x, y) => x.date.localeCompare(y.date));
 }
 
