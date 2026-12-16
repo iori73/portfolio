@@ -57,6 +57,18 @@ export class RecPath {
       this.d.push(`${k === 0 && !this.d.length ? 'M' : 'L'}${f(x)} ${f(y)}`);
     }
   }
+  // ellipse (rotated), as polyline points like arc — the want-to-read crowns draw their tree-ring strokes with it
+  ellipse(cx: number, cy: number, rx: number, ry: number, rot: number, a0: number, a1: number, ccw = false) {
+    this.real?.ellipse(cx, cy, rx, ry, rot, a0, a1, ccw);
+    let sweep = a1 - a0;
+    if (!ccw && sweep < 0) sweep += Math.PI * 2;
+    if (ccw && sweep > 0) sweep -= Math.PI * 2;
+    const n = Math.max(2, Math.ceil(Math.abs(sweep) / 0.3)), cr = Math.cos(rot), sr = Math.sin(rot);
+    for (let k = 0; k <= n; k++) {
+      const a = a0 + (sweep * k) / n, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+      this.d.push(`${k === 0 ? (this.d.length ? 'L' : 'M') : 'L'}${f(cx + ex * cr - ey * sr)} ${f(cy + ex * sr + ey * cr)}`);
+    }
+  }
   closePath() { this.d.push('Z'); this.real?.closePath(); }
   toString() { return this.d.join(''); }
 }
@@ -106,6 +118,7 @@ export class SvgCtx {
   quadraticCurveTo(a: number, b: number, x: number, y: number) { this.path.quadraticCurveTo(a, b, x, y); }
   bezierCurveTo(a: number, b: number, c: number, d: number, x: number, y: number) { this.path.bezierCurveTo(a, b, c, d, x, y); }
   arc(cx: number, cy: number, r: number, a0: number, a1: number, ccw?: boolean) { this.path.arc(cx, cy, r, a0, a1, ccw); }
+  ellipse(cx: number, cy: number, rx: number, ry: number, rot: number, a0: number, a1: number, ccw?: boolean) { this.path.ellipse(cx, cy, rx, ry, rot, a0, a1, ccw); }
   rect(x: number, y: number, w: number, h: number) { this.path.rect(x, y, w, h); }
   closePath() { this.path.closePath(); }
 

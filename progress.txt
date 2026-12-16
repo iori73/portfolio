@@ -2674,3 +2674,5 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - #309 に 11 コミット cherry-pick（head 897b2a6）、CI 全て pass。merge は河野さん
 - Figma 再取り込み中（hero 877–880、Reading Log 899–902、experiment 895–898）
 - 残り: 著者の読み 3 件の判断、#309 merge 後の本番確認、庭をトップの hero にするかの判断
+- 2026-12-16 夜: 河野さんの「全部終わったら merge して」で #309 を merge（main 33231bd）。Vercel 本番 success。本番 /experiment・/experiment/reading-forest を PC1440/SP390 × jp/en で確認: 全て 200、横スクロールなし、コンソールエラー 0、年輪の塗りが表示。著者の読み 3 件は「今のでok」で確定（0d5f4f4）
+- 残り: Figma 再取り込みの完了報告。説明文「読みたい＝鉛筆の下描き」が今の年輪の塗りと合わない（直すか河野さんに確認）
