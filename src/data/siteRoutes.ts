@@ -50,6 +50,7 @@ export const PUBLIC_PAGE_PATHS = [
   '/experiment/podcast-notes',
   '/experiment/bilingual-books',
   '/experiment/article-pipeline',
+  '/experiment/reading-forest',
 ] as const;
 
 /**
