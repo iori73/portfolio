@@ -64,23 +64,35 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
  *      with grain, deep read trees, white "want to read" shapes with an ink edge, and a coral ring on the books being read now,
  *  g = today's colours with a thicker, darker outer line (owner: 外の線を少し太く), h = f toned down (owner: f は vivid すぎ),
  *  i = crisp: today's hues and ground, g's line, and each tree a little clearer — paint less see-through, a wider light-to-dark
- *      spread in the crown, the grey shadow lighter and tinted with the tree's colour (owner: foggy な感じ？木の contrast をわずかに). */
-export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
-const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2 }[PAL];
-const CRISP = PAL === 'i';
-export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1, i: 0.07 }[PAL];
+ *      spread in the crown, the grey shadow lighter and tinted with the tree's colour (owner: foggy な感じ？木の contrast をわずかに),
+ *  j = i, plus lightness set per role in OKLCH from the colour research (12-16): plots and want-to-read fills are solid light
+ *      tints of the genre hue (a 7% wash loses blue and mauve), want-to-read gets a darker line of its own hue, reading = coral ring. */
+export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' = typeof window === 'undefined' ? '' : (({ a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? '');
+const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05, j: 1.05 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2, j: -2 }[PAL];
+const CRISP = PAL === 'i' || PAL === 'j';
+/** the OKLCH hue angle of a genre paint (HSL), so a role can get its own lightness and chroma with the hue kept */
+export function okHue([h, s, l]: HSL) {
+  const S = s / 100, L = l / 100, a = S * Math.min(L, 1 - L), f = (n: number) => { const k = (n + h / 30) % 12; return L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4), [R, G, B] = [f(0), f(8), f(4)].map(lin);
+  const l_ = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B), m_ = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B), s_ = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+  const A = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_, Bb = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_;
+  return ((Math.atan2(Bb, A) * 180) / Math.PI + 360) % 360;
+}
+const ok = (L: number, C: number, base: HSL, a = 1) => `oklch(${L} ${C} ${okHue(base).toFixed(1)} / ${a})`;
+export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1, i: 0.07, j: 1 }[PAL];
 export const TILES = PAL === 'd' || PAL === 'e' || PAL === 'f' || PAL === 'h';
 export const GRAIN = PAL === 'e' || PAL === 'f' || PAL === 'h';
 /** g, h: the outer line of a crown, thicker and a little darker (owner: 外の線を少し太く) */
-const THICK = PAL === 'g' || PAL === 'h' || PAL === 'i';
+const THICK = PAL === 'g' || PAL === 'h' || PAL === 'i' || PAL === 'j';
 /** f: the one warm accent, coral, on the books being read now */
 const CORAL: HSL = [8, 78, 58];
 /** the ground of a plot: a faint wash of the genre colour, or (d) an opaque painted block of it */
 export const bedFill = ([h, s, l]: HSL) => PAL === 'd' ? `hsl(${h} ${Math.min(68, s + 18)}% 76%)`
   : PAL === 'e' ? `hsl(${h} ${Math.min(78, s + 30)}% ${Math.max(58, Math.min(70, l + 16))}%)`
   : PAL === 'f' ? `hsl(${h} ${Math.min(62, s + 20)}% ${Math.max(72, Math.min(80, l + 26))}%)`
-  : PAL === 'h' ? `hsl(${h} ${Math.min(36, s + 4)}% ${Math.max(85, Math.min(89, l + 36))}%)` : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
-export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
+  : PAL === 'h' ? `hsl(${h} ${Math.min(36, s + 4)}% ${Math.max(85, Math.min(89, l + 36))}%)`
+  : PAL === 'j' ? ok(0.915, 0.03, [h, s, l]) : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
+export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8', j: '#f2efe8' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -276,14 +288,26 @@ function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r
 export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number) {
   const r = mulberry(seed), S = STATUS[status], fade = S.muted ? 0.55 : 0, base = GENRES[genre].paint;
   // each part is a named layer when recorded as vectors (Figma): 樹冠 Crown, 輪郭 Outline, 下描き Sketch, 切り株 Stump
-  if (S.stage === 'tree') layer(g, '樹冠 Crown', () => crown(g, R, genre, also, r, fade));
+  if (S.stage === 'tree') layer(g, '樹冠 Crown', () => {
+    crown(g, R, genre, also, r, fade);
+    // j: a read crown gets a thin ink line of its own hue, so light crowns (yellow, coral, pink) don't float (colour report 12-16)
+    if (PAL === 'j') { g.lineWidth = Math.max(0.9, R * 0.035); g.strokeStyle = ok(0.37, 0.04, base, 0.55); g.stroke(lumpy(0, 0, R * 0.98, R * 0.94, r, 1.1)); }
+  });
   else if (S.stage === 'young') {
     layer(g, '輪郭 Outline (full size)', () => PAL === 'f' && status === 'Reading'
       ? (g.lineWidth = Math.max(1.2, R * 0.06), g.strokeStyle = col(CORAL, 0, 0.95), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
+      : PAL === 'j' && status === 'Reading' ? (g.lineWidth = Math.max(1.1, R * 0.045), g.strokeStyle = 'oklch(0.64 0.14 35 / 0.95)', g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : PAL === 'h' && status === 'Reading' ? (g.lineWidth = Math.max(1.3, R * 0.06), g.strokeStyle = col(CORAL, 6, 0.8), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : outline(g, R, base, 0.45, r, fade));
     layer(g, '樹冠 Crown (young)', () => crown(g, R * 0.56, genre, also, r, fade));
-  } else if (S.stage === 'sketch' && PAL && PAL !== 'g' && PAL !== 'i') layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
+  } else if (S.stage === 'sketch' && PAL === 'j') layer(g, '下描き Sketch', () => { // solid light tint of its hue, a darker line of the same hue
+    const shape = lumpy(0, 0, R * 0.92, R * 0.88, r, 1);
+    g.fillStyle = ok(0.875, 0.04, base, 0.95); g.fill(shape);
+    g.lineWidth = Math.max(1.2, R * 0.05); g.strokeStyle = ok(0.5, 0.07, base, 0.9); g.stroke(shape);
+    const papers = [base, ...also.map((k) => GENRES[k].paint)], n = Math.max(4, Math.round(R * 0.5));
+    for (let i = 0; i < n; i++) { const [x, y] = inside(r, R * 0.7, 0.8); dab(g, x, y, Math.max(0.9, R * 0.06), r, col(papers[i % papers.length], 0, 0.6)); }
+  });
+  else if (S.stage === 'sketch' && PAL && PAL !== 'g' && PAL !== 'i') layer(g, '下描き Sketch', () => sketchTrial(g, R, base, [base, ...also.map((k) => GENRES[k].paint)], r));
   else if (S.stage === 'sketch') layer(g, '下描き Sketch', () => { // a pale pencil sketch of the crown it will become
     g.fillStyle = col(base, 18, 0.16); g.fill(lumpy(0, 0, R * 0.92, R * 0.88, r, 1));
     outline(g, R * 0.95, base, 0.4, r, 0.2);
