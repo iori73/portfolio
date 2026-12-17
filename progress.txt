@@ -2736,3 +2736,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
   - CI 全て pass。本番 12 通り（/jp・/・/experiment・reading-forest × 1440/390）: 200・横スクロール 0・壊れた画像 0・エラー 0
 - 「2026-12-15 時点」: 毎日更新の作り（Notion を読んで 24 時間キャッシュ）だが、本番は同梱の控え（12-15）になっている＝ Notion を読めていない。NOTION_BOOKS_TOKEN が Vercel に無いと推定。河野さんに作成と登録の手順を渡した（鍵は河野さんが扱う）
 - 残り: Figma のヒーローを新しい窓の高さ・色の地なしで撮り直す／ token が入ったら本番の日付が今日になるか確認
+
+## 2026-12-17 夜: Notion 毎日更新の配線（NOTION_BOOKS_TOKEN）
+- 河野さんが portfolio-books（内部連携）を作り、Vercel の Production/Preview に NOTION_BOOKS_TOKEN を設定して Redeploy した。
+- 最初は /databases/755779f0…/query が 404 だった。Books（Book Tracker Database 配下。ID はコードと一致）への接続後は live:true・12-17・282冊になったが、Genre の relation 先（ジャンル DB）が未接続のため category がほぼ全部 none になり、庭が灰色になった。
+- #321（777c940）: ジャンル付きが半数未満なら失敗扱いにして控えに戻す＋キャッシュキーを v2 に。本番は控え（12-15・264冊・色付き）に戻ったことを確認済み。
+- 残り: 河野さんがジャンル DB に portfolio-books を接続する → 次の読み取りで 12-17 の色付きになる。連携の権限は「読み取りのみ」に絞るよう提案済み（挿入・更新が付いていた）。
