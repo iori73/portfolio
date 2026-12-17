@@ -122,7 +122,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       const ground = (g: CanvasRenderingContext2D, b: Placed) => {
         const [hh, ss] = GENRES[b.genre].paint;
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
-        layer(g, '色 Wash', () => {
+        if (WASH_ALPHA > 0) layer(g, '色 Wash', () => {
           // square corners (owner 12-17: ここ角0にして; was 24, and 12 on the thumbnail)
           const rr = 0, X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
           g.beginPath();
@@ -264,7 +264,8 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
 
   return (
     <div className="grid min-w-0 gap-4">
-      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : 'md:aspect-[16/6.5]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
+      {/* the visible window is taller than before (16:6.5 → 16:9) so the second row of beds shows, not only 3 genres (owner 12-17: Figma のこのくらいのサイズ感に); trees keep their size */}
+      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
       <div
         ref={wrapRef}
         data-books-field
@@ -315,7 +316,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           ))}
         </ul>
         {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
-        <a href={href} className={`shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
+        <a href={href} className={`max-w-full shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
           {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
           {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
         </a>
