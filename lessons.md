@@ -1161,3 +1161,10 @@ JP で 16px、デッキで 138px あふれた。
 - Cause: the tooltip added the English line whenever an English entry existed. It never asked whether the title was already English.
 - Fix: one function decides what is shown (`titleLines`): an English title is shown once, clean; a Japanese title that already contains its English title shows only the English part on /en; the check script fails on a title shown twice or edition text in a shown title.
 - Next time: when adding a translation line, check the case where the original is already in the target language, and list every case in the data before showing the owner.
+
+## 2026-12-17 Notion の読書 DB の照合と書き込み
+- Notion の relation は、相手の DB をインテグレーションに共有していないと「エラーではなく空」で返る。ジャンルが全部 none になったら共有漏れを疑う（#321 で控えに戻すようにした）。
+- 「その列はありますか？」と聞かれたら、答える前に DB のスキーマを読む。12-17 に「進み具合の更新時刻の列はない」と答えたが、Kindle/Audible Synced At・Progress Checked At が既にあった。
+- サイトの冊数と Notion の件数の差は、公開 Notion から全行を取り、toBooks に通して内訳（非表示・重複まとめ）を出すと 1 回で確定する。
+- Claude の Notion 接続（claude.ai Notion）は、Reconnect では前のワークスペースのまま。別ワークスペースは /mcp で認証を消してから、許可画面でワークスペースを切り替える。
+- perl -CSD で日本語の置換文字列をコード中に書くと二重エンコードで文字化けする。日本語を含む書き換えは python（encoding='utf-8'）か Edit を使う。
