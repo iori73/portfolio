@@ -1,6 +1,8 @@
 // The owner's Notion "Books" database, read once a day for the Reading Log experiment (/experiment/reading-forest).
-// Needs NOTION_BOOKS_TOKEN: a read-only Notion integration that the owner shares with the Books database only
-// (set in Vercel, never in the repo). Without it, or if Notion fails, the pages draw the 2026-12-15 snapshot.
+// Needs NOTION_BOOKS_TOKEN: a read-only Notion integration that the owner connects to both the Books database and
+// the genre database that Books' Genre relation points to (set in Vercel, never in the repo). Without access to the
+// genre database Notion returns empty relations, so the read is rejected. Without the token, or if Notion fails,
+// the pages draw the 2026-12-15 snapshot.
 // Only these fields are read into the site: Name, Author, Genre, Status, Total Pages, Completed, Acquired (else created).
 // Recommenders, tags, notes, ratings and links are never copied.
 import { unstable_cache } from 'next/cache';
@@ -40,10 +42,13 @@ async function readNotion(token: string): Promise<BookData> {
   }));
   const books = toBooks(rowsFromPages(pages, (id) => names.get(id)));
   if (!books.length) throw new Error('no books');
+  // an empty Genre on most books means the integration cannot see the genre database: don't cache an all-grey garden
+  const withGenre = books.filter((b) => b.category !== 'none').length;
+  if (withGenre < books.length / 2) throw new Error(`genres missing (${withGenre}/${books.length}): share the genre database with the integration`);
   return { books, asOf: new Date().toISOString().slice(0, 10), live: true };
 }
 
-const cachedRead = unstable_cache(readNotion, ['notion-books-v1'], { revalidate: 86400, tags: ['notion-books'] });
+const cachedRead = unstable_cache(readNotion, ['notion-books-v2'], { revalidate: 86400, tags: ['notion-books'] });
 
 /** the live Books data, read from Notion at most once a day; null → draw the snapshot */
 export async function getLiveBookData(): Promise<BookData | null> {
