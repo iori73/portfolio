@@ -108,8 +108,9 @@ export const CONCEPTS: Record<string, Concept & { jp: string; en: string; note: 
 const CONCEPT_KEY = typeof window === 'undefined' ? 'j' : (new URLSearchParams(window.location.search).get('colour') ?? 'j');
 const CONCEPT = PAL === 'j' ? CONCEPTS[CONCEPT_KEY] ?? CONCEPTS.j : CONCEPTS.j;
 if (CONCEPT.paints) for (const [k, hex] of Object.entries(CONCEPT.paints)) GENRES[k as Genre].paint = hexHsl(hex);
-/** how strong the plot wash is laid on the paper (BooksField; owner 12-17 set 30% in Figma) */
-export const WASH_ALPHA = CONCEPT.wash ?? 0.3;
+/** how strong the plot wash is laid on the paper (BooksField). 0 = no coloured ground behind the plots
+ *  (owner 12-17: 背景の ground 無しにして; before that 30%, set in Figma). A colour concept can still bring its own wash. */
+export const WASH_ALPHA = CONCEPT.wash ?? 0;
 const SK_L = CONCEPT.skL ?? 0, SK_C = CONCEPT.skC ?? 1;
 const SAT = CONCEPT.sat ?? { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05, j: 1.05 }[PAL], DL = CONCEPT.dl ?? { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2, j: -2 }[PAL];
 const CRISP = PAL === 'i' || PAL === 'j';
