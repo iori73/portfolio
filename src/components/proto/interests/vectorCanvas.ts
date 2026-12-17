@@ -57,20 +57,32 @@ export class RecPath {
       this.d.push(`${k === 0 && !this.d.length ? 'M' : 'L'}${f(x)} ${f(y)}`);
     }
   }
+  // ellipse (rotated), as polyline points like arc — the want-to-read crowns draw their tree-ring strokes with it
+  ellipse(cx: number, cy: number, rx: number, ry: number, rot: number, a0: number, a1: number, ccw = false) {
+    this.real?.ellipse(cx, cy, rx, ry, rot, a0, a1, ccw);
+    let sweep = a1 - a0;
+    if (!ccw && sweep < 0) sweep += Math.PI * 2;
+    if (ccw && sweep > 0) sweep -= Math.PI * 2;
+    const n = Math.max(2, Math.ceil(Math.abs(sweep) / 0.3)), cr = Math.cos(rot), sr = Math.sin(rot);
+    for (let k = 0; k <= n; k++) {
+      const a = a0 + (sweep * k) / n, ex = Math.cos(a) * rx, ey = Math.sin(a) * ry;
+      this.d.push(`${k === 0 ? (this.d.length ? 'L' : 'M') : 'L'}${f(cx + ex * cr - ey * sr)} ${f(cy + ex * sr + ey * cr)}`);
+    }
+  }
   closePath() { this.d.push('Z'); this.real?.closePath(); }
   toString() { return this.d.join(''); }
 }
 
 export const makePath = (): Path2D => (isVectorMode() ? (new RecPath(false) as unknown as Path2D) : new Path2D());
 
-type St = { m: M; fill: string | Grad; stroke: string; lw: number; cap: string; alpha: number; font: string; align: string; base: string; blend: string; groups: number };
+type St = { m: M; fill: string | Grad; stroke: string; lw: number; cap: string; dash: number[]; alpha: number; font: string; align: string; base: string; blend: string; groups: number };
 type Grad = { __grad: true; id: string; def: string; stops: [number, string][]; addColorStop: (o: number, c: string) => void };
 
 /** the recorder: the bits of CanvasRenderingContext2D the pictures call */
 export class SvgCtx {
   out: string[] = [];
   defs: string[] = [];
-  st: St = { m: [1, 0, 0, 1, 0, 0], fill: '#000', stroke: '#000', lw: 1, cap: 'butt', alpha: 1, font: '10px sans-serif', align: 'start', base: 'alphabetic', blend: 'source-over', groups: 0 };
+  st: St = { m: [1, 0, 0, 1, 0, 0], fill: '#000', stroke: '#000', lw: 1, cap: 'butt', dash: [], alpha: 1, font: '10px sans-serif', align: 'start', base: 'alphabetic', blend: 'source-over', groups: 0 };
   stack: St[] = [];
   path = new RecPath(false);
   canvas: { width: number; height: number };
@@ -80,6 +92,8 @@ export class SvgCtx {
   set strokeStyle(v: string) { this.st.stroke = v; } get strokeStyle() { return this.st.stroke; }
   set lineWidth(v: number) { this.st.lw = v; } get lineWidth() { return this.st.lw; }
   set lineCap(v: string) { this.st.cap = v; } get lineCap() { return this.st.cap; }
+  /** dotted lines (the planting lines): written out as stroke-dasharray */
+  setLineDash(v: number[]) { this.st.dash = [...v]; } getLineDash() { return this.st.dash; }
   set lineJoin(_: string) {}
   set globalAlpha(v: number) { this.st.alpha = v; } get globalAlpha() { return this.st.alpha; }
   set font(v: string) { this.st.font = v; } get font() { return this.st.font; }
@@ -88,7 +102,7 @@ export class SvgCtx {
   set globalCompositeOperation(v: string) { this.st.blend = v; } get globalCompositeOperation() { return this.st.blend; }
   set imageSmoothingEnabled(_: boolean) {}
 
-  save() { this.stack.push({ ...this.st, m: [...this.st.m] as M, groups: 0 }); }
+  save() { this.stack.push({ ...this.st, m: [...this.st.m] as M, dash: [...this.st.dash], groups: 0 }); }
   restore() { for (let i = 0; i < this.st.groups; i++) this.out.push('</g>'); const s = this.stack.pop(); if (s) this.st = s; }
   setTransform(a: number | DOMMatrix, b = 0, c = 0, d = 1, e = 0, g = 0) {
     this.st.m = typeof a === 'number' ? [a, b, c, d, e, g] : [a.a, a.b, a.c, a.d, a.e, a.f];
@@ -106,6 +120,7 @@ export class SvgCtx {
   quadraticCurveTo(a: number, b: number, x: number, y: number) { this.path.quadraticCurveTo(a, b, x, y); }
   bezierCurveTo(a: number, b: number, c: number, d: number, x: number, y: number) { this.path.bezierCurveTo(a, b, c, d, x, y); }
   arc(cx: number, cy: number, r: number, a0: number, a1: number, ccw?: boolean) { this.path.arc(cx, cy, r, a0, a1, ccw); }
+  ellipse(cx: number, cy: number, rx: number, ry: number, rot: number, a0: number, a1: number, ccw?: boolean) { this.path.ellipse(cx, cy, rx, ry, rot, a0, a1, ccw); }
   rect(x: number, y: number, w: number, h: number) { this.path.rect(x, y, w, h); }
   closePath() { this.path.closePath(); }
 
@@ -115,7 +130,7 @@ export class SvgCtx {
     const [hex, a] = color(kind === 'fill' ? (s.fill as string) : s.stroke);
     const op = a * s.alpha;
     if (kind === 'fill') return `fill="${hex}"${op < 1 ? ` fill-opacity="${f(op)}"` : ''}`;
-    return `fill="none" stroke="${hex}" stroke-width="${f(s.lw)}"${s.cap !== 'butt' ? ` stroke-linecap="${s.cap}"` : ''}${op < 1 ? ` stroke-opacity="${f(op)}"` : ''}`;
+    return `fill="none" stroke="${hex}" stroke-width="${f(s.lw)}"${s.cap !== 'butt' ? ` stroke-linecap="${s.cap}"` : ''}${s.dash.length ? ` stroke-dasharray="${s.dash.map(f).join(' ')}"` : ''}${op < 1 ? ` stroke-opacity="${f(op)}"` : ''}`;
   }
   private blend() { return this.st.blend === 'multiply' ? ' style="mix-blend-mode:multiply"' : ''; }
   fill(p?: Path2D | string) {

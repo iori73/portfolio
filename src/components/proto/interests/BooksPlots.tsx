@@ -1,6 +1,6 @@
 'use client';
 
-// Powers /experiment/reading-forest (Reading Log): the reading list as small multiples — one planting plot per genre, every book a tree
+// PROTOTYPE (not for main): the reading list as small multiples — one planting plot per genre, every book a tree
 // seen from above (owner's Figma 860:2687: "genre ごとに small multiples、大小さまざまな rendering、
 // ただの丸でなく樹冠を上から見て手描きした形").
 //   genre  → its own plot, and the crown's shape and paint
@@ -69,7 +69,49 @@ export const STATUS: Record<BookStatus, { jp: string; en: string; stage: Stage; 
  *      tints of the genre hue (a 7% wash loses blue and mauve), want-to-read gets a darker line of its own hue, reading = coral ring. */
 export const PAL: '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' = typeof window === 'undefined' ? 'j' : (({ old: '', a: 'a', b: 'b', c: 'c', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j' } as const)[new URLSearchParams(window.location.search).get('palette') ?? ''] ?? 'j');
 // 2026-12-16: the owner chose j (tree-ring strokes, edge from value) — it is now the default on server and client. ?palette=old shows the earlier look.
-const SAT = { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05, j: 1.05 }[PAL], DL = { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2, j: -2 }[PAL];
+/** Colour concepts on top of j (owner 12-17: 色の探索はプロトで。複数案を見比べたい). ?colour=<key> keeps j's way of painting
+ *  and changes only the hues, the light-to-dark spread, the paper and the plot wash. Compare them at /proto/interests/colours.
+ *  dentou = Japanese traditional colours (伝統色) per genre, low chroma but deep; mori = greens and blues lead, warm only for
+ *  three genres (the owner's taste: 自然の緑と青が主・暖色は少し); suri = a few print inks (risograph-like), tints of each;
+ *  noutan = today's hues with a wide light-to-dark spread (notan: deep crowns on a quiet ground). */
+type Concept = { paints?: Partial<Record<Genre, string>>; sat?: number; dl?: number; paper?: string; wash?: number;
+  /** want-to-read paint: lightness shift and chroma factor; plot tint lightness and chroma (OKLCH) */ skL?: number; skC?: number; bedL?: number; bedC?: number };
+const hexHsl = (hex: string): HSL => {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  const h = d === 0 ? 0 : mx === r ? 60 * (((g - b) / d) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+  return [Math.round((h + 360) % 360), Math.round(s * 100), Math.round(l * 100)];
+};
+export const CONCEPTS: Record<string, Concept & { jp: string; en: string; note: string; noteEn: string }> = {
+  j: { jp: '今の案（j）', en: 'Current (j)', note: '今の 16 色をそのまま。比べる基準。', noteEn: 'Today\'s 16 colours, as the baseline.' },
+  dentou: {
+    jp: '伝統色', en: 'Traditional colours', note: 'ジャンルごとに日本の伝統色を 1 つ。彩度は低く、色は深い。デザインはロゴの海松色。', noteEn: 'One Japanese traditional colour per genre: low chroma, deep. Design is the logo\'s miru green.',
+    paints: { design: '#596327', science: '#478384', business: '#2f6e4f', selfdev: '#8fae62', technology: '#2a83a2', psychology: '#745399', nature: '#1e6a4f', productivity: '#d4a72c', finance: '#c96b3c', language: '#8f8fc4', history: '#917347', culture: '#d98ea6', society: '#a8423f', philosophy: '#6c848d', relationships: '#e59c84', fiction: '#b9729f', none: '#888e7e' },
+    sat: 0.95, dl: -7, skL: -0.03, skC: 1.6, bedL: 0.91, bedC: 0.035, wash: 0.4,
+  },
+  mori: {
+    jp: '森（緑と青が主）', en: 'Forest (greens and blues lead)', note: '緑と青を主にして、暖色は 3 つ（お金・文化・人間関係）だけ。自然の中の花のように少しだけ。', noteEn: 'Greens and blues lead; only three genres (Finance, Culture, Relationships) are warm, like a few flowers in a wood.',
+    paints: { design: '#596327', science: '#3f8a86', business: '#2f6e4f', selfdev: '#86ad5a', technology: '#2f7fa8', psychology: '#4f5f9a', nature: '#1e6a4f', productivity: '#a7a83c', finance: '#d0703c', language: '#6fa6b0', history: '#76733f', culture: '#e08fa8', society: '#4f8f86', philosophy: '#5e7480', relationships: '#ec9a7e', fiction: '#5654a2', none: '#888e7e' },
+    sat: 1, dl: -5, skL: -0.03, skC: 1.6, bedC: 0.04, wash: 0.38,
+  },
+  suri: {
+    jp: '刷りもの（インク 6 色）', en: 'Print inks (six inks)', note: 'リソグラフのようにインクを 6 色だけ（青緑・緑・黄・桃・青・朱）。ジャンルは同じインクの濃い・薄いで分ける。', noteEn: 'Only six inks, as in a risograph print (teal, green, yellow, pink, blue, vermilion); genres share an ink at different strengths.',
+    paints: { design: '#3f8a4a', science: '#00838a', business: '#2b6a3a', selfdev: '#6fb26f', technology: '#0078bf', psychology: '#c2468f', nature: '#2f7f45', productivity: '#e8c02a', finance: '#e0603a', language: '#5b8fd0', history: '#c79a2a', culture: '#ef7bb5', society: '#d9502e', philosophy: '#3d6f9a', relationships: '#f0906a', fiction: '#d566a8', none: '#8a8f86' },
+    sat: 1.05, dl: -4, wash: 0.5, skL: -0.06, skC: 2.5, bedL: 0.92, bedC: 0.06,
+  },
+  noutan: {
+    jp: '濃淡（明暗の幅を大きく）', en: 'Notan (wide light to dark)', note: '色は今のまま。読んだ木を深く、地は静かに。明暗の差で見せる。', noteEn: 'Today\'s hues; read trees go deep and the ground stays quiet, so value carries the picture.',
+    sat: 1.15, dl: -15, wash: 0.18, skL: 0.06, skC: 0.5, bedL: 0.945, bedC: 0.012,
+  },
+};
+const CONCEPT_KEY = typeof window === 'undefined' ? 'j' : (new URLSearchParams(window.location.search).get('colour') ?? 'j');
+const CONCEPT = PAL === 'j' ? CONCEPTS[CONCEPT_KEY] ?? CONCEPTS.j : CONCEPTS.j;
+if (CONCEPT.paints) for (const [k, hex] of Object.entries(CONCEPT.paints)) GENRES[k as Genre].paint = hexHsl(hex);
+/** how strong the plot wash is laid on the paper (BooksField; owner 12-17 set 30% in Figma) */
+export const WASH_ALPHA = CONCEPT.wash ?? 0.3;
+const SK_L = CONCEPT.skL ?? 0, SK_C = CONCEPT.skC ?? 1;
+const SAT = CONCEPT.sat ?? { '': 1, a: 1.15, b: 1.2, c: 1.35, d: 1.25, e: 1.4, f: 1.35, g: 1, h: 1.1, i: 1.05, j: 1.05 }[PAL], DL = CONCEPT.dl ?? { '': 0, a: 0, b: -4, c: -3, d: -10, e: -14, f: -18, g: 0, h: -8, i: -2, j: -2 }[PAL];
 const CRISP = PAL === 'i' || PAL === 'j';
 /** the OKLCH hue angle of a genre paint (HSL), so a role can get its own lightness and chroma with the hue kept */
 export function okHue([h, s, l]: HSL) {
@@ -79,7 +121,14 @@ export function okHue([h, s, l]: HSL) {
   const A = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_, Bb = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_;
   return ((Math.atan2(Bb, A) * 180) / Math.PI + 360) % 360;
 }
-const ok = (L: number, C: number, base: HSL, a = 1) => `oklch(${L} ${C} ${okHue(base).toFixed(1)} / ${a})`;
+/** an OKLCH colour written out as rgb(), so the vector (SVG → Figma) export reads it too (it does not understand oklch()) */
+const ok = (L: number, C: number, base: HSL, a = 1) => {
+  const h = (okHue(base) * Math.PI) / 180, A = C * Math.cos(h), B = C * Math.sin(h);
+  const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, q = (L - 0.0894841775 * A - 1.291485548 * B) ** 3;
+  const enc = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+  const r = enc(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q), g = enc(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q), b = enc(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+};
 export const BED_WASH = { '': 0.07, a: 0, b: 0.16, c: 0.1, d: 1, e: 1, f: 1, g: 0.07, h: 1, i: 0.07, j: 1 }[PAL];
 export const TILES = PAL === 'd' || PAL === 'e' || PAL === 'f' || PAL === 'h';
 export const GRAIN = PAL === 'e' || PAL === 'f' || PAL === 'h';
@@ -92,8 +141,8 @@ export const bedFill = ([h, s, l]: HSL) => PAL === 'd' ? `hsl(${h} ${Math.min(68
   : PAL === 'e' ? `hsl(${h} ${Math.min(78, s + 30)}% ${Math.max(58, Math.min(70, l + 16))}%)`
   : PAL === 'f' ? `hsl(${h} ${Math.min(62, s + 20)}% ${Math.max(72, Math.min(80, l + 26))}%)`
   : PAL === 'h' ? `hsl(${h} ${Math.min(36, s + 4)}% ${Math.max(85, Math.min(89, l + 36))}%)`
-  : PAL === 'j' ? ok(0.915, 0.03, [h, s, l]) : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
-export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8', j: '#f2efe8' }[PAL]; // paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
+  : PAL === 'j' ? ok(CONCEPT.bedL ?? 0.915, CONCEPT.bedC ?? 0.03, [h, s, l]) : `hsla(${h} ${s}% 60% / ${BED_WASH})`;
+export const PAPER = { '': '#f2efe8', a: '#f7f6f2', b: '#f2efe8', c: '#f6f5f1', d: '#f4f1ea', e: '#f7f6f1', f: '#fbfaf7', g: '#f2efe8', h: '#f8f7f3', i: '#f2efe8', j: CONCEPT.paper ?? '#eff1f1' }[PAL]; // j = the page's own grey (owner 12-17: 黄色ぽいベージュは幼稚に見える); paper, nudged a little toward the site's grey (was #f4eee2; owner: 少しだけ灰色に寄せて)
 const BARK: HSL = [28, 26, 38];
 const DAY = 86400000;
 export const daysOn = (b: Book) => Math.max(0, (Date.parse(bookData().asOf) - Date.parse(b.added)) / DAY);
@@ -174,6 +223,14 @@ export function stroke(g: CanvasRenderingContext2D, x0: number, y0: number, x1: 
   g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(mx, my, x1, y1);
   g.lineWidth = w; g.lineCap = 'round'; g.strokeStyle = c; g.stroke();
 }
+
+/** a planting line as a straight dotted line (owner 12-17, Figma 966:35866: 畝を点線に（直線）が一番好き):
+ *  round dots of width w every `gap` px, in the line colour at 60% (the owner's Figma: 1.8 / dash 0.1, 5 / 60%) */
+export function dotted(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, c: string, w = 1.8, gap = 5) {
+  g.save(); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+  g.setLineDash([0.1, gap]); g.lineWidth = w; g.lineCap = 'round'; g.strokeStyle = c; g.stroke(); g.restore();
+}
+export const DOT_LINE = 'hsla(30 22% 45% / 0.6)';
 
 /** a point in the crown, denser toward the middle */
 function inside(r: RNG, R: number, bias = 0.75): [number, number] {
@@ -308,14 +365,14 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
     // that go round and round like tree rings, darkest at the rim and lighter toward the middle; paper specks show through
     // (owner: 線ではなく塗りの差で境を / 筆跡はぐるぐる、年輪 inspiration)
     g.save(); g.clip(shape); g.globalCompositeOperation = 'multiply';
-    g.fillStyle = ok(0.88, 0.04, base, 0.45); g.fill(shape);
+    g.fillStyle = ok(0.88 + SK_L, 0.04 * SK_C, base, 0.45); g.fill(shape);
     const rings = Math.max(3, Math.round(R / 5)), rot = r() * TAU;
     for (let k = 0; k < rings; k++) {
-      const t = k / rings, rr = R * (0.9 - t * 0.78), L = 0.79 + t * 0.09, w = Math.max(1, R * (0.14 - t * 0.05));
+      const t = k / rings, rr = R * (0.9 - t * 0.78), L = 0.79 + SK_L + t * 0.09, w = Math.max(1, R * (0.14 - t * 0.05));
       for (let arcs = 2 + Math.round(r() * 2), j = 0; j < arcs; j++) {
         const a0 = r() * TAU, span = TAU * (0.35 + r() * 0.45), ry = rr * (0.92 + jit(r, 0.04));
         g.beginPath(); g.ellipse(jit(r, R * 0.04), jit(r, R * 0.04), rr, ry, rot, a0, a0 + span);
-        g.lineWidth = w * (0.7 + r() * 0.6); g.lineCap = 'round'; g.strokeStyle = ok(L + jit(r, 0.02), 0.05 - t * 0.012, base, 0.22 + r() * 0.18); g.stroke();
+        g.lineWidth = w * (0.7 + r() * 0.6); g.lineCap = 'round'; g.strokeStyle = ok(L + jit(r, 0.02), (0.05 - t * 0.012) * SK_C, base, 0.22 + r() * 0.18); g.stroke();
       }
     }
     g.globalCompositeOperation = 'source-over';
@@ -426,10 +483,12 @@ function Plot({ genre, books, hover, setHover, en }: {
       g.scale(dpr, dpr);
       g.fillStyle = PAPER; g.fillRect(0, 0, PW, H);
       const r = mulberry(hash(genre));
-      if (!vec) for (let i = 0; i < PW * H * 0.012; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * PW, r() * H, 1, 1); }
+      if (!vec) for (let i = 0; i < PW * H * 0.012; i++) { g.fillStyle = `hsla(${PAL === "j" ? "180 6%" : "35 30%"} ${r() < 0.5 ? 72 : 99}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * PW, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.22)';
-      for (let c = 0; c < cols; c++) { const x = m + c * sp; stroke(g, x + jit(r, 1), m * 0.45, x + jit(r, 1), H - m * 0.45, 0.8, r, lineC); }
-      for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), PW - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }
+      // planting lines: straight dotted lines (owner 12-17, Figma 966:35866); was a hand-drawn curve in lineC
+      void lineC;
+      for (let c = 0; c < cols; c++) { const x = m + c * sp; dotted(g, x, m * 0.45, x, H - m * 0.45, DOT_LINE); }
+      for (let k = 0; k < rows; k++) { const y = m + k * sp; dotted(g, m * 0.45, y, PW - m * 0.45, y, DOT_LINE); }
       for (let c = 0; c < cols; c++) for (let k = 0; k < rows; k++) dab(g, m + c * sp, m + k * sp, 1.6, r, 'hsla(30 20% 40% / 0.45)');
       // plant the books, oldest first
       const step = Math.min(0.16, 3 / Math.max(1, books.length));
