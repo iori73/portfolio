@@ -1,6 +1,6 @@
 'use client';
 
-// The garden view of the reading list; powers the Reading Log thumbnail on /experiment (links to /experiment/reading-forest). Owner's Figma 861:4170, 2026-12-15.
+// PROTOTYPE (not for main): 読書は森 as a hero teaser (owner's Figma 861:4170, 2026-12-15).
 // The hero canvas (16:6.5 on PC, square on phones) holds one square plot per genre (17), packed like beds in a
 // garden: one tree spacing for every plot, so a genre with more books is a bigger square. Under it, a legend of each
 // genre's crown in full growth, and a small link to the full explanation (an Experiment entry, like the podcast DB).
@@ -12,12 +12,12 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
-type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
+type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number; dur: number; ph: number; lobes: number };
 
 const bedCache = new WeakMap<BookData, Bed[]>();
 /** the genre beds for whichever data is current (snapshot or live Notion) */
@@ -116,21 +116,22 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       g.scale(dpr, dpr);
       g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       const r = mulberry(7);
-      if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(35 30% ${r() < 0.5 ? 70 : 98}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * W, r() * H, 1, 1); }
+      if (!vec) for (let i = 0; i < W * H * 0.01; i++) { g.fillStyle = `hsla(180 6% ${r() < 0.5 ? 72 : 99}% / ${0.25 + r() * 0.3})` /* neutral specks on the grey ground (were warm, hue 35) */; g.fillRect(r() * W, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.16)', dotC = 'hsla(30 20% 40% / 0.38)';
       // each bed: a faint wash of its genre colour, a hand-drawn edge, its planting lines
       const ground = (g: CanvasRenderingContext2D, b: Placed) => {
         const [hh, ss] = GENRES[b.genre].paint;
         const x0 = b.x, y0 = b.y, x1 = b.x + b.w, y1 = b.y + b.h;
         layer(g, '色 Wash', () => {
-          // rounded corners, 24px (owner: 24 corner radius)
-          const rr = Math.min(thumb ? 12 : 24, b.w / 2, b.h / 2) /* the small square thumbnail reads too round at 24 (owner: 丸みがありすぎる) */, X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
+          // square corners (owner 12-17: ここ角0にして; was 24, and 12 on the thumbnail)
+          const rr = 0, X0 = b.x, Y0 = b.y, X1 = b.x + b.w, Y1 = b.y + b.h;
           g.beginPath();
           g.moveTo(X0 + rr, Y0); g.lineTo(X1 - rr, Y0); g.quadraticCurveTo(X1, Y0, X1, Y0 + rr);
           g.lineTo(X1, Y1 - rr); g.quadraticCurveTo(X1, Y1, X1 - rr, Y1);
           g.lineTo(X0 + rr, Y1); g.quadraticCurveTo(X0, Y1, X0, Y1 - rr);
           g.lineTo(X0, Y0 + rr); g.quadraticCurveTo(X0, Y0, X0 + rr, Y0); g.closePath();
-          g.fillStyle = bedFill(GENRES[b.genre].paint); g.fill();
+          // a thin wash: 30% (owner 12-17 in Figma: 地面はもっとこんな感じで薄くていいかも)
+          g.save(); g.globalAlpha = WASH_ALPHA; g.fillStyle = bedFill(GENRES[b.genre].paint); g.fill(); g.restore();
           if (GRAIN) { // a fine print grain on the painted plot (seasonal posters)
             g.save(); g.clip();
             for (let i = 0; i < b.w * b.h * 0.05; i++) { g.fillStyle = r() < 0.5 ? 'hsla(0 0% 100% / 0.14)' : 'hsla(0 0% 0% / 0.07)'; g.fillRect(b.x + r() * b.w, b.y + r() * b.h, 1.2, 1.2); }
@@ -139,21 +140,30 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         });
         // no edge line: a bed is told apart by its wash of colour and the paths around it (owner: 外枠無くしてみて)
         layer(g, '畝 Planting lines', () => {
-          for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
-          for (let k = 0; k < b.rows; k++) { const y = b.iy + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
+          // straight dotted lines (owner 12-17, Figma 966:35866: 畝を点線に（直線）が一番好き); were hand-drawn curves in lineC
+          void lineC;
+          for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; dotted(g, x, y0 + b.sy * 0.25, x, y1 - b.sy * 0.25, DOT_LINE); }
+          for (let k = 0; k < b.rows; k++) { const y = b.iy + (k + 0.5) * b.sy; dotted(g, x0 + b.sx * 0.25, y, x1 - b.sx * 0.25, y, DOT_LINE); }
         });
         layer(g, '植え穴 Planting spots', () => {
           for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, b.ix + (c + 0.5) * b.sx, b.iy + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);
         });
       };
       if (!vec) for (const b of beds) ground(g, b);
-      const total = beds.reduce((a, b) => a + b.books.length, 0), step = 3.2 / total;
-      let n = 0;
+      // growth order (research 12-17, 木の成長とアニメーション): the plots first, then a front that spreads from one seed point
+      // across the garden in ~1.1s; trees in a plot within ±60ms of each other; ~3% sprout early (seeds that fly far);
+      // stumps a little later. Each tree grows for 0.5–0.9s, bigger crowns longer. All jitter is seeded by the title.
+      const sx0 = W * 0.12, sy0 = H * 0.3, far = Math.hypot(Math.max(sx0, W - sx0), Math.max(sy0, H - sy0));
       const trees: Tree[] = [];
       for (const b of beds) b.books.forEach((book, i) => {
         const R = radiusFor(daysOn(book), Rmax);
         const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
-        trees.push({ bed: b.genre, book, R, x: b.ix + ((i % b.cols) + 0.5) * b.sx, y: b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy, spr: s.c, half: s.half, delay: 0.2 + n++ * step });
+        const x = b.ix + ((i % b.cols) + 0.5) * b.sx, y = b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy;
+        const rr = mulberry(hash(book.title + 'grow'));
+        let delay = 0.3 + (Math.hypot(x - sx0, y - sy0) / far) * 1.1 + (rr() - 0.5) * 0.12;
+        if (rr() < 0.03) delay -= 0.15 + rr() * 0.1; // a seed that flew ahead of the front
+        if (book.status === 'Archived') delay += 0.15; // a cut stump shows late, as a ring face
+        trees.push({ bed: b.genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * (R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3) });
       });
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
@@ -183,16 +193,31 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       if (start < 0 && visible) start = now;
       const t = reduce.matches ? 1e9 : start < 0 ? 0 : (now - start) / 1000;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-      ctx.drawImage(S.bg, 0, 0);
+      // the ground is prepared first: the plots' washes come in over 0.3s (opacity only)
+      ctx.fillStyle = PAPER; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.globalAlpha = Math.min(1, t / 0.3); ctx.drawImage(S.bg, 0, 0); ctx.globalAlpha = 1;
       const hv = hoverRef.current;
       for (const p of S.trees) {
-        const k = Math.max(0, Math.min(1, (t - p.delay) / 0.9));
-        if (k <= 0) continue;
-        const e = 1 - (1 - k) ** 3, rot = (1 - e) * -0.5, sc = 0.25 + 0.75 * e;
-        ctx.globalAlpha = (hv && hv !== p.book.title ? 0.28 : 1) * Math.min(1, k * 2);
-        const cs = Math.cos(rot) * sc * S.dpr, sn = Math.sin(rot) * sc * S.dpr;
-        ctx.setTransform(cs, sn, -sn, cs, p.x * S.dpr, p.y * S.dpr);
-        ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2);
+        const u = Math.max(0, Math.min(1, (t - p.delay) / p.dur));
+        if (u <= 0) continue;
+        const dim = hv && hv !== p.book.title ? 0.28 : 1;
+        ctx.setTransform(S.dpr, 0, 0, S.dpr, p.x * S.dpr, p.y * S.dpr);
+        if (u >= 1) { ctx.globalAlpha = dim; ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2); continue; }
+        // a crown grows from the centre outward, newest growth on the outside, along a Chapman–Richards curve
+        // (S-shaped, fastest near a quarter of the way, no overshoot); its edge is lobed, like branch clusters
+        const e = ((1 - Math.exp(-4 * u)) / (1 - Math.exp(-4))) ** 2.5;
+        const rc = p.half * (0.04 + 1.0 * e);
+        ctx.save();
+        ctx.beginPath();
+        for (let j = 0; j <= 36; j++) {
+          const a = (j / 36) * Math.PI * 2, r = rc * (1 + 0.1 * (1 - e) * Math.sin(p.lobes * a + p.ph));
+          if (j === 0) ctx.moveTo(r * Math.cos(a), r * Math.sin(a)); else ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+        }
+        ctx.clip();
+        const sc = 0.88 + 0.12 * e;
+        ctx.globalAlpha = dim * Math.min(1, u * 5);
+        ctx.drawImage(p.spr, -p.half * sc, -p.half * sc, p.half * 2 * sc, p.half * 2 * sc);
+        ctx.restore();
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
     };
@@ -200,7 +225,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
     const loop = (now: number) => {
       draw(now);
       const S = state.current;
-      const growing = S && (start < 0 || (now - start) / 1000 < (S.trees.at(-1)?.delay ?? 0) + 1.2);
+      const growing = S && (start < 0 || (now - start) / 1000 < S.trees.reduce((m, q) => Math.max(m, q.delay + q.dur), 0.3) + 0.1);
       raf = visible && !document.hidden && !reduce.matches && growing ? requestAnimationFrame(loop) : 0;
     };
     const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
@@ -229,6 +254,12 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const { getBodyFontClass } = useBodyFont();
   // the fade ends in the page's own colour (the body's, which is not the --background token)
   const [pageBg, setPageBg] = useState('rgb(239, 241, 241)');
+  // an eased fade (no visible starting line), shorter, so the last row of plots still reads (owner 12-17: Figma の方が良い)
+  const fadeTo = (c: string) => {
+    const m = c.match(/\d+(\.\d+)?/g) ?? ['239', '241', '241'];
+    const rgb = m.slice(0, 3).join(' ');
+    return `linear-gradient(to bottom, ${[0, 0.06, 0.2, 0.42, 0.68, 0.88, 1].map((a, i) => `rgb(${rgb} / ${a}) ${Math.round((i / 6) * 100)}%`).join(', ')})`;
+  };
   useEffect(() => { setPageBg(getComputedStyle(document.body).backgroundColor); }, []);
 
   return (
@@ -269,7 +300,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           );
         })()}
       </div>
-      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to bottom, transparent, ${pageBg})` }} />}
+      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20" style={{ background: fadeTo(pageBg) }} />}
       </div>
 
       {!thumb && (
