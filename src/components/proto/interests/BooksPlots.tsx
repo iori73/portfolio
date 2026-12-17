@@ -88,7 +88,7 @@ export const CONCEPTS: Record<string, Concept & { jp: string; en: string; note: 
   dentou: {
     jp: '伝統色', en: 'Traditional colours', note: 'ジャンルごとに日本の伝統色を 1 つ。彩度は低く、色は深い。デザインはロゴの海松色。', noteEn: 'One Japanese traditional colour per genre: low chroma, deep. Design is the logo\'s miru green.',
     paints: { design: '#596327', science: '#478384', business: '#2f6e4f', selfdev: '#8fae62', technology: '#2a83a2', psychology: '#745399', nature: '#1e6a4f', productivity: '#d4a72c', finance: '#c96b3c', language: '#8f8fc4', history: '#917347', culture: '#d98ea6', society: '#a8423f', philosophy: '#6c848d', relationships: '#e59c84', fiction: '#b9729f', none: '#888e7e' },
-    sat: 0.95, dl: -7, skL: -0.03, skC: 1.6, bedL: 0.91, bedC: 0.035, wash: 0.4,
+    sat: 0.95, dl: -7, skL: -0.03, skC: 1.6, bedL: 0.91, bedC: 0.035, wash: 0, // no coloured ground (owner 12-17: 背景の ground 無しにして); the compare page showed 0.4
   },
   mori: {
     jp: '森（緑と青が主）', en: 'Forest (greens and blues lead)', note: '緑と青を主にして、暖色は 3 つ（お金・文化・人間関係）だけ。自然の中の花のように少しだけ。', noteEn: 'Greens and blues lead; only three genres (Finance, Culture, Relationships) are warm, like a few flowers in a wood.',
@@ -105,7 +105,8 @@ export const CONCEPTS: Record<string, Concept & { jp: string; en: string; note: 
     sat: 1.15, dl: -15, wash: 0.18, skL: 0.06, skC: 0.5, bedL: 0.945, bedC: 0.012,
   },
 };
-const CONCEPT_KEY = typeof window === 'undefined' ? 'j' : (new URLSearchParams(window.location.search).get('colour') ?? 'j');
+// 2026-12-17: the owner chose dentou (色：伝統色 がいいなあ) — the default on server and client; ?colour=j shows the earlier hues.
+const CONCEPT_KEY = typeof window === 'undefined' ? 'dentou' : (new URLSearchParams(window.location.search).get('colour') ?? 'dentou');
 const CONCEPT = PAL === 'j' ? CONCEPTS[CONCEPT_KEY] ?? CONCEPTS.j : CONCEPTS.j;
 if (CONCEPT.paints) for (const [k, hex] of Object.entries(CONCEPT.paints)) GENRES[k as Genre].paint = hexHsl(hex);
 /** how strong the plot wash is laid on the paper (BooksField). 0 = no coloured ground behind the plots
@@ -348,7 +349,7 @@ function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r
  *  one so the ring can be judged before Notion has a Progress column (owner 12-17: 途中のものは周りの円を ring として何%まで読んでいるか) */
 const PROGRESS_DEMO = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('progress') === 'demo';
 export const progressFor = (b: { title: string; status: BookStatus; progress: number | null }) =>
-  b.progress ?? (PROGRESS_DEMO && (b.status === 'Reading' || b.status === 'Paused') ? 0.1 + (hash(b.title) % 85) / 100 : null);
+  b.status !== 'Reading' && b.status !== 'Paused' ? null : b.progress ?? (PROGRESS_DEMO ? 0.1 + (hash(b.title) % 85) / 100 : null);
 
 /** reading / paused with a known progress: a faint full ring for the whole book, and over it the part read, drawn
  *  clockwise from the top like a progress ring (half read = half the ring) */

@@ -19,15 +19,21 @@ export const plain = (p?: Prop): string => {
   if (p.type === 'multi_select') return ((p.multi_select as { name: string }[]) ?? []).map((o) => o.name).join(', ');
   return '';
 };
+const dateOf = (p?: Prop, full = false) => { const d = (p?.date as { start: string } | null)?.start ?? null; return d && !full ? d.slice(0, 10) : d; };
 const num = (p?: Prop) => (typeof p?.number === 'number' ? (p.number as number) : null);
-/** 0–1: a "Progress" number (a percent-formatted column gives 0–1, a plain one 0–100), else pages read ÷ Total Pages */
+/** 0–1, from the progress the owner's Kindle / Audible sync already writes (percent, 0–100; the most recently synced one wins),
+ *  else Current Page ÷ Total Pages, else a numeric "Progress" (a 0–1 formula result, or 0–100) */
+const pct = (p?: Prop) => { const n = num(p); return n === null ? null : Math.max(0, Math.min(1, n / 100)); };
 const progressOf = (pr: Record<string, Prop>): number | null => {
-  const p = num(pr.Progress);
-  if (p !== null) return Math.max(0, Math.min(1, p > 1 ? p / 100 : p));
-  const read = num(pr['Pages Read']) ?? num(pr['Current Page']), total = num(pr['Total Pages']);
-  return read !== null && total ? Math.max(0, Math.min(1, read / total)) : null;
+  const synced = [[pct(pr['Kindle Progress Percent']), dateOf(pr['Kindle Synced At'], true)], [pct(pr['Audible Progress Percent']), dateOf(pr['Audible Synced At'], true)]] as const;
+  const got = synced.filter(([v]) => v !== null).sort((a, b) => (b[1] ?? '').localeCompare(a[1] ?? ''));
+  if (got.length) return got[0][0];
+  const read = num(pr['Current Page']) ?? num(pr['Pages Read']), total = num(pr['Total Pages']);
+  if (read !== null && total) return Math.max(0, Math.min(1, read / total));
+  const f = pr.Progress?.type === 'formula' ? (pr.Progress.formula as { type: string; number?: number | null } | null) : null;
+  const p = f?.type === 'number' && typeof f.number === 'number' ? f.number : num(pr.Progress);
+  return p === null ? null : Math.max(0, Math.min(1, p > 1 ? p / 100 : p));
 };
-const dateOf = (p?: Prop) => ((p?.date as { start: string } | null)?.start ?? null)?.slice(0, 10) ?? null;
 
 /** rows in the same shape as the snapshot (BookRow), exported for the parser test */
 export function rowsFromPages(pages: Page[], genreName: (id: string) => string | undefined): BookRow[] {
