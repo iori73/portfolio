@@ -75,14 +75,14 @@ export class RecPath {
 
 export const makePath = (): Path2D => (isVectorMode() ? (new RecPath(false) as unknown as Path2D) : new Path2D());
 
-type St = { m: M; fill: string | Grad; stroke: string; lw: number; cap: string; alpha: number; font: string; align: string; base: string; blend: string; groups: number };
+type St = { m: M; fill: string | Grad; stroke: string; lw: number; cap: string; dash: number[]; alpha: number; font: string; align: string; base: string; blend: string; groups: number };
 type Grad = { __grad: true; id: string; def: string; stops: [number, string][]; addColorStop: (o: number, c: string) => void };
 
 /** the recorder: the bits of CanvasRenderingContext2D the pictures call */
 export class SvgCtx {
   out: string[] = [];
   defs: string[] = [];
-  st: St = { m: [1, 0, 0, 1, 0, 0], fill: '#000', stroke: '#000', lw: 1, cap: 'butt', alpha: 1, font: '10px sans-serif', align: 'start', base: 'alphabetic', blend: 'source-over', groups: 0 };
+  st: St = { m: [1, 0, 0, 1, 0, 0], fill: '#000', stroke: '#000', lw: 1, cap: 'butt', dash: [], alpha: 1, font: '10px sans-serif', align: 'start', base: 'alphabetic', blend: 'source-over', groups: 0 };
   stack: St[] = [];
   path = new RecPath(false);
   canvas: { width: number; height: number };
@@ -92,6 +92,8 @@ export class SvgCtx {
   set strokeStyle(v: string) { this.st.stroke = v; } get strokeStyle() { return this.st.stroke; }
   set lineWidth(v: number) { this.st.lw = v; } get lineWidth() { return this.st.lw; }
   set lineCap(v: string) { this.st.cap = v; } get lineCap() { return this.st.cap; }
+  /** dotted lines (the planting lines): written out as stroke-dasharray */
+  setLineDash(v: number[]) { this.st.dash = [...v]; } getLineDash() { return this.st.dash; }
   set lineJoin(_: string) {}
   set globalAlpha(v: number) { this.st.alpha = v; } get globalAlpha() { return this.st.alpha; }
   set font(v: string) { this.st.font = v; } get font() { return this.st.font; }
@@ -100,7 +102,7 @@ export class SvgCtx {
   set globalCompositeOperation(v: string) { this.st.blend = v; } get globalCompositeOperation() { return this.st.blend; }
   set imageSmoothingEnabled(_: boolean) {}
 
-  save() { this.stack.push({ ...this.st, m: [...this.st.m] as M, groups: 0 }); }
+  save() { this.stack.push({ ...this.st, m: [...this.st.m] as M, dash: [...this.st.dash], groups: 0 }); }
   restore() { for (let i = 0; i < this.st.groups; i++) this.out.push('</g>'); const s = this.stack.pop(); if (s) this.st = s; }
   setTransform(a: number | DOMMatrix, b = 0, c = 0, d = 1, e = 0, g = 0) {
     this.st.m = typeof a === 'number' ? [a, b, c, d, e, g] : [a.a, a.b, a.c, a.d, a.e, a.f];
@@ -128,7 +130,7 @@ export class SvgCtx {
     const [hex, a] = color(kind === 'fill' ? (s.fill as string) : s.stroke);
     const op = a * s.alpha;
     if (kind === 'fill') return `fill="${hex}"${op < 1 ? ` fill-opacity="${f(op)}"` : ''}`;
-    return `fill="none" stroke="${hex}" stroke-width="${f(s.lw)}"${s.cap !== 'butt' ? ` stroke-linecap="${s.cap}"` : ''}${op < 1 ? ` stroke-opacity="${f(op)}"` : ''}`;
+    return `fill="none" stroke="${hex}" stroke-width="${f(s.lw)}"${s.cap !== 'butt' ? ` stroke-linecap="${s.cap}"` : ''}${s.dash.length ? ` stroke-dasharray="${s.dash.map(f).join(' ')}"` : ''}${op < 1 ? ` stroke-opacity="${f(op)}"` : ''}`;
   }
   private blend() { return this.st.blend === 'multiply' ? ' style="mix-blend-mode:multiply"' : ''; }
   fill(p?: Path2D | string) {

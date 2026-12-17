@@ -12,7 +12,7 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN, WASH_ALPHA } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
@@ -140,8 +140,10 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         });
         // no edge line: a bed is told apart by its wash of colour and the paths around it (owner: 外枠無くしてみて)
         layer(g, '畝 Planting lines', () => {
-          for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; stroke(g, x + jit(r, 0.6), y0 + b.sy * 0.25, x + jit(r, 0.6), y1 - b.sy * 0.25, 0.6, r, lineC); }
-          for (let k = 0; k < b.rows; k++) { const y = b.iy + (k + 0.5) * b.sy; stroke(g, x0 + b.sx * 0.25, y + jit(r, 0.6), x1 - b.sx * 0.25, y + jit(r, 0.6), 0.6, r, lineC); }
+          // straight dotted lines (owner 12-17, Figma 966:35866: 畝を点線に（直線）が一番好き); were hand-drawn curves in lineC
+          void lineC;
+          for (let c = 0; c < b.cols; c++) { const x = b.ix + (c + 0.5) * b.sx; dotted(g, x, y0 + b.sy * 0.25, x, y1 - b.sy * 0.25, DOT_LINE); }
+          for (let k = 0; k < b.rows; k++) { const y = b.iy + (k + 0.5) * b.sy; dotted(g, x0 + b.sx * 0.25, y, x1 - b.sx * 0.25, y, DOT_LINE); }
         });
         layer(g, '植え穴 Planting spots', () => {
           for (let c = 0; c < b.cols; c++) for (let k = 0; k < b.rows; k++) dab(g, b.ix + (c + 0.5) * b.sx, b.iy + (k + 0.5) * b.sy, Math.max(0.8, sp * 0.045), r, dotC);

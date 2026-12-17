@@ -224,6 +224,14 @@ export function stroke(g: CanvasRenderingContext2D, x0: number, y0: number, x1: 
   g.lineWidth = w; g.lineCap = 'round'; g.strokeStyle = c; g.stroke();
 }
 
+/** a planting line as a straight dotted line (owner 12-17, Figma 966:35866: 畝を点線に（直線）が一番好き):
+ *  round dots of width w every `gap` px, in the line colour at 60% (the owner's Figma: 1.8 / dash 0.1, 5 / 60%) */
+export function dotted(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, c: string, w = 1.8, gap = 5) {
+  g.save(); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+  g.setLineDash([0.1, gap]); g.lineWidth = w; g.lineCap = 'round'; g.strokeStyle = c; g.stroke(); g.restore();
+}
+export const DOT_LINE = 'hsla(30 22% 45% / 0.6)';
+
 /** a point in the crown, denser toward the middle */
 function inside(r: RNG, R: number, bias = 0.75): [number, number] {
   const a = r() * TAU, d = R * Math.pow(r(), bias);
@@ -477,8 +485,10 @@ function Plot({ genre, books, hover, setHover, en }: {
       const r = mulberry(hash(genre));
       if (!vec) for (let i = 0; i < PW * H * 0.012; i++) { g.fillStyle = `hsla(${PAL === "j" ? "180 6%" : "35 30%"} ${r() < 0.5 ? 72 : 99}% / ${0.25 + r() * 0.3})`; g.fillRect(r() * PW, r() * H, 1, 1); }
       const lineC = 'hsla(30 22% 45% / 0.22)';
-      for (let c = 0; c < cols; c++) { const x = m + c * sp; stroke(g, x + jit(r, 1), m * 0.45, x + jit(r, 1), H - m * 0.45, 0.8, r, lineC); }
-      for (let k = 0; k < rows; k++) { const y = m + k * sp; stroke(g, m * 0.45, y + jit(r, 1), PW - m * 0.45, y + jit(r, 1), 0.8, r, lineC); }
+      // planting lines: straight dotted lines (owner 12-17, Figma 966:35866); was a hand-drawn curve in lineC
+      void lineC;
+      for (let c = 0; c < cols; c++) { const x = m + c * sp; dotted(g, x, m * 0.45, x, H - m * 0.45, DOT_LINE); }
+      for (let k = 0; k < rows; k++) { const y = m + k * sp; dotted(g, m * 0.45, y, PW - m * 0.45, y, DOT_LINE); }
       for (let c = 0; c < cols; c++) for (let k = 0; k < rows; k++) dab(g, m + c * sp, m + k * sp, 1.6, r, 'hsla(30 20% 40% / 0.45)');
       // plant the books, oldest first
       const step = Math.min(0.16, 3 / Math.max(1, books.length));
