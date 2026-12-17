@@ -454,7 +454,7 @@ export function toBooks(rows: BookRow[]): Book[] {
     if (HIDDEN.some((h) => r0[0].trim().startsWith(h))) continue;
     // the title keeps its own spacing (full-width spaces included); only the merge key is folded
     const entered = r0[0].replace(/\s*\n\s*/g, ' ').trim();
-    const r: BookRow = [tidyTitle(entered.replace(/ *Kindle版$/, '')), fixAuthor(r0[1].replace(/[\s\u00a0\u3000]+/g, ' ').trim()), r0[2], r0[3], r0[4], r0[5], r0[6]];
+    const r: BookRow = [tidyTitle(entered.replace(/ *Kindle版$/, '')), fixAuthor(r0[1].replace(/[\s\u00a0\u3000]+/g, ' ').trim()), r0[2], r0[3], r0[4], r0[5], r0[6], r0[7] ?? null];
     const tidied = r[0];
     const same = SAME_BOOK.find(([start]) => r[0].startsWith(start));
     if (same) r[0] = same[1];
