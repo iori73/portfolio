@@ -19,6 +19,14 @@ export const plain = (p?: Prop): string => {
   if (p.type === 'multi_select') return ((p.multi_select as { name: string }[]) ?? []).map((o) => o.name).join(', ');
   return '';
 };
+const num = (p?: Prop) => (typeof p?.number === 'number' ? (p.number as number) : null);
+/** 0–1: a "Progress" number (a percent-formatted column gives 0–1, a plain one 0–100), else pages read ÷ Total Pages */
+const progressOf = (pr: Record<string, Prop>): number | null => {
+  const p = num(pr.Progress);
+  if (p !== null) return Math.max(0, Math.min(1, p > 1 ? p / 100 : p));
+  const read = num(pr['Pages Read']) ?? num(pr['Current Page']), total = num(pr['Total Pages']);
+  return read !== null && total ? Math.max(0, Math.min(1, read / total)) : null;
+};
 const dateOf = (p?: Prop) => ((p?.date as { start: string } | null)?.start ?? null)?.slice(0, 10) ?? null;
 
 /** rows in the same shape as the snapshot (BookRow), exported for the parser test */
@@ -32,7 +40,7 @@ export function rowsFromPages(pages: Page[], genreName: (id: string) => string |
       plain(pr.Name), plain(pr.Author), genres.length ? genres : ['none'],
       STATUSES.includes(st) ? st : 'To Read',
       typeof pr['Total Pages']?.number === 'number' ? (pr['Total Pages'].number as number) : null,
-      dateOf(pr.Completed), dateOf(pr.Acquired) ?? pg.created_time.slice(0, 10),
+      dateOf(pr.Completed), dateOf(pr.Acquired) ?? pg.created_time.slice(0, 10), progressOf(pr),
     ] as BookRow;
   }).filter((r) => r[0]);
 }

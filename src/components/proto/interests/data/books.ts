@@ -22,6 +22,8 @@ export type Book = {
   status: BookStatus;
   /** Total Pages — filled in for only a few books */
   pages: number | null;
+  /** how far through a book being read, 0–1 (Notion "Progress", or pages read ÷ Total Pages); null when not recorded */
+  progress: number | null;
   /** Completed date if read, otherwise the date it was added (YYYY-MM-DD) */
   date: string;
   /** when it was added to the list (Acquired, else created) */
@@ -359,7 +361,7 @@ export const STATUS_BY_OWNER: Record<string, { status: BookStatus; completed?: s
   'センスの哲学': { status: 'Read', completed: '2026-12-15' }, // owner, 2026-12-15: 「センスの哲学は読み終わりました」
 };
 
-export type BookRow = [string, string, Genre[], BookStatus, number | null, string | null, string];
+export type BookRow = [string, string, Genre[], BookStatus, number | null, string | null, string, (number | null)?];
 const RANK: Record<BookStatus, number> = { Read: 4, Reading: 3, Paused: 2, Archived: 1, 'To Read': 0 };
 
 /** One book entered under different titles (Kindle and paper editions, typos, romanised) → one tree. Matched on the start of the title. (bug review of #309) */
@@ -467,8 +469,9 @@ export function toBooks(rows: BookRow[]): Book[] {
     cur[1] = cur[1] || r[1]; cur[4] = cur[4] ?? r[4];
     cur[5] = [cur[5], r[5]].filter((x): x is string => !!x).sort().at(-1) ?? null;
     cur[6] = [cur[6], r[6]].sort()[0];
+    cur[7] = cur[7] ?? r[7] ?? null;
   }
-  return [...byTitle.values()].map(([title, author, g0, status0, pages, completed0, added]) => {
+  return [...byTitle.values()].map(([title, author, g0, status0, pages, completed0, added, progress]) => {
     const al = [...(aliases.get(title.replace(/\s+/g, ' ')) ?? [])];
     // the lists below may be keyed by the shown title or by any title the book was entered under
     const pick = <T,>(m: Record<string, T>) => m[title] ?? al.map((a) => m[a]).find((v) => v !== undefined);
@@ -477,7 +480,7 @@ export function toBooks(rows: BookRow[]): Book[] {
     const up = pick(STATUS_BY_OWNER);
     const ahead = up && RANK[up.status] > RANK[status0];
     const status = ahead ? up.status : status0, completed = ahead ? up.completed ?? completed0 : completed0;
-    return { title, author, category: g[0], also: g.slice(1), status, pages, date: completed ?? added, added, aliases: al };
+    return { title, author, category: g[0], also: g.slice(1), status, pages, progress: progress ?? null, date: completed ?? added, added, aliases: al };
   }).sort((x, y) => x.date.localeCompare(y.date));
 }
 

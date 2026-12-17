@@ -344,7 +344,22 @@ function outline(g: CanvasRenderingContext2D, R: number, base: HSL, a: number, r
 }
 
 /** one book in one plot, centred on (0,0) */
-export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number) {
+/** how far through each book being read, for drawing: the book's own progress, or (proto preview ?progress=demo) a made-up
+ *  one so the ring can be judged before Notion has a Progress column (owner 12-17: 途中のものは周りの円を ring として何%まで読んでいるか) */
+const PROGRESS_DEMO = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('progress') === 'demo';
+export const progressFor = (b: { title: string; status: BookStatus; progress: number | null }) =>
+  b.progress ?? (PROGRESS_DEMO && (b.status === 'Reading' || b.status === 'Paused') ? 0.1 + (hash(b.title) % 85) / 100 : null);
+
+/** reading / paused with a known progress: a faint full ring for the whole book, and over it the part read, drawn
+ *  clockwise from the top like a progress ring (half read = half the ring) */
+function progressRing(g: CanvasRenderingContext2D, R: number, p: number, w: number, c: string, faint: string) {
+  g.save(); g.lineWidth = w; g.lineCap = 'round';
+  g.beginPath(); g.ellipse(0, 0, R, R * 0.96, 0, 0, TAU); g.strokeStyle = faint; g.stroke();
+  if (p > 0) { g.beginPath(); g.ellipse(0, 0, R, R * 0.96, 0, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, p)); g.strokeStyle = c; g.stroke(); }
+  g.restore();
+}
+
+export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, progress: number | null = null) {
   const r = mulberry(seed), S = STATUS[status], fade = S.muted ? 0.55 : 0, base = GENRES[genre].paint;
   // each part is a named layer when recorded as vectors (Figma): 樹冠 Crown, 輪郭 Outline, 下描き Sketch, 切り株 Stump
   if (S.stage === 'tree') layer(g, '樹冠 Crown', () => {
@@ -355,6 +370,7 @@ export function drawBook(g: CanvasRenderingContext2D, genre: Genre, also: Genre[
   else if (S.stage === 'young') {
     layer(g, '輪郭 Outline (full size)', () => PAL === 'f' && status === 'Reading'
       ? (g.lineWidth = Math.max(1.2, R * 0.06), g.strokeStyle = col(CORAL, 0, 0.95), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
+      : PAL === 'j' && progress !== null ? progressRing(g, R, progress, Math.max(1.3, R * 0.06), status === 'Reading' ? ok(0.42, 0.07, base, 0.95) : ok(0.6, 0.04, base, 0.8), ok(0.8, 0.03, base, status === 'Reading' ? 0.45 : 0.3))
       : PAL === 'j' && status === 'Reading' ? (g.lineWidth = Math.max(1.1, R * 0.045), g.strokeStyle = ok(0.42, 0.07, base, 0.9) /* own hue, not coral (owner: 赤は違和感) */, g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : PAL === 'h' && status === 'Reading' ? (g.lineWidth = Math.max(1.3, R * 0.06), g.strokeStyle = col(CORAL, 6, 0.8), g.stroke(lumpy(0, 0, R, R * 0.96, r, 0.8)))
       : outline(g, R, base, 0.45, r, fade));
@@ -429,12 +445,12 @@ function sketchTrial(g: CanvasRenderingContext2D, R: number, base: HSL, papers: 
 /** crown radius for the days a book has been on the list: the longer, the bigger (never smaller than a third) */
 export const radiusFor = (days: number, Rmax: number) => Rmax * (0.36 + 0.64 * Math.sqrt(days / maxDays()));
 
-export function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number) {
+export function sprite(genre: Genre, also: Genre[], status: BookStatus, R: number, seed: number, dpr: number, progress: number | null = null) {
   const half = R * 1.3 + 3, S = Math.ceil(half * 2 * dpr);
   const c = makeCanvas(S, S);
   const g = c.getContext('2d') as CanvasRenderingContext2D;
   g.translate(S / 2, S / 2); g.scale(dpr, dpr);
-  drawBook(g, genre, also, status, R, seed);
+  drawBook(g, genre, also, status, R, seed, progress);
   return { c, half };
 }
 
@@ -495,7 +511,7 @@ function Plot({ genre, books, hover, setHover, en }: {
       const step = Math.min(0.16, 3 / Math.max(1, books.length));
       const trees = books.map((b, i) => {
         const R = radiusFor(daysOn(b), Rmax);
-        const s = sprite(genre, [b.category, ...b.also].filter((k) => k !== genre), b.status, R, hash(b.title + genre), dpr);
+        const s = sprite(genre, [b.category, ...b.also].filter((k) => k !== genre), b.status, R, hash(b.title + genre), dpr, progressFor(b));
         return { book: b, R, x: m + (i % cols) * sp, y: m + Math.floor(i / cols) * sp, spr: s.c, half: s.half, delay: 0.15 + i * step };
       });
       state.current = { bg, trees, W: PW, CW: W, H, dpr };
@@ -606,7 +622,7 @@ function Plot({ genre, books, hover, setHover, en }: {
                 </>);
               })()}
               {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
-              <p className="mt-1 text-body-sm text-white/80">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
+              <p className="mt-1 text-body-sm text-white/80">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}{progressFor(b) !== null && b.status !== 'Read' ? ` ${Math.round((progressFor(b) as number) * 100)}%` : ''}</p>
               <p className="text-body-sm text-white/60">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
             </Bubble>
           );
@@ -618,8 +634,8 @@ function Plot({ genre, books, hover, setHover, en }: {
 
 /* ------------------------------------------------------------------ legend */
 
-export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20, size = 46, label }: {
-  genre: Genre; also?: Genre[]; status?: BookStatus; days?: number; Rmax?: number; size?: number; label: string;
+export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20, size = 46, label, progress = null }: {
+  genre: Genre; also?: Genre[]; status?: BookStatus; days?: number; Rmax?: number; size?: number; label: string; progress?: number | null;
 }) {
   const days = days0 ?? maxDays() * 0.5;
   const ref = useRef<HTMLCanvasElement>(null);
@@ -628,7 +644,7 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
     if (isVectorMode()) {
       const v = new VecCanvas(size, size), vg = v.getContext();
       vg.translate(size / 2, size / 2);
-      drawBook(vg, genre, also, status, radiusFor(days, Rmax), hash(label));
+      drawBook(vg, genre, also, status, radiusFor(days, Rmax), hash(label), progress);
       setSvg(v.ctx.svg()); return;
     }
     const cv = ref.current; if (!cv) return;
@@ -637,38 +653,46 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
     const g = cv.getContext('2d') as CanvasRenderingContext2D;
     g.clearRect(0, 0, cv.width, cv.height);
     g.setTransform(dpr, 0, 0, dpr, size / 2 * dpr, size / 2 * dpr);
-    drawBook(g, genre, also, status, radiusFor(days, Rmax), hash(label));
-  }, [genre, also, status, days, Rmax, size, label]);
+    drawBook(g, genre, also, status, radiusFor(days, Rmax), hash(label), progress);
+  }, [genre, also, status, days, Rmax, size, label, progress]);
   if (svg) return <span role="img" aria-label={label} className="shrink-0 [&>svg]:block" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />;
   return <canvas ref={ref} role="img" aria-label={label} style={{ width: size, height: size }} className="shrink-0" />;
 }
 
 function Legend({ en }: { en: boolean }) {
+  // the progress ring only once some book has a progress (or in the proto preview), so the key never shows what the garden doesn't
+  // the demo flag is read after hydration, so the server and the first client render agree
+  const [demo, setDemo] = useState(false);
+  useEffect(() => { if (PROGRESS_DEMO) setDemo(true); }, []);
+  const ring = demo || bookData().books.some((b) => b.progress !== null);
+  const oldest = maxDays(), years = Math.round((oldest / 365) * 2) / 2; // the biggest tree on the scale: the book on the list longest
   return (
     <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] p-5 text-body-sm text-ink md:grid-cols-3 md:p-6" style={{ backgroundColor: PAPER }}>
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Size = time on the list' : <>大きさ＝リストに入れてからの長さ<span className="block font-normal text-ink-tertiary">Size = time on the list</span></>}</p>
+        <p className="font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
         {/* room between the three so the captions don't run together (owner: キャプションがつながっているように見える) */}
         <div className="flex items-end gap-8">
-          {([[30, '1か月', '1 month'], [180, '半年', '6 months'], [730, '2年', '2 years']] as const).map(([d, jp, en_]) => (
-            <span key={d} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, maxDays())} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
+          {/* the last one is the oldest book, so the key ends where the garden does (owner: 2年以上では？) */}
+          {([[30, '1か月', '1 month'], [365, '1年', '1 year'], [oldest, `約${years}年（最長）`, `about ${years} years (longest)`]] as const).map(([d, jp, en_]) => (
+            <span key={jp} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, oldest)} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
           ))}
         </div>
       </div>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Painting = status' : <>塗り方＝状態<span className="block font-normal text-ink-tertiary">Painting = status</span></>}</p>
+        {ring && <p className="text-ink-secondary">{en ? 'For a book in progress, the ring shows how far I have read: half a ring = halfway.' : '読書中の本は、周りの輪が読んだところまでを表す（半分の輪＝半分まで）'}</p>}
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
           {(['Read', 'Reading', 'To Read', 'Paused', 'Archived'] as BookStatus[]).map((s) => (
-            <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} /><span className="leading-tight">{en ? STATUS[s].en : <>{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></>}</span></li>
+            <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} progress={ring && (s === 'Reading' || s === 'Paused') ? 0.5 : null} /><span className="leading-tight">{en ? STATUS[s].en : <>{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></>}</span></li>
           ))}
         </ul>
       </div>
       {/* three equal columns, each a heading and then its key, all aligned to the top (owner: 3つ目だけtop alignedじゃない / 幅がそれぞれ異なる) */}
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Mixed paint = two genres' : <>絵の具が混ざる＝2つのジャンル<span className="block font-normal text-ink-tertiary">Mixed paint = two genres</span></>}</p>
+        <p className="font-medium">{en ? 'Mixed paint = more than one genre' : <>絵の具が混ざる＝2つ以上のジャンル<span className="block font-normal text-ink-tertiary">Mixed paint = more than one genre</span></>}</p>
         <div className="flex items-center gap-2">
           <Mini genre="design" also={['psychology']} label="Two genres" />
-          <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in two genres is planted in both plots.' : <>2つのジャンルの本は、どちらの区画にも植えてある。</>}</p>
+          <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in several genres is planted in each of their plots.' : <>複数のジャンルにまたがる本はそれぞれの区画に植えてある</>}</p>
         </div>
       </div>
     </div>
@@ -733,10 +757,10 @@ export default function BooksPlots() {
           )}
         </div>
         {en ? (
-          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size how long it has been on the list, the painting its status (read = fully painted, want to read = pale rings, like a young tree&apos;s growth rings). Oldest first, from the top left.</p>
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
-            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに入れてからの長さ、塗り方が状態（読了＝しっかり塗った木、読みたい＝年輪のような淡い塗り）。<span className="inline-block">左上から古い順。</span>
+            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>

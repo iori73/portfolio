@@ -12,7 +12,7 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE, progressFor } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
@@ -157,7 +157,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       const trees: Tree[] = [];
       for (const b of beds) b.books.forEach((book, i) => {
         const R = radiusFor(daysOn(book), Rmax);
-        const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr);
+        const s = sprite(b.genre, [book.category, ...book.also].filter((k) => k !== b.genre), book.status, R, hash(book.title + b.genre), dpr, progressFor(book));
         const x = b.ix + ((i % b.cols) + 0.5) * b.sx, y = b.iy + (Math.floor(i / b.cols) + 0.5) * b.sy;
         const rr = mulberry(hash(book.title + 'grow'));
         let delay = 0.3 + (Math.hypot(x - sx0, y - sy0) / far) * 1.1 + (rr() - 0.5) * 0.12;
@@ -316,7 +316,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           ))}
         </ul>
         {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
-        <a href={href} className={`shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
+        <a href={href} className={`max-w-full shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
           {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
           {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
         </a>
