@@ -3,7 +3,9 @@
 // the genre database that Books' Genre relation points to (set in Vercel, never in the repo). Without access to the
 // genre database Notion returns empty relations, so the read is rejected. Without the token, or if Notion fails,
 // the pages draw the 2026-12-15 snapshot.
-// Only these fields are read into the site: Name, Author, Genre, Status, Total Pages, Completed, Acquired (else created).
+// Only these fields are read into the site: Name, Author, Genre, Status, Total Pages, Completed, Acquired (else created),
+// and for the progress ring: Kindle Progress Percent / Kindle Synced At, Audible Progress Percent / Audible Synced At,
+// Current Page, Total Pages (else a numeric Progress).
 // Recommenders, tags, notes, ratings and links are never copied.
 import { unstable_cache } from 'next/cache';
 import { toBooks, type BookData } from '@/src/components/proto/interests/data/books';
@@ -48,7 +50,7 @@ async function readNotion(token: string): Promise<BookData> {
   return { books, asOf: new Date().toISOString().slice(0, 10), live: true };
 }
 
-const cachedRead = unstable_cache(readNotion, ['notion-books-v2'], { revalidate: 86400, tags: ['notion-books'] });
+const cachedRead = unstable_cache(readNotion, ['notion-books-v3'], { revalidate: 86400, tags: ['notion-books'] });
 
 /** the live Books data, read from Notion at most once a day; null → draw the snapshot */
 export async function getLiveBookData(): Promise<BookData | null> {
