@@ -353,6 +353,22 @@ export const GENRE_BY_CLAUDE: Record<string, Genre[]> = {
   'キレる！': ['psychology', 'science'],
   '失敗の科学 失敗から学習する組織、学習できない組織': ['psychology', 'business'],
   '48 Laws of Power': ['relationships', 'society'],
+  // 2026-12-17: books added after the snapshot that still had no genre in Notion (the 未分類 plot), same rule
+  "Winning the Loser's Game": ['finance'],
+  'A History of Japan': ['history', 'culture'],
+  '外資系コンサルの知的生産術 プロだけが知る「99の心得」': ['business', 'productivity'],
+  '自然はすごい': ['nature'],
+  'Taming Silicon Valley': ['technology', 'society'],
+  'A Theory of Human Motivation': ['psychology'],
+  '拝啓人事部長殿(サイボウズ式ブックス)': ['business', 'society'],
+  'いっきに学び直す日本史　【合本版】': ['history'],
+  '忘れられた日本人': ['culture', 'history'],
+  'The McKinsey Way': ['business'],
+  'ブラックマーケティング 賢い人でも、脳は簡単にだまされる': ['psychology', 'business'],
+  '「空気」の研究': ['society', 'culture'],
+  '飽きる美学': ['design', 'philosophy'],
+  '具体と抽象': ['productivity', 'philosophy'],
+  '書道と茶道（小学館の名作文芸朗読）': ['culture'],
 };
 
 // Status changes the owner told me after the snapshot. Applied only while Notion is behind (a less advanced status),
@@ -375,7 +391,7 @@ const SAME_BOOK: [string, string][] = [
   ['UIザインの教科書', 'UIデザインの教科書 [新版]'], ['UIデザインの教科書', 'UIデザインの教科書 [新版]'],
   ['システムを作らせる技術', 'システムを作らせる技術'], ['未来を築くデザインの思想', '未来を築くデザインの思想'],
   ['夢を叶えるために脳はある', '夢を叶えるために脳はある'], ['データ視覚化の人類史', 'データ視覚化の人類史'],
-  ['【草蕾龍瑞朗読】反応しない練習', '反応しない練習'], ['【限定特典付き】 反応しない練習', '反応しない練習'], ['反応しない練習', '反応しない練習'],
+  ['【草蕾龍瑞朗読】反応しない練習', '反応しない練習'], ['【草薙龍瞬朗読】反応しない練習', '反応しない練習'], ['【限定特典付き】 反応しない練習', '反応しない練習'], ['反応しない練習', '反応しない練習'],
   ['コンサル一年目が学ぶこと', 'コンサル一年目が学ぶこと'],
   // titles that arrived cut off at a fixed length with "..." (from the Amazon import), restored in full (owner, 2026-12-16: 機械的に…で切れるのは human centered じゃない)
   ['Introduction to Design Thinking for UX Beginners', 'Introduction to Design Thinking for UX Beginners'],
