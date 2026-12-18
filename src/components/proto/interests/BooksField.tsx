@@ -95,6 +95,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const drawRef = useRef<() => void>(() => {});
   const [tip, setTip] = useState<{ t: Tree; W: number; H: number } | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
+  const [cardH, setCardH] = useState(150); // the tooltip's height as last measured
 
   useEffect(() => {
     const wrap = wrapRef.current, cv = cvRef.current;
@@ -286,16 +287,18 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         />
         {tip && (() => {
           // keep the card inside the visible part of a zoomed garden
-          const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(240, W - 8);
+          const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(280, W - 8);
           const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
           // above the tree when the card would not fit below it in the part that shows (the canvas is taller than the
           // window), so it is never cut at the foot (owner 12-19: tooltip が切れる)
           const win = wrapRef.current?.parentElement, visH = win ? (win.clientHeight * W) / win.clientWidth : H;
-          const above = t.y + t.R + 130 > visH && t.y - t.R > 130;
+          // the card's real height, measured the last time it showed (a long title makes it taller); go where it fits,
+          // else where there is more room
+          const need = cardH + 6, below = visH - (t.y + t.R), room = t.y - t.R, above = below < need && (room >= need || room > below);
           const tl = titleLines(b, en);
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
-            <Bubble tipX={t.x} tipY={above ? t.y - t.R - 3 : t.y + t.R + 3} left={left} width={cw} above={above}>
+            <Bubble tipX={t.x} tipY={above ? t.y - t.R - 3 : t.y + t.R + 3} left={left} width={cw} above={above} onHeight={setCardH}>
               <p className="text-body-sm font-medium leading-relaxed">{tl.main}</p>
               {tl.sub && <p className="text-body-sm leading-relaxed text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
               {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
