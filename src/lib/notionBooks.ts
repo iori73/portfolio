@@ -50,7 +50,7 @@ async function readNotion(token: string): Promise<BookData> {
   return { books, asOf: new Date().toISOString().slice(0, 10), live: true };
 }
 
-const cachedRead = unstable_cache(readNotion, ['notion-books-v3'], { revalidate: 86400, tags: ['notion-books'] });
+const cachedRead = unstable_cache(readNotion, ['notion-books-v4'], { revalidate: 86400, tags: ['notion-books'] });
 
 /** the live Books data, read from Notion at most once a day; null → draw the snapshot */
 export async function getLiveBookData(): Promise<BookData | null> {
