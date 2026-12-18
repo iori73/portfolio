@@ -93,13 +93,13 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
           <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
             <h1 className="text-headline text-ink">Google UX Design Certificate Project</h1>
             <div className="flex gap-2">
-              <span className="font-space-grotesk text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+              <span className="font-space-mono text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                 Research
               </span>
-              <span className="font-space-grotesk text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+              <span className="font-space-mono text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                 UI
               </span>
-              <span className="font-space-grotesk text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+              <span className="font-space-mono text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                 UX
               </span>
             </div>
@@ -589,8 +589,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('overview')}
                     className={
                       activeSection === 'overview'
-                        ? 'text-left text-title font-switzer transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Project overview
@@ -603,8 +603,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('understanding-the-user')}
                     className={
                       activeSection === 'understanding-the-user'
-                        ? 'text-left text-title font-switzer transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Understanding the User
@@ -618,8 +618,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('secondary-research')}
                     className={
                       activeSection === 'secondary-research'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Secondary research
@@ -629,8 +629,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('personas')}
                     className={
                       activeSection === 'personas'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Personas
@@ -640,8 +640,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('empathy-map')}
                     className={
                       activeSection === 'empathy-map'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Empathy map
@@ -651,8 +651,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('pain-points')}
                     className={
                       activeSection === 'pain-points'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Pain points
@@ -662,8 +662,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('user-journey-map')}
                     className={
                       activeSection === 'user-journey-map'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     User journey map
@@ -673,8 +673,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('value-proposition-canvas')}
                     className={
                       activeSection === 'value-proposition-canvas'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Value proposition canvas
@@ -684,8 +684,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('feature-ideas')}
                     className={
                       activeSection === 'feature-ideas'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Feature ideas
@@ -695,8 +695,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('competitive-audit')}
                     className={
                       activeSection === 'competitive-audit'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Competitive audit
@@ -709,8 +709,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('starting-the-design')}
                     className={
                       activeSection === 'starting-the-design'
-                        ? 'text-left text-title font-switzer transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Starting the design
@@ -724,8 +724,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('user-flow')}
                     className={
                       activeSection === 'user-flow'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     User flow
@@ -735,8 +735,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('storyboard')}
                     className={
                       activeSection === 'storyboard'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Storyboard
@@ -746,8 +746,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('paper-wireframes')}
                     className={
                       activeSection === 'paper-wireframes'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Paper wireframes
@@ -757,8 +757,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('low-fidelity-prototypes')}
                     className={
                       activeSection === 'low-fidelity-prototypes'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Low-fidelity prototypes
@@ -771,8 +771,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('refining-the-design')}
                     className={
                       activeSection === 'refining-the-design'
-                        ? 'text-left text-title font-switzer transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Refining the design
@@ -786,8 +786,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('mockups')}
                     className={
                       activeSection === 'mockups'
-                        ? 'text-left text-body-lg font-switzer transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Mockups
@@ -800,8 +800,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('going-forward')}
                     className={
                       activeSection === 'going-forward'
-                        ? 'text-left text-title font-switzer transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-switzer transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
+                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Going forward

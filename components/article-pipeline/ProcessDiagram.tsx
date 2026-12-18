@@ -21,7 +21,7 @@ interface Props {
 
 /** 6工程の流れ。Bilingual Books の ProcessDiagram と同じ見た目（丸アイコン＋番号＋ラベル＋矢印）。 */
 export default function ProcessDiagram({ steps, lang, compact = false }: Props) {
-  const labelFont = lang === 'jp' ? 'font-noto-sans-jp font-medium' : 'font-space-grotesk font-semibold';
+  const labelFont = lang === 'jp' ? 'font-noto-sans-jp font-medium' : 'font-space-mono font-semibold';
   const ariaLabel = lang === 'jp' ? '記事づくりの流れ' : 'How an article moves through the pipeline';
 
   if (compact) {
@@ -34,7 +34,7 @@ export default function ProcessDiagram({ steps, lang, compact = false }: Props) 
               <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-surface-muted flex items-center justify-center mb-3 text-ink-secondary">
                 <Icon className="size-7 md:size-8 shrink-0" strokeWidth={1.5} aria-hidden />
               </div>
-              <span className="font-space-grotesk text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-space-mono text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
               <span className={`text-body text-ink ${labelFont}`}>{step.label[lang]}</span>
             </li>
           );
@@ -53,7 +53,7 @@ export default function ProcessDiagram({ steps, lang, compact = false }: Props) 
               <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-surface-muted flex items-center justify-center mb-3 text-ink-secondary">
                 <Icon className="size-7 md:size-8 shrink-0" strokeWidth={1.5} aria-hidden />
               </div>
-              <span className="font-space-grotesk text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-space-mono text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
               <span className={`text-body text-ink ${labelFont}`}>{step.label[lang]}</span>
             </li>
             {i < steps.length - 1 && (

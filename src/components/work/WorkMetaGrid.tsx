@@ -33,7 +33,7 @@ export default function WorkMetaGrid({ items, labelClassName = 'text-caption-lg'
     >
       {items.map((it) => (
         <div key={it.label}>
-          <span className={`${labelClassName} font-space-grotesk font-semibold text-ink-tertiary mb-2 block`}>{it.label}</span>
+          <span className={`${labelClassName} font-space-mono font-semibold text-ink-tertiary mb-2 block`}>{it.label}</span>
           <p className="text-body-lg tracking-[0.2px]">
             {(Array.isArray(it.value) ? it.value : [it.value]).map((line, i) => (
               <span key={i} className="block">

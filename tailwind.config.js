@@ -101,26 +101,25 @@ module.exports = {
       },
       // フォントファミリーとフォントサイズの拡張
       fontFamily: {
-        switzer: [
-          'Switzer',
-          'Helvetica Neue',
-          'Helvetica',
+        // EN text: the device's UI font (SF Pro on Apple). Apple's license forbids
+        // self-hosting SF, so it is requested from the OS. 'Segoe UI' comes before
+        // system-ui on purpose: on Japanese-locale Windows, system-ui resolves to a CJK
+        // UI font (Yu Gothic UI / Meiryo) for Latin. The build also rewrites
+        // BlinkMacSystemFont to system-ui, so it is written as system-ui directly.
+        system: [
           '-apple-system',
-          'sans-serif',
-        ],
-        'helvetica-neue': [
-          'Helvetica Neue',
-          'Helvetica',
-          '-apple-system',
-          'BlinkMacSystemFont',
           'Segoe UI',
+          'system-ui',
+          'Roboto',
+          'Helvetica Neue',
+          'Arial',
           'sans-serif',
         ],
-        merriweather: ['Merriweather Sans', 'system-ui', 'sans-serif'],
-        'space-grotesk': ['Space Grotesk', 'system-ui', 'sans-serif'],
-        // captions / notes in the home hero explainer; Japanese falls back to Noto Sans JP
-        'fira-mono': ['var(--font-fira-mono)', 'Fira Mono', 'ui-monospace', 'Noto Sans JP', 'monospace'],
-        'noto-sans-jp': ['Noto Sans JP', 'sans-serif'],
+        // labels / tags / captions; Japanese in a label falls back to Noto Sans JP
+        'space-mono': ['var(--font-space-mono)', 'ui-monospace', 'var(--font-noto-sans-jp)', 'monospace'],
+        'noto-sans-jp': ['var(--font-noto-sans-jp)', 'sans-serif'],
+        // PDF tree only (app/print, src/print) — overridden by app/print/print-fonts.css
+        'space-grotesk': ['var(--font-space-grotesk)', 'sans-serif'],
       },
       fontSize: {
         /* ═══ New semantic scale (Spotify Encore-inspired) ═══ */

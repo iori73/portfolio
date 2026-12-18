@@ -142,7 +142,7 @@ export default function ConceptB() {
   return (
     <section id="concept-b" className="scroll-mt-20">
       <div className="mb-6 border-b border-line-section pb-4">
-        <span className="font-space-grotesk text-label text-ink-tertiary">Concept B</span>
+        <span className="font-space-mono text-label text-ink-tertiary">Concept B</span>
         <h2 className="text-title-lg text-ink mt-1">Signal &amp; Noise</h2>
         <p className="text-body-sm text-ink-tertiary mt-1">
           Human traces layered on an orderly system
@@ -171,7 +171,7 @@ export default function ConceptB() {
         <MeltingBarsSVG />
 
         <div className="relative z-10 max-w-xl">
-          <p className="font-space-grotesk text-label tracking-wider uppercase text-[#FF7262]">
+          <p className="font-space-mono text-label tracking-wider uppercase text-[#FF7262]">
             Figma Plugins & Widgets
           </p>
           <h3 className="text-headline text-ink mt-3">
@@ -187,7 +187,7 @@ export default function ConceptB() {
               className="inline-block h-2 w-8 rounded-full"
               style={{ backgroundColor: '#FF7262', opacity: 0.5 }}
             />
-            <span className="font-space-grotesk text-caption text-ink-tertiary">
+            <span className="font-space-mono text-caption text-ink-tertiary">
               5 Personal &middot; 13 Enterprise DS
             </span>
           </div>

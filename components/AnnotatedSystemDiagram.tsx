@@ -34,7 +34,7 @@ const AnnotatedSystemDiagram: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-6 bg-surface-muted p-4 rounded-lg">
             <div className="flex-1 text-left">
               <h4 className="text-body md:text-body-lg mb-1">The system flow</h4>
-              <p className="text-body-sm font-helvetica-neue text-ink-tertiary">{t('eachComponentRepresents')}</p>
+              <p className="text-body-sm font-system text-ink-tertiary">{t('eachComponentRepresents')}</p>
             </div>
             <div className="flex-shrink-0 flex justify-center md:justify-end bg-white p-1 rounded">
               <div className="p-2 md:p-0">
@@ -47,7 +47,7 @@ const AnnotatedSystemDiagram: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-6 bg-surface-muted p-4 rounded-lg">
             <div className="flex-1 text-left">
               <h4 className="text-body md:text-body-lg mb-1">User Action ↔ Weekly Process</h4>
-              <p className="text-body-sm font-helvetica-neue text-ink-tertiary ">
+              <p className="text-body-sm font-system text-ink-tertiary ">
                 {t('sevenBarsSevenDots')} {t('weeklyAutomaticUpdate')}
               </p>
             </div>
@@ -62,7 +62,7 @@ const AnnotatedSystemDiagram: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-6 bg-surface-muted p-4 rounded-lg">
             <div className="flex-1 text-left">
               <h4 className="text-body md:text-body-lg mb-1">Number of people</h4>
-              <p className="text-body-sm font-helvetica-neue text-ink-tertiary">{t('dotSizeRepresentsPeople')}</p>
+              <p className="text-body-sm font-system text-ink-tertiary">{t('dotSizeRepresentsPeople')}</p>
             </div>
             <div className="flex-shrink-0 flex justify-center md:justify-end bg-white p-1 rounded">
               <div className="p-2 md:p-0">
@@ -79,7 +79,7 @@ const AnnotatedSystemDiagram: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-6 bg-surface-muted p-4 rounded-lg">
             <div className="flex-1 min-w-0 text-left">
               <h4 className="text-body md:text-body-lg mb-1">Number of data points</h4>
-              <p className="text-body-sm font-helvetica-neue text-ink-tertiary">{t('dotColorRepresentsScreenshots')}</p>
+              <p className="text-body-sm font-system text-ink-tertiary">{t('dotColorRepresentsScreenshots')}</p>
             </div>
             <div className="flex-shrink-0 flex justify-center md:justify-end bg-white p-1 rounded">
               <div className="p-2 md:p-0">

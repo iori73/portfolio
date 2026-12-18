@@ -195,7 +195,7 @@ const UkiyoePage: React.FC = () => {
                     height={1914}
                     className="w-full h-auto rounded-lg border border-line-section overflow-hidden"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionResearch')}
                   </figcaption>
                 </figure>
@@ -213,7 +213,7 @@ const UkiyoePage: React.FC = () => {
                   <div className="rounded-lg border border-line-section overflow-hidden">
                     <ColorAnalysisGrid locale={language} />
                   </div>
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionColorAnalysis')}
                   </figcaption>
                 </figure>
@@ -252,7 +252,7 @@ const UkiyoePage: React.FC = () => {
                   loop
                   className="w-full md:w-[56%] md:mx-auto h-auto rounded-lg border border-line-section bg-black"
                 />
-                <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                   {t('ukiyoe.captionHandColoring')}
                 </figcaption>
               </figure>
@@ -277,7 +277,7 @@ const UkiyoePage: React.FC = () => {
                 </div>
                 <figure className="mb-6 md:mb-8">
                   <TopPageProcessShowcase />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionTopPage')}
                   </figcaption>
                 </figure>
@@ -287,7 +287,7 @@ const UkiyoePage: React.FC = () => {
                 </div>
                 <figure>
                   <TopPageEvolutionGrid />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.topPageDesignHeroCaption')}
                   </figcaption>
                 </figure>
@@ -310,7 +310,7 @@ const UkiyoePage: React.FC = () => {
                     height={language === 'jp' ? 2101 : 2230}
                     className="w-full h-auto rounded-lg"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionTimeline')}
                   </figcaption>
                 </figure>
@@ -326,7 +326,7 @@ const UkiyoePage: React.FC = () => {
                     before={{ src: `/work/ukiyoe/timeline-before-${language === 'jp' ? 'jp' : 'en'}.webp`, width: 1000, height: 625, label: t('ukiyoe.timelineBefore') }}
                     after={{ src: `/work/ukiyoe/timeline-after-${language === 'jp' ? 'jp' : 'en'}.webp`, width: 1000, height: 625, label: t('ukiyoe.timelineAfter') }}
                   />
-                  <p className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <p className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionTimelineV2')}
                   </p>
                 </div>
@@ -352,7 +352,7 @@ const UkiyoePage: React.FC = () => {
                     height={845}
                     className="w-full md:w-[75%] md:mx-auto h-auto rounded-lg"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionColorSystem')}
                   </figcaption>
                 </figure>
@@ -368,7 +368,7 @@ const UkiyoePage: React.FC = () => {
                 </p>
                 <figure className="mb-8">
                   <LogoProcessFigure locale={language} />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionLogoProcess')}
                   </figcaption>
                 </figure>
@@ -383,7 +383,7 @@ const UkiyoePage: React.FC = () => {
                     height={675}
                     className="w-full h-auto rounded-lg border border-line-section overflow-hidden"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionLogo')}
                   </figcaption>
                 </figure>
@@ -405,7 +405,7 @@ const UkiyoePage: React.FC = () => {
                       ['now', 'new', 'ukiyoe.langToggleNow'],
                     ] as const).map(([key, file, label]) => (
                       <div key={key} className="flex flex-col gap-3 md:gap-4">
-                        <span className="text-caption-lg font-space-grotesk font-semibold text-ink-tertiary">
+                        <span className="text-caption-lg font-space-mono font-semibold text-ink-tertiary">
                           {t(label)}
                         </span>
                         {(['ja', 'en'] as const).map((l) => (
@@ -425,7 +425,7 @@ const UkiyoePage: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <figcaption className="mt-3 md:w-[75%] md:mx-auto text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 md:w-[75%] md:mx-auto text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionLangToggleBefore')}
                   </figcaption>
                 </figure>
@@ -442,7 +442,7 @@ const UkiyoePage: React.FC = () => {
                     height={1204}
                     className="w-full h-auto rounded-lg"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk">
+                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
                     {t('ukiyoe.captionLangToggle')}
                   </figcaption>
                 </figure>

@@ -48,6 +48,7 @@
 
 /* EN body: Switzer instead of system Helvetica Neue, so output is byte-stable
    on any machine. Same neo-grotesk genre as the headings. */
+.pdf-doc .font-system,
 .pdf-doc .font-helvetica-neue {
   font-family: 'PDF Head', sans-serif;
 }

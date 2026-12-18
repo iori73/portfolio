@@ -78,13 +78,13 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
 
             {/* Meta */}
             <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-              <span className="font-space-grotesk text-body text-ink-tertiary">
+              <span className="font-space-mono text-body text-ink-tertiary">
                 {episode.podcast}
               </span>
               {episode.date && (
                 <>
                   <span className="text-ink-tertiary">·</span>
-                  <span className="font-space-grotesk text-body-sm text-ink-tertiary">
+                  <span className="font-space-mono text-body-sm text-ink-tertiary">
                     {episode.date}
                   </span>
                 </>
@@ -115,7 +115,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
           {(episode.durationMinutes > 0 || episode.tags.length > 0) && (
             <div className="flex items-center gap-2 flex-wrap mb-4">
               {episode.durationMinutes > 0 && (
-                <span className="inline-flex items-center gap-1 font-space-grotesk text-body-sm text-ink-tertiary">
+                <span className="inline-flex items-center gap-1 font-space-mono text-body-sm text-ink-tertiary">
                   <Clock className="w-3.5 h-3.5" />
                   {formatDuration(episode.durationMinutes)}
                 </span>
@@ -146,7 +146,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
           {/* Key learnings */}
           {keyLearnings.length > 0 && (
             <div className="mb-4">
-              <h5 className="font-space-grotesk text-label text-ink-tertiary font-semibold mb-2 uppercase tracking-wider">
+              <h5 className="font-space-mono text-label text-ink-tertiary font-semibold mb-2 uppercase tracking-wider">
                 Key Learnings
               </h5>
               <ul className="space-y-1.5">
@@ -176,7 +176,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
                 }}
                 className="flex items-center gap-1.5 mb-2"
               >
-                <h5 className="font-space-grotesk text-label text-ink-tertiary font-semibold uppercase tracking-wider">
+                <h5 className="font-space-mono text-label text-ink-tertiary font-semibold uppercase tracking-wider">
                   {chapters.length} Chapters
                 </h5>
                 <ChevronDown
@@ -194,7 +194,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
                         i < chapters.length - 1 ? 'border-b border-line-subtle' : ''
                       }`}
                     >
-                      <span className="font-space-grotesk text-body-sm text-ink-tertiary shrink-0 w-12 tabular-nums">
+                      <span className="font-space-mono text-body-sm text-ink-tertiary shrink-0 w-12 tabular-nums">
                         {chapter.timestamp}
                       </span>
                       <span className={`text-body-sm text-ink-secondary ${bodyFontClass}`}>
@@ -211,7 +211,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
           <div className="flex items-center gap-4 flex-wrap">
             <Link
               href={`/${locale}/experiment/podcast-notes/${episode.id}`}
-              className="inline-flex items-center gap-1.5 py-2 text-body-sm font-space-grotesk text-ink-tertiary hover:text-ink-secondary transition-colors"
+              className="inline-flex items-center gap-1.5 py-2 text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               {t('viewFullEpisode')}
@@ -221,7 +221,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
                 href={episode.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 py-2 text-body-sm font-space-grotesk text-ink-tertiary hover:text-ink-secondary transition-colors"
+                className="inline-flex items-center gap-1.5 py-2 text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 Listen on Spotify

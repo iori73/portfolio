@@ -62,7 +62,7 @@ This portfolio supports bilingual content (English/Japanese) using `next-intl`.
 
 - Translation files: `messages/en.json` and `messages/jp.json`
 - Language switcher in header
-- Automatic locale detection via middleware
+- Automatic locale detection via the next-intl proxy (`proxy.ts`)
 
 ## 📚 Documentation
 

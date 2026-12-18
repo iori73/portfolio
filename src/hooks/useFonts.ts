@@ -40,7 +40,7 @@ export const useJPFontSize = () => {
 export const useBodyFont = () => {
   const locale = useLocale();
 
-  // Body font class based on language (English: Helvetica Neue, Japanese: Noto Sans JP Light)
+  // Body font class based on language (English: system UI font — SF Pro on Apple, Japanese: Noto Sans JP Light)
   const getBodyFontClass = () => bodyFontClass(locale === 'jp' ? 'jp' : 'en');
 
   // Deprecated: kept for backward compatibility

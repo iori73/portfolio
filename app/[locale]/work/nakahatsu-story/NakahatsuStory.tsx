@@ -42,8 +42,8 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
 
   const body = `${getBodyFontClass()} tracking-[0.2px] text-body-lg text-ink [text-wrap:pretty]`;
   const h2 = `text-title-lg text-ink ${getHeadingFontClass()}`;
-  const caption = 'mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-grotesk';
-  const label = 'text-body font-space-grotesk font-semibold text-ink-tertiary mb-2 block';
+  const caption = 'mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono';
+  const label = 'text-body font-space-mono font-semibold text-ink-tertiary mb-2 block';
 
   const meta = [
     ['metaClient', 'metaClientValue'],
