@@ -671,12 +671,15 @@ function Legend({ en }: { en: boolean }) {
     <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] p-5 text-body-sm text-ink md:grid-cols-3 md:p-6" style={{ backgroundColor: PAPER }}>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
-        {/* room between the three so the captions don't run together (owner: キャプションがつながっているように見える) */}
-        <div className="flex items-end gap-8">
-          {/* the last one is the oldest book, so the key ends where the garden does (owner: 2年以上では？) */}
-          {([[30, '1か月', '1 month'], [365, '1年', '1 year'], [oldest, `約${years}年（最長）`, `about ${years} years (longest)`]] as const).map(([d, jp, en_]) => (
-            <span key={jp} className="grid justify-items-center"><Mini genre="design" days={Math.min(d, oldest)} label={en_} /><span className="text-ink-secondary">{en ? en_ : jp}</span></span>
-          ))}
+        {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
+            (owner 12-19: → で直感的にわかりやすい). The last tree is the oldest book, so the key ends where the garden does */}
+        <div className="grid w-full max-w-[19.5rem] grid-cols-3 items-end justify-items-center gap-y-1">
+          {([30, 365, oldest] as const).map((d) => <Mini key={d} genre="design" days={Math.min(d, oldest)} label={d === 30 ? '1 month' : d === 365 ? '1 year' : `about ${years} years`} />)}
+          <span className="text-center text-ink-secondary">{en ? '1 month' : '1か月'}</span>
+          <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="h-2.5 w-full self-center overflow-visible text-ink-secondary">
+            <path d="M1 5 H99 M6 1 L1 5 L6 9 M94 1 L99 5 L94 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <span className="text-center text-ink-secondary">{en ? `about ${years} years` : `約${years}年`}</span>
         </div>
       </div>
       <div className="grid gap-1.5">
@@ -761,7 +764,7 @@ export default function BooksPlots() {
           <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
-            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
+            読書を「森」として捉えて作ってみました。Notionに記録している読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>
