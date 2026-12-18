@@ -288,7 +288,10 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           // keep the card inside the visible part of a zoomed garden
           const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(240, W - 8);
           const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
-          const above = t.y - t.R > H * 0.45;
+          // above the tree when the card would not fit below it in the part that shows (the canvas is taller than the
+          // window), so it is never cut at the foot (owner 12-19: tooltip が切れる)
+          const win = wrapRef.current?.parentElement, visH = win ? (win.clientHeight * W) / win.clientWidth : H;
+          const above = t.y + t.R + 130 > visH && t.y - t.R > 130;
           const tl = titleLines(b, en);
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
