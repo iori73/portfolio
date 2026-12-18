@@ -673,13 +673,13 @@ function Legend({ en }: { en: boolean }) {
         <p className="font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
         {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
             (owner 12-19: → で直感的にわかりやすい). The last tree is the oldest book, so the key ends where the garden does */}
-        <div className="grid w-fit grid-cols-[repeat(3,6.5rem)] items-end justify-items-center gap-y-1">
+        <div className="grid w-full max-w-[19.5rem] grid-cols-3 items-end justify-items-center gap-y-1">
           {([30, 365, oldest] as const).map((d) => <Mini key={d} genre="design" days={Math.min(d, oldest)} label={d === 30 ? '1 month' : d === 365 ? '1 year' : `about ${years} years`} />)}
-          <span className="text-ink-secondary">{en ? '1 month' : '1か月'}</span>
+          <span className="text-center text-ink-secondary">{en ? '1 month' : '1か月'}</span>
           <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="h-2.5 w-full self-center overflow-visible text-ink-secondary">
             <path d="M1 5 H99 M6 1 L1 5 L6 9 M94 1 L99 5 L94 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </svg>
-          <span className="whitespace-nowrap text-ink-secondary">{en ? `about ${years} years` : `約${years}年`}</span>
+          <span className="text-center text-ink-secondary">{en ? `about ${years} years` : `約${years}年`}</span>
         </div>
       </div>
       <div className="grid gap-1.5">
