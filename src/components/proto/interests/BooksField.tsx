@@ -17,7 +17,7 @@ import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCan
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
-type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number; dur: number; ph: number; lobes: number; clip?: [number, number, number, number] };
+type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number; dur: number; ph: number; lobes: number; clip?: [number, number, number, number]; cell?: [number, number, number, number]; seed?: number };
 
 const bedCache = new WeakMap<BookData, Bed[]>();
 /** the genre beds for whichever data is current (snapshot or live Notion) */
@@ -90,7 +90,7 @@ function pack(W: number, H: number) {
    ?layout=circle — 円: every tree in one round form, packed like sunflower seeds (golden angle). The oldest book is
                    in the centre and the newest at the rim, so the years read as tree rings; each genre keeps a sector. */
 export type Layout = 'grid' | 'grove' | 'circle' | 'tiles' | 'strip';
-type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number; R?: number; clip?: [number, number, number, number]; order?: number };
+type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number; R?: number; clip?: [number, number, number, number]; cell?: [number, number, number, number]; order?: number };
 type Plan = { spots: Spot[]; sp: number; rings: { r: number; label: string }[]; centre: [number, number, number] | null };
 
 /** Bridson's Poisson-disk sampling: points at least r apart, filling the rectangle */
@@ -195,6 +195,22 @@ function circlePlan(VW: number, VH: number, wide: boolean): Plan {
   return { spots, sp: Math.sqrt((Math.PI * Rc * Rc) / N), rings, centre: [cx, cy, Rc] };
 }
 
+/** a soft cut-paper shape filling the cell: rounded corners of differing size and edges that swell a little, one per
+ *  tree (seeded), so the tile's edge is made by the shapes themselves, not by a straight cut (owner 12-18:
+ *  機械的に区切ったように見える…有機的に中身のオブジェクトが枠を形成している感じに) */
+export function blobPath(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seed: number) {
+  const r = mulberry(seed), k = Math.min(w, h);
+  const c = [0, 1, 2, 3].map(() => k * (0.2 + 0.26 * r()));
+  const b = () => k * (r() * 0.07 - 0.01); // edges bow out a little
+  g.beginPath();
+  g.moveTo(x + c[0], y);
+  g.quadraticCurveTo(x + w / 2, y - b(), x + w - c[1], y); g.quadraticCurveTo(x + w, y, x + w, y + c[1]);
+  g.quadraticCurveTo(x + w + b(), y + h / 2, x + w, y + h - c[2]); g.quadraticCurveTo(x + w, y + h, x + w - c[2], y + h);
+  g.quadraticCurveTo(x + w / 2, y + h + b(), x + c[3], y + h); g.quadraticCurveTo(x, y + h, x, y + h - c[3]);
+  g.quadraticCurveTo(x - b(), y + h / 2, x, y + c[0]); g.quadraticCurveTo(x, y, x + c[0], y);
+  g.closePath();
+}
+
 /** タイル (owner 12-18, a sheet of cut-paper flower tiles): an invisible frame made by what is inside it. Every genre
  *  gets the same square, 4 × 4 like the reference; no line, no ground. Its trees are packed edge to edge and the outer
  *  ones are cut by the square, so the crowns themselves draw the frame. A genre with many books is many small trees, a
@@ -225,10 +241,13 @@ function tilesPlan(VW: number, VH: number, wide: boolean, strip = false): Plan {
     per.forEach((inRow, ri) => {
       for (let ci = 0; ci < inRow; ci++, i++) {
         const book = b.books[i];
-        // centres spread a little past the square (×1.15), so the outer crowns run off its edge and are cut there
-        const fx = inRow === 1 ? 0.5 : 0.5 + (ci - (inRow - 1) / 2) * (1.15 / inRow), fy = r === 1 ? 0.5 : 0.5 + (ri - (r - 1) / 2) * (1.15 / r);
-        const cell = Math.min(tile / inRow, tile / r), R = cell * 0.74 * (0.8 + 0.2 * Math.sqrt(daysOn(book) / md)); // crowns overlap a little: no gaps inside
-        spots.push({ genre: b.genre, book, x: tx + fx * tile, y: ty + fy * tile, cx: tx + tile / 2, cy: ty + tile / 2, reach: tile * 0.75, R, clip: [tx, ty, tile, tile], order: t });
+        // each tree gets its own cell (rows span the whole width), a thin gap between cells; its crown is fitted to the
+        // cell as a soft shape, so the outer cells' own rounded edges draw the tile's edge
+        const cw = tile / inRow, ch = tile / r, gp = tile * 0.03;
+        const cell: [number, number, number, number] = [tx + ci * cw + gp / 2, ty + ri * ch + gp / 2, cw - gp, ch - gp];
+        const R = Math.min(cw, ch) * 0.5;
+        void md;
+        spots.push({ genre: b.genre, book, x: cell[0] + cell[2] / 2, y: cell[1] + cell[3] / 2, cx: tx + tile / 2, cy: ty + tile / 2, reach: tile * 0.75, R, cell, order: t });
       }
     });
 
@@ -353,7 +372,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           : layout === 'tiles' || layout === 'strip' ? 0.3 + (p.order ?? 0) * 0.07 + out * 0.5 + (rr() - 0.5) * 0.08 // tile after tile, each from its middle
           : 0.3 + (Math.hypot(p.cx - sx0, p.cy - sy0) / far) * 0.6 + out * 0.7 + (rr() - 0.5) * 0.12;
         if (book.status === 'Archived') delay += 0.15;
-        trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * Math.min(1, R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3), clip: p.clip });
+        trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * Math.min(1, R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3), clip: p.clip, cell: p.cell, seed: hash(book.title + genre + 'cell') });
       }
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
@@ -380,7 +399,12 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
             for (const t of trees) if (t.bed === b.genre) {
               (t.spr as unknown as VecCanvas).name = `${t.book.title} — ${STATUS[t.book.status].jp}`;
               (t.spr as unknown as VecCanvas).attrs = ` class="tree" data-title="${escAttr(t.book.title)}"`;
-              vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
+              if (t.cell) {
+                const [qx, qy, qw, qh] = t.cell, fx = (qw * 0.8) / t.R, fy = (qh * 0.8) / t.R;
+                vg.save(); blobPath(vg, qx, qy, qw, qh, t.seed ?? 1); vg.clip();
+                vg.drawImage(t.spr, t.x - t.half * fx, t.y - t.half * fy, t.half * 2 * fx, t.half * 2 * fy);
+                vg.restore();
+              } else vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
             }
             if (clip) vg.restore();
             sv.endGroup();
@@ -406,6 +430,17 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         const u = Math.max(0, Math.min(1, (t - p.delay) / p.dur));
         if (u <= 0) continue;
         const dim = hv && hv !== p.book.title ? 0.28 : 1;
+        if (p.cell) {
+          // a crown fitted to its cell: the soft shape clips it, the crown is stretched to fill the cell; grows in from 60%
+          const [qx, qy, qw, qh] = p.cell, e = ((1 - Math.exp(-4 * u)) / (1 - Math.exp(-4))) ** 2.5, sc = 0.6 + 0.4 * e;
+          ctx.save(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+          blobPath(ctx, qx + (qw * (1 - sc)) / 2, qy + (qh * (1 - sc)) / 2, qw * sc, qh * sc, p.seed ?? 1); ctx.clip();
+          const fx = (qw * sc * 0.8) / p.R, fy = (qh * sc * 0.8) / p.R;
+          ctx.globalAlpha = dim * Math.min(1, u * 3);
+          ctx.drawImage(p.spr, p.x - p.half * fx, p.y - p.half * fy, p.half * 2 * fx, p.half * 2 * fy);
+          ctx.restore();
+          continue;
+        }
         if (p.clip) { ctx.save(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.beginPath(); ctx.rect(...p.clip); ctx.clip(); } // the tile's invisible edge
         ctx.setTransform(S.dpr, 0, 0, S.dpr, p.x * S.dpr, p.y * S.dpr);
         if (u >= 1) { ctx.globalAlpha = dim; ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2); if (p.clip) ctx.restore(); continue; }
