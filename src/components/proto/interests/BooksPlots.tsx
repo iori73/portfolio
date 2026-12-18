@@ -761,7 +761,7 @@ export default function BooksPlots() {
           <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
-            読書を「森」として捉えて作ってみました。Notion の読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
+            読書を「森」として捉えて作ってみました。Notionに記録している読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>

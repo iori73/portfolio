@@ -91,7 +91,7 @@ function pack(W: number, H: number) {
                    in the centre and the newest at the rim, so the years read as tree rings; each genre keeps a sector. */
 export type Layout = 'grid' | 'grove' | 'circle' | 'tiles' | 'strip';
 type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number; R?: number; clip?: [number, number, number, number]; order?: number };
-type Plan = { spots: Spot[]; sp: number; rings: { r: number; label: string }[]; centre: [number, number, number] | null };
+type Plan = { spots: Spot[]; sp: number; bottom?: number; rings: { r: number; label: string }[]; centre: [number, number, number] | null };
 
 /** Bridson's Poisson-disk sampling: points at least r apart, filling the rectangle */
 function poisson(x0: number, y0: number, w: number, h: number, r: number, rnd: () => number): [number, number][] {
@@ -236,7 +236,8 @@ function tilesPlan(VW: number, VH: number, wide: boolean, strip = false): Plan {
     });
 
   });
-  return { spots, sp: tile / 4, rings: [], centre: null };
+  const rows = Math.ceil(n / cols);
+  return { spots, sp: tile / 4, rings: [], centre: null, bottom: y0 + rows * tile + (rows - 1) * gap };
 }
 
 /** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
@@ -252,6 +253,8 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const drawRef = useRef<() => void>(() => {});
   const [tip, setTip] = useState<{ t: Tree; W: number; H: number } | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
+  // strip: the window is exactly as tall as its rows, so no tree is cut at the foot (owner 12-19: 切れるのおかしい)
+  const [winH, setWinH] = useState<number | null>(null);
 
   useEffect(() => {
     const wrap = wrapRef.current, cv = cvRef.current;
@@ -267,8 +270,9 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       const vec = isVectorMode();
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
       // the part of the garden that shows: a zoomed garden is cropped to its top-left (16:9 on PC, square on phones)
-      const wide = W / H > 1.2, VW = W / zoom, VH = wide ? Math.min(H, (VW * 9) / 16) : Math.min(H, VW);
+      const wide = layout === 'strip' ? W / zoom >= 768 : W / H > 1.2, VW = W / zoom, VH = wide ? Math.min(H, (VW * 9) / 16) : Math.min(H, VW);
       const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : layout === 'tiles' ? tilesPlan(VW, VH, wide) : layout === 'strip' ? tilesPlan(VW, VH, wide, true) : null;
+      if (layout === 'strip' && plan?.bottom) setWinH(Math.ceil(plan.bottom + VW * 0.012));
       const { beds, sp } = plan ? { beds: [] as Placed[], sp: plan.sp } : pack(W, H);
       const Rmax = sp * 0.47; // a little room between crowns
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
@@ -475,12 +479,12 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   return (
     <div className="grid min-w-0 gap-4">
       {/* the visible window is taller than before (16:6.5 → 16:9) so the second row of beds shows, not only 3 genres (owner 12-17: Figma のこのくらいのサイズ感に); trees keep their size */}
-      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : layout === 'strip' ? 'md:aspect-[16/5]' /* about 1.8 rows of tiles show (Figma Frame 100) */ : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
+      <div style={layout === 'strip' && winH ? { height: winH, aspectRatio: 'auto' } : undefined} className={`relative aspect-square overflow-hidden ${thumb ? '' : layout === 'strip' ? '' : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
       <div
         ref={wrapRef}
         data-books-field
         className={`absolute left-0 top-0 aspect-square ${thumb ? '' : 'md:aspect-[16/6.5]'}`}
-        style={{ width: `${zoom * 100}%` }}
+        style={{ width: `${zoom * 100}%`, ...(layout === 'strip' && winH ? { height: winH * zoom, aspectRatio: 'auto' } : {}) }}
         onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') leave(); }}
@@ -498,7 +502,9 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           // keep the card inside the visible part of a zoomed garden
           const { t } = tip, W = tip.W / zoom, H = tip.H / zoom, b = t.book, cw = Math.min(240, W - 8);
           const left = Math.max(4, Math.min(W - cw - 4, t.x - cw / 2));
-          const above = t.y - t.R > H * 0.45;
+          // below the tree if the card fits inside the part that shows, otherwise above it (owner 12-19: 吹き出しが切れる)
+          const win = wrapRef.current?.parentElement, visH = win ? (win.clientHeight * W) / win.clientWidth : H;
+          const above = t.y + t.R + 130 > visH && t.y - t.R > 130;
           const tl = titleLines(b, en);
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
@@ -511,7 +517,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           );
         })()}
       </div>
-      {zoom > 1 && !thumb && <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 ${layout === 'strip' ? 'h-40' : 'h-20'}`} style={{ background: fadeTo(pageBg) }} />}
+      {zoom > 1 && !thumb && layout !== 'strip' && <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-20`} style={{ background: fadeTo(pageBg) }} />}
       </div>
 
       {!thumb && (
