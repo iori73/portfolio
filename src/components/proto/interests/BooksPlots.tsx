@@ -707,10 +707,10 @@ function Legend({ en }: { en: boolean }) {
 /** A tooltip as one speech bubble: box and pointed tail are a single shape, cut from the box's measured size, so there is
  *  no seam between them (owner 12-16: 形だけ吹き出しの modern な感じに / 三角形の境目が見えてて sloppy). Colour as before.
  *  tip = where the tail's point is (x, y in the parent); above = the bubble sits above that point. */
-export function Bubble({ tipX, tipY, left, width, above, children }: { tipX: number; tipY: number; left: number; width: number; above: boolean; children: React.ReactNode }) {
+export function Bubble({ tipX, tipY, left, width, above, onHeight, children }: { tipX: number; tipY: number; left: number; width: number; above: boolean; onHeight?: (h: number) => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [h, setH] = useState(0);
-  useLayoutEffect(() => { const n = ref.current?.offsetHeight ?? 0; if (n !== h) setH(n); });
+  useLayoutEffect(() => { const n = ref.current?.offsetHeight ?? 0; if (n !== h) { setH(n); onHeight?.(n); } });
   const T = 8, r = 12, W = width, tx = Math.max(r + T, Math.min(W - r - T, tipX - left));
   const y0 = above ? 0 : T, y1 = above ? h - T : h; // the box part, without the tail
   const d = above
