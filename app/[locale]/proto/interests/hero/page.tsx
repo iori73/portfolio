@@ -5,6 +5,7 @@ import BookDataProvider from '@/src/components/proto/interests/BookDataProvider'
 import { getLiveBookData } from '@/src/lib/notionBooks';
 import { SNAPSHOT_DATA, type BookData } from '@/src/components/proto/interests/data/books';
 
+/** ?layout=grove (林) or ?layout=circle (円): other ways to plant, to compare with the grid (owner 12-18) */
 /** stress test for growth: ?x=3 draws every book three times (made-up copies), to check the layout as the list grows */
 function multiply(d: BookData, x: number): BookData {
   if (!(x > 1)) return d;
@@ -15,7 +16,7 @@ import BooksField from '@/src/components/proto/interests/BooksField';
 
 const enHero = enMessages.hero;
 
-export default async function HeroBooksPage({ searchParams }: { searchParams: Promise<{ x?: string }> }) {
+export default async function HeroBooksPage({ searchParams }: { searchParams: Promise<{ x?: string; layout?: string }> }) {
   const [locale, live, sp] = await Promise.all([getLocale(), getLiveBookData(), searchParams]);
   const books = multiply(live ?? SNAPSHOT_DATA, Number(sp.x));
   return (
@@ -29,7 +30,7 @@ export default async function HeroBooksPage({ searchParams }: { searchParams: Pr
           <p className="text-body-lg font-helvetica-neue leading-snug">{enHero.description2}</p>
         </div>
         <div className="mt-10 md:mt-14">
-          <BookDataProvider data={books}><BooksField bleed zoom={1.6} href={`/${locale}/proto/interests/books`} /></BookDataProvider>
+          <BookDataProvider data={books}><BooksField bleed zoom={1.6} layout={sp.layout === 'grove' || sp.layout === 'circle' ? sp.layout : 'grid'} href={`/${locale}/proto/interests/books`} /></BookDataProvider>
         </div>
       </section>
     </div>

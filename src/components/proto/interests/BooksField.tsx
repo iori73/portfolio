@@ -83,10 +83,110 @@ function pack(W: number, H: number) {
   return { beds, sp };
 }
 
+/* ------------------------------------------------------------------ other ways to plant (owner 12-18: 格子で整然と並ぶのは自然の並び方なのか…フックがない)
+   ?layout=grove — 林: trees as in a wild wood. Spacing is even but on no lattice (Poisson disk: trees compete for light,
+                   so none grow too close), each genre is one grove (seeds fall near the parent), its oldest book in the
+                   middle and the newest at the edge (a wood spreads outward). Leftover spots stay as clearings.
+   ?layout=circle — 円: every tree in one round form, packed like sunflower seeds (golden angle). The oldest book is
+                   in the centre and the newest at the rim, so the years read as tree rings; each genre keeps a sector. */
+export type Layout = 'grid' | 'grove' | 'circle';
+type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number };
+type Plan = { spots: Spot[]; sp: number; rings: { r: number; label: string }[]; centre: [number, number, number] | null };
+
+/** Bridson's Poisson-disk sampling: points at least r apart, filling the rectangle */
+function poisson(x0: number, y0: number, w: number, h: number, r: number, rnd: () => number): [number, number][] {
+  const cs = r / Math.SQRT2, gw = Math.ceil(w / cs), gh = Math.ceil(h / cs), grid = new Int32Array(gw * gh).fill(-1);
+  const pts: [number, number][] = [], active: number[] = [];
+  const add = (x: number, y: number) => { pts.push([x, y]); active.push(pts.length - 1); grid[Math.floor((y - y0) / cs) * gw + Math.floor((x - x0) / cs)] = pts.length - 1; };
+  add(x0 + rnd() * w, y0 + rnd() * h);
+  while (active.length) {
+    const ai = Math.floor(rnd() * active.length), [px, py] = pts[active[ai]];
+    let found = false;
+    for (let k = 0; k < 30 && !found; k++) {
+      const a = rnd() * Math.PI * 2, d = r * (1 + rnd());
+      const x = px + Math.cos(a) * d, y = py + Math.sin(a) * d;
+      if (x < x0 || y < y0 || x >= x0 + w || y >= y0 + h) continue;
+      const gx = Math.floor((x - x0) / cs), gy = Math.floor((y - y0) / cs);
+      let ok = true;
+      for (let yy = Math.max(0, gy - 2); yy <= Math.min(gh - 1, gy + 2) && ok; yy++)
+        for (let xx = Math.max(0, gx - 2); xx <= Math.min(gw - 1, gx + 2) && ok; xx++) {
+          const q = grid[yy * gw + xx];
+          if (q >= 0 && Math.hypot(pts[q][0] - x, pts[q][1] - y) < r) ok = false;
+        }
+      if (ok) { add(x, y); found = true; }
+    }
+    if (!found) active.splice(ai, 1);
+  }
+  return pts;
+}
+
+/** 林: Poisson-disk spots over the whole garden, gathered into one grove per genre, oldest book in the middle */
+function grovePlan(W: number, H: number): Plan {
+  const beds = currentBeds(), T = beds.reduce((t, b) => t + b.books.length, 0);
+  const pad = Math.max(20, Math.min(W, H) * 0.045), w = W - 2 * pad, h = H - 2 * pad;
+  // about 55% more spots than trees: the rest are clearings, and they fall between the groves (each grove takes its
+  // nearest spots first), so the groves read apart. Poisson-disk density is about 0.7 points per r².
+  const EXTRA = 1.55;
+  let r = Math.sqrt((0.7 * w * h) / (T * EXTRA)), pts = poisson(pad, pad, w, h, r, mulberry(11));
+  for (let k = 0; k < 3 && (pts.length < T * (EXTRA - 0.08) || pts.length > T * (EXTRA + 0.1)); k++) { r *= Math.sqrt(pts.length / (T * EXTRA)); pts = poisson(pad, pad, w, h, r, mulberry(11 + k)); }
+  // each grove starts where its treemap bed would be (area ∝ books), then moves to the middle of what it got
+  let seeds = squarify(beds, pad, pad, w, h).map((c) => ({ bed: c.bed, x: c.x + c.w / 2, y: c.y + c.h / 2, s: Math.sqrt(c.w * c.h) }));
+  let owner = new Int32Array(pts.length);
+  for (let it = 0; it < 3; it++) {
+    // capacity-limited nearest: distance measured in each grove's own size, so a big grove reaches further
+    const pairs: [number, number, number][] = [];
+    pts.forEach(([x, y], i) => seeds.forEach((s, j) => pairs.push([Math.hypot(x - s.x, y - s.y) / s.s, i, j])));
+    pairs.sort((a, b) => a[0] - b[0]);
+    owner = new Int32Array(pts.length).fill(-1);
+    const left = seeds.map((s) => s.bed.books.length);
+    for (const [, i, j] of pairs) if (owner[i] < 0 && left[j] > 0) { owner[i] = j; left[j]--; }
+    seeds = seeds.map((s, j) => {
+      const mine = pts.filter((_, i) => owner[i] === j);
+      return { ...s, x: mine.reduce((t, p) => t + p[0], 0) / mine.length, y: mine.reduce((t, p) => t + p[1], 0) / mine.length };
+    });
+  }
+  const spots: Spot[] = [];
+  seeds.forEach((s, j) => {
+    const mine = pts.filter((_, i) => owner[i] === j).sort((a, b) => Math.hypot(a[0] - s.x, a[1] - s.y) - Math.hypot(b[0] - s.x, b[1] - s.y));
+    const reach = Math.max(1, ...mine.map((p) => Math.hypot(p[0] - s.x, p[1] - s.y)));
+    s.bed.books.forEach((book, i) => spots.push({ genre: s.bed.genre, book, x: mine[i][0], y: mine[i][1], cx: s.x, cy: s.y, reach })); // books are oldest first
+  });
+  return { spots, sp: r * 1.3, rings: [], centre: null }; // r is the closest two trees may be; neighbours sit ~1.3r apart
+}
+
+/** 円: one round form in the visible window (VW × VH), golden-angle spots, oldest in the centre, a sector per genre */
+function circlePlan(VW: number, VH: number, wide: boolean): Plan {
+  const beds = currentBeds();
+  const all = beds.flatMap((b) => b.books.map((book, i) => ({ genre: b.genre, book, i }))), N = all.length;
+  const Rc = Math.min(VH, VW) * (wide ? 0.47 : 0.45), cx = wide ? VW * 0.6 : VW / 2, cy = VH / 2;
+  const GA = Math.PI * (3 - Math.sqrt(5));
+  const pts = Array.from({ length: N }, (_, k) => { const rr = Rc * Math.sqrt((k + 0.5) / N), a = k * GA; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)] as [number, number]; });
+  // where each tree would like to be: its radius from the date it was added (over all trees), its angle inside its genre's sector
+  const order = all.map((_, k) => k).sort((a, b) => all[a].book.date.localeCompare(all[b].book.date) || all[a].book.title.localeCompare(all[b].book.title));
+  const rank = new Int32Array(N); order.forEach((k, r) => { rank[k] = r; });
+  const sector = new Map<Genre, [number, number]>(); let a0 = -Math.PI / 2;
+  for (const b of beds) { const a1 = a0 + (b.books.length / N) * Math.PI * 2; sector.set(b.genre, [a0, a1]); a0 = a1; }
+  const want = all.map((t, k) => {
+    const [s0, s1] = sector.get(t.genre)!, a = s0 + (s1 - s0) * (0.1 + 0.8 * ((t.i * 0.6180339887) % 1)), rr = Rc * Math.sqrt((rank[k] + 0.5) / N);
+    return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
+  });
+  // match trees to spots, nearest pairs first
+  const pairs: [number, number, number][] = [];
+  for (let t = 0; t < N; t++) for (let p = 0; p < N; p++) pairs.push([Math.hypot(want[t][0] - pts[p][0], want[t][1] - pts[p][1]), t, p]);
+  pairs.sort((x, y) => x[0] - y[0]);
+  const tookT = new Uint8Array(N), tookP = new Uint8Array(N), spots: Spot[] = [];
+  for (const [, t, p] of pairs) if (!tookT[t] && !tookP[p]) { tookT[t] = tookP[p] = 1; spots.push({ genre: all[t].genre, book: all[t].book, x: pts[p][0], y: pts[p][1], cx, cy, reach: Rc }); }
+  // tree rings: where each new year begins
+  const years = [...new Set(all.map((t) => t.book.date.slice(0, 4)))].sort().slice(1);
+  const rings = years.map((y) => ({ label: y, r: Rc * Math.sqrt(all.filter((t) => t.book.date < `${y}-01-01`).length / N) }));
+  return { spots, sp: Math.sqrt((Math.PI * Rc * Rc) / N), rings, centre: [cx, cy, Rc] };
+}
+
 /** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
 /** zoom: draw the garden this many times larger and show only its top-left part, so a few beds read as trees and the rest invites a click (owner: 全てを見せないことで好奇心を) */
 /** thumb: a square crop with no legend or link, for the /experiment list (owner: 一覧のサムネイルは正方形) */
-export default function BooksField({ href, bleed = false, zoom = 1, thumb = false }: { href: string; bleed?: boolean; zoom?: number; thumb?: boolean }) {
+/** layout: grid (the treemap beds, as on the live site), grove (林) or circle (円); see grovePlan / circlePlan */
+export default function BooksField({ href, bleed = false, zoom = 1, thumb = false, layout = 'grid' }: { href: string; bleed?: boolean; zoom?: number; thumb?: boolean; layout?: Layout }) {
   const en = useLocale() === 'en';
   const wrapRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
@@ -109,7 +209,10 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       lastKey = `${W}x${H}`;
       const vec = isVectorMode();
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
-      const { beds, sp } = pack(W, H);
+      // the part of the garden that shows: a zoomed garden is cropped to its top-left (16:9 on PC, square on phones)
+      const wide = W / H > 1.2, VW = W / zoom, VH = wide ? Math.min(H, (VW * 9) / 16) : Math.min(H, VW);
+      const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : null;
+      const { beds, sp } = plan ? { beds: [] as Placed[], sp: plan.sp } : pack(W, H);
       const Rmax = sp * 0.47; // a little room between crowns
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
       const g = bg.getContext('2d') as CanvasRenderingContext2D;
@@ -150,6 +253,26 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         });
       };
       if (!vec) for (const b of beds) ground(g, b);
+      // the circle's ground: a dotted rim, and a dotted ring where each new year begins (tree rings), its year at the top
+      const altGround = (g: CanvasRenderingContext2D) => {
+        if (!plan?.centre) return;
+        const [cx, cy, Rc] = plan.centre;
+        const ring = (rad: number, c: string) => { g.save(); g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.setLineDash([0.1, 5]); g.lineWidth = 1.8; g.lineCap = 'round'; g.strokeStyle = c; g.stroke(); g.restore(); };
+        layer(g, '縁 Rim', () => ring(Rc + sp * 0.6, DOT_LINE));
+        layer(g, '年輪 Year rings', () => {
+          plan.rings.forEach((k, i) => {
+            ring(k.r, 'hsla(30 22% 45% / 0.45)');
+            // each year's label at its own angle, so rings close together do not stack their labels
+            const a = -Math.PI / 2 + i * 0.55, lx = cx + k.r * Math.cos(a), ly = cy + k.r * Math.sin(a);
+            g.save(); g.font = '12px ui-monospace, Menlo, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+            const tw = g.measureText(k.label).width + 8;
+            g.fillStyle = PAPER; g.fillRect(lx - tw / 2, ly - 8, tw, 16);
+            g.fillStyle = 'hsla(30 20% 35% / 0.8)'; g.fillText(k.label, lx, ly);
+            g.restore();
+          });
+        });
+      };
+      if (!vec) altGround(g);
       // growth order (research 12-17, 木の成長とアニメーション): the plots first, then a front that spreads from one seed point
       // across the garden in ~1.1s; trees in a plot within ±60ms of each other; ~3% sprout early (seeds that fly far);
       // stumps a little later. Each tree grows for 0.5–0.9s, bigger crowns longer. All jitter is seeded by the title.
@@ -165,6 +288,17 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         if (book.status === 'Archived') delay += 0.15; // a cut stump shows late, as a ring face
         trees.push({ bed: b.genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * (R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3) });
       });
+      // 林 and 円 grow from the middle outward: a grove from its oldest tree, the circle from its centre
+      if (plan) for (const p of plan.spots) {
+        const { book, genre, x, y } = p;
+        const R = radiusFor(daysOn(book), Rmax);
+        const s = sprite(genre, [book.category, ...book.also].filter((k) => k !== genre), book.status, R, hash(book.title + genre), dpr, progressFor(book));
+        const rr = mulberry(hash(book.title + 'grow'));
+        const out = Math.hypot(x - p.cx, y - p.cy) / p.reach;
+        let delay = layout === 'circle' ? 0.3 + out * 1.3 + (rr() - 0.5) * 0.1 : 0.3 + (Math.hypot(p.cx - sx0, p.cy - sy0) / far) * 0.6 + out * 0.7 + (rr() - 0.5) * 0.12;
+        if (book.status === 'Archived') delay += 0.15;
+        trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * (R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3) });
+      }
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
         // vectors for Figma, as named layers: Paper, then one group per bed (its ground, then its trees by title)
@@ -180,6 +314,18 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
             vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
           }
           sv.endGroup(); sv.endGroup();
+        }
+        if (plan) {
+          sv.beginGroup('地面 Ground'); altGround(vg); sv.endGroup();
+          for (const b of currentBeds()) {
+            sv.beginGroup(`${layout === 'circle' ? '扇' : '林'} ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
+            for (const t of trees) if (t.bed === b.genre) {
+              (t.spr as unknown as VecCanvas).name = `${t.book.title} — ${STATUS[t.book.status].jp}`;
+              (t.spr as unknown as VecCanvas).attrs = ` class="tree" data-title="${escAttr(t.book.title)}"`;
+              vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
+            }
+            sv.endGroup();
+          }
         }
         setSvg(v.ctx.svg(W, H));
       }
@@ -236,7 +382,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { threshold: 0.15 });
     io.observe(wrap);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(timer); };
-  }, []);
+  }, [layout, zoom]);
 
   const pick = useCallback((clientX: number, clientY: number, touch: boolean) => {
     const S = state.current, wrap = wrapRef.current; if (!S || !wrap) return;
