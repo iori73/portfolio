@@ -17,7 +17,7 @@ import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCan
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
-type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number; dur: number; ph: number; lobes: number };
+type Tree = { bed: Genre; book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number; dur: number; ph: number; lobes: number; clip?: [number, number, number, number] };
 
 const bedCache = new WeakMap<BookData, Bed[]>();
 /** the genre beds for whichever data is current (snapshot or live Notion) */
@@ -89,8 +89,8 @@ function pack(W: number, H: number) {
                    middle and the newest at the edge (a wood spreads outward). Leftover spots stay as clearings.
    ?layout=circle — 円: every tree in one round form, packed like sunflower seeds (golden angle). The oldest book is
                    in the centre and the newest at the rim, so the years read as tree rings; each genre keeps a sector. */
-export type Layout = 'grid' | 'grove' | 'circle';
-type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number };
+export type Layout = 'grid' | 'grove' | 'circle' | 'tiles';
+type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number; R?: number; clip?: [number, number, number, number]; order?: number };
 type Plan = { spots: Spot[]; sp: number; rings: { r: number; label: string }[]; centre: [number, number, number] | null };
 
 /** Bridson's Poisson-disk sampling: points at least r apart, filling the rectangle */
@@ -182,6 +182,37 @@ function circlePlan(VW: number, VH: number, wide: boolean): Plan {
   return { spots, sp: Math.sqrt((Math.PI * Rc * Rc) / N), rings, centre: [cx, cy, Rc] };
 }
 
+/** タイル (owner 12-18, a sheet of cut-paper flower tiles): an invisible frame made by what is inside it. Every genre
+ *  gets the same square, 4 × 4 like the reference; no line, no ground. Its trees are packed edge to edge and the outer
+ *  ones are cut by the square, so the crowns themselves draw the frame. A genre with many books is many small trees, a
+ *  genre with few is a few big ones filling the same square; older books are bigger, oldest at the top left. */
+function tilesPlan(VW: number, VH: number, wide: boolean): Plan {
+  const beds = [...currentBeds()].sort((a, b) => ORDER.indexOf(a.genre) - ORDER.indexOf(b.genre));
+  const n = beds.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  const side = Math.min(VH, VW) * (wide ? 0.86 : 0.92), gap = side * 0.03, tile = (side - gap * (cols - 1)) / Math.max(cols, rows);
+  const bw = cols * tile + (cols - 1) * gap, bh = rows * tile + (rows - 1) * gap;
+  const x0 = (wide ? VW * 0.6 : VW / 2) - bw / 2, y0 = (wide ? VH * 0.46 : VH / 2) - bh / 2; // clear of the fade at the window's foot
+  const md = Math.max(1, ...beds.flatMap((b) => b.books.map(daysOn)));
+  const spots: Spot[] = [];
+  beds.forEach((b, t) => {
+    const tx = x0 + (t % cols) * (tile + gap), ty = y0 + Math.floor(t / cols) * (tile + gap), N = b.books.length;
+    // rows as even as possible (10 books → 3, 3, 4), and every row spans the whole width, so all four edges are cut
+    const r = Math.max(1, Math.round(Math.sqrt(N))), per = Array.from({ length: r }, (_, k) => Math.floor(N / r) + (k >= r - (N % r) ? 1 : 0));
+    let i = 0;
+    per.forEach((inRow, ri) => {
+      for (let ci = 0; ci < inRow; ci++, i++) {
+        const book = b.books[i];
+        // centres spread a little past the square (×1.15), so the outer crowns run off its edge and are cut there
+        const fx = inRow === 1 ? 0.5 : 0.5 + (ci - (inRow - 1) / 2) * (1.15 / inRow), fy = r === 1 ? 0.5 : 0.5 + (ri - (r - 1) / 2) * (1.15 / r);
+        const cell = Math.min(tile / inRow, tile / r), R = cell * 0.74 * (0.8 + 0.2 * Math.sqrt(daysOn(book) / md)); // crowns overlap a little: no gaps inside
+        spots.push({ genre: b.genre, book, x: tx + fx * tile, y: ty + fy * tile, cx: tx + tile / 2, cy: ty + tile / 2, reach: tile * 0.75, R, clip: [tx, ty, tile, tile], order: t });
+      }
+    });
+
+  });
+  return { spots, sp: tile / 4, rings: [], centre: null };
+}
+
 /** bleed: the garden runs the full width of the screen, edge to edge (owner: もっとboldに…device幅いっぱいに) */
 /** zoom: draw the garden this many times larger and show only its top-left part, so a few beds read as trees and the rest invites a click (owner: 全てを見せないことで好奇心を) */
 /** thumb: a square crop with no legend or link, for the /experiment list (owner: 一覧のサムネイルは正方形) */
@@ -211,7 +242,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
       // the part of the garden that shows: a zoomed garden is cropped to its top-left (16:9 on PC, square on phones)
       const wide = W / H > 1.2, VW = W / zoom, VH = wide ? Math.min(H, (VW * 9) / 16) : Math.min(H, VW);
-      const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : null;
+      const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : layout === 'tiles' ? tilesPlan(VW, VH, wide) : null;
       const { beds, sp } = plan ? { beds: [] as Placed[], sp: plan.sp } : pack(W, H);
       const Rmax = sp * 0.47; // a little room between crowns
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
@@ -291,13 +322,15 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       // 林 and 円 grow from the middle outward: a grove from its oldest tree, the circle from its centre
       if (plan) for (const p of plan.spots) {
         const { book, genre, x, y } = p;
-        const R = radiusFor(daysOn(book), Rmax);
+        const R = p.R ?? radiusFor(daysOn(book), Rmax);
         const s = sprite(genre, [book.category, ...book.also].filter((k) => k !== genre), book.status, R, hash(book.title + genre), dpr, progressFor(book));
         const rr = mulberry(hash(book.title + 'grow'));
         const out = Math.hypot(x - p.cx, y - p.cy) / p.reach;
-        let delay = layout === 'circle' ? 0.3 + out * 1.3 + (rr() - 0.5) * 0.1 : 0.3 + (Math.hypot(p.cx - sx0, p.cy - sy0) / far) * 0.6 + out * 0.7 + (rr() - 0.5) * 0.12;
+        let delay = layout === 'circle' ? 0.3 + out * 1.3 + (rr() - 0.5) * 0.1
+          : layout === 'tiles' ? 0.3 + (p.order ?? 0) * 0.07 + out * 0.5 + (rr() - 0.5) * 0.08 // tile after tile, each from its middle
+          : 0.3 + (Math.hypot(p.cx - sx0, p.cy - sy0) / far) * 0.6 + out * 0.7 + (rr() - 0.5) * 0.12;
         if (book.status === 'Archived') delay += 0.15;
-        trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * (R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3) });
+        trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * Math.min(1, R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3), clip: p.clip });
       }
       state.current = { bg, trees, W, H, dpr };
       if (vec) {
@@ -318,12 +351,15 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         if (plan) {
           sv.beginGroup('地面 Ground'); altGround(vg); sv.endGroup();
           for (const b of currentBeds()) {
-            sv.beginGroup(`${layout === 'circle' ? '扇' : '林'} ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
+            sv.beginGroup(`${layout === 'circle' ? '扇' : layout === 'tiles' ? 'タイル' : '林'} ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
+            const clip = trees.find((t) => t.bed === b.genre)?.clip;
+            if (clip) { vg.save(); vg.beginPath(); vg.rect(...clip); vg.clip(); }
             for (const t of trees) if (t.bed === b.genre) {
               (t.spr as unknown as VecCanvas).name = `${t.book.title} — ${STATUS[t.book.status].jp}`;
               (t.spr as unknown as VecCanvas).attrs = ` class="tree" data-title="${escAttr(t.book.title)}"`;
               vg.drawImage(t.spr, t.x - t.half, t.y - t.half, t.half * 2, t.half * 2);
             }
+            if (clip) vg.restore();
             sv.endGroup();
           }
         }
@@ -347,8 +383,9 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         const u = Math.max(0, Math.min(1, (t - p.delay) / p.dur));
         if (u <= 0) continue;
         const dim = hv && hv !== p.book.title ? 0.28 : 1;
+        if (p.clip) { ctx.save(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.beginPath(); ctx.rect(...p.clip); ctx.clip(); } // the tile's invisible edge
         ctx.setTransform(S.dpr, 0, 0, S.dpr, p.x * S.dpr, p.y * S.dpr);
-        if (u >= 1) { ctx.globalAlpha = dim; ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2); continue; }
+        if (u >= 1) { ctx.globalAlpha = dim; ctx.drawImage(p.spr, -p.half, -p.half, p.half * 2, p.half * 2); if (p.clip) ctx.restore(); continue; }
         // a crown grows from the centre outward, newest growth on the outside, along a Chapman–Richards curve
         // (S-shaped, fastest near a quarter of the way, no overshoot); its edge is lobed, like branch clusters
         const e = ((1 - Math.exp(-4 * u)) / (1 - Math.exp(-4))) ** 2.5;
@@ -364,6 +401,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         ctx.globalAlpha = dim * Math.min(1, u * 5);
         ctx.drawImage(p.spr, -p.half * sc, -p.half * sc, p.half * 2 * sc, p.half * 2 * sc);
         ctx.restore();
+        if (p.clip) ctx.restore();
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
     };
