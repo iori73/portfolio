@@ -207,7 +207,7 @@ function tilesPlan(VW: number, VH: number, wide: boolean, strip = false): Plan {
   const n = beds.length;
   let cols: number, tile: number, gap: number, x0: number, y0: number;
   if (strip) {
-    gap = VW * (wide ? 0.009 : 0.02); tile = (VW - gap * (wide ? 5 : 2)) / (wide ? 5.6 : 2.6);
+    gap = VW * (wide ? 0.018 : 0.03); tile = (VW - gap * (wide ? 5 : 2)) / (wide ? 5.6 : 2.6);
     cols = Math.ceil(VW / (tile + gap)); x0 = 0; y0 = 0;
   } else {
     cols = Math.ceil(Math.sqrt(n)); const rows = Math.ceil(n / cols);
@@ -219,16 +219,19 @@ function tilesPlan(VW: number, VH: number, wide: boolean, strip = false): Plan {
   const spots: Spot[] = [];
   beds.forEach((b, t) => {
     const tx = x0 + (t % cols) * (tile + gap), ty = y0 + Math.floor(t / cols) * (tile + gap), N = b.books.length;
-    // rows as even as possible (10 books → 3, 3, 4), and every row spans the whole width, so all four edges are cut
+    // rows as even as possible (10 books → 3, 3, 4), and every row spans the whole width, so the outer crowns line all four edges
     const r = Math.max(1, Math.round(Math.sqrt(N))), per = Array.from({ length: r }, (_, k) => Math.floor(N / r) + (k >= r - (N % r) ? 1 : 0));
     let i = 0;
     per.forEach((inRow, ri) => {
       for (let ci = 0; ci < inRow; ci++, i++) {
         const book = b.books[i];
-        // centres spread a little past the square (×1.15), so the outer crowns run off its edge and are cut there
-        const fx = inRow === 1 ? 0.5 : 0.5 + (ci - (inRow - 1) / 2) * (1.15 / inRow), fy = r === 1 ? 0.5 : 0.5 + (ri - (r - 1) / 2) * (1.15 / r);
-        const cell = Math.min(tile / inRow, tile / r), R = cell * 0.74 * (0.8 + 0.2 * Math.sqrt(daysOn(book) / md)); // crowns overlap a little: no gaps inside
-        spots.push({ genre: b.genre, book, x: tx + fx * tile, y: ty + fy * tile, cx: tx + tile / 2, cy: ty + tile / 2, reach: tile * 0.75, R, clip: [tx, ty, tile, tile], order: t });
+        // no cut (owner 12-19: 切れるのは戻してほしくなかった; Pinterest cut-paper tiles): the crowns themselves make the
+        // square. They overlap a little inside, and the outer ones just touch its edge, so the edge is a row of crowns,
+        // not a straight line; smaller crowns sit a little inside, which keeps it soft
+        const cell = Math.min(tile / inRow, tile / r), Rm = N === 1 ? tile / 2 : cell * 0.74;
+        const px = inRow === 1 ? 0.5 : ci / (inRow - 1), py = r === 1 ? 0.5 : ri / (r - 1);
+        const R = Rm * (0.86 + 0.14 * Math.sqrt(daysOn(book) / md));
+        spots.push({ genre: b.genre, book, x: tx + Rm + px * (tile - 2 * Rm), y: ty + Rm + py * (tile - 2 * Rm), cx: tx + tile / 2, cy: ty + tile / 2, reach: tile * 0.75, R, order: t });
       }
     });
 
