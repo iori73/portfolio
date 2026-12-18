@@ -89,7 +89,7 @@ function pack(W: number, H: number) {
                    middle and the newest at the edge (a wood spreads outward). Leftover spots stay as clearings.
    ?layout=circle — 円: every tree in one round form, packed like sunflower seeds (golden angle). The oldest book is
                    in the centre and the newest at the rim, so the years read as tree rings; each genre keeps a sector. */
-export type Layout = 'grid' | 'grove' | 'circle' | 'tiles';
+export type Layout = 'grid' | 'grove' | 'circle' | 'tiles' | 'strip';
 type Spot = { genre: Genre; book: Book; x: number; y: number; cx: number; cy: number; reach: number; R?: number; clip?: [number, number, number, number]; order?: number };
 type Plan = { spots: Spot[]; sp: number; rings: { r: number; label: string }[]; centre: [number, number, number] | null };
 
@@ -124,13 +124,24 @@ function poisson(x0: number, y0: number, w: number, h: number, r: number, rnd: (
 function grovePlan(W: number, H: number): Plan {
   const beds = currentBeds(), T = beds.reduce((t, b) => t + b.books.length, 0);
   const pad = Math.max(20, Math.min(W, H) * 0.045), w = W - 2 * pad, h = H - 2 * pad;
-  // about 55% more spots than trees: the rest are clearings, and they fall between the groves (each grove takes its
+  // twice as many spots as trees: the rest are clearings, and they fall between the groves (each grove takes its
   // nearest spots first), so the groves read apart. Poisson-disk density is about 0.7 points per r².
-  const EXTRA = 1.55;
+  const EXTRA = 2; // twice the spots: each grove stays a compact round wood with open ground around it (owner's Figma: circles on a zigzag)
   let r = Math.sqrt((0.7 * w * h) / (T * EXTRA)), pts = poisson(pad, pad, w, h, r, mulberry(11));
   for (let k = 0; k < 3 && (pts.length < T * (EXTRA - 0.08) || pts.length > T * (EXTRA + 0.1)); k++) { r *= Math.sqrt(pts.length / (T * EXTRA)); pts = poisson(pad, pad, w, h, r, mulberry(11 + k)); }
-  // each grove starts where its treemap bed would be (area ∝ books), then moves to the middle of what it got
-  let seeds = squarify(beds, pad, pad, w, h).map((c) => ({ bed: c.bed, x: c.x + c.w / 2, y: c.y + c.h / 2, s: Math.sqrt(c.w * c.h) }));
+  // the groves stand on a zigzag (owner 12-18, Figma: 上・下・上・下に互い違い), most books first from the left: top, bottom,
+  // top… Each is sized by its books (√n); neighbours sit on opposite rows, so they can overlap in x. The first grove
+  // starts near the left edge and is cut by it a little.
+  const sz = beds.map((b) => Math.sqrt(b.books.length)), n = beds.length;
+  let span = 0.2 * sz[0] + 0.5 * sz[n - 1];
+  for (let i = 0; i < n - 1; i++) span += 0.36 * (sz[i] + sz[i + 1]);
+  const k = w / span;
+  let xx = pad + 0.2 * sz[0] * k;
+  const anchors = beds.map((bed, i) => {
+    if (i) xx += 0.36 * (sz[i - 1] + sz[i]) * k;
+    return { bed, x: xx, y: pad + h * (i % 2 ? 0.7 : 0.3), s: sz[i] * k };
+  });
+  let seeds = anchors.map((a) => ({ ...a }));
   let owner = new Int32Array(pts.length);
   for (let it = 0; it < 3; it++) {
     // capacity-limited nearest: distance measured in each grove's own size, so a big grove reaches further
@@ -142,7 +153,9 @@ function grovePlan(W: number, H: number): Plan {
     for (const [, i, j] of pairs) if (owner[i] < 0 && left[j] > 0) { owner[i] = j; left[j]--; }
     seeds = seeds.map((s, j) => {
       const mine = pts.filter((_, i) => owner[i] === j);
-      return { ...s, x: mine.reduce((t, p) => t + p[0], 0) / mine.length, y: mine.reduce((t, p) => t + p[1], 0) / mine.length };
+      // move toward the middle of what it got, but stay near its place on the zigzag
+      const mx = mine.reduce((t, p) => t + p[0], 0) / mine.length, my = mine.reduce((t, p) => t + p[1], 0) / mine.length;
+      return { ...s, x: 0.8 * anchors[j].x + 0.2 * mx, y: 0.8 * anchors[j].y + 0.2 * my };
     });
   }
   const spots: Spot[] = [];
@@ -186,12 +199,22 @@ function circlePlan(VW: number, VH: number, wide: boolean): Plan {
  *  gets the same square, 4 × 4 like the reference; no line, no ground. Its trees are packed edge to edge and the outer
  *  ones are cut by the square, so the crowns themselves draw the frame. A genre with many books is many small trees, a
  *  genre with few is a few big ones filling the same square; older books are bigger, oldest at the top left. */
-function tilesPlan(VW: number, VH: number, wide: boolean): Plan {
-  const beds = [...currentBeds()].sort((a, b) => ORDER.indexOf(a.genre) - ORDER.indexOf(b.genre));
-  const n = beds.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
-  const side = Math.min(VH, VW) * (wide ? 0.86 : 0.92), gap = side * 0.03, tile = (side - gap * (cols - 1)) / Math.max(cols, rows);
-  const bw = cols * tile + (cols - 1) * gap, bh = rows * tile + (rows - 1) * gap;
-  const x0 = (wide ? VW * 0.6 : VW / 2) - bw / 2, y0 = (wide ? VH * 0.46 : VH / 2) - bh / 2; // clear of the fade at the window's foot
+/** strip (owner's Figma Frame 100, 12-18): the same tiles as a band across the whole screen, edge to edge, most books
+ *  first; about 5.6 tiles to a row on PC (2.6 on phones), so the last one is cut by the screen edge and the lower rows
+ *  run into the fade: there is more than you see. */
+function tilesPlan(VW: number, VH: number, wide: boolean, strip = false): Plan {
+  const beds = strip ? currentBeds() : [...currentBeds()].sort((a, b) => ORDER.indexOf(a.genre) - ORDER.indexOf(b.genre));
+  const n = beds.length;
+  let cols: number, tile: number, gap: number, x0: number, y0: number;
+  if (strip) {
+    gap = VW * (wide ? 0.009 : 0.02); tile = (VW - gap * (wide ? 5 : 2)) / (wide ? 5.6 : 2.6);
+    cols = Math.ceil(VW / (tile + gap)); x0 = 0; y0 = 0;
+  } else {
+    cols = Math.ceil(Math.sqrt(n)); const rows = Math.ceil(n / cols);
+    const side = Math.min(VH, VW) * (wide ? 0.86 : 0.92); gap = side * 0.03; tile = (side - gap * (cols - 1)) / Math.max(cols, rows);
+    const bw = cols * tile + (cols - 1) * gap, bh = rows * tile + (rows - 1) * gap;
+    x0 = (wide ? VW * 0.6 : VW / 2) - bw / 2; y0 = (wide ? VH * 0.46 : VH / 2) - bh / 2; // clear of the fade at the window's foot
+  }
   const md = Math.max(1, ...beds.flatMap((b) => b.books.map(daysOn)));
   const spots: Spot[] = [];
   beds.forEach((b, t) => {
@@ -242,7 +265,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       const dpr = vec ? 1 : Math.min(2, window.devicePixelRatio || 1);
       // the part of the garden that shows: a zoomed garden is cropped to its top-left (16:9 on PC, square on phones)
       const wide = W / H > 1.2, VW = W / zoom, VH = wide ? Math.min(H, (VW * 9) / 16) : Math.min(H, VW);
-      const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : layout === 'tiles' ? tilesPlan(VW, VH, wide) : null;
+      const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : layout === 'tiles' ? tilesPlan(VW, VH, wide) : layout === 'strip' ? tilesPlan(VW, VH, wide, true) : null;
       const { beds, sp } = plan ? { beds: [] as Placed[], sp: plan.sp } : pack(W, H);
       const Rmax = sp * 0.47; // a little room between crowns
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
@@ -327,7 +350,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         const rr = mulberry(hash(book.title + 'grow'));
         const out = Math.hypot(x - p.cx, y - p.cy) / p.reach;
         let delay = layout === 'circle' ? 0.3 + out * 1.3 + (rr() - 0.5) * 0.1
-          : layout === 'tiles' ? 0.3 + (p.order ?? 0) * 0.07 + out * 0.5 + (rr() - 0.5) * 0.08 // tile after tile, each from its middle
+          : layout === 'tiles' || layout === 'strip' ? 0.3 + (p.order ?? 0) * 0.07 + out * 0.5 + (rr() - 0.5) * 0.08 // tile after tile, each from its middle
           : 0.3 + (Math.hypot(p.cx - sx0, p.cy - sy0) / far) * 0.6 + out * 0.7 + (rr() - 0.5) * 0.12;
         if (book.status === 'Archived') delay += 0.15;
         trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * Math.min(1, R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3), clip: p.clip });
@@ -351,7 +374,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         if (plan) {
           sv.beginGroup('地面 Ground'); altGround(vg); sv.endGroup();
           for (const b of currentBeds()) {
-            sv.beginGroup(`${layout === 'circle' ? '扇' : layout === 'tiles' ? 'タイル' : '林'} ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
+            sv.beginGroup(`${layout === 'circle' ? '扇' : layout === 'tiles' || layout === 'strip' ? 'タイル' : '林'} ${GENRES[b.genre].jp} ${GENRES[b.genre].en} — ${b.books.length}`);
             const clip = trees.find((t) => t.bed === b.genre)?.clip;
             if (clip) { vg.save(); vg.beginPath(); vg.rect(...clip); vg.clip(); }
             for (const t of trees) if (t.bed === b.genre) {
@@ -449,7 +472,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   return (
     <div className="grid min-w-0 gap-4">
       {/* the visible window is taller than before (16:6.5 → 16:9) so the second row of beds shows, not only 3 genres (owner 12-17: Figma のこのくらいのサイズ感に); trees keep their size */}
-      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
+      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : layout === 'strip' ? 'md:aspect-[16/5]' /* about 1.8 rows of tiles show (Figma Frame 100) */ : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
       <div
         ref={wrapRef}
         data-books-field
@@ -485,7 +508,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           );
         })()}
       </div>
-      {zoom > 1 && !thumb && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20" style={{ background: fadeTo(pageBg) }} />}
+      {zoom > 1 && !thumb && <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 ${layout === 'strip' ? 'h-40' : 'h-20'}`} style={{ background: fadeTo(pageBg) }} />}
       </div>
 
       {!thumb && (
