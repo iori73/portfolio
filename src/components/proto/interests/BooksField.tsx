@@ -253,8 +253,6 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const drawRef = useRef<() => void>(() => {});
   const [tip, setTip] = useState<{ t: Tree; W: number; H: number } | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
-  // strip: the window is exactly as tall as its rows, so no tree is cut at the foot (owner 12-19: 切れるのおかしい)
-  const [winH, setWinH] = useState<number | null>(null);
 
   useEffect(() => {
     const wrap = wrapRef.current, cv = cvRef.current;
@@ -272,7 +270,6 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       // the part of the garden that shows: a zoomed garden is cropped to its top-left (16:9 on PC, square on phones)
       const wide = layout === 'strip' ? W / zoom >= 768 : W / H > 1.2, VW = W / zoom, VH = wide ? Math.min(H, (VW * 9) / 16) : Math.min(H, VW);
       const plan = layout === 'grove' ? grovePlan(W, H) : layout === 'circle' ? circlePlan(VW, VH, wide) : layout === 'tiles' ? tilesPlan(VW, VH, wide) : layout === 'strip' ? tilesPlan(VW, VH, wide, true) : null;
-      if (layout === 'strip' && plan?.bottom) setWinH(Math.ceil(plan.bottom + VW * 0.012));
       const { beds, sp } = plan ? { beds: [] as Placed[], sp: plan.sp } : pack(W, H);
       const Rmax = sp * 0.47; // a little room between crowns
       const bg = makeCanvas(Math.round(W * dpr), Math.round(H * dpr));
@@ -479,12 +476,12 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   return (
     <div className="grid min-w-0 gap-4">
       {/* the visible window is taller than before (16:6.5 → 16:9) so the second row of beds shows, not only 3 genres (owner 12-17: Figma のこのくらいのサイズ感に); trees keep their size */}
-      <div style={layout === 'strip' && winH ? { height: winH, aspectRatio: 'auto' } : undefined} className={`relative aspect-square overflow-hidden ${thumb ? '' : layout === 'strip' ? '' : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
+      <div className={`relative aspect-square overflow-hidden ${thumb ? '' : layout === 'strip' ? 'md:aspect-[16/5]' /* about 1.8 rows show and the rest fades: not every genre in the hero (owner 12-19) */ : 'md:aspect-[16/9]'} ${thumb ? 'rounded-media border border-line-subtle' : ''} ${bleed ? 'ml-[calc(50%-50vw)] w-screen' : 'w-full'}`}>
       <div
         ref={wrapRef}
         data-books-field
         className={`absolute left-0 top-0 aspect-square ${thumb ? '' : 'md:aspect-[16/6.5]'}`}
-        style={{ width: `${zoom * 100}%`, ...(layout === 'strip' && winH ? { height: winH * zoom, aspectRatio: 'auto' } : {}) }}
+        style={{ width: `${zoom * 100}%` }}
         onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
         onPointerLeave={(e) => { if (e.pointerType === 'mouse') leave(); }}
@@ -517,7 +514,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           );
         })()}
       </div>
-      {zoom > 1 && !thumb && layout !== 'strip' && <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-20`} style={{ background: fadeTo(pageBg) }} />}
+      {zoom > 1 && !thumb && <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 ${layout === 'strip' ? 'h-40' : 'h-20'}`} style={{ background: fadeTo(pageBg) }} />}
       </div>
 
       {!thumb && (
