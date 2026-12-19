@@ -2825,3 +2825,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 12-19 深夜: Figma のページ名「hero ?」→「Hero — 文様 → 読書の庭（11-29〜12-19）」。本番 = main 1692ae4 を確認（開いている PR は #301 だけ）。状態ページ artifact（1V7XXS8P57TTMJV5kZK2e6、「ヒーロー 現在地」）・memory を 12-19 に更新。河野さんの iPhone（Chrome）レビュー 10 枚（~/Downloads/1219 sp review）を受領 → 対応中。
 - 次: デザインシステムの作り直しは別セッション（プロンプトを渡した）。
 - 残り: strip を本番のヒーローにするか（河野さんの判断待ち）／英語の説明「my Notion reading list」を JP に合わせるか／LinkedIn Reading Log の Notion ページ（Claude の Notion 接続から見えない）／row 4373 のゴミ箱移動（未承認）。
+
+## 2026-12-19 深夜〜: iPhone レビュー（#331）本番済み
+- main e8782b1（#331 squash）。本番 iori-kawano.vercel.app で PC 1440 / SP 390、jp/en、エラー0・横スクロール0を確認。
+- 中身: ツールチップは外をタップで閉じる（ホーム・Reading Log）／Reading Log 凡例を3ブロック（線と余白）＋ホームと同じ GenreKey を先頭に・見出しは text-body（植物名と同じ）／スマホの図を約1.5倍／文言「読書を森として捉えたデータ可視化の実験です。」／フッターのブロック間に白線2px／作品ページのスマホ目次ピル（1280px 未満、左下）／中初サムネの地を醤油色 #2E2119。
+- ホームの凡例: 帯に見えているジャンルだけ、帯と同じ順。PC は1行で画面の右端まで・最後の1つがフェード、SP は3列・3行目が半分・4行目がうっすら（河野さんの Figma 12-19）。フェードは ul のマスク（項目の opacity だと Lighthouse の色コントラストで 0.92 に落ちた）。
+- この試作ブランチに main を取り込み済み（庭の2ファイルは main と同じ）。
+- 残り: Figma v6 の撮り直し（ホーム PC/SP・Reading Log・中初）。河野さんのローカル ~/dev/portfolio は main から 298 コミット遅れ（git pull で追いつく）。

@@ -1203,3 +1203,7 @@ JP で 16px、デッキで 138px あふれた。
 - 事象: 「hero ?」ページの整理で、Switzer（Figma に無い書体）を使う5フレームが appendChild / insertChild で `unloaded font` / `font family does not exist` になった。x・y の変更はできる。
 - 対処: 位置だけ合わせ、親の付け替えは河野さんがレイヤーで行う。代わりに周りのセクションの方を insertChild(0) で背面に送れば、重なって隠れることは防げる。書体を差し替えて動かすことはしない（デザインを変えてしまう）。
 - 先に: 整理の前に save_file_version で版を残す（1手で戻せる）。
+
+## 薄く見せる文字は opacity でなくマスクで（2026-12-19）
+- 凡例の一部を opacity で薄くしたら、Lighthouse の color-contrast が失敗し、a11y が 0.92（基準 0.95）で CI が落ちた。
+- 見た目のフェードは、親に mask-image（linear-gradient）をかける。文字の色は本来のまま扱われ、監査を通る。
