@@ -689,7 +689,22 @@ export function GenreKey({ en, view = null }: {
       if (W < 640 && view?.cols) { setLegendCols({ cols: view.cols, phone: true, even: true }); return; }
       // the home strip on PC: the key may run on to the screen's right edge, as the garden does
       const room = view && !view.cols && W >= 640 ? window.innerWidth - box.getBoundingClientRect().left : W;
-      if (W < 640) { const empty = (c: number) => (c - (n % c)) % c; setLegendCols({ cols: empty(4) < empty(3) ? 4 : 3, phone: true }); return; }
+      if (W < 640) {
+        // phones: 4 or 3 columns, whichever leaves fewer empty places on the last row (16 → 4 × 4), but only if the columns
+        // fit: each as wide as its longest name. On a narrow phone (320–360px) 4 columns of names did not fit and the page
+        // scrolled sideways (DS session 12-20), so drop to 3, then 2
+        const nat = Array.from(ul.children).map((li) => Math.max(...Array.from(li.children).map((c) => {
+          // a name may wrap between words ("Self / development"), so a column needs its longest word
+          const el = c as HTMLElement, w0 = el.style.width, d0 = el.style.display; el.style.width = 'min-content'; el.style.display = 'inline-block';
+          const w = el.getBoundingClientRect().width; el.style.width = w0; el.style.display = d0; return w;
+        })));
+        const need = (c: number) => { let s = (c - 1) * 8; for (let j = 0; j < c; j++) { let m = 0; for (let i = j; i < n; i += c) m = Math.max(m, nat[i]); s += m; } return s; };
+        const empty = (c: number) => (c - (n % c)) % c;
+        // rows all full first (16 → 4 × 4 or 2 × 8, never 3 + 1 at the end; owner 12-19: 下段3つだけ見栄え悪い), then more columns
+        const order = [4, 3, 2].sort((a, b) => empty(a) - empty(b) || b - a);
+        setLegendCols({ cols: order.find((c) => need(c) <= W + 0.5) ?? 2, phone: true });
+        return;
+      }
       const nat = Array.from(ul.children).map((li) => Math.max(68, ...Array.from(li.children).map((c) => Math.ceil(c.getBoundingClientRect().width))));
       for (let rows = 1; rows <= n; rows++) {
         const cols = Math.ceil(n / rows);
