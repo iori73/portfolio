@@ -703,14 +703,33 @@ export function GenreKey({ en, view = null }: {
     ro.observe(box);
     return () => ro.disconnect();
   }, [legend.length, view?.cols]);
+  // the fade is a mask over the whole key, like the garden's own fade (a gradient, not each item made paler), so every label keeps
+  // its full contrast for anyone who reads it (Lighthouse: faded labels failed colour contrast). PC: the row fades over its last
+  // genre at the screen edge; phones: full to the last clear row, then down to very faint over the rows in and past the fade
+  const [mask, setMask] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    const ul = legendRef.current;
+    if (!ul || !view || !legendCols) { setMask(undefined); return; }
+    const lis = Array.from(ul.children) as HTMLElement[], u = ul.getBoundingClientRect();
+    const first = lis.findIndex((li, i) => (view.items[i]?.opacity ?? 1) < 1);
+    if (first < 0) { setMask(undefined); return; }
+    const f = lis[first].getBoundingClientRect();
+    if (legendCols.phone) {
+      const top = f.top - u.top, rowH = f.height;
+      setMask(`linear-gradient(to bottom, #000 ${Math.round(top - 4)}px, rgb(0 0 0 / 0.5) ${Math.round(top + rowH * 0.55)}px, rgb(0 0 0 / 0.14) ${Math.round(top + rowH * 1.5)}px, rgb(0 0 0 / 0.08) 100%)`);
+    } else {
+      const left = f.left - u.left;
+      setMask(`linear-gradient(to right, #000 ${Math.round(left)}px, rgb(0 0 0 / 0.35) ${Math.round(left + f.width)}px)`);
+    }
+  }, [view, legendCols]);
   return (
     // each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる)
-    <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'} ${view && !view.cols ? 'sm:mr-[calc(50%-50vw)]' : ''}`} style={legendCols ? (legendCols.phone
+    <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'} ${view && !view.cols ? 'sm:mr-[calc(50%-50vw)]' : ''}`} style={legendCols ? { ...(legendCols.phone
       // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
       ? { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
-      : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }) : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
+      : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }), ...(mask ? { maskImage: mask, WebkitMaskImage: mask } : {}) } : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
       {legend.map((k) => (
-        <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]" style={fade.has(k) && fade.get(k) !== 1 ? { opacity: fade.get(k) } : undefined} aria-hidden={(fade.get(k) ?? 1) < 0.3 || undefined}>
+        <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]" aria-hidden={(fade.get(k) ?? 1) < 0.3 || undefined}>
           <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
           <span className="text-[14px] leading-tight text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
         </li>
