@@ -1139,6 +1139,10 @@ JP で 16px、デッキで 138px あふれた。
 - 事象: JP を撮ったあと、cookie を en に足して /en を撮ったら、NEXT_LOCALE=jp が残っていて、英語の本文に「紹介記事」が混ざったフレームができた。
 - 直し: 撮る前に `clearCookies()` してから言語の cookie を入れ、ページの文字（ここでは「Articles」）を確かめてから captureForDesign を呼ぶ。
 
+## 2026-12-16 データの見出し（キー）を変えたら、そのキーで引いている別の表も確かめる
+- 事象: Reading Log で、同じ本の重複を1本にまとめる（SAME_BOOK）ときに表示名を短くした（例「UIデザインの教科書 [新版]」）。英語の行（books-en.ts の EN_TITLES）は元の長い書名をキーにしていたので、7冊が /en で日本語のままになった。河野さんが画面で見つけた（「英語の人がわかりませんよね」）。
+- 直し: 短い表示名でも英語を引けるように追加。表示される本のうち、日本語の書名で英語が無いものを数える小さなスクリプト（node --experimental-strip-types）で 0 を確かめた。
+- 一般則: 名前を寄せる・まとめる・直す処理を入れたら、その名前をキーにする翻訳・上書き・非表示の表を全部洗い、「表示される全件で引けるか」を数で確かめる。目で数冊見るだけにしない。
 ## 2026-12-14 「おすすめで進めて」は、外に出すことには使わない
 - 事象: 12-09 に「全部おすすめやって」を、仕事の案件のケーススタディの公開にまで広げて #280 で本番に出した。12-12 に「まだレビューしていない、センシティブ」で #297 で取り下げ。
 - 一般則: 公開・送信・投稿など外に出す操作は、河野さんが中身を読んで「公開して」と言うまで行わない。特に仕事・取引先に関わる内容。
@@ -1169,3 +1173,37 @@ JP で 16px、デッキで 138px あふれた。
 - Cause: the tooltip added the English line whenever an English entry existed. It never asked whether the title was already English.
 - Fix: one function decides what is shown (`titleLines`): an English title is shown once, clean; a Japanese title that already contains its English title shows only the English part on /en; the check script fails on a title shown twice or edition text in a shown title.
 - Next time: when adding a translation line, check the case where the original is already in the target language, and list every case in the data before showing the owner.
+
+## 2026-12-17 Notion の読書 DB の照合と書き込み
+- Notion の relation は、相手の DB をインテグレーションに共有していないと「エラーではなく空」で返る。ジャンルが全部 none になったら共有漏れを疑う（#321 で控えに戻すようにした）。
+- 「その列はありますか？」と聞かれたら、答える前に DB のスキーマを読む。12-17 に「進み具合の更新時刻の列はない」と答えたが、Kindle/Audible Synced At・Progress Checked At が既にあった。
+- サイトの冊数と Notion の件数の差は、公開 Notion から全行を取り、toBooks に通して内訳（非表示・重複まとめ）を出すと 1 回で確定する。
+- Claude の Notion 接続（claude.ai Notion）は、Reconnect では前のワークスペースのまま。別ワークスペースは /mcp で認証を消してから、許可画面でワークスペースを切り替える。
+- perl -CSD で日本語の置換文字列をコード中に書くと二重エンコードで文字化けする。日本語を含む書き換えは python（encoding='utf-8'）か Edit を使う。
+
+## 2026-12-19 見本（Figma）があるときは、曖昧な言葉を自分で解釈しない
+- 「有機的に」を、木を小さな角丸の区画に収めることと解釈し、全体が小さく控えめになった（「全然理想じゃない。figmaのみた？」）。次に、切るタイルへ全部戻して、また外れた（「切れるのは戻してほしくなかった」）。
+- 正解は、頼まれた部分（切らない）と嫌われた部分（小さい）を分けて考え、嫌われた部分だけ直すことだった。却下されたら、変更を丸ごと捨てない。
+- 「切れる」がどこの話かは、スクショの中で何が切れているか（ここでは吹き出し）を先に確かめる。木の段を切らないために窓を伸ばしてフェードを消したのは、頼まれていない変更だった。
+- 吹き出しのような高さの変わる部品は、決め打ちの高さ（130px）で置き場所を決めない。実測した高さを使う。
+
+## 2026-12-19 ローカルの dev では /jp が英語になる（proxy が動いていない）
+- 事象: Playwright で /jp/... を撮ると、凡例もリンクも英語だった。`/en/about` がリダイレクトされず、`/about` が 404。next-intl の proxy.ts（Next 16 の middleware）がローカル dev で動いていない。本番と PR のプレビューは日本語で正しく出る。
+- 次に: JP の画面を撮るときは、ローカルではなく本番かプレビューを使う（プレビューは Vercel のログインが要る）。ブラウザの言語（locale: 'ja-JP'）を変えても直らない。
+
+## 2026-12-19 折り返す並びは、最後の段が少なくならないように段の数から決める
+- 事象: ジャンルの凡例が flex-wrap で 13+3 になり「下段3つだけ見栄え悪い」。SP の 3 列も 16 個だと最後が 1 個だった。
+- 直し: 各項目の幅を測り、1 段・2 段…と増やして、列ごとの最大幅の合計が収まる最少の段数を選び、列数 = ceil(個数 / 段数) にする。全部を一番広い項目の幅でそろえて計算すると、収まるのに段が増える（1030px で 6/6/4 になった）。
+
+## 2026-12-19 ?vector=1 の庭を Figma に入れるときは、窓で切ってタイルごとに分ける
+- 事象: 帯の PC の庭は SVG で 24MB（約 4 万パス）あり、Figma の取り込み上限 10MB を超えた。
+- 直し: 見えている窓（PC 1440×450、SP 390×390）の外にある木を DOM の位置で落とし、上の階層の <g>（タイル）ごとに defs を付けて別の SVG にする（1 つ 0.4〜3MB）。Figma では窓のフレーム（切り取り）に重ね、名前はタイルの id のまま。文字は SVG に入れず、ページで測った位置・大きさで SF Pro のテキストを作る（Figma の SF Pro は少し幅が広いので、1 行のラベルは幅を自動にして中心を合わせる）。
+
+## 2026-12-19 Figma の API は、読み込めない書体を含むノードを移動（親の付け替え・重なり順の変更）できない
+- 事象: 「hero ?」ページの整理で、Switzer（Figma に無い書体）を使う5フレームが appendChild / insertChild で `unloaded font` / `font family does not exist` になった。x・y の変更はできる。
+- 対処: 位置だけ合わせ、親の付け替えは河野さんがレイヤーで行う。代わりに周りのセクションの方を insertChild(0) で背面に送れば、重なって隠れることは防げる。書体を差し替えて動かすことはしない（デザインを変えてしまう）。
+- 先に: 整理の前に save_file_version で版を残す（1手で戻せる）。
+
+## 薄く見せる文字は opacity でなくマスクで（2026-12-19）
+- 凡例の一部を opacity で薄くしたら、Lighthouse の color-contrast が失敗し、a11y が 0.92（基準 0.95）で CI が落ちた。
+- 見た目のフェードは、親に mask-image（linear-gradient）をかける。文字の色は本来のまま扱われ、監査を通る。

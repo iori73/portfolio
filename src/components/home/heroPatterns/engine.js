@@ -482,6 +482,7 @@ let INK = '#0A0A0A', MIRU = '#596327';
       if (S.phase < 3) { S.fullAt = S.step - 240; S.setPhase(3); }
     };
     S.draw = function (g, scale) {
+      if (opts.renderer) { opts.renderer(g, S, scale || 1, CS); return; }   // PROTOTYPE: render variants
       scale = scale || 1; var k2 = CS * scale, W = S.w * scale, H = S.h * scale;
       var ink = S.ink || INK;   // one ink per sim, so a second copy can draw in white
       g.clearRect(0, 0, W, H); g.fillStyle = ink;
@@ -545,7 +546,10 @@ let INK = '#0A0A0A', MIRU = '#596327';
   }
 
 // the patterns the hero cycles through (liked + the tea masters' fabrics)
-export const HERO_PATTERN_IDS = PATTERNS.filter(function (q) { return q.g === 'liked' || q.g === 'chajin'; }).map(function (q) { return q.id; });
+export const HERO_PATTERN_IDS_ALL = PATTERNS.filter(function (q) { return q.g === 'liked' || q.g === 'chajin'; }).map(function (q) { return q.id; });
+// PROTOTYPE (2026-12-14, owner: 「枠のある10に絞りたい」 on Figma 'ideas'): the hero rotates only the 10 framed patterns, starting with 青海波.
+export const HERO_PATTERN_IDS = ['seigaiha', 'ichimatsu', 'komochi', 'shippo', 'samekomon', 'kuruwa', 'sankuzushi', 'kasumi', 'mandala', 'karakusa'];
+export const HERO_FIRST = HERO_PATTERN_IDS[0];
 
 /**
  * Start the hero on a canvas. Returns { next, show, destroy }.
@@ -557,11 +561,11 @@ export function mountHeroPatterns(canvas, opts) {
   opts = opts || {};
   var css = getComputedStyle(document.documentElement);
   INK = css.getPropertyValue('--ink').trim() || INK;
-  var g = canvas.getContext('2d'), sim = null, current = opts.initial || 'asanoha', raf = 0, visible = true, alive = true;
+  var g = canvas.getContext('2d'), sim = null, current = opts.initial || HERO_FIRST, raf = 0, visible = true, alive = true;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Reduced motion: the steps still run (the still frame must show the pattern), but a few at a time across frames,
   // never in one block (1400 steps at once froze the page for ~2 s). The frame is drawn once, when they are done.
-  var pending = 0, CHUNK = 24;   // ~24 steps take ~35 ms: each frame stays under the 50 ms long-task line
+  var pending = 0, CHUNK = 24, stepAcc = 0;   // ~24 steps take ~35 ms: each frame stays under the 50 ms long-task line
   // Rest: once the pattern has settled, stop computing a moment later (saves battery; the motion ends), until it changes.
   var settledFrames = 0, resting = false, paused = false, REST_AFTER = 180;
   var seen = {};
@@ -573,7 +577,7 @@ export function mountHeroPatterns(canvas, opts) {
     if (w < 10 || h < 10) return;
     var wasFormed = sim && sim.phase >= 3;   // a resize keeps a formed pattern formed (no 7 s spread again)
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sim = createSim(w, h, current, { onPhase: onPhase, ink: opts.ink });
+    sim = createSim(w, h, current, { onPhase: onPhase, ink: opts.ink, renderer: opts.renderer });
     onPhase(1); opts.onPattern && opts.onPattern(current);
     if (opts.formed || wasFormed) sim.skip();
     wake();
@@ -610,7 +614,8 @@ export function mountHeroPatterns(canvas, opts) {
       if (reduce) {
         if (pending > 0) { var n = Math.min(CHUNK, pending); for (var k = 0; k < n; k++) sim.tick(); pending -= n; if (pending === 0) sim.draw(g); }
       } else if (!resting) {
-        sim.tick(); sim.tick(); sim.draw(g);   // two steps a frame: the pattern reads by about 6 s
+        if (opts.stepsPerFrame) { stepAcc += opts.stepsPerFrame; while (stepAcc >= 1) { sim.tick(); stepAcc -= 1; } } else { sim.tick(); sim.tick(); }   // two steps a frame: the pattern reads by about 6 s (PROTOTYPE: opts.stepsPerFrame)
+        sim.draw(g);
         if (sim.phase >= 3 && sim.morph >= 1) { if (++settledFrames > REST_AFTER) resting = true; }
       }
     }

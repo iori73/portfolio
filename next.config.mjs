@@ -13,6 +13,8 @@ try {
 const isDev = process.env.NODE_ENV !== 'production';
 
 const nextConfig = {
+  // PROTOTYPE: lets a production build live next to the dev server's .next (NEXT_DIST_DIR=.next-prod)
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   typescript: {
     ignoreBuildErrors: false,
   },

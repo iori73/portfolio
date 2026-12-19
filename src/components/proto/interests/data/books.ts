@@ -1,4 +1,4 @@
-// Data for the Reading Log experiment (/experiment/reading-forest) and its thumbnail on /experiment.
+// PROTOTYPE data for the reading plots (/proto/interests/books).
 //
 // REAL DATA: a snapshot of the owner's Notion "Books" database, read from its public Notion Site on 2026-12-15
 // (the Notion connector can read that workspace's schema but not its rows). Only these fields are kept:

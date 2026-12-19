@@ -1,9 +1,12 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { mountMorph } from './protoMorph';
+import { mountPhysarum } from './protoPhysarum';
+import { PATTERN_IMAGES } from './heroPatterns/protoPatternImages';
 import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { useBodyFont } from '@/src/hooks/useFonts';
-import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
+import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS, HERO_FIRST } from './heroPatterns/engine';
 
 /**
  * The home hero's moving area: slime-mold particles spread under the headline, fill the area,
@@ -83,6 +86,8 @@ const headerHeight = () => document.querySelector('header')?.getBoundingClientRe
 // BAND_TOP from the screen's top, so the round window sits high and the text below has room (owner, 12-04 on an
 // iPhone: the space above the window was wasted while the text was cut off below). The window is inset BAND_INSET a side.
 const BAND_TOP = 12;
+// PROTOTYPE: room the A/B/C layouts need above the round window (px)
+const PROTO_ABOVE = { a: 196, b: 145, c: 250, d: 250, e: 250, f: 0, g: 200 } as const;
 const BAND_INSET = 8;
 const MIN_WINDOW = 180;
 
@@ -135,8 +140,8 @@ export default function HeroPatterns() {
   const closingRef = useRef(false);
 
   const [phase, setPhase] = useState(1);
-  const [patternId, setPatternId] = useState('asanoha');
-  const [seen, setSeen] = useState<Set<string>>(() => new Set(['asanoha']));
+  const [patternId, setPatternId] = useState<string>(HERO_FIRST);
+  const [seen, setSeen] = useState<Set<string>>(() => new Set([HERO_FIRST]));
   const [open, setOpen] = useState(false);
   const [geo, setGeo] = useState<Geo | null>(null);
   const [paused, setPaused] = useState(false);
@@ -147,6 +152,27 @@ export default function HeroPatterns() {
   // If even the compact text is taller, it starts higher than the area's top (never above the header), by just what is missing.
   const [dense, setDense] = useState(false);
   const [lift, setLift] = useState(0);
+  // PROTOTYPE (local only, not for main): ?layout=a | ?layout=b shows the owner's Figma layouts ioriA / ioriB
+  const [variant, setVariant] = useState<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | null>(null);
+  const variantRef = useRef<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | null>(null);
+  const [closeV, setCloseV] = useState<'a' | 'b' | 'c' | 'd'>('d');
+  const [gTextH, setGTextH] = useState(260);
+  useLayoutEffect(() => {
+    if (variant !== 'g' || !open) return;
+    const el = document.querySelector<HTMLElement>('[data-hero-g-text]');
+    if (el && Math.abs(el.offsetHeight - gTextH) > 4) setGTextH(el.offsetHeight);
+  });
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('layout');
+    if (v === 'a' || v === 'b' || v === 'c' || v === 'd' || v === 'e' || v === 'f' || v === 'g') { setVariant(v); variantRef.current = v; }
+    const cv = new URLSearchParams(window.location.search).get('close');
+    if (cv === 'a' || cv === 'b' || cv === 'c' || cv === 'd') setCloseV(cv);
+    setIconsV2(new URLSearchParams(window.location.search).get('icons') === 'v2');
+  }, []);
+  const [iconsV2, setIconsV2] = useState(false);
+  const stage4Ref = useRef<HTMLImageElement>(null);
+  const specimenRef = useRef<HTMLDivElement>(null);
+  const [links, setLinks] = useState<number[][]>([]);
   useLayoutEffect(() => { setDense(false); setLift(0); }, [geo]);
   useLayoutEffect(() => {
     const box = scrollRef.current;
@@ -235,8 +261,11 @@ export default function HeroPatterns() {
     const a = canvasRef.current?.getBoundingClientRect();
     if (a) {
       const header = headerHeight(), vh = window.innerHeight;
-      const side = layout(a, window.innerWidth, vh, header).side;
-      const target = side ? header + Math.max(8, (vh - header - a.height) / 2) : BAND_TOP;
+      // PROTOTYPE: decide side-by-side from the area's shape, not from where it is before the scroll
+      const side = variantRef.current && a.width > a.height * 1.6 ? true : layout(a, window.innerWidth, vh, header).side;
+      let target = side ? header + Math.max(8, (vh - header - a.height) / 2) : BAND_TOP;
+      // PROTOTYPE: A/B put the stage circles above the window (A 196px, B 145px above its top), so leave that room
+      if (side && variantRef.current) target = Math.max(target, header + PROTO_ABOVE[variantRef.current]);
       if (!side) { root.dataset.heroWindow = 'open'; liftedRef.current = header + 8 - BAND_TOP; }
       const delta = a.top - target;
       if (Math.abs(delta) > 2) {
@@ -414,9 +443,274 @@ export default function HeroPatterns() {
     </div>
   );
 
+  // PROTOTYPE: the text column of ioriA / ioriB (Figma 742:5972 / 782:8780)
+  const renderVariantText = (v: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g') => {
+    const swatches = (
+      <ul aria-labelledby="hero-palette-label" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${v === 'a' ? 8 : 7}, 52px)` }}>
+        {HERO_PATTERN_IDS.map((id: string) => {
+          const isCurrent = id === patternId;
+          const wasSeen = seen.has(id);
+          return (
+            <li key={id}>
+              <button
+                type="button"
+                data-hero-swatch={id}
+                aria-label={t(`patterns.${id}.name`) + (wasSeen ? '' : ` (${t('unseen')})`)}
+                aria-current={isCurrent ? 'true' : undefined}
+                title={t(`patterns.${id}.name`)}
+                onClick={() => engineRef.current?.show(id)}
+                className={`grid h-[52px] w-[52px] place-items-center rounded-full ${isCurrent ? 'ring-[1.5px] ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+              >
+                <span className={`block transition-opacity duration-500 ${wasSeen || isCurrent ? 'opacity-100' : 'opacity-35'}`}>
+                  <Swatch id={id} size={44} />
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+    const seenLine = <p data-hero-seen id="hero-palette-label" className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>;
+    return (
+      <div ref={cardRef} id="hero-patterns-card" tabIndex={-1} className="grid gap-6 font-normal text-white outline-none">
+        <h2 id="hero-patterns-title" className="sr-only">{t('title')}</h2>
+        <div className="flex items-start gap-4">
+          <div ref={specimenRef} className="flex-none overflow-hidden rounded-full ring-2 ring-white"><Specimen id={patternId} size={120} /></div>
+          <div className="grid min-w-0 pr-14">
+            <div className="mb-1 flex flex-wrap items-baseline gap-x-2">
+              <b className="text-[32px] font-medium leading-[1.2]">{name}</b>
+              <span className="text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
+            </div>
+            <p className="text-[16px] leading-[1.4] text-white/[0.92] [word-break:auto-phrase]">{t(`patterns.${patternId}.desc`)}</p>
+          </div>
+        </div>
+        {v !== 'a' ? <div className="grid gap-2">{seenLine}{swatches}</div> : <div className="grid gap-2">{swatches}{seenLine}</div>}
+        <p className="max-w-[500px] font-fira-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <button
+            ref={anotherRef}
+            type="button"
+            onClick={() => engineRef.current?.next()}
+            className="relative inline-flex h-10 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3.5 pr-4 text-[16px] font-medium text-white ring-1 ring-inset ring-white/35 hover:bg-white/[0.26]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M12.5 1.8v2.9H9.6" />
+            </svg>
+            {t('another')}
+          </button>
+          <p className="font-fira-mono text-[12px] leading-[1.5] text-white/70">{t('orCircle')}</p>
+        </div>
+      </div>
+    );
+  };
+
+  // PROTOTYPE (D): the storyboard, one new motion at a time.
+  //   0.30 s  frame appears faint (300 ms)                       — ① a hint of something above the window
+  //   0.40 s  lines grow from the window to the frame (800 ms, emphasized decelerate) — ② the eye follows them up
+  //   1.00 s  frame comes into focus (300 ms)
+  //   1.40 s  sentence fades in (400 ms)                         — reading starts while nothing else starts moving
+  //   3.40 s  then every 2.1 s: pan one stage left→right (700 ms, standard), hold 1.4 s — ③ ends on the plasmodium
+  // Reduced motion: everything is shown at its end state.
+  useEffect(() => {
+    if ((variant !== 'd' && variant !== 'e') || !open || !geo?.side) return;
+    const lens = document.querySelector<HTMLElement>('[data-hero-lens]');
+        const lines = [...document.querySelectorAll<SVGLineElement>('[data-hero-lens-line]')];
+    const why = document.querySelector<HTMLElement>('[data-hero-why]');
+    if (!lens || !why) return;
+    if (reduceRef.current) { const c = document.querySelector<HTMLCanvasElement>('[data-hero-morph]'); if (c) (variant === 'e' ? mountPhysarum : mountMorph)(c, { reduce: true }); return; }
+    const dec = 'cubic-bezier(0.05, 0.7, 0.1, 1)', std = 'cubic-bezier(0.2, 0, 0, 1)';
+    const anims: Animation[] = [];
+    anims.push(lens.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 0.35, transform: 'scale(0.9)' }], { duration: 300, delay: 300, fill: 'both', easing: std }));
+    lines.forEach((l) => anims.push(l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 800, delay: 400, fill: 'both', easing: dec })));
+    anims.push(lens.animate([{ opacity: 0.35, transform: 'scale(0.9)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, delay: 1000, fill: 'forwards', easing: dec }));
+    anims.push(why.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 1400, fill: 'both', easing: dec }));
+    // ③ one organism transforms through the life cycle (protoMorph.ts), starting once the sentence has had time
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-morph]');
+    let stopMorph = () => {};
+    const at = new URLSearchParams(window.location.search).get('morphAt');
+    const timer = window.setTimeout(() => {
+      if (canvas) stopMorph = variant === 'e'
+        ? mountPhysarum(canvas, at !== null ? { at: Number(at) } : { duration: 6800 })
+        : mountMorph(canvas, at !== null ? { at: Number(at) } : { duration: 6200 });
+    }, at !== null ? 0 : 3400);
+    anims.push({ cancel: () => { window.clearTimeout(timer); stopMorph(); } } as unknown as Animation);
+    return () => anims.forEach((a) => a.cancel());
+  }, [variant, open, geo?.side]);
+
+  // PROTOTYPE (C): the four stages appear one after another, once, when the window opens
+  useEffect(() => {
+    if (variant !== 'c' || !open || !geo?.side || reduceRef.current) return;
+    const imgs = [...document.querySelectorAll<HTMLElement>('[data-hero-stage]')];
+    const anims = imgs.map((el, i) => el.animate(
+      [{ opacity: 0, transform: 'translateY(10px) scale(0.92)' }, { opacity: 1, transform: 'none' }],
+      { duration: 600, delay: 450 + i * 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
+    ));
+    return () => anims.forEach((a) => a.cancel());
+  }, [variant, open, geo?.side]);
+
+  // PROTOTYPE: ioriA's lines — plasmodium → specimen, plasmodium → window, window → the current swatch
+  useEffect(() => {
+    if (variant !== 'a' || !open || !geo?.side) { setLinks([]); return; }
+    const id = requestAnimationFrame(() => {
+      const s4 = stage4Ref.current?.getBoundingClientRect();
+      const sp = specimenRef.current?.getBoundingClientRect();
+      const sw = document.querySelector(`[data-hero-swatch="${patternId}"]`)?.getBoundingClientRect();
+      if (!s4 || !sp || !sw) return;
+      const at = (deg: number) => [geo.cx + geo.r * Math.cos((deg * Math.PI) / 180), geo.cy + geo.r * Math.sin((deg * Math.PI) / 180)];
+      setLinks([
+        [s4.right - 6, s4.top + s4.height * 0.62, sp.left + 6, sp.top + sp.height * 0.35],
+        [s4.left + s4.width * 0.3, s4.bottom - 8, ...at(-70)],
+        [...at(30), sw.left + 4, sw.top + sw.height / 2],
+      ]);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [variant, open, geo, patternId]);
+
   // The dimmed screen with a round window over the pattern. The dim is an SVG path with a hole (even-odd),
   // so clicks inside the window reach the area underneath; clicks on the dim do nothing (owner's rule).
-  const windowLayer = open && geo && typeof document !== 'undefined' && createPortal(
+  // PROTOTYPE geometry (desktop only; phones keep the site's band layout): the text starts above the window by
+  // as much as in the Figma frames (A 196px, B 145px), the column runs to the page's content edge
+  // F: the panel's height, measured, so its centre can sit on the window's centre
+  const [boxH, setBoxH] = useState(0);
+  useLayoutEffect(() => {
+    if (variant !== 'f' || !open || !scrollRef.current) return;
+    const h = scrollRef.current.scrollHeight;
+    if (Math.abs(h - boxH) > 1) setBoxH(h);
+  });
+  const proto = variant && geo?.side ? (() => {
+    const textTop = variant === 'f' && boxH
+      ? Math.max(headerHeight() + 16 + 24, geo.cy - boxH / 2 + 24) // the box has 24px padding above the text
+      : Math.max(headerHeight() + 16, geo.cy - geo.r - PROTO_ABOVE[variant]);
+    const left = geo.cx + geo.r + (variant === 'a' ? 175 : 85) - 24;
+    return { textTop, left, width: geo.areaRight - left };
+  })() : null;
+  // PROTOTYPE (G): the owner's Figma 821:416 — the window shows the pattern as clean lines (no particles), a large
+  // round frame shows the pattern in use (historical image), the palette along the bottom, Swap under the window.
+  // Phones: one column (window on top, then title, image, palette, Swap); the × stays top-right.
+  const renderG = (geo: Geo) => {
+    const img = PATTERN_IMAGES[patternId];
+    const closeBtn = (style: React.CSSProperties) => (
+      <button type="button" aria-label={t('close')} onClick={() => openWindow(false)} data-hero-fade
+        className="absolute z-20 grid h-11 w-11 place-items-center rounded-full hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+        style={{ background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', ...style }}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
+      </button>
+    );
+    const frame = (size: number, style: React.CSSProperties, capMax?: number) => (
+      <figure data-hero-fade className="absolute m-0" style={{ width: size, ...style }}>
+        <div className="overflow-hidden rounded-full bg-[#2a2a2c]" style={{ width: size, height: size }}>
+          {img ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={img.src} alt={img.title} className="h-full w-full object-cover"
+              style={{ objectPosition: `${(img.crop[0] + img.crop[2] / 2) * 100}% ${(img.crop[1] + img.crop[3] / 2) * 100}%` }} />
+          ) : (
+            <div className="grid h-full w-full place-items-center font-fira-mono text-[13px] text-white/45">参考画像（収集中）</div>
+          )}
+        </div>
+        {img && <figcaption title={`${img.artist}『${img.title}』${img.date}・${img.institution}（${img.license}）`} className="mt-2 line-clamp-2 font-fira-mono text-[11px] leading-[1.5] text-white/60" style={capMax ? { maxWidth: capMax } : undefined}>{/^(unknown|not listed)/i.test(img.artist) || !img.artist ? '' : img.artist}『{img.title}』{img.date}・{img.institution}</figcaption>}
+      </figure>
+    );
+    const palette = (cols: number, sz: number) => (
+      <ul aria-label={t('seen', { n: seen.size, total: TOTAL })} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, ${sz}px)` }}>
+        {HERO_PATTERN_IDS.map((id: string) => {
+          const isCurrent = id === patternId;
+          return (
+            <li key={id}>
+              <button type="button" data-hero-swatch={id} aria-label={t(`patterns.${id}.name`)} aria-current={isCurrent ? 'true' : undefined} title={t(`patterns.${id}.name`)}
+                onClick={() => engineRef.current?.show(id)}
+                className={`grid place-items-center rounded-full ${isCurrent ? 'ring-2 ring-inset ring-white' : 'ring-1 ring-inset ring-white/15 hover:ring-white/50'}`}
+                style={{ width: sz, height: sz }}>
+                <Swatch id={id} size={sz - 6} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    );
+    const swap = (style: React.CSSProperties, inline = false) => (
+      <button ref={anotherRef} type="button" onClick={() => engineRef.current?.next()} data-hero-fade
+        className={`${inline ? 'relative justify-self-start' : 'absolute'} z-10 inline-flex h-10 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3.5 pr-4 text-[16px] font-medium text-white ring-1 ring-inset ring-white/35 hover:bg-white/[0.26]`} style={style}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" /><path d="M12.5 1.8v2.9H9.6" /></svg>
+        {t('another')}
+      </button>
+    );
+    const title = (size: 'lg' | 'sm') => (
+      <div ref={cardRef} tabIndex={-1} className="outline-none">
+        <h2 id="hero-patterns-title" className="flex flex-wrap items-baseline gap-x-3">
+          <span className={`font-medium leading-[1.1] text-white ${size === 'lg' ? 'text-[56px]' : 'text-[34px]'}`}>{name}</span>
+          <span className={`${size === 'lg' ? 'text-[26px]' : 'text-[17px]'} text-white/80`}>{t(`patterns.${patternId}.gloss`)}</span>
+        </h2>
+        <p className={`mt-2 max-w-[600px] text-white/[0.92] [word-break:auto-phrase] ${size === 'lg' ? 'text-[20px] leading-[1.45]' : 'text-[16px] leading-[1.5]'}`}>{t(`patterns.${patternId}.desc`)}</p>
+      </div>
+    );
+    // the window: the pattern as clean dark lines on light paper (the stencil, inverted), over the hole in the dim
+    const lens = (
+      <div data-hero-fade aria-hidden="true" className="absolute overflow-hidden rounded-full" style={{ left: geo.cx - geo.r, top: geo.cy - geo.r, width: geo.r * 2, height: geo.r * 2 }}>
+        <div style={{ filter: 'invert(1)' }}><Specimen id={patternId} size={Math.round(geo.r * 2)} /></div>
+      </div>
+    );
+    const W = geo.vw, H = geo.vh, header = headerHeight();
+    // Desktop: the image circle never overlaps the text or the palette, at any width. The text's width is what is
+    // left of the circle's left edge across the text's height; if that is too narrow, the circle shrinks.
+    const textL = geo.cx - geo.r, textT = Math.max(header + 8, geo.cy - geo.r - 250), TEXT_H = gTextH, GAP = 32, CAP = 60;
+    const palT = geo.cy + geo.r * 0.2;
+    let imgS = Math.round(W * 0.52), imgL = W * 0.5, imgT = -W * 0.17, textW = 640;
+    for (let k = 0; k < 40; k++) {
+      const r = imgS / 2, ccx = imgL + r, ccy = imgT + r;
+      // the circle's left edge, lowest over the text's rows (sampled)
+      let minLeft = Infinity;
+      for (let y = textT; y <= textT + TEXT_H; y += 10) {
+        const dy = y - ccy; if (Math.abs(dy) >= r) continue;
+        minLeft = Math.min(minLeft, ccx - Math.sqrt(r * r - dy * dy));
+      }
+      textW = Math.min(640, (minLeft === Infinity ? W - 80 : minLeft) - GAP - textL);
+      const clearsPalette = imgT + imgS + CAP <= palT - 12; // the circle and its credit line stay above the palette
+      if (textW >= 340 && clearsPalette) break;
+      // shrink toward the top-right corner
+      imgS = Math.round(imgS * 0.94); imgL = W - imgS * 0.96 + (W * 0.5 + W * 0.52 * 0.96 - W) * 0; imgT = -imgS * 0.33;
+    }
+    return (
+      <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
+        <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={W} height={H}>
+          <path fillRule="evenodd" fill="rgba(10,10,10,0.78)" style={{ pointerEvents: 'auto' }}
+            d={`M0 0H${W}V${H}H0Z M${geo.cx - geo.r} ${geo.cy} a${geo.r} ${geo.r} 0 1 0 ${geo.r * 2} 0 a${geo.r} ${geo.r} 0 1 0 ${-geo.r * 2} 0Z`} />
+        </svg>
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="hero-patterns-title" onKeyDown={trapTab} className="absolute inset-0" style={{ pointerEvents: 'none' }}>
+          <div className="contents [&>*]:pointer-events-auto">
+            {/* the window shows the live particles (owner, 12-14: the clean lines in Figma were a placeholder) */}
+            {new URLSearchParams(window.location.search).get('lens') === '1' && lens}
+            {geo.side ? (
+              <>
+                <div data-hero-fade data-hero-g-text className="absolute" style={{ left: textL, top: textT, width: textW }}>{title(textW < 480 ? 'sm' : 'lg')}</div>
+                {frame(imgS, { left: imgL, top: imgT }, W - imgL - 24)}
+                {swap({ left: geo.cx - 70, top: geo.cy + geo.r + 22 })}
+                <div data-hero-fade className="absolute" style={{ left: geo.cx + geo.r + 84, top: geo.cy + geo.r * 0.2, width: W - (geo.cx + geo.r + 84) - 80 }}>
+                  {palette(11, Math.min(64, Math.floor((W - (geo.cx + geo.r + 84) - 80 - 10 * 8) / 11)))}
+                </div>
+                {closeV === 'a' && closeBtn({ right: 24, top: header + 8 })}
+                {closeV === 'b' && closeBtn({ left: textL + textW + 8, top: textT + 8 })}
+                {closeV === 'c' && closeBtn({ left: imgL + imgS / 2 - (imgS / 2) * Math.SQRT1_2 - 22, top: imgT + imgS / 2 + (imgS / 2) * Math.SQRT1_2 - 22 })}
+                {closeV === 'd' && closeBtn({ right: 80, bottom: 120 })}
+              </>
+            ) : (
+              // phones and tablets: the window stays on top (as the site's band layout); below it, one scrolling column
+              <div data-hero-fade className="absolute inset-x-0 overflow-y-auto overscroll-contain" style={{ top: geo.top, bottom: 0, padding: `20px ${geo.pad}px 32px`, background: 'rgba(14,14,16,0.82)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)' }}>
+                <div className="grid gap-6">
+                  {title('sm')}
+                  {swap({}, true)}
+                  <div className="relative" style={{ height: Math.min(W - geo.pad * 2, 360) + (img ? 40 : 0) }}>{frame(Math.min(W - geo.pad * 2, 360), { left: 0, top: 0 })}</div>
+                  {palette(Math.max(5, Math.floor((W - geo.pad * 2 + 8) / 52)), 44)}
+                </div>
+              </div>
+            )}
+            {!geo.side && closeBtn({ right: 12, top: 12 })}
+          </div>
+        </div>
+      </div>
+    );
+  };
+  const windowLayer = open && geo && typeof document !== 'undefined' && (variant === 'g' ? createPortal(renderG(geo), document.body) : createPortal(
     <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
       <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
         <path
@@ -427,6 +721,64 @@ export default function HeroPatterns() {
         />
         <circle cx={geo.cx} cy={geo.cy} r={geo.r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth={1} />
       </svg>
+      {proto && (
+        <>
+          {/* PROTOTYPE: the four stages as circles, above-left of the window (owner's Figma) */}
+          {(variant === 'd' || variant === 'e') && (() => {
+            // the frame sits above the window, a little right of its centre (owner's storyboard 814:4167)
+            const fr = 60, fx = geo.cx + geo.r * 0.08, fy = proto.textTop + 110;
+            const dx = fx - geo.cx, dy = fy - geo.cy, d = Math.hypot(dx, dy), th = Math.atan2(dy, dx), al = Math.acos((geo.r - fr) / d);
+            const tan = [th + al, th - al].map((t) => [geo.cx + geo.r * Math.cos(t), geo.cy + geo.r * Math.sin(t), fx + fr * Math.cos(t), fy + fr * Math.sin(t)]);
+            return (
+              <>
+                <svg data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+                  {tan.map(([x1, y1, x2, y2], i) => (
+                    <line key={i} data-hero-lens-line x1={x1} y1={y1} x2={x2} y2={y2} pathLength={1} strokeDasharray="1" stroke="#fff" strokeOpacity={0.55} strokeWidth={1} />
+                  ))}
+                </svg>
+                <div data-hero-fade data-hero-lens aria-hidden="true" className="absolute overflow-hidden rounded-full ring-1 ring-white/50" style={{ left: fx - fr, top: fy - fr, width: fr * 2, height: fr * 2 }}>
+                  <div className="h-full w-full" style={{ background: '#5b5b63' }}>
+                    <canvas data-hero-morph className="block h-full w-full" />
+                  </div>
+                </div>
+                <p data-hero-fade data-hero-why className="absolute text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]" style={{ left: geo.cx - geo.r, top: proto.textTop - 24, width: 520 }}>
+                  {document.documentElement.lang.startsWith('ja')
+                    ? '身の回りの自然から、ひらめきは生まれる。粘菌が網を広げるように、頭の中でつないで、かたちにする。'
+                    : 'Ideas grow from the nature around us. Like a slime mold spreading its network, I connect them in my mind and give them form.'}
+                </p>
+              </>
+            );
+          })()}
+          {variant === 'd' || variant === 'e' || variant === 'f' ? null : variant === 'c' ? (
+            <div data-hero-fade className="absolute grid gap-4" style={{ left: geo.cx - geo.r - 79, top: proto.textTop, width: 528 }}>
+              {/* WHY: the owner's philosophy in one or two sentences; the drawings below carry the change, no jargon */}
+              <p className="text-[17px] font-normal leading-[1.6] text-white/[0.92] [word-break:auto-phrase]">
+                {document.documentElement.lang.startsWith('ja')
+                  ? '身の回りの自然から、ひらめきは生まれる。粘菌が網を広げるように、頭の中でつないで、かたちにする。'
+                  : 'Ideas grow from the nature around us. Like a slime mold spreading its network, I connect them in my mind and give them form.'}
+              </p>
+              <div aria-hidden="true" className="flex gap-4">
+                {[1, 2, 3, 4].map((n) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={n} data-hero-stage={n} ref={n === 4 ? stage4Ref : undefined} src={`/proto-hero/hand-${n}.svg`} alt="" width={120} height={120} />
+                ))}
+              </div>
+            </div>
+          ) : (
+          <div data-hero-fade className="absolute flex gap-4" style={{ left: geo.cx - geo.r - (variant === 'a' ? 84 : 79), top: proto.textTop }}>
+            {['spores', 'amoeba', 'fusion', 'plasmodium'].map((k, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={k} ref={i === 3 ? stage4Ref : undefined} src={`/proto-hero/${iconsV2 ? 'v2-' : ''}${k}.svg`} alt="" width={120} height={120} />
+            ))}
+          </div>
+          )}
+          {links.length > 0 && (
+            <svg data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
+              {links.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#fff" strokeOpacity={0.9} strokeWidth={1.5} />)}
+            </svg>
+          )}
+        </>
+      )}
       <div
         ref={dialogRef}
         role="dialog"
@@ -434,7 +786,9 @@ export default function HeroPatterns() {
         aria-labelledby="hero-patterns-title"
         onKeyDown={trapTab}
         className="absolute"
-        style={{ pointerEvents: 'auto', left: geo.left, top: geo.top - lift, width: geo.width }}
+        style={proto
+          ? { pointerEvents: 'auto', left: proto.left, top: proto.textTop - 24, width: proto.width }
+          : { pointerEvents: 'auto', left: geo.left, top: geo.top - lift, width: geo.width }}
       >
         {/* × first in the Tab order. Desktop: above the text's top-right. Phones and tablets: in the bottom-right
             corner of the area (owner, 12-01, Figma 577:417), so it never covers the text while it scrolls; when the
@@ -448,7 +802,8 @@ export default function HeroPatterns() {
           // the same family as the back-to-top button and the "?" (owner, 12-02): translucent grey + blur, a dark round-capped stroke
           style={{
             background: '#d2d2d780', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
-            ...(geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }),
+            // PROTOTYPE: right edge on the page's content edge, top level with the specimen's top
+            ...(proto ? { top: 24, right: 0 } : geo.side ? { top: -16, right: 24 } : { top: Math.min(geo.areaBottom, geo.top) - geo.top - 44, right: geo.vw - geo.areaRight }),
           }}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#0000008f" strokeWidth="3" strokeLinecap="round">
@@ -488,18 +843,20 @@ export default function HeroPatterns() {
           data-hero-fade
           ref={scrollRef}
           className="relative overflow-y-auto overscroll-contain"
-          style={geo.side
+          style={proto
+            ? { maxHeight: geo.vh - proto.textTop + 8, padding: 24 }
+            : geo.side
             ? { maxHeight: geo.maxH + lift, padding: dense ? 16 : 24 }
             // the text fades where it scrolls under the band's top and bottom (owner, 12-05: it was cut off sharply);
             // the fades are as tall as the padding, so nothing fades before the text is scrolled
             : { height: geo.maxH, padding: `24px ${geo.pad}px 16px`, maskImage: SCROLL_FADE, WebkitMaskImage: SCROLL_FADE }}
         >
-          {renderWindowText(geo.side)}
+          {proto && variant ? renderVariantText(variant) : renderWindowText(geo.side)}
         </div>
       </div>
     </div>,
     document.body,
-  );
+  ));
 
   return (
     <div className={getBodyFontClass()}>
