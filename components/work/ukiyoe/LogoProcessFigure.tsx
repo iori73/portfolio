@@ -1,5 +1,6 @@
 import LineArrow from '@/src/components/work/LineArrow';
 import { softBreaks } from '@/src/lib/softBreaks';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * Logo design process, from the owner's workspace (Figma floating-world, section 1399:6404, 2026-07-03).
@@ -32,7 +33,7 @@ function Mark({ s, jp }: { s: Step; jp: boolean }) {
     <div className="flex min-w-0 flex-col items-center gap-2 text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/work/ukiyoe/logo-process/${s.src}`} alt="" width={100} height={100} className="h-16 w-16 md:h-20 md:w-20" />
-      <p className="text-body-sm leading-snug text-ink-secondary">{jp ? softBreaks(s.ja) : s.en}</p>
+      <p lang={latinLang(jp ? softBreaks(s.ja) : s.en)} className="text-body-sm text-ink-secondary">{jp ? softBreaks(s.ja) : s.en}</p>
     </div>
   );
 }
@@ -61,7 +62,7 @@ export default function LogoProcessFigure({ locale }: { locale: string }) {
   const jp = locale === 'jp';
   return (
     <div className="rounded-lg border border-line-section bg-[#F8F5F0] p-4 md:p-6">
-      <p className="mb-4 text-body font-bold text-ink">{jp ? '最初の案ができるまで' : 'How the first idea came about'}</p>
+      <p lang={latinLang(jp ? '最初の案ができるまで' : 'How the first idea came about')} className="mb-4 text-body text-ink">{jp ? '最初の案ができるまで' : 'How the first idea came about'}</p>
       <ol className={GRID}>
         {FIRST.map((s, i) => (
           <li key={s.src} className="contents">
@@ -73,16 +74,16 @@ export default function LogoProcessFigure({ locale }: { locale: string }) {
 
       <div className="my-6 border-t border-black/10" />
 
-      <p className="mb-4 text-body font-bold text-ink">{jp ? '作り直し' : 'The rebuild'}</p>
+      <p lang={latinLang(jp ? '作り直し' : 'The rebuild')} className="mb-4 text-body text-ink">{jp ? '作り直し' : 'The rebuild'}</p>
       <div className={GRID}>
         <div className="w-full max-w-[360px] rounded-md bg-white/70 p-4 ring-1 ring-inset ring-black/10 sm:col-span-3 sm:max-w-none">
-          <p className="text-body-sm font-bold leading-snug text-ink">
+          <p className="text-body-sm text-ink">
             {jp ? '浮世絵の構図の特徴を、改めて整理' : 'What defines ukiyo-e composition, sorted out again'}
           </p>
           <ol className="mt-3 grid gap-1.5">
             {FEATURES.map((f, i) => (
-              <li key={f.ja} className="flex items-baseline gap-x-2 text-body-sm leading-snug text-ink">
-                <span className="w-4 shrink-0 font-space-mono tabular-nums text-ink-tertiary">{i + 1}</span>
+              <li key={f.ja} className="flex items-baseline gap-x-2 text-body-sm text-ink">
+                <span className="w-4 shrink-0 tabular-nums text-ink-tertiary">{i + 1}</span>
                 <span>{jp ? f.ja : f.en}</span>
               </li>
             ))}

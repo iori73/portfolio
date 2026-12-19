@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -27,8 +26,6 @@ const INITIAL_DISPLAY_COUNT = 8;
 export default function PodcastNotesPage() {
   const t = useTranslations('podcastNotesPage');
   const locale = useLocale();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
 
   const [data, setData] = useState<PodcastData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -118,10 +115,10 @@ export default function PodcastNotesPage() {
 
   if (loading) {
     return (
-      <div className="font-sans my-24 md:mt-28 md:mb-16 flex items-center justify-center min-h-[60vh]">
+      <div className="my-24 md:mt-28 md:mb-16 flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-ink-tertiary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className={`text-body-lg text-ink-tertiary ${getBodyFontClass()}`}>
+          <p className={`text-body-lg text-ink-tertiary`}>
             Loading podcast data...
           </p>
         </div>
@@ -131,11 +128,11 @@ export default function PodcastNotesPage() {
 
   if (!data) {
     return (
-      <div className="font-sans my-24 md:mt-28 md:mb-16 text-center">
-        <p className={`text-body-lg text-ink-secondary ${getBodyFontClass()}`}>
+      <div className="my-24 md:mt-28 md:mb-16 text-center">
+        <p className={`text-body-lg text-ink-secondary`}>
           No data available. Run the data pipeline first.
         </p>
-        <code className="font-space-mono text-body text-ink-tertiary mt-2 block">
+        <code className="text-label text-ink-tertiary mt-2 block">
           node scripts/generate-podcast-data.js
         </code>
       </div>
@@ -143,10 +140,10 @@ export default function PodcastNotesPage() {
   }
 
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
       {/* Breadcrumb */}
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-mono">
+        <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
@@ -170,10 +167,10 @@ export default function PodcastNotesPage() {
         }}
       >
         <div className="px-6 pt-8 md:pt-12">
-          <h1 className={`text-display text-white mb-2 ${getHeadingFontClass()}`}>
+          <h1 className={`text-display text-white mb-2`}>
             {t('title')}
           </h1>
-          <p className={`text-body-lg text-white/60 max-w-2xl mb-6 ${getBodyFontClass()}`}>
+          <p className={`text-body-lg text-white/60 max-w-2xl mb-6`}>
             {t('subtitle')}
           </p>
         </div>
@@ -197,16 +194,16 @@ export default function PodcastNotesPage() {
       <InsightsSection
         stats={data.stats}
         podcasts={data.podcasts}
-        bodyFontClass={getBodyFontClass()}
-        headingFontClass={getHeadingFontClass()}
+        bodyFontClass={''}
+        headingFontClass={''}
       />
 
       {/* ─── Section 3: Browse Notes ─── */}
       <section id="podcast-notes-browse" className="py-8 scroll-mt-24 md:scroll-mt-28">
-        <h3 className={`text-title-lg mb-1 ${getHeadingFontClass()}`}>
+        <h3 className={`text-title mb-1`}>
           {t('browseNotes')}
         </h3>
-        <p className={`text-body-lg text-ink-tertiary mb-6 ${getBodyFontClass()}`}>
+        <p className={`text-body-lg text-ink-tertiary mb-6`}>
           {filteredEpisodes.length} {t('episodesShown')}
         </p>
 
@@ -230,15 +227,15 @@ export default function PodcastNotesPage() {
                 key={ep.id}
                 episode={ep}
                 isHighlighted={highlightedEpisode === ep.id}
-                bodyFontClass={getBodyFontClass()}
-                headingFontClass={getHeadingFontClass()}
+                bodyFontClass={''}
+                headingFontClass={''}
               />
             ))}
 
             {filteredEpisodes.length > INITIAL_DISPLAY_COUNT && (
               <Link
                 href={`/${locale}/experiment/podcast-notes/all`}
-                className={`w-full py-3 rounded-xl border border-line-subtle hover:border-line-section text-body-lg text-ink-tertiary hover:text-ink-secondary transition-colors flex items-center justify-center gap-1.5 ${getBodyFontClass()}`}
+                className={`w-full py-3 rounded-xl border border-line-subtle hover:border-line-section text-body-lg text-ink-tertiary hover:text-ink-secondary transition-colors flex items-center justify-center gap-1.5`}
               >
                 {t('showAll', { count: filteredEpisodes.length })}
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -247,7 +244,7 @@ export default function PodcastNotesPage() {
 
             {filteredEpisodes.length === 0 && (
               <div className="text-center py-12">
-                <p className={`text-body-lg text-ink-tertiary ${getBodyFontClass()}`}>
+                <p className={`text-body-lg text-ink-tertiary`}>
                   {t('noResults')}
                 </p>
               </div>
@@ -258,8 +255,8 @@ export default function PodcastNotesPage() {
 
       {/* ─── Section 4: Pipeline ─── */}
       <PipelineSection
-        bodyFontClass={getBodyFontClass()}
-        headingFontClass={getHeadingFontClass()}
+        bodyFontClass={''}
+        headingFontClass={''}
       />
     </div>
   );

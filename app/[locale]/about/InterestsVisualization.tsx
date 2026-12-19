@@ -2,7 +2,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
-import { useJPFontSize } from '@/src/hooks/useFonts';
 
 interface InterestNode {
   name: string;
@@ -21,7 +20,6 @@ interface InterestData {
 
 const InterestsVisualization: React.FC = () => {
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const { jpFontSize } = useJPFontSize();
 
   // ✅ useState を useEffect の前に配置
   const [scaleFactor, setScaleFactor] = useState(1.2); // 初期値: デスクトップ
@@ -203,12 +201,7 @@ const InterestsVisualization: React.FC = () => {
       >
         <img src="/about/drag_icon.svg" alt="Drag icon" width={32} height={32} className="flex-shrink-0" />
         <p
-          className={`font-space-mono ${jpFontSize(
-            'text-caption-base',
-            'text-caption-base',
-            'text-caption-base',
-            'text-caption-lg',
-          )}`}
+          className={`text-label`}
           style={{
             color: '#0A0A0A',
           }}

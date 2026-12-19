@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowDown, FileText } from 'lucide-react';
 import type { Bi } from '@/src/data/bilingualBooks';
 import { AP_IMG, AP_THUMB } from '@/src/data/articlePipeline';
+import { latinLang } from '@/src/lib/locale';
 
 interface Props {
   lang: keyof Bi;
@@ -11,7 +12,7 @@ interface Props {
 
 function Num({ n }: { n: number }) {
   return (
-    <span className="relative inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-full bg-ink text-surface font-space-mono text-label leading-none">
+    <span className="relative inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-full bg-ink text-surface text-label">
       {n}
     </span>
   );
@@ -19,8 +20,8 @@ function Num({ n }: { n: number }) {
 
 function StepLabel({ n, children, heading }: { n: string; children: React.ReactNode; heading: string }) {
   return (
-    <h3 className={`flex items-baseline gap-3 text-title mb-4 ${heading}`}>
-      <span className="font-space-mono text-title-sm text-ink-tertiary">{n}</span>
+    <h3 className={`flex items-baseline gap-3 text-subtitle mb-4 ${heading}`}>
+      <span className="text-label text-ink-tertiary">{n}</span>
       {children}
     </h3>
   );
@@ -83,8 +84,8 @@ export default function ThumbnailExample({ lang, body, heading }: Props) {
               <li key={s.label.en} className="grid grid-cols-[1.5rem_1fr] gap-x-3">
                 <Num n={i + 1} />
                 <div className="min-w-0">
-                  <p className={`text-body-lg font-medium ${body}`}>{s.label[lang]}</p>
-                  <p className={`text-body text-ink-secondary ${body}`}>{s.rule[lang]}</p>
+                  <p lang={latinLang(s.label[lang])} className={`text-body-lg ${body}`}>{s.label[lang]}</p>
+                  <p lang={latinLang(s.rule[lang])} className={`text-body text-ink-secondary ${body}`}>{s.rule[lang]}</p>
                   <p className={`mt-1 text-body text-ink break-words ${body}`}>
                     <span className="text-ink-tertiary">{lang === 'jp' ? 'この記事では：' : 'In this article: '}</span>
                     {s.value[lang]}

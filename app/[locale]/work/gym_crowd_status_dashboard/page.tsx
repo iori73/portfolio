@@ -9,9 +9,9 @@ import { CTAButton } from '@/components/ui/cta-button';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useTranslations, useLocale } from 'next-intl';
 import WorkMetaGrid from '@/src/components/work/WorkMetaGrid';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { MoveUpRight, Waves, Lightbulb, Boxes, CircleAlert, CircleCheck, Server, Users } from 'lucide-react';
 import GymDashboardHero from '@/components/GymDashboardHero';
+import { latinLang } from '@/src/lib/locale';
 
 interface GymStats {
   totalRecords: number;
@@ -40,8 +40,6 @@ const GymDashboardPage: React.FC = () => {
   const [isLoadingStats, setIsLoadingStats] = useState(true);
   const t = useTranslations();
   const language = useLocale();
-  const { getBodyFontClass, getBodyFontStyle } = useBodyFont();
-  const { getHeadingFontClass, getHeadingFontStyle } = useHeadingFont();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -113,7 +111,7 @@ const GymDashboardPage: React.FC = () => {
   }, [activeSection]);
 
   return (
-    <div className="font-sans mt-[var(--site-header-height)] mb-24 md:mb-16">
+    <div className="mt-[var(--site-header-height)] mb-24 md:mb-16">
       <BackToTopButton />
       {/* Hero Section - Animated */}
       <section className="mb-0 md:mb-8 -mx-6 md:mx-0">
@@ -130,10 +128,10 @@ const GymDashboardPage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6">
               {/* Left side: Title and Description */}
               <div className="flex-1">
-                <h1 className={`text-headline text-ink mb-3 md:mb-2 ${getHeadingFontClass()}`}>
+                <h1 className={`text-headline text-ink mb-3 md:mb-2`}>
                   Gym Crowd Status Dashboard
                 </h1>
-                <p className={`text-body-lg ${getBodyFontClass()} text-ink-secondary tracking-[0.2px]`}>
+                <p className={`text-body-lg text-ink-secondary `}>
                   {t('projects.gymDashboard.description1')}
                 </p>
               </div>
@@ -148,10 +146,10 @@ const GymDashboardPage: React.FC = () => {
 
           {/* Tags */}
           {/* <div className="flex gap-2 mb-8">
-            <span className="text-body-sm md:text-body-lg leading-[1.3] font-space-mono px-2 py-1 rounded-[16px] bg-surface-muted text-ink-tertiary whitespace-nowrap">
+            <span className="text-label px-2 py-1 rounded-[16px] bg-surface-muted text-ink-tertiary whitespace-nowrap">
               UI
             </span>
-            <span className="text-body-sm md:text-body-lg leading-[1.3] font-space-mono px-2 py-1 rounded-[16px] bg-surface-muted text-ink-tertiary whitespace-nowrap">
+            <span className="text-label px-2 py-1 rounded-[16px] bg-surface-muted text-ink-tertiary whitespace-nowrap">
               Context Engineering
             </span>
           </div> */}
@@ -172,7 +170,7 @@ const GymDashboardPage: React.FC = () => {
         <div className="max-w-[1028px] w-full mx-auto px-0 md:px-6">
           <div className="bg-surface-muted rounded-lg px-4 py-6 md:p-6 flex flex-col gap-6">
             <h2
-              className={`text-title-lg text-ink ${getHeadingFontClass()}`}
+              className={`text-title text-ink`}
             >
               TL;DR
             </h2>
@@ -192,11 +190,11 @@ const GymDashboardPage: React.FC = () => {
                   </div>
                   <div className="flex flex-col gap-1">
                     <h3
-                      className={`text-title text-ink ${getHeadingFontClass()}`}
+                      className={`text-subtitle text-ink`}
                     >
                       Problem
                     </h3>
-                    <p className="text-body-sm md:text-body-base font-system text-ink opacity-80 leading-[1.5]">
+                    <p className="text-body text-ink opacity-80">
                       {t('tldr.problemText')}
                     </p>
                   </div>
@@ -218,11 +216,11 @@ const GymDashboardPage: React.FC = () => {
                   </div>
                   <div className="flex flex-col gap-1">
                     <h3
-                      className={`text-title text-ink ${getHeadingFontClass()}`}
+                      className={`text-subtitle text-ink`}
                     >
                       Solution
                     </h3>
-                    <p className="text-body-sm md:text-body-base font-system text-ink opacity-80 leading-[1.5]">
+                    <p className="text-body text-ink opacity-80">
                       {t('tldr.solutionText')}
                     </p>
                   </div>
@@ -235,7 +233,7 @@ const GymDashboardPage: React.FC = () => {
               {/* Key Results */}
               <div className="flex flex-col gap-2">
                 <h3
-                  className={`text-title text-ink ${getHeadingFontClass()}`}
+                  className={`text-subtitle text-ink`}
                 >
                   Key Results
                 </h3>
@@ -252,10 +250,10 @@ const GymDashboardPage: React.FC = () => {
                       <Boxes className="w-6 h-6 text-ink" strokeWidth={2} />
                     </div>
                     <div className="flex flex-col justify-end items-end">
-                      <span className="text-body-3xl font-system font-medium text-ink">
+                      <span className="text-subtitle text-ink">
                         {isLoadingStats ? '...' : gymStats?.totalRecords || '354'}
                       </span>
-                      <span className="text-body font-system text-ink leading-[1.5]">
+                      <span className="text-body text-ink">
                         {t('tldr.result1Label')}
                       </span>
                     </div>
@@ -273,14 +271,14 @@ const GymDashboardPage: React.FC = () => {
                       <Server className="w-6 h-6 text-ink" strokeWidth={2} />
                     </div>
                     <div className="flex flex-col justify-end items-end">
-                      <span className="text-body-3xl font-system font-medium text-ink text-right">
+                      <span className="text-subtitle text-ink text-right">
                         {isLoadingStats
                           ? '...'
                           : gymStats?.systemUptime !== undefined
                           ? `${gymStats.systemUptime.toFixed(1)}%`
                           : '99.1%'}
                       </span>
-                      <span className="text-body-sm md:text-body-base font-system text-ink leading-[1.5] text-right">
+                      <span className="text-body text-ink text-right">
                         {isLoadingStats
                           ? t('tldr.result2Label')
                           : gymStats?.operationDurationMonths !== undefined
@@ -304,10 +302,10 @@ const GymDashboardPage: React.FC = () => {
                       <Users className="w-6 h-6 text-ink" strokeWidth={2} />
                     </div>
                     <div className="flex flex-col justify-end items-end">
-                      <span className="text-body-3xl font-system font-medium text-ink">
+                      <span className="text-subtitle text-ink">
                         {isLoadingStats ? '...' : gymStats?.crowdednessComparison?.time || t('tldr.result3Time')}
                       </span>
-                      <span className="text-body font-system text-ink leading-[1.5]">
+                      <span className="text-body text-ink">
                         {isLoadingStats
                           ? t('tldr.result3Label')
                           : gymStats?.crowdednessComparison?.multiplier !== undefined
@@ -333,19 +331,19 @@ const GymDashboardPage: React.FC = () => {
             {/* Overview Section */}
             <section id="overview" className="w-full mx-auto py-8   text-ink-secondary">
               <h2
-                className={`text-title-lg mb-6 ${getHeadingFontClass()}`}
+                className={`text-title mb-6`}
               >
                 Overview
               </h2>
 
               <p
-                className={`mb-6 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                className={`mb-6 text-body-lg`}
               >
                 {t('gymDashboard.overviewText')}
               </p>
 
               <p
-                className={`mb-6 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                className={`mb-6 text-body-lg`}
               >
                 {t('gymDashboard.roleDescription')}
               </p>
@@ -376,11 +374,11 @@ const GymDashboardPage: React.FC = () => {
                   </div>
                   {/* Repository Path */}
                   <div className="flex items-center gap-1">
-                    <span className="text-body-sm md:text-body-lg leading-[1.25] font-normal text-ink-tertiary group-hover:text-blue-600 transition-colors duration-150">
+                    <span className="text-body-lg text-ink-tertiary group-hover:text-blue-600 transition-colors duration-150">
                       iori73
                     </span>
-                    <span className="text-body-sm md:text-body-lg leading-[1.25] font-normal text-ink-tertiary">/</span>
-                    <span className="text-body-sm md:text-body-lg leading-[1.25] font-semibold text-ink group-hover:text-blue-600 transition-colors duration-150">
+                    <span className="text-body-lg text-ink-tertiary">/</span>
+                    <span className="text-body-lg text-ink group-hover:text-blue-600 transition-colors duration-150">
                       crowd_data_dashboard_v2
                     </span>
                   </div>
@@ -392,17 +390,17 @@ const GymDashboardPage: React.FC = () => {
 
             {/* Performance Metrics Section */}
             <section id="system-flow" className="py-8">
-              {/* <h2 className="text-title-lg font-system mb-6">
+              {/* <h2 className="text-title mb-6">
                 {t('systemFlow')}
               </h2> */}
               <h3
-                className={`text-title mb-4 ${getHeadingFontClass()}`}
+                className={`text-subtitle mb-4`}
               >
                 System flow
               </h3>
               <div id="system-flow" className="mb-6">
-                {/* <h3 className="text-2xl font-semibold text-gray-900 mb-2">{t('systemFlow')}</h3> */}
-                <p className="text-body-lg text-ink-tertiary">{t('gymDashboard.systemFlowDescription')}</p>
+                {/* <h3 lang={latinLang(t('systemFlow'))} className="text-subtitle text-gray-900 mb-2">{t('systemFlow')}</h3> */}
+                <p lang={latinLang(t('gymDashboard.systemFlowDescription'))} className="text-body-lg text-ink-tertiary">{t('gymDashboard.systemFlowDescription')}</p>
               </div>
               {/* System Architecture Diagram */}
               <div className="mb-12">
@@ -410,7 +408,7 @@ const GymDashboardPage: React.FC = () => {
               </div>
 
               <ul
-                className={`list-disc pl-5 space-y-2 ${getBodyFontClass()} text-body-lg`}
+                className={`list-disc pl-5 space-y-2 text-body-lg`}
               >
                 <li>
                   {isLoadingStats
@@ -433,37 +431,37 @@ const GymDashboardPage: React.FC = () => {
             {/* Design Process Section */}
             <section id="design-process" className="py-8">
               <h2
-                className={`text-title-lg mb-6 ${getHeadingFontClass()}`}
+                className={`text-title mb-6`}
               >
                 Design Process
               </h2>
               <p
-                className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                className={`mb-4 text-body-lg`}
               >
                 {t('gymDashboard.designProcessText')}
               </p>
               <div className="space-y-6 mb-4">
                 <div>
-                  <p className="font-system text-body-lg font-medium mb-2">
+                  <p className="text-body-lg mb-2">
                     1. {t('gymDashboard.designStep1Title')}
                   </p>
-                  <p className={`${getBodyFontClass()} tracking-[0.2px] text-body-lg`}>
+                  <p className={` text-body-lg`}>
                     {t('gymDashboard.designStep1Body')}
                   </p>
                 </div>
                 <div>
-                  <p className="font-system text-body-lg font-medium mb-2">
+                  <p className="text-body-lg mb-2">
                     2. {t('gymDashboard.designStep2Title')}
                   </p>
-                  <p className={`${getBodyFontClass()} tracking-[0.2px] text-body-lg`}>
+                  <p className={` text-body-lg`}>
                     {t('gymDashboard.designStep2Body')}
                   </p>
                 </div>
                 <div>
-                  <p className="font-system text-body-lg font-medium mb-2">
+                  <p className="text-body-lg mb-2">
                     3. {t('gymDashboard.designStep3Title')}
                   </p>
-                  <p className={`${getBodyFontClass()} tracking-[0.2px] text-body-lg`}>
+                  <p className={` text-body-lg`}>
                     {t('gymDashboard.designStep3Body')}
                   </p>
                 </div>
@@ -473,24 +471,24 @@ const GymDashboardPage: React.FC = () => {
             {/* Solution Section */}
             <section id="solution" className="py-8">
               <h2
-                className={`text-title-lg mb-6 ${getHeadingFontClass()}`}
+                className={`text-title mb-6`}
               >
                 Solution
               </h2>
 
               <div className="mb-8">
                 <h3
-                  className={`text-title mb-4 ${getHeadingFontClass()}`}
+                  className={`text-subtitle mb-4`}
                 >
                   Smart Data Collection System
                 </h3>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.dataCollectionText1')}
                 </p>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.dataCollectionText2')}
                 </p>
@@ -523,7 +521,7 @@ const GymDashboardPage: React.FC = () => {
                         <Alert className="rounded-b-[10px] rounded-t-none border-t-0 border-line-subtle [&>svg]:text-red-600 [&>svg]:relative [&>svg]:left-0 [&>svg]:top-0">
                           <div className="flex items-center gap-3">
                             <CircleAlert className="h-5 w-5 md:h-6 md:w-6 text-red-600 shrink-0" />
-                            <AlertTitle className="text-red-600 text-body-sm md:text-body-lg mb-0 font-medium">
+                            <AlertTitle className="text-red-600 text-body-lg mb-0">
                               Initial design
                             </AlertTitle>
                           </div>
@@ -545,7 +543,7 @@ const GymDashboardPage: React.FC = () => {
                         <Alert className="rounded-b-[10px] rounded-t-none border-t-0 [&>svg]:relative [&>svg]:left-0 [&>svg]:top-0">
                           <div className="flex items-center gap-3">
                             <CircleCheck className="h-5 w-5 md:h-6 md:w-6 shrink-0" />
-                            <AlertTitle className="text-body-sm md:text-body-lg mb-0 font-medium">
+                            <AlertTitle className="text-body-lg mb-0">
                               Optimized design
                             </AlertTitle>
                           </div>
@@ -561,12 +559,12 @@ const GymDashboardPage: React.FC = () => {
 
               <div className="mb-8">
                 <h3
-                  className={`text-title mb-4 ${getHeadingFontClass()}`}
+                  className={`text-subtitle mb-4`}
                 >
                   High-Accuracy OCR Processing Engine
                 </h3>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   <TechnicalTooltip content="コンピュータビジョン用ライブラリで、画像処理・機械学習アルゴリズムを提供">
                     <code>OpenCV</code>
@@ -574,7 +572,7 @@ const GymDashboardPage: React.FC = () => {
                   {t('gymDashboard.ocrText2')}
                 </p>
                 <ol
-                  className={`list-decimal pl-5 mb-4 space-y-2 font-system text-body-lg`}
+                  className={`list-decimal pl-5 mb-4 space-y-2 text-body-lg`}
                 >
                   <li>
                     <TechnicalTooltip content="画像をカラーから白黒に変換するOpenCV関数">
@@ -596,7 +594,7 @@ const GymDashboardPage: React.FC = () => {
                   </li>
                 </ol>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.ocrText3Before')}
                   <TechnicalTooltip content="Googleが開発したオープンソースOCRエンジン、100以上の言語をサポート">
@@ -612,21 +610,21 @@ const GymDashboardPage: React.FC = () => {
 
               <div className="mb-8">
                 <h3
-                  className={`text-title mb-4 ${getHeadingFontClass()}`}
+                  className={`text-subtitle mb-4`}
                 >
                   CI/CD Infrastructure
                 </h3>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.githubActionsSuccess')} {t('gymDashboard.failureCausesProcess')}
                 </p>
                 <div className="mb-4">
-                  <p className={`${getBodyFontClass()} text-body-lg font-medium`}>
+                  <p className={` text-body-lg`}>
                     {t('gymDashboard.failureHistory')}
                   </p>
                   <ul
-                    className={`list-disc pl-5 space-y-1 ${getBodyFontClass()} text-body-lg`}
+                    className={`list-disc pl-5 space-y-1 text-body-lg`}
                   >
                     <li>
                       {t('gymDashboard.failureRun5Before')}
@@ -649,11 +647,11 @@ const GymDashboardPage: React.FC = () => {
                   </ul>
                 </div>
                 <div className="mb-4">
-                  <p className={`${getBodyFontClass()} text-body-lg font-medium`}>
+                  <p className={` text-body-lg`}>
                     {t('gymDashboard.decisiveFix')}
                   </p>
                   <p
-                    className={`mb-2 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                    className={`mb-2 text-body-lg`}
                   >
                     {t('gymDashboard.decisiveFixTextBefore')}
                     <TechnicalTooltip content="Ubuntu 24.04で廃止された、OpenGLライブラリを提供する古いパッケージ">
@@ -667,11 +665,11 @@ const GymDashboardPage: React.FC = () => {
                   </p>
                 </div>
                 <div className="mb-4">
-                  <p className={`${getBodyFontClass()} text-body-lg font-medium`}>
+                  <p className={` text-body-lg`}>
                     {t('gymDashboard.twoStageSync')}
                   </p>
                   <ol
-                    className={`list-decimal pl-5 space-y-1 ${getBodyFontClass()} text-body-lg`}
+                    className={`list-decimal pl-5 space-y-1 text-body-lg`}
                   >
                     <li>
                       {t('gymDashboard.syncStep1Before')}
@@ -689,7 +687,7 @@ const GymDashboardPage: React.FC = () => {
                   </ol>
                 </div>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.syncResult')}
                 </p>
@@ -699,24 +697,24 @@ const GymDashboardPage: React.FC = () => {
             {/* Impact & Reflection Section */}
             <section id="impact-reflection" className="py-8">
               <h2
-                className={`text-title-lg mb-6 ${getHeadingFontClass()}`}
+                className={`text-title mb-6`}
               >
                 Impact & Reflection
               </h2>
 
               <div className="mb-6">
                 <h3
-                  className={`text-title mb-3 ${getHeadingFontClass()}`}
+                  className={`text-subtitle mb-3`}
                 >
                   Learnings Through the Project
                 </h3>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.learningText1')}
                 </p>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.learningText2')}
                 </p>
@@ -724,12 +722,12 @@ const GymDashboardPage: React.FC = () => {
 
               <div className="mb-6">
                 <h3
-                  className={`text-title mb-3 ${getHeadingFontClass()}`}
+                  className={`text-subtitle mb-3`}
                 >
                   Future Prospects
                 </h3>
                 <p
-                  className={`mb-4 ${getBodyFontClass()} tracking-[0.2px] text-body-lg`}
+                  className={`mb-4 text-body-lg`}
                 >
                   {t('gymDashboard.prospectsText')}
                 </p>
@@ -746,8 +744,8 @@ const GymDashboardPage: React.FC = () => {
                     onClick={() => scrollToSection('overview')}
                     className={
                       activeSection === 'overview'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Overview
@@ -758,8 +756,8 @@ const GymDashboardPage: React.FC = () => {
                     onClick={() => scrollToSection('design-process')}
                     className={
                       activeSection === 'design-process'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Design Process
@@ -770,8 +768,8 @@ const GymDashboardPage: React.FC = () => {
                     onClick={() => scrollToSection('solution')}
                     className={
                       activeSection === 'solution'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Solution
@@ -782,8 +780,8 @@ const GymDashboardPage: React.FC = () => {
                     onClick={() => scrollToSection('impact-reflection')}
                     className={
                       activeSection === 'impact-reflection'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Impact & Reflection

@@ -1,6 +1,7 @@
 'use client';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useState, useEffect, useRef } from 'react';
+import { latinLang } from '@/src/lib/locale';
 
 interface TechnicalTooltipProps {
   children: React.ReactNode;
@@ -86,7 +87,7 @@ const TechnicalTooltip: React.FC<TechnicalTooltipProps> = ({ children, content }
       <div ref={tooltipRef} className="relative inline-block">
         <span
           ref={triggerRef}
-          className="px-2 py-0.5 rounded-md bg-surface-muted text-ink font-medium cursor-pointer inline-flex items-center mr-1"
+          className="px-2 py-0.5 rounded-md bg-surface-muted text-ink font-semibold cursor-pointer inline-flex items-center mr-1"
           onClick={handleMobileClick}
         >
           {children}
@@ -100,7 +101,7 @@ const TechnicalTooltip: React.FC<TechnicalTooltipProps> = ({ children, content }
               maxWidth: '400px',
             }}
           >
-            <p className="text-body-xs leading-relaxed break-words whitespace-normal">{content}</p>
+            <p lang={latinLang(content)} className="text-body-sm break-words whitespace-normal">{content}</p>
           </div>
         )}
       </div>
@@ -112,7 +113,7 @@ const TechnicalTooltip: React.FC<TechnicalTooltipProps> = ({ children, content }
     <TooltipProvider delayDuration={300}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <span className="px-2 py-0.5 rounded-md bg-surface-muted text-ink font-medium cursor-help inline-flex items-center mr-1">
+          <span className="px-2 py-0.5 rounded-md bg-surface-muted text-ink font-semibold cursor-help inline-flex items-center mr-1">
             {children}
           </span>
         </TooltipTrigger>
@@ -121,7 +122,7 @@ const TechnicalTooltip: React.FC<TechnicalTooltipProps> = ({ children, content }
           style={{ width: 'fit-content', maxWidth: 'min(40vw, calc(100vw - 4rem))', minWidth: '200px' }}
           collisionPadding={32}
         >
-          <p className="text-sm leading-relaxed break-words whitespace-normal">{content}</p>
+          <p lang={latinLang(content)} className="text-body-sm break-words whitespace-normal">{content}</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

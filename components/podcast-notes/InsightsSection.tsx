@@ -65,7 +65,7 @@ function CategoryBar({ name, count, total }: { name: string; count: number; tota
 
   return (
     <div ref={barRef} className="flex items-center gap-3">
-      <span className="font-space-mono text-body-lg text-ink-tertiary w-[120px] md:w-[140px] text-right shrink-0">
+      <span className="text-label text-ink-tertiary w-[120px] md:w-[140px] text-right shrink-0">
         {name}
       </span>
       <div className="flex-1 h-3 bg-surface-muted rounded-full overflow-hidden">
@@ -77,7 +77,7 @@ function CategoryBar({ name, count, total }: { name: string; count: number; tota
           }}
         />
       </div>
-      <span className="font-space-mono text-body-lg text-ink-tertiary w-8 tabular-nums">
+      <span className="text-label text-ink-tertiary w-8 tabular-nums">
         {count}
       </span>
     </div>
@@ -99,26 +99,26 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
       {/* Stats counters */}
       <div className="grid grid-cols-3 gap-3 md:gap-12 mb-16 md:mb-24">
         <div ref={episodeCounter.ref} className="text-center">
-          <div className="text-headline md:text-display text-ink tabular-nums">
+          <div className="text-display text-ink tabular-nums">
             {episodeCounter.count}
           </div>
-          <div className="font-space-mono text-body-sm md:text-body-lg text-ink-tertiary mt-1">
+          <div className="text-label text-ink-tertiary mt-1">
             episodes
           </div>
         </div>
         <div ref={podcastCounter.ref} className="text-center">
-          <div className="text-headline md:text-display text-ink tabular-nums">
+          <div className="text-display text-ink tabular-nums">
             {podcastCounter.count}
           </div>
-          <div className="font-space-mono text-body-sm md:text-body-lg text-ink-tertiary mt-1">
+          <div className="text-label text-ink-tertiary mt-1">
             podcasts
           </div>
         </div>
         <div ref={categoryCounter.ref} className="text-center">
-          <div className="text-headline md:text-display text-ink tabular-nums">
+          <div className="text-display text-ink tabular-nums">
             {categoryCounter.count}
           </div>
-          <div className="font-space-mono text-body-sm md:text-body-lg text-ink-tertiary mt-1">
+          <div className="text-label text-ink-tertiary mt-1">
             categories
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
 
       {/* Category distribution */}
       <div className="mb-16 md:mb-24">
-        <h3 className={`text-title-lg mb-8 ${headingFontClass}`}>
+        <h3 className={`text-title mb-8 ${headingFontClass}`}>
           Category Distribution
         </h3>
         <div className="space-y-3">
@@ -138,7 +138,7 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
 
       {/* Top podcasts */}
       <div>
-        <h3 className={`text-title-lg mb-8 ${headingFontClass}`}>
+        <h3 className={`text-title mb-8 ${headingFontClass}`}>
           Top Podcasts
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
@@ -152,16 +152,16 @@ export default function InsightsSection({ stats, podcasts, bodyFontClass, headin
                 />
               ) : (
                 <div className="w-32 h-32 md:w-32 md:h-32 rounded-lg bg-surface-muted flex items-center justify-center">
-                  <span className="text-title text-ink-tertiary">
+                  <span className="text-subtitle text-ink-tertiary">
                     {pod.name.charAt(0)}
                   </span>
                 </div>
               )}
               <div className="text-center">
-                <p className={`text-body-lg leading-tight text-ink-secondary line-clamp-2 ${bodyFontClass}`}>
+                <p className={`text-body-lg text-ink-secondary line-clamp-2 ${bodyFontClass}`}>
                   {pod.name}
                 </p>
-                <p className="font-space-mono text-body text-ink-tertiary mt-1">
+                <p className="text-label text-ink-tertiary mt-1">
                   {pod.episodeCount} ep.
                 </p>
               </div>

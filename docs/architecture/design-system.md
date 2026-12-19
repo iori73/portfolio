@@ -3,142 +3,72 @@
 > このドキュメントはポートフォリオサイトのデザインシステムの**唯一の真実**です。
 > コードの現状を正確に反映します。理想や過去の計画は記載しません。
 >
-> **最終更新: 2026-10-26**（5.7 Work カード・5.8 図版を追加）
+> **最終更新: 2026-12-20**（1. Typography を type system v2 に置き換え）
 
 ---
 
 ## 1. Typography
 
-### 1.1 Font Families
+> **定義場所はひとつ**: [`src/design/type-scale.js`](../../src/design/type-scale.js)。
+> Tailwind のプラグイン（`tailwind.config.js`）が、ここから `text-*` クラスと `--type-*` 変数を作る。
+> Figma の文字スタイル（portfolio_v7、`<name>/en`・`<name>/jp`）も同じ値・同じ名前。
+> 値を変えるときは type-scale.js を直し、v7 も合わせて直す。
 
-| フォント | Tailwind クラス | 用途 | 読み込み |
-|---|---|---|---|
-| 端末の標準書体（Apple では SF Pro） | `font-system` | 見出し・本文（EN）、UI 要素 | 端末の書体（`-apple-system, 'Segoe UI', system-ui, Roboto, …`）。SF は Apple のライセンスでウェブに置けないので読み込まない |
-| Noto Sans JP | `font-noto-sans-jp` | 見出し（JP）、本文（JP） | next/font（セルフホスト） |
-| Space Mono | `font-space-mono` | タグ、キャプション、メタラベル（「コード」の感じ） | next/font（セルフホスト）。400 / 700 のみ（semibold は Bold で表示） |
+### 1.1 考え方
 
-> 2026-12-14 に 5 書体から 3 書体へ。Switzer・Helvetica Neue・Merriweather Sans・Space Grotesk・Fira Mono はサイトから外した。
-> PDF（`app/print`）だけは、どの端末で作っても同じになるよう Switzer（`PDF Head`）と Space Grotesk を `app/print/print-fonts.css` で使い続けている。
-> Windows で `'Segoe UI'` を `system-ui` より先に置くのは、日本語の Windows で `system-ui` が英字を Meiryo 等にするため。
+- 文字の見た目は **8 つの名前つきスタイル**だけで決める。1 つの名前が、大きさ・行の高さ・字間・太さ・書体をまとめて決める。
+- 大きさは **1 本の段（基準 17px、比 1.25）**から選ぶ: 14 · 17 · 21 · 27 · 33 · 42 · 52 · 65 · 81。
+- 各スタイルは、スマホ（〜767px）と PC（768px〜）で段を 1 つずつ持つ。切り替えはスタイル自身がする（`md:text-*` は書かない）。
+- **日本語は対になる値を持つ**。`:lang(ja)`（JP ページの `<html lang="ja">`）で自動的に切り替わる。漢字・かなは同じ px でも英字より大きく見えるので、見出し〜body-lg は EN×0.875 にし、行を広く・本文に 0.02em の字間をとる。
+- **英字だけの文字（名前、"Timeline" などのラベル）は JP ページでも英語のスタイル**にする。要素に `lang="en"` を付ける（`latinLang()`、`src/lib/locale.ts`）。「Figmaで」のような混在はそのまま。
 
-### 1.2 Font Weight
+### 1.2 スタイル一覧
 
-| Weight | クラス | 用途 |
-|---|---|---|
-| 300 | `font-light` | 日本語本文、言語切替の非アクティブ |
-| 400 | `font-normal`（デフォルト） | 英語本文、タグ、キャプション |
-| 500 | `font-medium` | 見出し（h1-h6）— `@layer base` で自動適用 |
-| 700 | `font-bold` | ナビゲーション・言語切替のアクティブ |
+| 名前 | 用途 | EN SP / PC | 行 | 字間 | 太さ | JP SP / PC | 行 | 字間 | 太さ |
+|---|---|---|---|---|---|---|---|---|---|
+| `text-display` | ページの主題（ヒーローの名前、CV の名前） | 42 / 81 | 1.02 | -0.025em | 600 | 37 / 71 | 1.2 | 0 | 500 |
+| `text-headline` | ページの見出し（h1） | 33 / 52 | 1.08 | -0.02em | 600 | 29 / 46 | 1.3 | 0 | 500 |
+| `text-title` | 節の見出し（h2） | 27 / 33 | 1.15 | -0.012em | 600 | 24 / 29 | 1.4 | 0 | 500 |
+| `text-subtitle` | 小見出し（h3）・カードの題 | 21 / 27 | 1.25 | -0.005em | 500 | 18 / 24 | 1.5 | 0 | 500 |
+| `text-body-lg` | 導入文・メタ情報の値 | 17 / 21 | 1.55 | 0 | 400 | 17 / 18 | 1.9 | 0.02em | 400 |
+| `text-body` | 本文 | 17 / 17 | 1.6 | 0 | 400 | 17 / 17 | 1.85 | 0.02em | 400 |
+| `text-body-sm` | 図の説明・補足 | 14 / 14 | 1.5 | 0 | 400 | 14 / 14 | 1.75 | 0.02em | 400 |
+| `text-label` | ラベル・日付・番号（Space Mono） | 14 / 14 | 1.4 | 0 | 400 | 14 / 14 | 1.5 | 0 | 400 |
 
-### 1.3 言語別フォント適用
+書体: EN は端末の UI 書体（`-apple-system, 'Segoe UI', system-ui, …`）、JP は Noto Sans JP、`text-label` は Space Mono（日本語の字は Noto Sans JP にフォールバック）。
+`body` には `text-body` が掛かっているので、スタイルを付けない文字も本文の見た目になる。
 
-`src/hooks/useFonts.ts` の3つのフックで制御:
+### 1.3 書いてよいこと・いけないこと（lint で止める）
 
-**`useBodyFont()` → `getBodyFontClass()`**
-- EN: `font-system`
-- JP: `font-noto-sans-jp font-light`
+`eslint.config.mjs` の `no-restricted-syntax` が、次を **error** にする。
 
-**`useHeadingFont()` → `getHeadingFontClass()`**
-- EN: `''`（空文字 — `@layer base` の `font-system font-medium` が適用）
-- JP: `font-noto-sans-jp font-medium`
+- `text-[13px]` などの直書きの大きさ、`text-sm` など Tailwind 既定の大きさ
+- `leading-*`（`leading-none` は、アイコンの中で 1 文字を中央に置くときだけ可）・`tracking-*`
+- `font-medium` などの太さ、`font-sans` / `font-space-mono` などの書体
+- `md:text-body` のような、スタイルへのブレークポイント指定
+- 廃止した名前（`text-caption`、`text-heading-*` など。存在しないので何も効かない）
+- `style={{ fontSize … }}` など、インライン style での文字の指定
 
-**`useJPFontSize()` → `jpFontSize(mobile, desktop, mobileJP?, desktopJP?)`**
-- 言語ごとに異なるレスポンシブサイズを適用
+太さを変えてよいのは、強調と「選択中」の印だけで、`font-semibold`（戻すときは `font-normal`）に限る。
+`<strong>` / `<b>` は EN 600・JP 500。
 
-### 1.4 Font Size Scale — New Semantic Scale (推奨)
+**対象外**（理由つき）: `components/ui/`（shadcn。Tailwind の大きさのまま）、`app/print/`・`src/print/`（PDF。`text-pdf-*` を pt で持つ）、`app/preview/`・`app/[locale]/proto/`（試作ページ）、
+他の画面やデータを縮小して描く図（`PluginCardDeckThumb`、`ColorAnalysisGrid`、`ColorSystemViz`、`TimelineShowcase`、`KushiDangoShowcase`、`GymSystemDiagram`）。
+`src/components/proto/` は本番のヒーロー（読書の庭）が使っているので**対象**。
 
-**定義場所**: `app/globals.css` (CSS変数) + `tailwind.config.js` (セマンティッククラス)
+- 図は v2 以前の見た目のまま残す。旧クラスは当時の値を書き下ろした（例 `text-[length:var(--text-size-sm)] leading-[1.5]`）。
+  `body` は `text-body`（17px / 1.6、JP は 1.85）を子に継がせるので、図の中で継承に頼る部分には `type-exempt`（`globals.css`。16px / 1.5 / システム書体 / 字間なし）を付ける。
+- PDF も同じ理由で `.pdf-doc` が継承を 16px / 1.5 に戻し、見出し・強調の規則は `:not(:where(.pdf-doc *))` で PDF に掛けない。
 
-**設計原則** (Spotify Encore inspired):
-- **単一スケール**: heading / body / caption の3系統を統合し、10クラスの単一スケールに
-- **レスポンシブ内蔵**: CSS変数が `@media (min-width: 768px)` で自動切替 — `md:` プレフィックス不要
-- **大サイズほど伸縮が大きい**: body は固定 (16px)、headline は 1.5x (32→48px)
+### 1.4 PDF（レジュメ・ポートフォリオ）
 
-#### Size Tokens (CSS変数)
+PDF は印刷の単位（pt）で組むので、サイトのスタイルとは別に `text-pdf-display / headline / title / body / body-sm / label / caption` を持つ（`tailwind.config.js`。値は `src/print/print.css` の `--text-size-*`）。サイトのページに使わない。
 
-| トークン | Mobile (<768) | Desktop (≥768) |
-|---|---|---|
-| `--text-size-xs` | 13px | 13px |
-| `--text-size-sm` | 14px | 15px |
-| `--text-size-base` | 17px | 18px |
-| `--text-size-lg` | 19px | 21px |
-| `--text-size-xl` | 21px | 24px |
-| `--text-size-2xl` | 26px | 32px |
-| `--text-size-3xl` | 32px | 48px |
-| `--text-size-4xl` | 40px | 56px |
+### 1.5 廃止したもの（2026-12-20）
 
-#### Semantic Classes
-
-| クラス | CSS変数 | line-height | 用途 |
-|---|---|---|---|
-| `text-display` | `--text-size-4xl` | 1.1 | Home Hero のみ |
-| `text-headline` | `--text-size-3xl` | 1.2 | h1 ページタイトル |
-| `text-title-lg` | `--text-size-2xl` | 1.2 | h2 セクション見出し |
-| `text-title` | `--text-size-xl` | 1.25 | h3 サブセクション |
-| `text-title-sm` | `--text-size-lg` | 1.3 | h4, カード見出し |
-| `text-body-lg` | `--text-size-lg` | 1.6 | リード文、Hero subtitle、ケーススタディ本文 |
-| `text-body-lg-jp` | `--text-size-lg` × 0.857 | 1.9 | `text-body-lg` の英語と**同時に並ぶ**日本語（Home のバイリンガル導入部） |
-| `text-body` | `--text-size-base` | 1.6 | UI要素、ラベル、短いテキスト |
-| `text-body-sm` | `--text-size-sm` | 1.5 | 補助テキスト、カードメタ |
-| `text-label` | `--text-size-sm` | 1.3 | タグ、フィルター、ボタンラベル |
-| `text-caption` | `--text-size-xs` | 1.3 | 微小テキスト、footnote |
-
-### 1.5 ページタイプ別見出し階層（新スケール）
-
-`md:` プレフィックスが不要。CSS変数が自動的にレスポンシブ対応する。
-
-#### ランディングページ（Home, About, Experiment, Blog）
-
-| 要素 | Mobile | Desktop | クラス |
-|---|---|---|---|
-| h1 (Hero) | 40px | 56px | `text-display` |
-| h1 (通常) | 32px | 48px | `text-headline` |
-| h2 | 24px | 32px | `text-title-lg` |
-| h3 | 20px | 24px | `text-title` |
-
-#### Work 詳細ページ
-
-| 要素 | Mobile | Desktop | クラス |
-|---|---|---|---|
-| h1 | 32px | 48px | `text-headline` |
-| h2 | 24px | 32px | `text-title-lg` |
-| h3 | 20px | 24px | `text-title` |
-
-### 1.6 本文サイズ（新スケール）
-
-| 用途 | クラス | Mobile → Desktop |
-|---|---|---|
-| 短いテキスト・UI要素 | `text-body` + `getBodyFontClass()` | 17px → 18px |
-| ケーススタディ本文・リード文 | `text-body-lg` + `getBodyFontClass()` | 19px → 21px |
-| 英語と併記される日本語 | `text-body-lg-jp font-noto-sans-jp font-light` | 16px → 18px |
-| 補助テキスト | `text-body-sm` + `getBodyFontClass()` | 14px → 15px |
-| タグ・ラベル | `text-label font-space-mono` | 14px → 15px |
-| 微小テキスト | `text-caption` | 13px (固定) |
-
-> **和欧の光学サイズ差**: 同じ px でも Noto Sans JP の字面は Helvetica Neue の
-> x-height の約 1.76 倍（21px 時: 19.1px vs 10.9px）。日本語と英語を**同じランクで
-> 同時に見せる**場面では、同じサイズ指定にすると日本語だけが大きく・行間が広く見える。
-> `text-body-lg-jp` はこの補正用。ロケール切替で片方だけを出す場面（`useJPFontSize`）
-> には不要 — 並置しない限り比較対象が無いため。
-
-### 1.7 見出しのスタイル適用方法
-
-`@layer base` で全 h1-h6 に `font-system font-medium` が自動適用される。
-
-```tsx
-// 新スケール（推奨）— md: プレフィックス不要
-<h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
-
-// ラベル・タグ
-<span className="text-label font-space-mono text-ink-tertiary">
-```
-
-**禁止**: インライン `style={{ fontFamily: '...', fontWeight: 500 }}` は使わない。
-
-### 1.8 Legacy Scale (後方互換)
-
-旧クラス（`text-heading-*`, `text-body-*`, `text-caption-*`）は `tailwind.config.js` に残存。
-未移行ページで引き続き使用可能。新規コードには新スケールを使うこと。
+`text-heading-*`、`text-body-xs … body-4xl`、`text-caption-*`、`text-title-lg / title-sm`、`text-body-lg-jp`、`tracking-display / heading / label / caps`、
+`useFonts` の `getBodyFontClass` / `getHeadingFontClass` / `jpFontSize`（JP の切り替えは `:lang(ja)` がする）。
+いずれも 8 つのスタイルに置き換え済み。対応表は `scripts/design-audit/migrate-type-v2.mjs`。
 
 ---
 
@@ -266,7 +196,7 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 ### 5.1 タグ
 
 ```tsx
-<span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+<span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
   Tag Name
 </span>
 ```
@@ -274,10 +204,11 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 ### 5.2 メタラベル（Timeline, My Skills 等）
 
 ```tsx
-<span className="text-label font-space-mono font-semibold text-ink-tertiary mb-2 block">
+// WorkMetaGrid を使う。ラベルは英字だけなら lang="en"（latinLang）
+<span lang="en" className="text-label font-semibold text-ink-tertiary mb-2 block">
   Label
 </span>
-<p className="text-body-lg tracking-[0.2px]">
+<p className="text-body-lg">
   Value
 </p>
 ```
@@ -286,7 +217,7 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 
 ```tsx
 <a className="relative flex items-center justify-center px-6 py-3 rounded-[100px] text-ink-muted hover:text-white cursor-pointer transition-[color] duration-300 whitespace-nowrap overflow-hidden group">
-  <span className="relative z-10 text-body-lg font-medium">
+  <span className="relative z-10 text-body-lg font-semibold">
     {t('common.goToSite')}
   </span>
 </a>
@@ -297,20 +228,18 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 ```tsx
 <a className="inline-flex items-center gap-2">
   {/* GitHub SVG icon */}
-  <span className="text-body-sm md:text-body-lg leading-[1.25] font-normal text-ink-tertiary">owner</span>
-  <span className="text-body-sm md:text-body-lg leading-[1.25] font-normal text-ink-tertiary">/</span>
-  <span className="text-body-sm md:text-body-lg leading-[1.25] font-semibold text-ink">repo</span>
+  <span className="text-body-lg text-ink-tertiary">owner</span>
+  <span className="text-body-lg text-ink-tertiary">/</span>
+  <span className="text-body-lg font-semibold text-ink">repo</span>
 </a>
 ```
 
 ### 5.5 サイドバーナビ
 
 ```tsx
-// Active（heading-base: 24px — inactive の heading-sm: 21px より大きい）
-className="text-left text-heading-base font-switzer transition-transform duration-900 scale-110"
-
-// Inactive
-className="text-left text-heading-sm font-switzer transition-transform duration-900 scale-100 opacity-50"
+// WorkSidebar に1つだけ持つ。節は text-body、小見出しは text-body-sm。
+// 現在の節は濃さ（opacity）と 3px の横移動で示し、大きさ・太さは変えない。
+className={`text-left text-body text-ink transition-[opacity,transform] duration-300 ${active ? 'translate-x-[3px] opacity-100' : 'opacity-50'}`}
 ```
 
 ### 5.6 画像スタイル
@@ -332,7 +261,7 @@ className="text-left text-heading-sm font-switzer transition-transform duration-
 | サムネの比率 | **8:5** | 詳細ページのヒーロー `aspect-[8/5]`、`TransitionOverlay.tsx` の `heightRatio = 5/8` と同じ。3か所一緒に変える |
 | 外枠 | `p-2 rounded-card bg-surface-muted` | 絵の地色がページの地に近くても縁が読める（2026-09-23 河野の決定） |
 | 画像の角丸 | `rounded-media`（8px） | |
-| タグ | `font-space-mono text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary` | `md:` でサイズを変えない（`text-label` が自動でレスポンシブ） |
+| タグ | `text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary` | `md:` でサイズを変えない（`text-label` が自動でレスポンシブ） |
 | ノード型のサムネ | `thumbClassName="bg-surface-raised"` | 図版を組むもの（figma-plugins のデッキ）だけ |
 | 年と役割の1行 | `meta` に `projects.<key>.meta`。`text-body-sm text-ink-secondary`、タイトル行の下（`mb-2`）、説明の上（`mb-4`） | 書類選考で、一覧だけで時期と担当が分かるように（2026-12-04 河野の決定）。3枚とも必ず渡す |
 
@@ -344,7 +273,7 @@ className="text-left text-heading-sm font-switzer transition-transform duration-
 
 - ヒーロー: 全幅、`aspect-[8/5]`、地色は `bg-surface-muted` か `bg-surface-raised`（任意の16進数を書かない）
 - 本文の図版: **16:9（1200×675）**。縦長にしたいときは、別の図に分けるか、並べて16:9に収める
-- 図版の角丸: `rounded-media`。キャプションは `figcaption`（`font-space-mono`）
+- 図版の角丸: `rounded-media`。キャプションは `figcaption`（`text-label`）
 - 画像の中に文字を焼き込まない（言語で読めなくなる）。必要なら `-en` / `-jp` を別ファイルにする
 - 情報カード（`p-5 md:p-6 rounded-xl bg-surface-muted`）は ukiyoe と同じ寸法
 - 区切り線は `border-line-section`（`border-black/10` を使わない）
@@ -356,20 +285,11 @@ className="text-left text-heading-sm font-switzer transition-transform duration-
 **定義場所**: `app/globals.css`
 
 ```css
-/* @layer base で適用 */
-h1, h2, h3, h4, h5, h6 {
-  @apply font-switzer font-medium;
-}
-
-body {
-  font-family: 'Helvetica Neue', 'Helvetica', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #fcfbfc;
-}
-
-/* モバイル可読性 */
-@media (max-width: 640px) {
-  p, li { line-height: 160%; }
-}
+body { @apply text-body; }               /* スタイルのない文字も本文の見た目 */
+h1, h2, h3, h4, h5, h6 { font-weight: 600; }
+:where(h1, h2, h3, h4, h5, h6):lang(ja) { font-weight: 500; }
+strong, b { font-weight: 600; }
+:where(strong, b):lang(ja) { font-weight: 500; }
 ```
 
 ---

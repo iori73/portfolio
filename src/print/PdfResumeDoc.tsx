@@ -39,7 +39,7 @@ function resumeLineFor(project: WorkProject, lang: 'en' | 'jp'): string {
 
 export function ResumeHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-space-grotesk text-label font-semibold text-ink-tertiary uppercase tracking-[0.08em] border-t border-line-section pt-1.5 mt-3 mb-1.5">
+    <h2 className="font-space-grotesk text-pdf-label font-semibold text-ink-tertiary uppercase tracking-[0.08em] border-t border-line-section pt-1.5 mt-3 mb-1.5">
       {children}
     </h2>
   );
@@ -49,7 +49,7 @@ export function ResumeHeading({ children }: { children: React.ReactNode }) {
 function EntryHeader({ work, lang }: { work: WorkExperience; lang: 'en' | 'jp' }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <h3 className="text-body font-semibold">
+      <h3 className="text-pdf-body font-semibold">
         {work.position[lang]}
         {work.employmentType && (
           <span className="font-normal text-ink-tertiary"> ({work.employmentType[lang]})</span>
@@ -59,7 +59,7 @@ function EntryHeader({ work, lang }: { work: WorkExperience; lang: 'en' | 'jp' }
           {work.company[lang]}
         </span>
       </h3>
-      <span className="font-space-grotesk text-caption text-ink-tertiary shrink-0">
+      <span className="font-space-grotesk text-pdf-caption text-ink-tertiary shrink-0">
         {formatDateRange(work.startDate, work.endDate, lang)}
       </span>
     </div>
@@ -72,7 +72,7 @@ function CompactEntry({ work, lang }: { work: WorkExperience; lang: 'en' | 'jp' 
   return (
     <div className="pdf-block mb-2">
       <EntryHeader work={work} lang={lang} />
-      <p className={`text-body-sm ${body} text-ink-secondary leading-[1.4] mt-0.5`}>
+      <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.4] mt-0.5`}>
         {work.summary[lang]}
       </p>
       {work.projects && work.projects.length > 0 && (
@@ -80,12 +80,12 @@ function CompactEntry({ work, lang }: { work: WorkExperience; lang: 'en' | 'jp' 
           {work.projects.map((project) => (
             <li
               key={project.id}
-              className={`text-body-sm ${body} text-ink-secondary leading-[1.4] pl-3 relative`}
+              className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.4] pl-3 relative`}
             >
               <span className="absolute left-0 text-ink-tertiary" aria-hidden="true">
                 ·
               </span>
-              <span className="font-space-grotesk text-caption text-ink-tertiary uppercase tracking-[0.05em]">
+              <span className="font-space-grotesk text-pdf-caption text-ink-tertiary uppercase tracking-[0.05em]">
                 {project.label[lang]}
               </span>
               {' — '}
@@ -123,7 +123,7 @@ function DetailedEntry({
       {showEntryHeader && (
         <div className="pdf-block mb-1.5">
           <EntryHeader work={work} lang={lang} />
-          <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5] mt-0.5`}>
+          <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5] mt-0.5`}>
             {work.summary[lang]}
           </p>
         </div>
@@ -137,11 +137,11 @@ function DetailedEntry({
         if (briefProjectIds?.includes(project.id)) {
           return (
             <div key={project.id} className="pdf-block border-l-2 border-line-subtle pl-3 mb-1">
-              <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}>
-                <span className="font-space-grotesk text-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+              <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5]`}>
+                <span className="font-space-grotesk text-pdf-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
                   {project.label[lang]}
                 </span>
-                <span className="font-space-grotesk text-caption text-ink-tertiary ml-2.5 mr-2.5">
+                <span className="font-space-grotesk text-pdf-caption text-ink-tertiary ml-2.5 mr-2.5">
                   {formatProjectPeriod(project.period, lang)}
                 </span>
                 {resumeLineFor(project, lang)}
@@ -155,26 +155,26 @@ function DetailedEntry({
         return (
           <div key={project.id} className="pdf-block border-l-2 border-line-subtle pl-3 mb-1.5">
             <div>
-              <span className="font-space-grotesk text-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+              <span className="font-space-grotesk text-pdf-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
                 {project.label[lang]}
               </span>
-              <span className="font-space-grotesk text-caption text-ink-tertiary ml-2.5">
+              <span className="font-space-grotesk text-pdf-caption text-ink-tertiary ml-2.5">
                 {formatProjectPeriod(project.period, lang)}
               </span>
             </div>
-            <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5] mb-0.5`}>
+            <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5] mb-0.5`}>
               {project.summary[lang]}
             </p>
             {blocks.map(({ labelKey, items }) => (
               <div key={labelKey} className="mb-0.5">
-                <h4 className="font-space-grotesk text-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+                <h4 className="font-space-grotesk text-pdf-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
                   {labels[labelKey] ?? labelKey}
                 </h4>
                 <ul>
                   {items.map((item, i) => (
                     <li
                       key={i}
-                      className={`text-caption ${body} text-ink-secondary leading-[1.45] pl-3 relative`}
+                      className={`text-pdf-caption ${body} text-ink-secondary leading-[1.45] pl-3 relative`}
                     >
                       <span className="absolute left-0 text-ink-tertiary" aria-hidden="true">
                         ·
@@ -200,13 +200,13 @@ export function ResumeHeader({ lang }: { lang: 'en' | 'jp' }) {
   return (
     <header className="mb-3">
       <div className="flex items-baseline justify-between gap-4">
-        <h1 className="text-headline leading-[1.1]">{personalInfo.name[lang]}</h1>
-        <p className={`text-body ${body} text-ink-secondary`}>{personalInfo.title[lang]}</p>
+        <h1 className="text-pdf-headline leading-[1.1]">{personalInfo.name[lang]}</h1>
+        <p className={`text-pdf-body ${body} text-ink-secondary`}>{personalInfo.title[lang]}</p>
       </div>
-      <p className={`text-caption ${body} text-ink-tertiary mt-1.5`}>
+      <p className={`text-pdf-caption ${body} text-ink-tertiary mt-1.5`}>
         {personalInfo.location[lang]} · {personalInfo.email}
       </p>
-      <p className={`text-caption ${body} text-ink-tertiary`}>
+      <p className={`text-pdf-caption ${body} text-ink-tertiary`}>
         {personalInfo.website?.replace(/^https?:\/\//, '')} · linkedin.com/in/iori-kawano
       </p>
     </header>
@@ -218,7 +218,7 @@ export function ResumeSummary({ lang, labels }: { lang: 'en' | 'jp'; labels: Lab
   return (
     <section className="pdf-block">
       <ResumeHeading>{labels.summary}</ResumeHeading>
-      <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}>
+      <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5]`}>
         {cvData.personalInfo.resumeSummary?.[lang] ?? cvData.personalInfo.summary[lang]}
       </p>
     </section>
@@ -285,7 +285,7 @@ export function ResumeSelectedWork({ lang, labels }: { lang: 'en' | 'jp'; labels
       <ResumeHeading>{labels.selectedWork}</ResumeHeading>
       {projects.map((project) => (
         <div key={project.id} className="flex items-baseline justify-between gap-4">
-          <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}>
+          <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5]`}>
             <span className="font-semibold text-ink">{project.title[lang]}</span>
             {project.link && (
               <>
@@ -298,7 +298,7 @@ export function ResumeSelectedWork({ lang, labels }: { lang: 'en' | 'jp'; labels
               </>
             )}
           </p>
-          <span className="font-space-grotesk text-caption text-ink-tertiary shrink-0">
+          <span className="font-space-grotesk text-pdf-caption text-ink-tertiary shrink-0">
             {project.period[lang]}
           </span>
         </div>
@@ -313,7 +313,7 @@ export function ResumeEducation({ lang, labels }: { lang: 'en' | 'jp'; labels: L
       <ResumeHeading>{labels.education}</ResumeHeading>
       {cvData.education.map((edu) => (
         <div key={edu.id} className="flex items-baseline justify-between gap-4">
-          <h3 className="text-body-sm font-semibold">
+          <h3 className="text-pdf-body-sm font-semibold">
             {lang === 'en'
               ? `${edu.degree.en} in ${edu.field.en}`
               : `${edu.field.jp}（${edu.degree.jp}）`}
@@ -322,7 +322,7 @@ export function ResumeEducation({ lang, labels }: { lang: 'en' | 'jp'; labels: L
               {edu.institution[lang]}
             </span>
           </h3>
-          <span className="font-space-grotesk text-caption text-ink-tertiary shrink-0">
+          <span className="font-space-grotesk text-pdf-caption text-ink-tertiary shrink-0">
             {formatDateRange(edu.startDate, edu.endDate, lang)}
           </span>
         </div>
@@ -345,7 +345,7 @@ export function ResumeSkills({ lang, labels }: { lang: 'en' | 'jp'; labels: Labe
       {skills.map((skill) => (
         <p
           key={skill.category.en}
-          className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}
+          className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5]`}
         >
           <span className="font-semibold text-ink">{skill.category[lang]}: </span>
           {skill.items.map((i) => i[lang]).join(', ')}
@@ -355,7 +355,7 @@ export function ResumeSkills({ lang, labels }: { lang: 'en' | 'jp'; labels: Labe
       {certifications && certifications.length > 0 && (
         <>
           <ResumeHeading>{labels.certifications}</ResumeHeading>
-          <p className={`text-body-sm ${body} text-ink-secondary leading-[1.5]`}>
+          <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5]`}>
             {certifications
               .map((c) => `${c.name[lang]} (${c.date.split('-')[0]})`)
               .join(' · ')}

@@ -14,6 +14,7 @@ import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
 import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Bubble, GenreKey, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE, progressFor } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
+import { latinLang } from '@/src/lib/locale';
 
 type Bed = { genre: Genre; books: Book[]; cols: number; rows: number };
 type Placed = Bed & { x: number; y: number; w: number; h: number; sx: number; sy: number; ix: number; iy: number };
@@ -555,9 +556,9 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
             <Bubble tipX={t.x} tipY={above ? t.y - t.R - 3 : t.y + t.R + 3} left={left} width={cw} above={above} onHeight={setCardH}>
-              <p className="text-body-sm font-medium leading-relaxed">{tl.main}</p>
-              {tl.sub && <p className="text-body-sm leading-relaxed text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
-              {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
+              <p lang={latinLang(tl.main)} className="text-body-sm">{tl.main}</p>
+              {tl.sub && <p className="text-body-sm text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
+              {b.author && <p lang={latinLang(en ? enAuthorFor(b.author) : b.author)} className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
               <p className="mt-1 text-body-sm text-white/80">{genres} · {en ? STATUS[b.status].en : STATUS[b.status].jp}</p>
             </Bubble>
           );

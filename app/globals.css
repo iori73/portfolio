@@ -30,8 +30,9 @@ html {
 }
 
 body {
-  /* Default system font stack */
-  font-family: -apple-system, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Text with no style of its own reads as text-body (src/design/type-scale.js);
+     under :lang(ja) the body pair applies. */
+  @apply text-body;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* var(--surface), not a literal: body previously duplicated the hex directly,
@@ -40,17 +41,6 @@ body {
 }
 
 
-/* モバイルでの本文要素の可読性向上 */
-@media (max-width: 640px) {
-  /* 一般的なp要素とli要素 */
-  p {
-    line-height: 160%;
-  }
-
-  li {
-    line-height: 160%;
-  }
-}
 
 @layer utilities {
   .text-balance {
@@ -242,13 +232,35 @@ body {
 
   /* Typography - Semantic HTML tags with default font weights */
   /* shadcn/ui準拠: セマンティックなHTMLタグにデフォルトスタイルを設定 */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  /* Emphasis inside running text: one weight. JP Noto reads heavier, so 500. */
+  /* Emphasis and headings. :not(:where(.pdf-doc *)) keeps these out of the PDF tree
+     (app/print), which loads this file too but keeps its own type; it adds no specificity. */
+  :is(strong, b):not(:where(.pdf-doc *)) {
+    font-weight: 600;
+  }
+  :where(strong, b):not(:where(.pdf-doc *)):lang(ja) {
+    font-weight: 500;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6):not(:where(.pdf-doc *)) {
+    font-weight: 600;
+  }
+  :where(h1, h2, h3, h4, h5, h6):not(:where(.pdf-doc *)):lang(ja) {
+    font-weight: 500;
+  }
+
+  /* The PDF keeps the pre-v2 heading style (font-system, 500) at the old specificity. */
+  :is(h1, h2, h3, h4, h5, h6):where(.pdf-doc *) {
     @apply font-system font-medium;
+  }
+
+  /* Illustrations that draw other UIs at reduced scale (exempt from the type rules,
+     design-system.md §1.3) keep the pre-v2 inherited defaults, not body's text-body. */
+  .type-exempt {
+    font-family: -apple-system, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: normal;
   }
 
   /* Focus indication uses the browser default (no custom ring). */
@@ -310,7 +322,7 @@ body {
   flex-direction: column;
 }
 
-/* .article-desc > p のスタイルは Tailwind クラスで管理（text-body-sm md:text-body-base） */
+/* .article-desc > p のスタイルは Tailwind クラスで管理（text-body-base） */
 /* 以前の固定スタイルは削除し、Tailwind クラスに統一 */
 
 .article-desc > a {
@@ -320,8 +332,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 18px;
-  font-weight: 600;
+  @apply text-body font-semibold;
 }
 
 /* MEDIUM */

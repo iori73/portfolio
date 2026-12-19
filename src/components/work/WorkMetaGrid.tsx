@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { softBreaks, textWeight } from '@/src/lib/softBreaks';
+import { latinLang } from '@/src/lib/locale';
 
 export type MetaItem = { label: string; value: string | string[] };
 
@@ -13,7 +14,7 @@ export type MetaItem = { label: string; value: string | string[] };
  * - 値が配列のときは、1行ずつ改行して並べる。
  * - 新しい作品ページでは、メタ情報を自分で組まず、このコンポーネントを使う。
  */
-export default function WorkMetaGrid({ items, labelClassName = 'text-caption-lg' }: { items: MetaItem[]; labelClassName?: string }) {
+export default function WorkMetaGrid({ items, labelClassName = 'text-label' }: { items: MetaItem[]; labelClassName?: string }) {
   const weights = items.map((it) => Math.max(...(Array.isArray(it.value) ? it.value : [it.value]).map(textWeight)));
   const longest = weights.indexOf(Math.max(...weights));
   // lg の列の配分。いちばん長い値の列だけが縮み、ほかは内容の幅にする。ただし、ほかの列が幅を取りすぎて
@@ -33,8 +34,8 @@ export default function WorkMetaGrid({ items, labelClassName = 'text-caption-lg'
     >
       {items.map((it) => (
         <div key={it.label}>
-          <span className={`${labelClassName} font-space-mono font-semibold text-ink-tertiary mb-2 block`}>{it.label}</span>
-          <p className="text-body-lg tracking-[0.2px]">
+          <span lang={latinLang(it.label)} className={`${labelClassName} font-semibold text-ink-tertiary mb-2 block`}>{it.label}</span>
+          <p className="text-body-lg">
             {(Array.isArray(it.value) ? it.value : [it.value]).map((line, i) => (
               <span key={i} className="block">
                 {softBreaks(line)}

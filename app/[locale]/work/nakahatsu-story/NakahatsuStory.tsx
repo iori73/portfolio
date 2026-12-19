@@ -3,10 +3,10 @@ import React, { useEffect } from 'react';
 import Image from 'next/image';
 import BackToTopButton from '@/src/compositions/BackToTopButton';
 import { useTranslations, useLocale } from 'next-intl';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
 import { usePageTransition } from '@/src/contexts/TransitionContext';
 import { localePath } from '@/src/data/siteRoutes';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * 中初ケーススタディの「読みやすい版」。
@@ -29,8 +29,6 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
   const t = useTranslations('nakahatsuStory');
   const tc = useTranslations('nakahatsu');
   const language = useLocale();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
   const { state: transitionState, endTransition } = usePageTransition();
 
   useEffect(() => {
@@ -40,10 +38,10 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
     }
   }, [transitionState.phase, endTransition]);
 
-  const body = `${getBodyFontClass()} tracking-[0.2px] text-body-lg text-ink [text-wrap:pretty]`;
-  const h2 = `text-title-lg text-ink ${getHeadingFontClass()}`;
-  const caption = 'mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono';
-  const label = 'text-body font-space-mono font-semibold text-ink-tertiary mb-2 block';
+  const body = ` text-body-lg text-ink [text-wrap:pretty]`;
+  const h2 = `text-title text-ink`;
+  const caption = 'mt-3 text-label text-ink-tertiary';
+  const label = 'text-label text-ink-tertiary mb-2 block';
 
   const meta = [
     ['metaClient', 'metaClientValue'],
@@ -85,7 +83,7 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
   );
 
   return (
-    <div className="font-sans mt-[var(--site-header-height)] mb-24 md:mb-16">
+    <div className="mt-[var(--site-header-height)] mb-24 md:mb-16">
       <BackToTopButton />
 
       {/* aspect-[8/5] は TransitionOverlay 側の比率と一致させる（詳しい版と同じ）。 */}
@@ -104,8 +102,8 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
       </section>
 
       <div className="max-w-[1028px] w-full mx-auto pt-6 md:pt-8">
-        <h1 className={`text-headline text-ink mb-3 ${getHeadingFontClass()}`}>{t('title')}</h1>
-        <p className={`text-title text-ink-secondary ${getHeadingFontClass()}`}>{t('subtitle')}</p>
+        <h1 lang={latinLang(t('title'))} className={`text-headline text-ink mb-3`}>{t('title')}</h1>
+        <p lang={latinLang(t('subtitle'))} className={`text-subtitle text-ink-secondary`}>{t('subtitle')}</p>
 
         <div className="mt-10 space-y-4">
           <p className={body}>{t('intro1')}</p>
@@ -116,7 +114,7 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
           {meta.map(([k, v]) => (
             <div key={k}>
               <dt className={label}>{t(k)}</dt>
-              <dd className="text-body-lg tracking-[0.2px]">{t(v)}</dd>
+              <dd lang={latinLang(t(v))} className="text-body-lg">{t(v)}</dd>
             </div>
           ))}
         </dl>
@@ -175,12 +173,12 @@ const NakahatsuStory: React.FC<{ launched: boolean; motionVideo: string | null }
             {credits.map(([k, v]) => (
               <div key={k}>
                 <dt className={label}>{t(k)}</dt>
-                <dd className={`${getBodyFontClass()} text-body tracking-[0.2px] text-ink-secondary`}>{t(v)}</dd>
+                <dd lang={latinLang(t(v))} className={` text-body text-ink-secondary`}>{t(v)}</dd>
               </div>
             ))}
           </dl>
           {launched ? null : (
-            <p className={`mt-6 ${getBodyFontClass()} text-body text-ink-tertiary`}>{tc('scopeNote')}</p>
+            <p lang={latinLang(tc('scopeNote'))} className={`mt-6 text-body text-ink-tertiary`}>{tc('scopeNote')}</p>
           )}
         </section>
 

@@ -12,7 +12,7 @@ export type PairSide = { src: string; width: number; height: number; label: stri
 export default function BeforeAfterPair({ before, after, label, className = '' }: { before: PairSide; after: PairSide; label: string; className?: string }) {
   const side = (s: PairSide) => (
     <div className="flex min-w-0 flex-col gap-2">
-      <p className="font-space-mono text-body font-bold text-ink-tertiary">{s.label}</p>
+      <p className="text-label text-ink-tertiary">{s.label}</p>
       <Image src={s.src} alt="" width={s.width} height={s.height} className="h-auto w-full" />
     </div>
   );
