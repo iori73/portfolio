@@ -2729,3 +2729,15 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 測るスクリプト: scripts/design-audit/（count-classes・measure-rendered・summarize-rendered）
 - 提案した順番: 文字 → 色 → 余白 → 角丸・影 → 動き・重なり順。各要素で /proto の見本 + Figma の見本 → 承認 → 本番 → lint・docs
 - 河野さんの承認待ち: (1) 結論と順番 (2) 名前はコードの ink/surface/line に寄せて Figma を変える (3) PDF と components/ui は文字の対象外 (4) 大きさの幅を広げる（×1.25 / ×1.333 の2案）
+
+## 2026-12-19 段階 2-1 文字（案）— 河野さんが段階1を承認（「lean に無駄のない simple なシステムに」「任せる」）
+- 仕様の唯一の置き場: src/design/type-scale.js（CommonJS。tailwind.config からも読める）。toCSS() で CSS を作る
+- 8 スタイル: display / headline / title / subtitle / body-lg / body / body-sm / label（caption は label に統合）
+- 段は1本: 基準 17px × 1.25 → 14 17 21 27 33 42 52 65 81。各スタイルが SP と PC で1段ずつ選ぶ
+  PC EN: 81 / 52 / 33 / 27 / 21 / 17 / 14 / 14、SP EN: 42 / 33 / 27 / 21 / 17 / 17 / 14 / 14
+- JP は :lang(ja) で自動の対。display〜body-lg は EN × 0.875（本文より小さくしない）、行の高さを広げ、字間 0.02em（本文）
+  JP の見出しは 500（Figma の Noto Sans JP に 600 が無い。CJK は太く見えるので SF 600 と釣り合う）
+- 見本: /en/proto/type（noindex、未リンク）。本物の内容（ヒーロー・浮世絵・CV）を EN/JP 横並びで。計算値が仕様どおりを PC/SP で確認
+- Figma portfolio_v6: Typography コレクションに type/*（16変数、Mobile/Desktop）、文字スタイル v2/<名前>/<en|jp>（16、大きさを変数に結合）
+  見本フレーム Sandbox: PC 1022:20（Desktop モード）、SP 1022:158（Mobile モード）
+- 河野さんの確認待ち: 見本の見た目。OK なら本番へ移す（Tailwind をこの仕様から生成、古い段・直書きの置き換え、lint で text-[..] 等を止める、docs と Figma の旧スタイル整理）
