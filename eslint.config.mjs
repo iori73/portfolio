@@ -6,6 +6,7 @@ const STYLES = 'display|headline|title|subtitle|body-lg|body|body-sm|label';
 const TYPE_BANS = [
   [String.raw`(^|[\s:])text-\[[0-9.]+(px|rem|em)\]`, 'Hard-coded font size. Use one of the 8 text styles (text-body …).'],
   [String.raw`(^|[\s:])text-(xs|sm|base|lg|xl|[2-9]xl)(\s|$)`, "Tailwind's own size. Use one of the 8 text styles (text-body …)."],
+  [String.raw`(^|[\s:])text-(heading-|caption|body-(xs|base|xl|[2-4]xl)(\s|$)|title-(lg|sm)(\s|$)|body-lg-jp)`, 'Retired style name (it no longer exists, so it does nothing). Use one of the 8 text styles.'],
   [String.raw`(^|[\s:])(leading-(?!none(\s|$))|tracking-)`, 'Line-height and tracking come with the text style. Remove it.'],
   [String.raw`(^|[\s:])font-(thin|extralight|light|medium|bold|extrabold|black|sans|serif|mono|system|space-mono|space-grotesk|noto-sans-jp|helvetica-neue|\[)`, 'Weight and family come with the text style. For emphasis or a selected state use font-semibold.'],
   [String.raw`(^|\s)[a-z0-9-]*:text-(${STYLES})(\s|$)`, 'Text styles already switch size at 768px. Remove the breakpoint variant.'],

@@ -46,6 +46,7 @@
 - `leading-*`（`leading-none` は、アイコンの中で 1 文字を中央に置くときだけ可）・`tracking-*`
 - `font-medium` などの太さ、`font-sans` / `font-space-mono` などの書体
 - `md:text-body` のような、スタイルへのブレークポイント指定
+- 廃止した名前（`text-caption`、`text-heading-*` など。存在しないので何も効かない）
 - `style={{ fontSize … }}` など、インライン style での文字の指定
 
 太さを変えてよいのは、強調と「選択中」の印だけで、`font-semibold`（戻すときは `font-normal`）に限る。

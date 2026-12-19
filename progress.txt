@@ -2759,6 +2759,6 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
   対象外: components/ui、app/print・src/print、app/preview、app/[locale]/proto、縮小して描く図 6 つ（理由は design-system.md §1.3）
 - docs: design-system.md §1 を書き直し、CLAUDE.md のスタイリング規約・見出し・サイドバーの記述を新しい名前に
 - 確認: lint 0 error・tsc 0・build OK。計測で描画される文字の種類 68〜82 → EN 21〜23 / JP 30〜32（残りは図・書体見本・lang="en" の英語）
-  qa:responsive の警告は本番と完全に同じ。失敗は手元だけの /api/podcast-notes 503（秘密の鍵が無い）。本番にある 320/360px の横スクロール（ヒーローの text-[14px]）は解消
+  qa:responsive の警告は本番と完全に同じ。失敗は手元だけの /api/podcast-notes 503（秘密の鍵が無い）と、本番にもある /experiment/reading-forest の 320・360px の横スクロール（BooksPlots のジャンルの凡例。main の #331/#332 由来で、この変更とは別）
   PDF（レジュメ・ポートフォリオ EN/JP、19 ページ）は HEAD のビルドと計算値 896 要素・画素とも完全に同じ
 - 残り: 河野さんの merge OK → 本番で PC/SP・jp/en を確認 → organize-figma-page-ia に知らせる。Figma v6 の重複（v2/*・type/*・Sandbox 1022:20/1022:158）を消すかは河野さんの判断待ち

@@ -250,6 +250,8 @@ export default function Footer() {
           />
 
           {/* Platform blocks - Desktop: single row, Mobile: treemap grid */}
+          {/* a 2px white line between blocks and between the rows, like a treemap's gutters: neighbours of the same dark shade
+              (X, note, LinkedIn) read as one black band otherwise (owner 12-19, iPhone: 全部真っ黒だと境目がない) */}
           {/* Desktop layout */}
           <div className="relative hidden md:flex h-full items-center">
             {PLATFORM_DATA.map((platform) => {
@@ -263,7 +265,7 @@ export default function Footer() {
                   href={platform.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="h-full flex items-end justify-start p-4 transition-opacity hover:opacity-80"
+                  className="h-full flex items-end justify-start p-4 transition-opacity hover:opacity-80 border-l-2 border-white first:border-l-0"
                   style={{
                     width: `${platform.widthPercent}%`,
                     backgroundColor: `rgba(0, 0, 0, ${platform.opacity})`,
@@ -293,7 +295,7 @@ export default function Footer() {
               const row2Total = row2.reduce((sum, p) => sum + p.widthPercent, 0);
 
               const renderRow = (row: typeof PLATFORM_DATA, rowTotal: number) => (
-                <div className="flex h-1/2">
+                <div className="flex h-1/2 [&+&]:border-t-2 [&+&]:border-white">
                   {row.map((platform) => {
                     const IconComponent = platform.Icon;
                     // Calculate icon color with smooth gradient from #FFFFFF to #151515 based on posting frequency
@@ -305,7 +307,7 @@ export default function Footer() {
                         href={platform.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="h-full flex items-end justify-start p-3 md:p-6 transition-opacity active:opacity-60"
+                        className="h-full flex items-end justify-start p-3 md:p-6 transition-opacity active:opacity-60 border-l-2 border-white first:border-l-0"
                         style={{
                           width: `${(platform.widthPercent / rowTotal) * 100}%`, // Normalize to row total
                           backgroundColor: `rgba(0, 0, 0, ${platform.opacity})`,

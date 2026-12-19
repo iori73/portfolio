@@ -12,7 +12,7 @@ import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
-import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Mini, Bubble, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE, progressFor } from './BooksPlots';
+import { GENRES, ORDER, STATUS, PAPER, maxDays, daysOn, mulberry, jit, hash, dab, stroke, radiusFor, sprite, Bubble, GenreKey, bedFill, GRAIN, WASH_ALPHA, dotted, DOT_LINE, progressFor } from './BooksPlots';
 import { escAttr, isVectorMode, layer, makeCanvas, VecCanvas } from './vectorCanvas';
 import { latinLang } from '@/src/lib/locale';
 
@@ -256,6 +256,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const hoverRef = useRef<string | null>(null);
   const drawRef = useRef<() => void>(() => {});
   const [tip, setTip] = useState<{ t: Tree; W: number; H: number } | null>(null);
+  const [keyView, setKeyView] = useState<{ items: { genre: Genre; opacity: number }[]; cols: number } | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
   const [cardH, setCardH] = useState(150); // the tooltip's height as last measured
 
@@ -365,6 +366,42 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * Math.min(1, R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3), clip: p.clip });
       }
       state.current = { bg, trees, W, H, dpr };
+      // the strip's key holds only the genres that show, and fades as the garden does (owner 12-19, Figma: legend を canvas 同様に、
+      // 見えている genres だけにして fadeout): on PC, a tile cut by the screen's right edge fades in the key; on phones, the key has
+      // as many columns as the strip and its rows fade like the strip's rows into the fade at the foot (one more row, very faint)
+      if (layout === 'strip' && !thumb) {
+        const win = wrap.parentElement, W0 = VW, H0 = win ? (win.clientHeight * VW) / win.clientWidth : VH, clear = H0 - (zoom > 1 ? 160 : 0);
+        const box = new Map<Genre, { x0: number; x1: number; y0: number; y1: number }>();
+        for (const t of trees) {
+          const b = box.get(t.bed) ?? { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+          box.set(t.bed, { x0: Math.min(b.x0, t.x - t.R), x1: Math.max(b.x1, t.x + t.R), y0: Math.min(b.y0, t.y - t.R), y1: Math.max(b.y1, t.y + t.R) });
+        }
+        const order = currentBeds().map((b) => b.genre).filter((g) => box.has(g));
+        const tops = [...new Set(order.map((g) => Math.round((box.get(g) as { y0: number }).y0 / 20)))].sort((a, b) => a - b);
+        const rowOf = (g: Genre) => tops.indexOf(Math.round((box.get(g) as { y0: number }).y0 / 20));
+        const cols = order.filter((g) => rowOf(g) === 0).length;
+        const keyItems: { genre: Genre; opacity: number }[] = [];
+        let lastShown = -1;
+        for (const g of order) {
+          const b = box.get(g) as { x0: number; x1: number; y0: number; y1: number };
+          if (wide) {
+            if (b.y0 >= H0 || b.x0 >= W0) continue;
+            keyItems.push({ genre: g, opacity: 1 });
+          } else {
+            const r = rowOf(g);
+            // a row counts as clear when at least a third of it is above the fade (the eye reads it as a whole row)
+            if ((clear - b.y0) / (b.y1 - b.y0) >= 0.35) { keyItems.push({ genre: g, opacity: 1 }); lastShown = Math.max(lastShown, r); }
+            else if (b.y0 < H0) { keyItems.push({ genre: g, opacity: 0.5 }); lastShown = Math.max(lastShown, r); }
+          }
+        }
+        // PC: the row runs to the screen edge, and its last genre fades there, as the band does (owner's Figma 12-19)
+        if (wide && keyItems.length) keyItems[keyItems.length - 1].opacity = 0.4;
+        if (!wide) { // one more row, very faint: there is more than you see
+          const next = lastShown + 1;
+          for (const g of order) if (rowOf(g) === next) keyItems.push({ genre: g, opacity: 0.16 });
+        }
+        setKeyView({ items: keyItems, cols: wide ? 0 : cols });
+      }
       if (vec) {
         // vectors for Figma, as named layers: Paper, then one group per bed (its ground, then its trees by title)
         const v = new VecCanvas(W, H), vg = v.getContext(), sv = v.ctx;
@@ -465,38 +502,13 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   }, []);
   const leave = useCallback(() => { hoverRef.current = null; drawRef.current(); setTip(null); }, []);
 
-  const legend = useMemo(() => currentBeds().map((b) => b.genre), []);
-  // the legend's rows are all the same length (16 → one row, 8 + 8, or 4 × 4), never 13 + 3
-  // (owner 12-19: genre 下段3つだけなの見栄え悪い). Measure the widest genre, see how many fit, then share them out evenly.
-  const legendRef = useRef<HTMLUListElement>(null);
-  const [legendCols, setLegendCols] = useState<{ cols: number; phone: boolean } | null>(null);
+  // a tap anywhere outside the garden closes the tooltip (owner 12-19, iPhone: tap outside で閉じたい)
   useEffect(() => {
-    const ul = legendRef.current, box = ul?.parentElement;
-    if (!ul || !box) return;
-    const n = legend.length, GAP = 16;
-    const fit = () => {
-      const W = box.clientWidth;
-      if (W < 640) {
-        // phones: 3 or 4 columns, whichever leaves fewer empty places on the last row (16 → 4 × 4)
-        const empty = (c: number) => (c - (n % c)) % c;
-        setLegendCols({ cols: empty(4) < empty(3) ? 4 : 3, phone: true });
-        return;
-      }
-      // each genre's own width (its label, at least 68px). Columns are as wide as their widest genre, so for 1, 2, 3 … rows
-      // add up what the columns would need and take the fewest rows that fit.
-      const nat = Array.from(ul.children).map((li) => Math.max(68, ...Array.from(li.children).map((c) => Math.ceil(c.getBoundingClientRect().width))));
-      for (let rows = 1; rows <= n; rows++) {
-        const cols = Math.ceil(n / rows);
-        let need = (cols - 1) * GAP;
-        for (let j = 0; j < cols; j++) { let m = 0; for (let i = j; i < n; i += cols) m = Math.max(m, nat[i]); need += m; }
-        if (need <= W || cols === 1) { setLegendCols({ cols, phone: false }); return; }
-      }
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(box);
-    return () => ro.disconnect();
-  }, [legend.length]);
+    if (!tip) return;
+    const close = (e: PointerEvent) => { if (!wrapRef.current?.contains(e.target as Node)) leave(); };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [tip, leave]);
   const BOOKS = bookData().books, BEDS = currentBeds();
   const { getBodyFontClass } = useBodyFont();
   // the fade ends in the page's own colour (the body's, which is not the --background token)
@@ -556,20 +568,9 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       </div>
 
       {!thumb && (
-      <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:justify-end">
+      <div className={keyView && !keyView.cols ? 'flex min-w-0 flex-col items-end gap-y-4' /* strip on PC: the key runs to the screen edge, the link under it (owner 12-19, Figma) */ : 'flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:justify-end'}>
         {/* the legend and its link sit at the right on PC (owner 12-19: このlegendsのグループは右寄りにしたい) */}
-        {/* each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる) */}
-        <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'}`} style={legendCols ? (legendCols.phone
-          // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
-          ? { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
-          : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }) : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
-          {legend.map((k) => (
-            <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]">
-              <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
-              <span lang={latinLang(en ? GENRES[k].en : GENRES[k].jp)} className="text-body-sm text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
-            </li>
-          ))}
-        </ul>
+        <GenreKey en={en} view={keyView} />
         {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
         <a href={href} className={`max-w-full shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
           {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
