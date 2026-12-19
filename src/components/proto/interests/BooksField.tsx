@@ -462,6 +462,37 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const leave = useCallback(() => { hoverRef.current = null; drawRef.current(); setTip(null); }, []);
 
   const legend = useMemo(() => currentBeds().map((b) => b.genre), []);
+  // the legend's rows are all the same length (16 → one row, 8 + 8, or 4 × 4), never 13 + 3
+  // (owner 12-19: genre 下段3つだけなの見栄え悪い). Measure the widest genre, see how many fit, then share them out evenly.
+  const legendRef = useRef<HTMLUListElement>(null);
+  const [legendCols, setLegendCols] = useState<{ cols: number; phone: boolean } | null>(null);
+  useEffect(() => {
+    const ul = legendRef.current, box = ul?.parentElement;
+    if (!ul || !box) return;
+    const n = legend.length, GAP = 16;
+    const fit = () => {
+      const W = box.clientWidth;
+      if (W < 640) {
+        // phones: 3 or 4 columns, whichever leaves fewer empty places on the last row (16 → 4 × 4)
+        const empty = (c: number) => (c - (n % c)) % c;
+        setLegendCols({ cols: empty(4) < empty(3) ? 4 : 3, phone: true });
+        return;
+      }
+      // each genre's own width (its label, at least 68px). Columns are as wide as their widest genre, so for 1, 2, 3 … rows
+      // add up what the columns would need and take the fewest rows that fit.
+      const nat = Array.from(ul.children).map((li) => Math.max(68, ...Array.from(li.children).map((c) => Math.ceil(c.getBoundingClientRect().width))));
+      for (let rows = 1; rows <= n; rows++) {
+        const cols = Math.ceil(n / rows);
+        let need = (cols - 1) * GAP;
+        for (let j = 0; j < cols; j++) { let m = 0; for (let i = j; i < n; i += cols) m = Math.max(m, nat[i]); need += m; }
+        if (need <= W || cols === 1) { setLegendCols({ cols, phone: false }); return; }
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [legend.length]);
   const BOOKS = bookData().books, BEDS = currentBeds();
   const { getBodyFontClass } = useBodyFont();
   // the fade ends in the page's own colour (the body's, which is not the --background token)
@@ -523,7 +554,10 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       {!thumb && (
       <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
         {/* each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる) */}
-        <ul className="grid min-w-0 grid-cols-3 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-4 sm:gap-y-2" aria-label={en ? 'Genres' : 'ジャンル'}>
+        <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'}`} style={legendCols ? (legendCols.phone
+          // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
+          ? { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
+          : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }) : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
           {legend.map((k) => (
             <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]">
               <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
