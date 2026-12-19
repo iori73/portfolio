@@ -33,7 +33,7 @@ const OUT = join(ROOT, 'public', 'work', 'nakahatsu') + '/';
 
 const W = 2000;
 const H = 1250;
-const GROUND = '#E8E4DB'; // 平らな単色。ページの地（冷たい灰）と、先方の写真の暗さの両方から離す
+const GROUND = '#2E2119'; // 醤油の色。白い画面が際立ち、先方の醸造の色に馴染む（2026-12-19 河野さん: 灰色の地は雑に見える）。写真の地は変えない
 const BEZEL = '#262626'; // 黒に近いが、純黒ではない。縁を細く、ページの静けさを壊さない
 
 const PC = { screenW: 1240, bezel: 12, x: 140 }; // 左右の余白が等しくなる位置

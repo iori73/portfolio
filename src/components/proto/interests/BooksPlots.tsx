@@ -459,8 +459,10 @@ export function sprite(genre: Genre, also: Genre[], status: BookStatus, R: numbe
 
 type Planted = { book: Book; R: number; x: number; y: number; spr: HTMLCanvasElement; half: number; delay: number };
 
-function Plot({ genre, books, hover, setHover, en }: {
+function Plot({ genre, books, hover, setHover, en, unit }: {
   en: boolean;
+  /** phones: the width the tree spacing is worked out from (the plots then flow, each as wide as its own square) */
+  unit: number | null;
   genre: Genre;
   books: Book[];
   hover: string | null;
@@ -472,7 +474,7 @@ function Plot({ genre, books, hover, setHover, en }: {
   const state = useRef<{ bg: HTMLCanvasElement; trees: Planted[]; W: number; CW: number; H: number; dpr: number } | null>(null);
   const hoverRef = useRef(hover);
   const drawRef = useRef<() => void>(() => {});
-  const [tip, setTip] = useState<{ p: Planted; W: number } | null>(null);
+  const [tip, setTip] = useState<{ p: Planted; lo: number; hi: number } | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
   hoverRef.current = hover;
 
@@ -484,7 +486,7 @@ function Plot({ genre, books, hover, setHover, en }: {
     let raf = 0, start = -1, visible = false, lastW = 0, timer = 0;
 
     const build = () => {
-      const W = Math.round(wrap.clientWidth);
+      const W = Math.round(unit ?? wrap.clientWidth);
       if (!W || W === lastW) return;
       lastW = W;
       const vec = isVectorMode();
@@ -561,7 +563,7 @@ function Plot({ genre, books, hover, setHover, en }: {
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }, { threshold: 0.2 });
     io.observe(cv);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clearTimeout(timer); };
-  }, [books, genre]);
+  }, [books, genre, unit]);
 
   // a book hovered in another plot lights up here too
   useEffect(() => {
@@ -574,18 +576,20 @@ function Plot({ genre, books, hover, setHover, en }: {
   const pick = useCallback((clientX: number, clientY: number, touch: boolean) => {
     const S = state.current, cv = cvRef.current; if (!S || !cv) return;
     const b = cv.getBoundingClientRect(), x = clientX - b.left, y = clientY - b.top;
+    // the bubble may reach past a narrow plot, as far as the whole set of plots goes
+    const box = (cv.closest('[data-plots]') ?? cv).getBoundingClientRect();
     let best: Planted | null = null, bd = Infinity;
     for (const p of S.trees) {
       const dd = Math.hypot(x - p.x, y - p.y), reach = Math.max(p.R, 8) + (touch ? 6 : 1);
       if (dd < reach && dd < bd) { bd = dd; best = p; }
     }
     setHover(best ? best.book.title : null);
-    setTip(best ? { p: best, W: S.CW } : null);
+    setTip(best ? { p: best, lo: box.left - b.left, hi: box.right - b.left } : null);
   }, [setHover]);
 
 
   return (
-    <figure className="grid min-w-0 content-start gap-2">
+    <figure className={`grid min-w-0 content-start gap-2 ${unit ? 'w-fit max-w-full' : ''}`}>
       {/* one line: the genre and how many books it holds; read / reading show in the trees themselves (owner: 数字が多すぎ…冊数はジャンルの右横に) */}
       <figcaption className="flex min-w-0 items-baseline gap-2">
         {/* the name may wrap in a narrow column (e.g. "Relationships" at 320px), so the count never pushes the page sideways */}
@@ -603,14 +607,15 @@ function Plot({ genre, books, hover, setHover, en }: {
         <canvas
           ref={cvRef}
           aria-hidden
+          data-plot
           className={`${svg ? 'hidden' : 'block'} w-full touch-manipulation select-none rounded-[min(24px,22%)] [-webkit-tap-highlight-color:transparent]`}
           style={{ background: PAPER, height: 240 }}
           onPointerMove={(e) => { if (e.pointerType === 'mouse') pick(e.clientX, e.clientY, false); }}
           onPointerDown={(e) => { if (e.pointerType !== 'mouse') pick(e.clientX, e.clientY, true); }}
         />
         {tip && (() => {
-          const { p, W } = tip, b = p.book, cw = Math.min(232, W - 8);
-          const left = Math.max(4, Math.min(W - cw - 4, p.x - cw / 2));
+          const { p, lo, hi } = tip, b = p.book, cw = Math.min(232, hi - lo - 8);
+          const left = Math.max(lo + 4, Math.min(hi - cw - 4, p.x - cw / 2));
           const above = p.y - p.R > 90;
           const genres = [b.category, ...b.also].map((k) => (en ? GENRES[k].en : GENRES[k].jp)).join(' · ');
           return (
@@ -660,6 +665,50 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
   return <canvas ref={ref} role="img" aria-label={label} style={{ width: size, height: size }} className="shrink-0" />;
 }
 
+/** the genres, each as its crown and name. Shared by the home hero (BooksField) and the Reading Log.
+ *  Every row holds the same number (16 → one row, 8 + 8, or 4 × 4), never 13 + 3 (owner 12-19: genre 下段3つだけなの見栄え悪い):
+ *  measure each genre, see how many fit, then share them out evenly. */
+export function GenreKey({ en }: { en: boolean }) {
+  const legend = useMemo(() => ORDER.filter((k) => bookData().books.some((b) => b.category === k || b.also.includes(k)))
+    .sort((a, b) => bookData().books.filter((x) => x.category === b || x.also.includes(b)).length - bookData().books.filter((x) => x.category === a || x.also.includes(a)).length), []);
+  const legendRef = useRef<HTMLUListElement>(null);
+  const [legendCols, setLegendCols] = useState<{ cols: number; phone: boolean } | null>(null);
+  useEffect(() => {
+    const ul = legendRef.current, box = ul?.parentElement;
+    if (!ul || !box) return;
+    const n = legend.length, GAP = 16;
+    const fit = () => {
+      const W = box.clientWidth;
+      if (W < 640) { const empty = (c: number) => (c - (n % c)) % c; setLegendCols({ cols: empty(4) < empty(3) ? 4 : 3, phone: true }); return; }
+      const nat = Array.from(ul.children).map((li) => Math.max(68, ...Array.from(li.children).map((c) => Math.ceil(c.getBoundingClientRect().width))));
+      for (let rows = 1; rows <= n; rows++) {
+        const cols = Math.ceil(n / rows);
+        let need = (cols - 1) * GAP;
+        for (let j = 0; j < cols; j++) { let m = 0; for (let i = j; i < n; i += cols) m = Math.max(m, nat[i]); need += m; }
+        if (need <= W || cols === 1) { setLegendCols({ cols, phone: false }); return; }
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [legend.length]);
+  return (
+    // each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる)
+    <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'}`} style={legendCols ? (legendCols.phone
+      // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
+      ? { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
+      : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }) : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
+      {legend.map((k) => (
+        <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]">
+          <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
+          <span className="text-[14px] leading-tight text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Legend({ en }: { en: boolean }) {
   // the progress ring only once some book has a progress (or in the ?progress=demo preview), so the key never shows what the garden doesn't
   // the demo flag is read after hydration, so the server and the first client render agree
@@ -668,7 +717,14 @@ function Legend({ en }: { en: boolean }) {
   const ring = demo || bookData().books.some((b) => b.progress !== null);
   const oldest = maxDays(), years = Math.round((oldest / 365) * 2) / 2; // the biggest tree on the scale: the book on the list longest
   return (
-    <div className="grid min-w-0 items-start gap-x-8 gap-y-6 rounded-[24px] p-5 text-body-sm text-ink md:grid-cols-3 md:p-6" style={{ backgroundColor: PAPER }}>
+    // no card: it read as an indent, narrower than the text above. Each part is its own block under a hairline, with room between,
+    // so the key reads as separate parts (owner 12-19, iPhone: それぞれの間にスペースが十分無いため、全て繋がって見えてしまう / legend の幅を上のテキストと同じに)
+    <div className="grid min-w-0 items-start gap-x-8 gap-y-8 text-body-sm text-ink md:grid-cols-3 [&>div]:border-t [&>div]:border-line-subtle [&>div]:pt-4">
+      {/* the first thing the text explains is the crown: shape and colour = genre, so the same genre key as the home hero leads (owner 12-19) */}
+      <div className="grid gap-3 md:col-span-3">
+        <p className="font-medium">{en ? 'Crown shape and colour = genre' : <>樹冠の形と色＝ジャンル<span className="block font-normal text-ink-tertiary">Crown shape and colour = genre</span></>}</p>
+        <GenreKey en={en} />
+      </div>
       <div className="grid gap-1.5">
         <p className="font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
         {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
@@ -737,6 +793,25 @@ export default function BooksPlots() {
   const { getBodyFontClass } = useBodyFont();
   const [hover, setHover] = useState<string | null>(null);
   const en = useLocale() === 'en';
+  // a tap anywhere but a plot closes the tooltip (owner 12-19, iPhone: ここでもツールチップ閉じれない)
+  useEffect(() => {
+    if (!hover) return;
+    const close = (e: PointerEvent) => { if (!(e.target as Element | null)?.closest?.('[data-plot]')) setHover(null); };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [hover]);
+  // phones: the trees were too small in two equal columns (owner 12-19: 全体的に少しスケールアップしたい). The tree spacing is
+  // worked out from 72% of the width (about 1.5× before), and the plots flow: a big genre takes a row, small ones sit side by side
+  const plotsRef = useRef<HTMLDivElement>(null);
+  const [unit, setUnit] = useState<number | null>(null);
+  useEffect(() => {
+    const el = plotsRef.current; if (!el) return;
+    const fit = () => { const W = el.clientWidth; setUnit(W && W < 640 ? Math.round(W * 0.72) : null); };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const { books: BOOKS, asOf: BOOKS_SNAPSHOT } = bookData();
 
   const plots = useMemo(() => ORDER.map((k) => ({
@@ -761,10 +836,10 @@ export default function BooksPlots() {
           )}
         </div>
         {en ? (
-          <p className={`text-body text-ink ${getBodyFontClass()}`}>I tried treating reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
+          <p className={`text-body text-ink ${getBodyFontClass()}`}>An experiment in data visualisation that treats reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
-            読書を「森」として捉えて作ってみました。Notionに記録している読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
+            読書を森として捉えたデータ可視化の実験です。Notionに記録している読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>
@@ -772,8 +847,8 @@ export default function BooksPlots() {
       {/* how to read it comes first, then the genres to wander through (owner: レジェンドはページの上のほうに) */}
       <Legend en={en} />
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-        {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} en={en} />)}
+      <div ref={plotsRef} data-plots className={unit ? 'flex flex-wrap items-start gap-x-5 gap-y-7' : 'grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4'}>
+        {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} en={en} unit={unit} />)}
       </div>
 
       <p className={`text-body-sm text-ink-secondary ${getBodyFontClass()}`}>
