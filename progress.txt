@@ -2741,3 +2741,6 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - Figma portfolio_v6: Typography コレクションに type/*（16変数、Mobile/Desktop）、文字スタイル v2/<名前>/<en|jp>（16、大きさを変数に結合）
   見本フレーム Sandbox: PC 1022:20（Desktop モード）、SP 1022:158（Mobile モード）
 - 河野さんの確認待ち: 見本の見た目。OK なら本番へ移す（Tailwind をこの仕様から生成、古い段・直書きの置き換え、lint で text-[..] 等を止める、docs と Figma の旧スタイル整理）
+- 追記（同日）: 別セッション organize-figma-page-ia が河野さんの依頼で Figma portfolio_v7（BjTDU2ZbgZehIHuE1SkX6m）を作成。
+  今後のデザインシステムの Figma 側は v7（変数 62・文字スタイル 16 = type-scale.js と同じ名前・値。照合して全一致）。
+  v6 に足した v2/* スタイル・type/* 変数・Sandbox の見本 1022:20 / 1022:158 は v7 と重複。消すかは河野さんの判断待ち
