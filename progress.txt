@@ -2844,3 +2844,4 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 文字の案 type v2（branch worktree-design-system-v2 3986786、見本 /en/proto/type）: 河野さんの FB 2 点を反映済み（名前など英語だけの文字は lang="en" で EN と同じ見た目／JP 本文 300→400）。※本番の JP 本文は今 300（src/cv/fontClasses.ts の font-light）。
 - 河野さん「本番反映して」（12-20）→ 移行は DS セッション（portfolio-design-system）に依頼済み。サイトの文字を 8 スタイルへ、qa:responsive・PC/SP・jp/en を確認して main へ。このセッションは手を出さない。
 - 残り（河野さん）: ローカル ~/dev/portfolio が main から約 300 遅れ（git -C ~/dev/portfolio pull）／v6 の重複（v2/* 文字スタイル・type/* 変数・Sandbox 1022:20/1022:158）を消すか（DS セッションが質問中）／v6 の Switzer 5 フレームを ②③ へ手で移す／EN リンク文言・Notion row 4373・LinkedIn Reading Log ページは未決。
+- 追記（12-20 深夜）: PR #333（DS セッション、サイトの文字を 8 スタイルへ。CI 全通過）と PR #334（このセッション、Reading Log の凡例が 320/360px で横スクロールしていたのを直す。CI 全通過）が河野さんの merge 待ち。#333 が先に入ったら #334 をこのセッションで rebase し、npx eslint src/components/proto を通す（#333 の lint は 8 スタイル以外の text/leading/tracking/weight を禁止）。
