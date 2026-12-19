@@ -2744,3 +2744,7 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 追記（同日）: 別セッション organize-figma-page-ia が河野さんの依頼で Figma portfolio_v7（BjTDU2ZbgZehIHuE1SkX6m）を作成。
   今後のデザインシステムの Figma 側は v7（変数 62・文字スタイル 16 = type-scale.js と同じ名前・値。照合して全一致）。
   v6 に足した v2/* スタイル・type/* 変数・Sandbox の見本 1022:20 / 1022:158 は v7 と重複。消すかは河野さんの判断待ち
+- 2026-12-19 深夜 河野さんの FB（別セッション経由）を反映: (1) 英字だけの文字列（名前・英語ラベル）は JP のページでも lang="en" で EN のスタイルに
+  （ヒーローの名前が JP の列で Noto 500 になり、太さが違って見えた）。本番へ移すときもヒーローの名前・英語ラベルに付ける。混ざった行（Figmaで）はそのまま
+  (2) JP の body-lg / body を 300→400（#EFF1F1 の上で薄く見えた）。Figma v7 の body-lg/jp・body/jp、v6 の v2/* も Regular に
+  手元で計算値を確認（名前は両列 SF 600 81px、JP 本文 400）

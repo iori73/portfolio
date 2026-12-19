@@ -86,7 +86,10 @@ export default function TypeProtoPage() {
         <Pair>
           {(l) => (
             <>
-              <h2 className="text-display">{M[l].hero.name}</h2>
+              {/* Latin-only text is English on every page: lang="en" keeps the EN style (SF 600) under :lang(ja). */}
+              <h2 className="text-display" lang="en">
+                {M[l].hero.name}
+              </h2>
               <p className="text-body-lg mt-6 text-ink-secondary">{M[l].hero.description1}</p>
               <p className="text-body-lg text-ink-secondary">{M[l].hero.description2}</p>
             </>
@@ -111,7 +114,9 @@ export default function TypeProtoPage() {
                     ['My Skills', t.projects.ukiyoe.skills],
                   ].map(([k, v]) => (
                     <div key={k}>
-                      <dt className="text-label text-ink-tertiary">{k}</dt>
+                      <dt className="text-label text-ink-tertiary" lang="en">
+                        {k}
+                      </dt>
                       <dd className="text-body-sm mt-1">{v}</dd>
                     </div>
                   ))}
