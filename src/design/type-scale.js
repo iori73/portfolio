@@ -112,4 +112,39 @@ function toCSS(scope = '') {
   return css;
 }
 
-module.exports = { STEPS, JP_RATIO, FAMILY, STYLES, toCSS };
+/**
+ * Tailwind plugin parts: CSS variables on :root (swapped at 768px) and one utility per
+ * style, `text-<name>`, whose `:lang(ja)` rule is the Japanese pair.
+ */
+function toTailwind() {
+  const vars = (bp) =>
+    Object.fromEntries(
+      Object.entries(STYLES).flatMap(([n, s]) => [
+        [`--type-${n}`, `${s.en[bp]}px`],
+        [`--type-${n}-jp`, `${s.jp[bp]}px`],
+      ]),
+    );
+  const base = { ':root': vars('sp'), '@media (min-width: 768px)': { ':root': vars('pc') } };
+  const utilities = {};
+  for (const [n, s] of Object.entries(STYLES)) {
+    utilities[`.text-${n}`] = {
+      fontFamily: FAMILY[s.family],
+      fontSize: `var(--type-${n})`,
+      lineHeight: String(s.en.lh),
+      letterSpacing: s.en.ls,
+      fontWeight: String(s.en.weight),
+      // :where() keeps the JP pair at the same specificity as the style itself, so a
+      // weight utility (font-semibold) next to it still wins in both languages.
+      '&:where(:lang(ja))': {
+        fontFamily: s.family === 'mono' ? FAMILY.mono : FAMILY.jp,
+        fontSize: `var(--type-${n}-jp)`,
+        lineHeight: String(s.jp.lh),
+        letterSpacing: s.jp.ls,
+        fontWeight: String(s.jp.weight),
+      },
+    };
+  }
+  return { base, utilities };
+}
+
+module.exports = { STEPS, JP_RATIO, FAMILY, STYLES, toCSS, toTailwind };

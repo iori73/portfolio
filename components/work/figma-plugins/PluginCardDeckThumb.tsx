@@ -293,7 +293,7 @@ export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThum
           return (
             <div
               key={plugin.id}
-              className="absolute rounded-2xl bg-white overflow-hidden cursor-pointer"
+              className="type-exempt absolute rounded-2xl bg-white overflow-hidden cursor-pointer"
               style={{
                 width: CARD_W,
                 height: CARD_H,

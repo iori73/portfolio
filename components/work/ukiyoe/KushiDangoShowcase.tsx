@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
+// Illustration: keeps its pre-v2 fonts (exempt from the type rules; see design-system.md §1.3).
+import { bodyFontClass, headingFontClass } from '@/src/cv/fontClasses';
 
 interface ArtworkCard {
   image: string;
@@ -50,8 +51,9 @@ function ArtworkCardComponent({
   locale: string;
   isVisible: boolean;
 }) {
-  const { getHeadingFontClass } = useHeadingFont();
-  const { getBodyFontClass } = useBodyFont();
+  const lang = locale === 'jp' ? 'jp' : 'en';
+  const getHeadingFontClass = () => headingFontClass(lang);
+  const getBodyFontClass = () => bodyFontClass(lang);
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -97,7 +99,7 @@ function ArtworkCardComponent({
       </div>
       <div className="flex flex-col gap-1 tracking-wider">
         <span
-          className={`text-caption md:text-lg leading-tight text-ink ${
+          className={`text-[length:var(--text-size-xs)] md:text-lg leading-tight text-ink ${
             locale === 'jp' ? getHeadingFontClass() : 'font-system font-medium'
           }`}
         >

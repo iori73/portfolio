@@ -18,9 +18,9 @@ export default async function ReadingLogPage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   const books = await getLiveBookData();
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-mono">
+        <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import type { NoteBlock, OwnNoteSection } from './types';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * 本人が Notion に手で書いたセクションを描画する。
@@ -37,14 +38,14 @@ function NoteBlockView({
   bodyFontClass: string;
   depth: number;
 }) {
-  const bodyClass = `text-body text-ink-secondary leading-[1.7] ${bodyFontClass}`;
+  const bodyClass = `text-body text-ink-secondary ${bodyFontClass}`;
 
   switch (block.type) {
     case 'callout':
       return (
         <div className="rounded-card bg-surface-muted p-4 flex gap-3">
           {block.icon && (
-            <span className="shrink-0 text-body-lg leading-[1.4]" aria-hidden="true">
+            <span className="shrink-0 text-body-lg" aria-hidden="true">
               {block.icon}
             </span>
           )}
@@ -72,7 +73,7 @@ function NoteBlockView({
     case 'code':
       return (
         <pre className="rounded-card bg-surface-muted p-4 overflow-x-auto">
-          <code className="font-space-mono text-body-sm text-ink-secondary whitespace-pre">
+          <code className="text-label text-ink-secondary whitespace-pre">
             {block.text}
           </code>
         </pre>
@@ -129,11 +130,11 @@ export default function OwnNotesSection({
 
   return (
     <section className="mb-8">
-      <h2 className={`text-title-lg text-ink mb-4 ${headingFontClass}`}>{label}</h2>
+      <h2 lang={latinLang(label)} className={`text-title text-ink mb-4 ${headingFontClass}`}>{label}</h2>
       <div className="flex flex-col gap-8">
         {sections.map((section, i) => (
           <div key={i} className="flex flex-col gap-3">
-            <h3 className="font-space-mono text-label font-semibold text-ink uppercase tracking-caps">
+            <h3 className="text-label text-ink">
               {section.heading}
             </h3>
             <NoteBlocks blocks={section.blocks} bodyFontClass={bodyFontClass} />

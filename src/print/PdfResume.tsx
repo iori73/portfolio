@@ -33,26 +33,26 @@ function ProjectEntry({
   return (
     <div className="pdf-block border-l-2 border-line-subtle pl-3 mb-2.5">
       <div className="mb-1">
-        <span className="font-space-grotesk text-label font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+        <span className="font-space-grotesk text-pdf-label font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
           {project.label[lang]}
         </span>
-        <span className="font-space-grotesk text-label text-ink-tertiary ml-3">
+        <span className="font-space-grotesk text-pdf-label text-ink-tertiary ml-3">
           {formatProjectPeriod(project.period, lang)}
         </span>
       </div>
 
-      <p className={`text-body ${body} text-ink-secondary leading-[1.55] mb-1.5`}>
+      <p className={`text-pdf-body ${body} text-ink-secondary leading-[1.55] mb-1.5`}>
         {project.summary[lang]}
       </p>
 
       {blocks.map(({ labelKey, items }) => (
         <div key={labelKey} className="mb-1">
-          <h4 className="font-space-grotesk text-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em] mb-0.5">
+          <h4 className="font-space-grotesk text-pdf-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em] mb-0.5">
             {labels[labelKey] ?? labelKey}
           </h4>
           <ul>
             {items.map((item, i) => (
-              <li key={i} className={`text-body-sm ${body} text-ink-secondary leading-[1.5] pl-3 relative`}>
+              <li key={i} className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.5] pl-3 relative`}>
                 <span className="absolute left-0 text-ink-tertiary" aria-hidden="true">
                   ·
                 </span>
@@ -92,23 +92,23 @@ function ExperienceEntry({
         // Header stays with at least the summary below it.
         <div className="pdf-block mb-2">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="text-title">
+            <h3 className="text-pdf-title">
               {work.position[lang]}
               {work.employmentType && (
                 <span className="text-ink-tertiary"> ({work.employmentType[lang]})</span>
               )}
               <span className="text-ink-secondary"> — {work.company[lang]}</span>
             </h3>
-            <span className="font-space-grotesk text-label text-ink-tertiary shrink-0">
+            <span className="font-space-grotesk text-pdf-label text-ink-tertiary shrink-0">
               {formatDateRange(work.startDate, work.endDate, lang)}
             </span>
           </div>
-          <p className={`text-body-sm ${body} text-ink-secondary leading-[1.55] mt-1`}>
+          <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.55] mt-1`}>
             {work.summary[lang]}
           </p>
         </div>
       ) : (
-        <p className="font-space-grotesk text-label text-ink-tertiary mb-2">
+        <p className="font-space-grotesk text-pdf-label text-ink-tertiary mb-2">
           {work.company[lang]}
           {work.employmentType && ` (${work.employmentType[lang]})`}
           {lang === 'jp' ? ' — 続き' : ' — continued'}
@@ -124,7 +124,7 @@ function ExperienceEntry({
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-space-grotesk text-label font-semibold text-ink-tertiary uppercase tracking-[0.06em] border-t border-line-section pt-2 mb-2">
+    <h2 className="font-space-grotesk text-pdf-label font-semibold text-ink-tertiary uppercase tracking-[0.06em] border-t border-line-section pt-2 mb-2">
       {children}
     </h2>
   );
@@ -185,18 +185,18 @@ export function PdfEducationSkills({ lang, labels }: { lang: 'en' | 'jp'; labels
       {education.map((edu) => (
         <div key={edu.id} className="pdf-block mb-3">
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="text-title">
+            <h3 className="text-pdf-title">
               {lang === 'en'
                 ? `${edu.degree.en} in ${edu.field.en}`
                 : `${edu.field.jp}（${edu.degree.jp}）`}
               <span className="text-ink-secondary"> — {edu.institution[lang]}</span>
             </h3>
-            <span className="font-space-grotesk text-label text-ink-tertiary shrink-0">
+            <span className="font-space-grotesk text-pdf-label text-ink-tertiary shrink-0">
               {formatDateRange(edu.startDate, edu.endDate, lang)}
             </span>
           </div>
           {edu.description && (
-            <p className={`text-body-sm ${body} text-ink-secondary leading-[1.55] mt-1`}>
+            <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.55] mt-1`}>
               {edu.description[lang]}
             </p>
           )}
@@ -207,17 +207,17 @@ export function PdfEducationSkills({ lang, labels }: { lang: 'en' | 'jp'; labels
       <div className="pdf-block">
         {skills.map((skill) => (
           <div key={skill.category.en} className="mb-2">
-            <span className="font-space-grotesk text-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+            <span className="font-space-grotesk text-pdf-caption font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
               {skill.category[lang]}
             </span>
-            <p className={`text-body-sm ${body} text-ink-secondary leading-[1.55]`}>
+            <p className={`text-pdf-body-sm ${body} text-ink-secondary leading-[1.55]`}>
               {skill.items.map((i) => i[lang]).join(', ')}
             </p>
           </div>
         ))}
       </div>
 
-      <p className={`text-caption ${body} text-ink-tertiary mt-4`}>
+      <p className={`text-pdf-caption ${body} text-ink-tertiary mt-4`}>
         {personalInfo.email} · {personalInfo.website}
       </p>
     </>

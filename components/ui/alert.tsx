@@ -30,7 +30,7 @@ const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<H
   ({ className, ...props }, ref) => (
     <h5
       ref={ref}
-      className={cn('mb-1 text-body-sm md:text-body-lg font-semibold leading-none tracking-tight', className)}
+      className={cn('mb-1 text-body-lg font-semibold leading-none tracking-tight', className)}
       {...props}
     />
   ),

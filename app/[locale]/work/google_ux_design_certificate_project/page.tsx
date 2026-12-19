@@ -3,13 +3,10 @@ import React, { useState, useEffect } from 'react';
 import BackToTopButton from '@/src/compositions/BackToTopButton';
 import { useTranslations } from 'next-intl';
 import WorkMetaGrid from '@/src/components/work/WorkMetaGrid';
-import { useJPFontSize, useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 
 const GoogleUXDesignCertificateProject: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('overview');
   const t = useTranslations();
-  const { jpFontSize } = useJPFontSize();
-  const { getBodyFontClass } = useBodyFont();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -65,7 +62,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
   }, [activeSection]);
 
   return (
-    <div className="font-sans mt-[var(--site-header-height)] mb-24 md:mb-16">
+    <div className="mt-[var(--site-header-height)] mb-24 md:mb-16">
       <BackToTopButton />
       {/* 
         Hero Section 
@@ -91,22 +88,22 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
       <section id="project-info" className="  pt-4 pb-8 scroll-mt-32">
         <div className="max-w-[896px] w-full mx-auto">
           <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
-            <h1 className="text-headline text-ink">Google UX Design Certificate Project</h1>
+            <h1 lang="en" className="text-headline text-ink">Google UX Design Certificate Project</h1>
             <div className="flex gap-2">
-              <span className="font-space-mono text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+              <span className="text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                 Research
               </span>
-              <span className="font-space-mono text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+              <span className="text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                 UI
               </span>
-              <span className="font-space-mono text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+              <span className="text-label px-2 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                 UX
               </span>
             </div>
           </div>
 
           {/* 説明文: Body/XL_140 */}
-          <p className={`text-body-lg ${getBodyFontClass()} text-ink-secondary tracking-[0.2px] mb-8`}>
+          <p className={`text-body-lg text-ink-secondary mb-8`}>
             {t('googleUXProject.description')}
           </p>
 
@@ -129,7 +126,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
             {/* Project overview (h2, border preserved) */}
             {/* scroll-mt-32 を付与して、ヘッダー下に隠れないようにする */}
             <section id="overview" className="w-full mx-auto py-8   text-ink-secondary scroll-mt-32">
-              <h2 className="text-title-lg mb-6">Project overview</h2>
+              <h2 lang="en" className="text-title mb-6">Project overview</h2>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -164,7 +161,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Understanding the User (h2, border preserved) */}
             <section id="understanding-the-user" className="py-8 border-t border-line-section scroll-mt-32">
-              <h2 className="text-title-lg mb-4">Understanding the User</h2>
+              <h2 lang="en" className="text-title mb-4">Understanding the User</h2>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -180,7 +177,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
             {/* 以下、h3 セクションは border を削除 */}
             {/* Secondary research */}
             <section id="secondary-research" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Secondary research</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Secondary research</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -215,7 +212,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Personas */}
             <section id="personas" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Personas</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Personas</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -240,7 +237,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Empathy map */}
             <section id="empathy-map" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Empathy map</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Empathy map</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -255,7 +252,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Pain points */}
             <section id="pain-points" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Pain points</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Pain points</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -270,7 +267,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* User journey map */}
             <section id="user-journey-map" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">User journey map</h3>
+              <h3 lang="en" className="text-subtitle mb-2">User journey map</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -295,7 +292,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Value Proposition Canvas */}
             <section id="value-proposition-canvas" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Value proposition canvas</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Value proposition canvas</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -310,7 +307,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Feature Ideas */}
             <section id="feature-ideas" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Feature ideas</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Feature ideas</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -325,7 +322,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Competitive audit */}
             <section id="competitive-audit" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Competitive audit</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Competitive audit</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -390,7 +387,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Starting the design (h2, border preserved) */}
             <section id="starting-the-design" className="py-8 border-t border-line-section scroll-mt-32">
-              <h2 className="text-title-lg mb-4">Starting the design</h2>
+              <h2 lang="en" className="text-title mb-4">Starting the design</h2>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -405,7 +402,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* User flow */}
             <section id="user-flow" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">User flow</h3>
+              <h3 lang="en" className="text-subtitle mb-2">User flow</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -420,7 +417,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Storyboard */}
             <section id="storyboard" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Storyboard</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Storyboard</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -445,7 +442,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Paper wireframes */}
             <section id="paper-wireframes" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Paper wireframes</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Paper wireframes</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -460,7 +457,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Low-fidelity prototypes */}
             <section id="low-fidelity-prototypes" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Low-fidelity prototypes</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Low-fidelity prototypes</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -505,7 +502,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Refining the design (h2, border preserved) */}
             <section id="refining-the-design" className="py-8 border-t border-line-section scroll-mt-32">
-              <h2 className="text-title-lg mb-4">Refining the design</h2>
+              <h2 lang="en" className="text-title mb-4">Refining the design</h2>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -530,7 +527,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Mockups */}
             <section id="mockups" className="py-4 scroll-mt-32">
-              <h3 className="text-title mb-2">Mockups</h3>
+              <h3 lang="en" className="text-subtitle mb-2">Mockups</h3>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -545,7 +542,7 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
 
             {/* Going forward (h2, border preserved) */}
             <section id="going-forward" className="py-8 border-t border-line-section scroll-mt-32">
-              <h2 className="text-title-lg mb-4">Going forward</h2>
+              <h2 lang="en" className="text-title mb-4">Going forward</h2>
               <img
                 style={{
                   // Optional: a simple box-shadow
@@ -589,8 +586,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('overview')}
                     className={
                       activeSection === 'overview'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Project overview
@@ -603,8 +600,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('understanding-the-user')}
                     className={
                       activeSection === 'understanding-the-user'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Understanding the User
@@ -618,8 +615,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('secondary-research')}
                     className={
                       activeSection === 'secondary-research'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Secondary research
@@ -629,8 +626,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('personas')}
                     className={
                       activeSection === 'personas'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Personas
@@ -640,8 +637,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('empathy-map')}
                     className={
                       activeSection === 'empathy-map'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Empathy map
@@ -651,8 +648,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('pain-points')}
                     className={
                       activeSection === 'pain-points'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Pain points
@@ -662,8 +659,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('user-journey-map')}
                     className={
                       activeSection === 'user-journey-map'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     User journey map
@@ -673,8 +670,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('value-proposition-canvas')}
                     className={
                       activeSection === 'value-proposition-canvas'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Value proposition canvas
@@ -684,8 +681,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('feature-ideas')}
                     className={
                       activeSection === 'feature-ideas'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Feature ideas
@@ -695,8 +692,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('competitive-audit')}
                     className={
                       activeSection === 'competitive-audit'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Competitive audit
@@ -709,8 +706,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('starting-the-design')}
                     className={
                       activeSection === 'starting-the-design'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Starting the design
@@ -724,8 +721,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('user-flow')}
                     className={
                       activeSection === 'user-flow'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     User flow
@@ -735,8 +732,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('storyboard')}
                     className={
                       activeSection === 'storyboard'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Storyboard
@@ -746,8 +743,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('paper-wireframes')}
                     className={
                       activeSection === 'paper-wireframes'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Paper wireframes
@@ -757,8 +754,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('low-fidelity-prototypes')}
                     className={
                       activeSection === 'low-fidelity-prototypes'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Low-fidelity prototypes
@@ -771,8 +768,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('refining-the-design')}
                     className={
                       activeSection === 'refining-the-design'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Refining the design
@@ -786,8 +783,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('mockups')}
                     className={
                       activeSection === 'mockups'
-                        ? 'text-left text-body-lg font-system transition-transform duration-900 scale-110 ml-4'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50 ml-4'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110 ml-4'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50 ml-4'
                     }
                   >
                     Mockups
@@ -800,8 +797,8 @@ const GoogleUXDesignCertificateProject: React.FC = () => {
                     onClick={() => scrollToSection('going-forward')}
                     className={
                       activeSection === 'going-forward'
-                        ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+                        : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Going forward

@@ -50,7 +50,7 @@ export default function WorkSidebar({ items, ariaLabel }: { items: SidebarItem[]
               type="button"
               onClick={() => go(it.id)}
               aria-current={activeId === it.id ? 'true' : undefined}
-              className={`text-left text-body font-medium leading-snug text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeId === it.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
+              className={`text-left text-body text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeId === it.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
             >
               {it.label}
             </button>
@@ -69,7 +69,7 @@ export default function WorkSidebar({ items, ariaLabel }: { items: SidebarItem[]
                           type="button"
                           onClick={() => go(s.id)}
                           aria-current={activeSub === s.id ? 'true' : undefined}
-                          className={`text-left text-body-sm leading-snug text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeSub === s.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
+                          className={`text-left text-body-sm text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeSub === s.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
                         >
                           {s.label}
                         </button>

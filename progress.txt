@@ -2748,3 +2748,17 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
   （ヒーローの名前が JP の列で Noto 500 になり、太さが違って見えた）。本番へ移すときもヒーローの名前・英語ラベルに付ける。混ざった行（Figmaで）はそのまま
   (2) JP の body-lg / body を 300→400（#EFF1F1 の上で薄く見えた）。Figma v7 の body-lg/jp・body/jp、v6 の v2/* も Regular に
   手元で計算値を確認（名前は両列 SF 600 81px、JP 本文 400）
+
+## 2026-12-20 デザインシステム v2 — 文字を本番へ移す（PR 作成。merge は河野さんの OK 待ち）
+- 河野さんの「本番反映して」（別セッション経由）を受けて、文字の 8 スタイルをサイト全体に移した。main への merge は本人の OK を直接もらってから
+- 定義は src/design/type-scale.js の1か所 → Tailwind のプラグインが text-display … text-label と --type-* を作る（components 層。font-semibold が勝つ）
+  JP は :where(:lang(ja)) で自動。英字だけの文字は lang="en"（latinLang、src/lib/locale.ts）
+- 置き換え: 旧クラス（heading-*, body-xs…4xl, caption-*, title-lg/sm, text-sm 等、text-[..]、leading/tracking/太さ/書体の直書き）を全部 8 つの名前へ
+  （scripts/design-audit/migrate-type-v2.mjs。2回目を走らせると text-title を subtitle に落とすので、もう走らないようにした）
+- lint: eslint.config.mjs の no-restricted-syntax で error（直書きの大きさ・Tailwind の大きさ・leading/tracking・太さ/書体・md:text-*・style の fontSize 等）
+  対象外: components/ui、app/print・src/print、app/preview、app/[locale]/proto、縮小して描く図 6 つ（理由は design-system.md §1.3）
+- docs: design-system.md §1 を書き直し、CLAUDE.md のスタイリング規約・見出し・サイドバーの記述を新しい名前に
+- 確認: lint 0 error・tsc 0・build OK。計測で描画される文字の種類 68〜82 → EN 21〜23 / JP 30〜32（残りは図・書体見本・lang="en" の英語）
+  qa:responsive の警告は本番と完全に同じ。失敗は手元だけの /api/podcast-notes 503（秘密の鍵が無い）。本番にある 320/360px の横スクロール（ヒーローの text-[14px]）は解消
+  PDF（レジュメ・ポートフォリオ EN/JP、19 ページ）は HEAD のビルドと計算値 896 要素・画素とも完全に同じ
+- 残り: 河野さんの merge OK → 本番で PC/SP・jp/en を確認 → organize-figma-page-ia に知らせる。Figma v6 の重複（v2/*・type/*・Sandbox 1022:20/1022:158）を消すかは河野さんの判断待ち

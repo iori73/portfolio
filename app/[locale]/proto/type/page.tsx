@@ -1,5 +1,5 @@
 // Proto (do not link): type system v2 applied to real content, EN and JP side by side.
-// Styles come only from src/design/type-scale.js, scoped to .type-v2 so the live site is untouched.
+// Styles come only from src/design/type-scale.js (the Tailwind plugin makes the text-* classes).
 import type { Metadata } from 'next';
 import en from '@/messages/en.json';
 import jp from '@/messages/jp.json';
@@ -48,8 +48,6 @@ export default function TypeProtoPage() {
   const proj = acn.projects?.[0];
   return (
     <main className="type-v2 mx-auto max-w-[1240px] px-6 pb-32 pt-[calc(var(--site-header-height)+2rem)] text-ink md:px-12">
-      <style dangerouslySetInnerHTML={{ __html: typeScale.toCSS('.type-v2') }} />
-
       <header lang="en" className="pb-16">
         <p className="text-label text-ink-tertiary">Proto · type system v2 · not linked</p>
         <h1 className="text-headline mt-4">8 styles, one scale</h1>

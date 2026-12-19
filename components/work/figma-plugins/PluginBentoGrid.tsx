@@ -104,7 +104,7 @@ export default function PluginBentoGrid({ plugins }: PluginBentoGridProps) {
               />
             ) : (
               <div
-                className="w-full h-full flex items-center justify-center text-body-sm font-semibold"
+                className="w-full h-full flex items-center justify-center text-body-sm"
                 style={{ backgroundColor: `${plugin.accentColor}14`, color: plugin.accentColor }}
               >
                 {plugin.name.charAt(0)}

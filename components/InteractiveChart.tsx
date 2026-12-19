@@ -291,7 +291,7 @@ const InteractiveChart: React.FC = () => {
           <button
             key={key}
             onClick={() => handlePeriodChange(key as Period)}
-            className={`inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium leading-5 rounded-md cursor-pointer transition-all duration-200 border ${
+            className={`inline-flex items-center justify-center px-3 py-1.5 text-body-sm rounded-md cursor-pointer transition-all duration-200 border ${
               currentPeriod === key
                 ? 'bg-gray-900 border-gray-900 text-white shadow-sm'
                 : 'border-gray-300 bg-transparent text-gray-600 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-700'

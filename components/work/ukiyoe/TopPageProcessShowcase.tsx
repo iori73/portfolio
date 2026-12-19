@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { useHeadingFont } from '@/src/hooks/useFonts';
 
 const PHASES = [
   {
@@ -19,7 +18,6 @@ const PHASES = [
 
 export default function TopPageProcessShowcase() {
   const t = useTranslations('ukiyoe');
-  const { getHeadingFontClass } = useHeadingFont();
 
   return (
     <div className="flex flex-col gap-8 max-w-2xl">
@@ -27,7 +25,7 @@ export default function TopPageProcessShowcase() {
         <figure key={phase.key} className="flex flex-col gap-3 w-full">
           <div className="flex flex-wrap items-center gap-3">
             <h4
-              className={`text-title text-ink shrink-0 ${getHeadingFontClass()}`}
+              className={`text-subtitle text-ink shrink-0`}
             >
               {t(phase.key)}
             </h4>

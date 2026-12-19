@@ -380,21 +380,21 @@ const GymDashboardHero: React.FC<GymDashboardHeroProps> = ({ gymStats: propGymSt
               <div className="flex items-start gap-3 p-5">
                 <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                   <h4
-                    className={`text-body-base font-system leading-[1.2] transition-colors duration-5000 ease-in-out ${
+                    className={`text-body transition-colors duration-5000 ease-in-out ${
                       animationState.darkMode ? 'text-gray-200' : 'text-gray-600'
                     }`}
                   >
                     {card.title}
                   </h4>
                   <p
-                    className={`text-body-3xl font-semibold leading-[1.2] tracking-[-0.4px] transition-colors duration-500 ease-in-out ${
+                    className={`text-subtitle transition-colors duration-500 ease-in-out ${
                       animationState.darkMode ? 'text-white' : 'text-ink'
                     }`}
                   >
                     {card.value}
                   </p>
                   <p
-                    className={`text-body-base leading-[1.2] transition-colors duration-500 ease-in-out ${
+                    className={`text-body transition-colors duration-500 ease-in-out ${
                       animationState.darkMode ? 'text-gray-200' : 'text-gray-600'
                     }`}
                   >

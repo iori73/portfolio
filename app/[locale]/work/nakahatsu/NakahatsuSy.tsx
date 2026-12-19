@@ -3,7 +3,6 @@ import React, { useEffect } from 'react';
 import Image from 'next/image';
 import BackToTopButton from '@/src/compositions/BackToTopButton';
 import { useTranslations, useLocale } from 'next-intl';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { usePageTransition } from '@/src/contexts/TransitionContext';
 import WorkShell from '@/src/components/work/WorkShell';
 import WorkSidebar, { type SidebarItem } from '@/src/components/work/WorkSidebar';
@@ -11,6 +10,7 @@ import LineArrow from '@/src/components/work/LineArrow';
 import ControlledVideo from '@/src/components/work/ControlledVideo';
 import BeforeAfterPair from '@/src/components/work/BeforeAfterPair';
 import DesignSystemFigure, { type DesignSystemData } from '@/src/components/work/DesignSystemFigure';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * 中初ケーススタディの「SY型」。
@@ -31,7 +31,7 @@ type Credit = [string, string];
 type PaletteColor = { name: string; hex: string; rgb: string; use: string; fg: string };
 type Palette = { rows: string[]; colors: PaletteColor[] };
 
-const LABEL = 'text-body font-space-mono font-semibold text-ink-tertiary';
+const LABEL = 'text-label text-ink-tertiary';
 
 /**
  * 色の見本（1色=1枚）。地の色と文字の色は、色そのものが内容なので、値（HEX）をそのまま使う。
@@ -44,12 +44,12 @@ function Swatch({ c, rows, className }: { c: PaletteColor; rows: string[]; class
       className={`flex flex-col gap-6 p-6 md:p-10 ${light ? 'ring-1 ring-inset ring-black/10' : ''} ${className ?? ''}`}
       style={{ backgroundColor: c.hex, color: c.fg }}
     >
-      <p className="font-space-mono text-body tracking-[0.12em]">{c.name}</p>
+      <p className="text-label">{c.name}</p>
       <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-3 text-body">
         <dt className="opacity-80">{rows[0]}</dt>
-        <dd className="font-space-mono">{c.hex}</dd>
+        <dd className="text-label">{c.hex}</dd>
         <dt className="opacity-80">{rows[1]}</dt>
-        <dd className="font-space-mono">{c.rgb}</dd>
+        <dd className="text-label">{c.rgb}</dd>
         <dt className="opacity-80">{rows[2]}</dt>
         <dd>{c.use}</dd>
       </dl>
@@ -73,14 +73,14 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
     <div className={`${box} md:flex-1`}>
       <Image src={`/work/nakahatsu/logo-${logo}.png`} alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
       <div className="flex flex-col">
-        <p className="text-caption leading-tight text-ink-tertiary">{k}</p>
-        <p className="font-space-mono text-body-lg font-bold leading-tight text-ink">{n}</p>
+        <p className="text-label text-ink-tertiary">{k}</p>
+        <p className="text-label text-ink">{n}</p>
       </div>
     </div>
   );
   const row = (name: string, children: React.ReactNode) => (
     <div className="flex flex-col gap-2 md:flex-row md:gap-5">
-      <p className="font-space-mono text-caption font-bold text-ink md:w-[112px] md:shrink-0">{name}</p>
+      <p className="text-label text-ink md:w-[112px] md:shrink-0">{name}</p>
       <div className="flex min-w-0 flex-col gap-3 rounded-md bg-[var(--nk-surface)] p-3.5 md:flex-1 md:px-5 md:py-[18px]">{children}</div>
     </div>
   );
@@ -93,7 +93,7 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
             {sys('wordpress', f.k1, 'WordPress')}
             {sys('eccube', f.k2, 'EC-CUBE')}
           </div>
-          <p className="text-caption text-ink-tertiary">{f.d1}</p>
+          <p className="text-label text-ink-tertiary">{f.d1}</p>
         </>,
       )}
       <div className="flex justify-center"><LineArrow direction="down" /></div>
@@ -102,15 +102,15 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
         <>
           <div className={box}>
             <Image src="/work/nakahatsu/logo-shopify.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
-            <p className="font-space-mono text-title-sm font-bold text-ink">Shopify</p>
+            <p className="text-label text-ink">Shopify</p>
           </div>
           <ul className="flex flex-wrap gap-2">
             {f.pages.map((p) => (
-              <li key={p} className="rounded-[3px] border border-ink/70 bg-white px-2.5 py-1.5 text-caption text-ink">{p}</li>
+              <li key={p} className="rounded-[3px] border border-ink/70 bg-white px-2.5 py-1.5 text-label text-ink">{p}</li>
             ))}
           </ul>
           <div className="flex items-center gap-3">
-            <span className="text-caption text-ink-tertiary">{f.lang}</span>
+            <span className="text-label text-ink-tertiary">{f.lang}</span>
             {/* 本物のサイトの言語切り替え（旗16px＋JP｜EN｜FR。この図では下線は付けない）と同じ形。画像でなく部品として組む */}
             <ul aria-label={f.langAlt} className="flex items-center">
               {[
@@ -120,12 +120,12 @@ function SystemFigure({ label, f }: { label: string; f: SystemFig }) {
               ].map((l, i) => (
                 <li key={l.code} className={`relative flex items-center gap-2 px-1 py-0.5 ${i > 0 ? 'ml-1 pl-2 before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-ink/35' : ''}`}>
                   <Image src={`/work/nakahatsu/flag-${l.flag}.svg`} alt="" width={16} height={16} className="h-4 w-4 shrink-0 rounded-full shadow-[0_0_0_1px_var(--nk-border)]" />
-                  <span className={`font-space-mono text-caption text-ink ${l.current ? 'font-semibold' : ''}`}>{l.code}</span>
+                  <span className={`text-label text-ink ${l.current ? 'font-semibold' : ''}`}>{l.code}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="text-caption text-ink-tertiary">{f.d2}</p>
+          <p className="text-label text-ink-tertiary">{f.d2}</p>
         </>,
       )}
     </figure>
@@ -154,7 +154,7 @@ function LoadingVideo({ label, caption, pauseLabel, playLabel }: { label: string
   return (
     <figure className="flex flex-col gap-3">
       <ControlledVideo src="/work/nakahatsu/loading-anim.mp4" poster="/work/nakahatsu/loading-anim-poster.webp" label={label} pauseLabel={pauseLabel} playLabel={playLabel} width={1280} height={720} startWhenVisible />
-      <figcaption className="text-body-sm text-ink-tertiary">{caption}</figcaption>
+      <figcaption lang={latinLang(caption)} className="text-body-sm text-ink-tertiary">{caption}</figcaption>
     </figure>
   );
 }
@@ -176,12 +176,12 @@ function TopIterFigure({ f }: { f: IterFig }) {
   ];
   return (
     <figure aria-label={f.lead} className="flex w-full flex-col gap-7 rounded-media border border-[var(--nk-border)] bg-white p-4 md:p-8">
-      <p className="text-body text-ink-secondary">{f.lead}</p>
+      <p lang={latinLang(f.lead)} className="text-body text-ink-secondary">{f.lead}</p>
       {groups.map((g, gi) => (
         <div key={f.groups[gi][0]} className="flex flex-col gap-6">
           <div className="flex flex-col gap-1">
-            <p className="text-body font-bold text-ink-tertiary">{f.groups[gi][0]}</p>
-            <p className="text-body-sm text-ink">{f.groups[gi][1]}</p>
+            <p lang={latinLang(f.groups[gi][0])} className="text-body text-ink-tertiary">{f.groups[gi][0]}</p>
+            <p lang={latinLang(f.groups[gi][1])} className="text-body-sm text-ink">{f.groups[gi][1]}</p>
           </div>
           <div className={`grid grid-cols-2 items-start gap-3 md:gap-4 ${g.cols}`}>
             {g.ids.map((n) => (
@@ -190,7 +190,7 @@ function TopIterFigure({ f }: { f: IterFig }) {
           </div>
         </div>
       ))}
-      {f.note ? <p className="text-body-sm text-ink-tertiary">{f.note}</p> : null}
+      {f.note ? <p lang={latinLang(f.note)} className="text-body-sm text-ink-tertiary">{f.note}</p> : null}
     </figure>
   );
 }
@@ -205,12 +205,12 @@ function ProcessIterationsFigure({ f, lang, pauseLabel, playLabel }: { f: IterPr
   const ratio: Record<number, number> = { 1: 583, 2: 630, 3: 750, 4: 633, 5: 750, 6: 750, 7: 750, 8: 750, 9: 750 };
   return (
     <figure aria-label={f.lead} className="flex w-full flex-col gap-6 rounded-media border border-[var(--nk-border)] bg-white p-4 md:gap-7 md:p-8">
-      <p className="text-body text-ink-secondary">{f.lead}</p>
+      <p lang={latinLang(f.lead)} className="text-body text-ink-secondary">{f.lead}</p>
       {sets.map((set, gi) => (
         <div key={f.groups[gi][0]} className="flex flex-col gap-3 md:flex-row md:gap-6">
           <div className="flex flex-col gap-1 md:w-[260px] md:shrink-0">
-            <p className="text-body font-bold text-ink">{f.groups[gi][0]}</p>
-            <p className="text-body-sm text-ink-secondary">{f.groups[gi][1]}</p>
+            <p lang={latinLang(f.groups[gi][0])} className="text-body text-ink">{f.groups[gi][0]}</p>
+            <p lang={latinLang(f.groups[gi][1])} className="text-body-sm text-ink-secondary">{f.groups[gi][1]}</p>
           </div>
           <div className={`grid min-w-0 flex-1 gap-2 bg-white p-2 md:gap-4 md:p-4 ${set.length === 1 ? 'grid-cols-1 justify-items-start' : 'grid-cols-2'}`}>
             {set.map((n) =>
@@ -233,7 +233,7 @@ function ProcessIterationsFigure({ f, lang, pauseLabel, playLabel }: { f: IterPr
           </div>
         </div>
       ))}
-      {f.note ? <p className="text-body-sm text-ink-tertiary">{f.note}</p> : null}
+      {f.note ? <p lang={latinLang(f.note)} className="text-body-sm text-ink-tertiary">{f.note}</p> : null}
     </figure>
   );
 }
@@ -242,18 +242,18 @@ function ProcessIterationsFigure({ f, lang, pauseLabel, playLabel }: { f: IterPr
 function ProcessRingFigure({ f, lang, headingClass, bodyClass }: { f: RingFig; lang: string; headingClass: string; bodyClass: string }) {
   return (
     <figure aria-label={f.alt} className="flex w-full flex-col gap-6 rounded-media border border-[var(--nk-border)] bg-white p-4 md:gap-7 md:p-8">
-      <p className="text-body text-ink-secondary">{f.lead}</p>
+      <p lang={latinLang(f.lead)} className="text-body text-ink-secondary">{f.lead}</p>
       <div className="flex flex-col items-center gap-6 md:flex-row md:gap-10">
         <Image src={`/work/nakahatsu/process-ring-${lang === 'jp' ? 'jp' : 'en'}.webp`} alt={f.alt} width={1440} height={1442} className="h-auto w-full max-w-[420px] md:w-[46%]" />
         <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <h4 className={`text-body-lg font-medium text-ink ${headingClass}`}>{f.title}</h4>
-          <p className={`${bodyClass} font-medium`}>{f.leadText}</p>
+          <h4 lang={latinLang(f.title)} className={`text-body-lg text-ink ${headingClass}`}>{f.title}</h4>
+          <p className={`${bodyClass} font-semibold`}>{f.leadText}</p>
           {f.rest.map((p) => (
             <p key={p} className={bodyClass}>{p}</p>
           ))}
         </div>
       </div>
-      <p className="text-body-sm text-ink-tertiary">{f.note}</p>
+      <p lang={latinLang(f.note)} className="text-body-sm text-ink-tertiary">{f.note}</p>
     </figure>
   );
 }
@@ -262,12 +262,12 @@ function RejectedFigure({ f }: { f: RejFig }) {
   const sets = [[1, 2], [3, 4, 5], [6, 7, 8]];
   return (
     <figure aria-label={f.lead} className="flex w-full flex-col gap-6 rounded-media border border-[var(--nk-border)] bg-white p-4 md:gap-7 md:p-8">
-      <p className="text-body text-ink-secondary">{f.lead}</p>
+      <p lang={latinLang(f.lead)} className="text-body text-ink-secondary">{f.lead}</p>
       {sets.map((set, gi) => (
         <div key={f.groups[gi][0]} className="flex flex-col gap-3 md:flex-row md:gap-6">
           <div className="flex flex-col gap-1 md:w-[260px] md:shrink-0">
-            <p className="text-body font-bold text-ink">{f.groups[gi][0]}</p>
-            <p className="text-body-sm text-ink-secondary">{f.groups[gi][1]}</p>
+            <p lang={latinLang(f.groups[gi][0])} className="text-body text-ink">{f.groups[gi][0]}</p>
+            <p lang={latinLang(f.groups[gi][1])} className="text-body-sm text-ink-secondary">{f.groups[gi][1]}</p>
           </div>
           <div className={`grid min-w-0 flex-1 grid-cols-2 gap-2 bg-white p-2 md:gap-4 md:p-4 ${set.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
             {set.map((n) => (
@@ -276,7 +276,7 @@ function RejectedFigure({ f }: { f: RejFig }) {
           </div>
         </div>
       ))}
-      <p className="text-body-sm text-ink-tertiary">{f.note}</p>
+      <p lang={latinLang(f.note)} className="text-body-sm text-ink-tertiary">{f.note}</p>
     </figure>
   );
 }
@@ -285,8 +285,6 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
   const t = useTranslations('nakahatsuSy');
   const tc = useTranslations('nakahatsu');
   const language = useLocale();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
   const { state: transitionState, endTransition } = usePageTransition();
 
   useEffect(() => {
@@ -312,19 +310,19 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
   ];
   // 日本語の本文に text-wrap: pretty を付けない。iOS Safari は pretty を段落の全行に効かせるので、
   // 1行が 17 字入る幅で 13〜14 字で折り返し、右に約 70px の空白が続いた（2026-12-04 スマホの FB。Chrome は最後の数行しか調整しないので再現しない）。
-  const body = `${getBodyFontClass()} tracking-[0.2px] text-body-lg text-ink ${language === 'jp' ? '' : '[text-wrap:pretty]'}`;
-  const catchLine = `text-title text-ink ${getHeadingFontClass()} [text-wrap:balance]`;
+  const body = ` text-body-lg text-ink ${language === 'jp' ? '' : '[text-wrap:pretty]'}`;
+  const catchLine = `text-subtitle text-ink [text-wrap:balance]`;
 
   /** 見出し（ラベル）は本文の上に縦に並べる（ほかの作品ページと同じ。PC もスマホも同じ並び）。 */
   const Row = ({ id, label, children }: { id?: string; label: string; children: React.ReactNode }) => (
     <section id={id} className="flex scroll-mt-28 flex-col gap-4 md:gap-6">
-      <h2 className={`text-title-lg ${getHeadingFontClass()}`}>{label}</h2>
+      <h2 lang={latinLang(label)} className={`text-title`}>{label}</h2>
       <div className="flex min-w-0 flex-col gap-4">{children}</div>
     </section>
   );
 
   return (
-    <div className="font-sans mt-[var(--site-header-height)] mb-24 [--nk-border:#dad6ce] [--nk-surface:#f0f0f0] md:mb-16">
+    <div className="mt-[var(--site-header-height)] mb-24 [--nk-border:#dad6ce] [--nk-surface:#f0f0f0] md:mb-16">
       <BackToTopButton />
 
       {/* aspect-[8/5] は TransitionOverlay 側の比率と一致させる（ほかの作品と同じ）。 */}
@@ -346,14 +344,14 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
       <div className="flex w-full flex-col gap-24 pt-6 md:gap-40 md:pt-8">
         {/* 冒頭: 小見出し → 作品名 → メタ2×2 */}
         <header className="flex flex-col gap-5 md:gap-6">
-          <p className={`${getBodyFontClass()} text-body text-ink-tertiary`}>{t('kicker')}</p>
-          <h1 className={`text-headline text-ink ${getHeadingFontClass()}`}>{t('title')}</h1>
+          <p lang={latinLang(t('kicker'))} className={` text-body text-ink-tertiary`}>{t('kicker')}</p>
+          <h1 lang={latinLang(t('title'))} className={`text-headline text-ink`}>{t('title')}</h1>
           <dl className="mt-4 grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4">
             {meta.map(([label, values]) => (
               <div key={label} className="flex flex-col gap-2">
                 <dt className={LABEL}>{label}</dt>
                 {values.map((v) => (
-                  <dd key={v} className={`${getBodyFontClass()} text-body-lg tracking-[0.2px] text-ink [text-wrap:balance] [overflow-wrap:anywhere]`}>{v}</dd>
+                  <dd lang={latinLang(v)} key={v} className={` text-body-lg text-ink [text-wrap:balance] [overflow-wrap:anywhere]`}>{v}</dd>
                 ))}
               </div>
             ))}
@@ -395,14 +393,14 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
                 <div className="grid grid-cols-2 gap-x-2 gap-y-4 md:grid-cols-4 md:gap-4">
                   {files.map((f, k) => (
                     <div key={f} className="flex min-w-0 flex-col gap-1.5">
-                      <p className="font-space-mono text-caption font-bold text-ink-tertiary">{shots.dates[k]}</p>
+                      <p className="text-label text-ink-tertiary">{shots.dates[k]}</p>
                       <a href={shots.urls[k]} target="_blank" rel="noopener noreferrer" aria-label={`${shots.dates[k]} ${shots.linkLabel}`} className="block min-h-11 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
                         <Image src={`/work/nakahatsu/ig-shot-${f}.webp`} alt={shots.alts[k]} width={780} height={1210} className="h-auto w-full rounded-md" />
                       </a>
                     </div>
                   ))}
                 </div>
-                <p className="text-caption text-ink-tertiary">{shots.note}</p>
+                <p className="text-label text-ink-tertiary">{shots.note}</p>
               </figure>
             );
           })()}
@@ -410,8 +408,8 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
             <div key={s.h} id={`step-${i + 1}`} className="flex scroll-mt-28 flex-col gap-10 md:gap-10">
               <div className="flex flex-col">
                 <div className="flex min-w-0 flex-col gap-3">
-                  <h3 className={`text-title text-ink ${getHeadingFontClass()}`}>{s.h}</h3>
-                  {s.fig === 'about-tenyu' && <h4 id="step-3-top" className={`scroll-mt-28 text-body-lg font-medium text-ink ${getHeadingFontClass()}`}>{t('topSub')}</h4>}
+                  <h3 lang={latinLang(s.h)} className={`text-subtitle text-ink`}>{s.h}</h3>
+                  {s.fig === 'about-tenyu' && <h4 lang={latinLang(t('topSub'))} id="step-3-top" className={`scroll-mt-28 text-body-lg text-ink`}>{t('topSub')}</h4>}
                   {s.p.map((p) => (
                     <p key={p} className={body}>{p}</p>
                   ))}
@@ -442,7 +440,7 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
                   <TopIterFigure f={t.raw('topIter') as IterFig} />
                   <div className="flex w-full flex-col">
                     <div className="flex min-w-0 flex-col gap-3">
-                      <h4 id="step-3-about" className={`scroll-mt-28 text-body-lg font-medium text-ink ${getHeadingFontClass()}`}>{t('aboutSub')}</h4>
+                      <h4 lang={latinLang(t('aboutSub'))} id="step-3-about" className={`scroll-mt-28 text-body-lg text-ink`}>{t('aboutSub')}</h4>
                       <p className={body}>{t('aboutText')}</p>
                     </div>
                   </div>
@@ -456,7 +454,7 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
                   {/* About「醸造家として」のパララックスの録画。About の前後の図の直後。キャプションは置かず、aria-label に説明を入れる */}
                   <ParallaxVideo label={t('parallaxVideoAlt')} note={t('parallaxVideoNote')} noteClass={body} pauseLabel={t('videoPause')} playLabel={t('videoPlay')} />
                   <div className="flex w-full flex-col">
-                    <h4 id="step-3-process" className={`scroll-mt-28 text-body-lg font-medium text-ink ${getHeadingFontClass()}`}>{t('processSub')}</h4>
+                    <h4 lang={latinLang(t('processSub'))} id="step-3-process" className={`scroll-mt-28 text-body-lg text-ink`}>{t('processSub')}</h4>
                   </div>
                   <ProcessIterationsFigure f={t.raw('iterFig') as IterProcFig & { videoAlts: string[] }} lang={language} pauseLabel={t('videoPause')} playLabel={t('videoPlay')} />
                 </div>
@@ -506,7 +504,7 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
           <div className="flex flex-col gap-8">
             {reflection.map(([h, p], i) => (
               <div key={h} id={`reflection-${i + 1}`} className="flex scroll-mt-28 flex-col gap-3">
-                <h3 className={`text-title text-ink ${getHeadingFontClass()}`}>{h}</h3>
+                <h3 lang={latinLang(h)} className={`text-subtitle text-ink`}>{h}</h3>
                 <p className={body}>{p}</p>
               </div>
             ))}
@@ -516,8 +514,8 @@ const NakahatsuSy: React.FC<{ launched: boolean }> = () => {
         <Row id="credit" label={rl.credit}>
           {credit.map(([who, what]) => (
             <div key={who} className="flex flex-col gap-1 md:flex-row md:gap-6">
-              <p className={`${getBodyFontClass()} text-body-sm text-ink-tertiary md:w-[140px] md:shrink-0`}>{who}</p>
-              <p className={`${getBodyFontClass()} text-body-sm tracking-[0.2px] text-ink`}>{what}</p>
+              <p lang={latinLang(who)} className={` text-body-sm text-ink-tertiary md:w-[140px] md:shrink-0`}>{who}</p>
+              <p lang={latinLang(what)} className={` text-body-sm text-ink`}>{what}</p>
             </div>
           ))}
         </Row>
