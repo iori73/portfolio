@@ -12,11 +12,15 @@ const TYPE_BANS = [
   [String.raw`(^|\s)[a-z0-9-]*:text-(${STYLES})(\s|$)`, 'Text styles already switch size at 768px. Remove the breakpoint variant.'],
 ];
 // One selector per ban for string literals and one for template chunks.
+// esquery reads the pattern between slashes, so a pattern must not contain one.
 function typeRules() {
-  return TYPE_BANS.flatMap(([re, message]) => [
-    { selector: `Literal[value=/${re.replace(/\//g, '\\/')}/]`, message },
-    { selector: `TemplateElement[value.raw=/${re.replace(/\//g, '\\/')}/]`, message },
-  ]).concat({
+  return TYPE_BANS.flatMap(([re, message]) => {
+    if (re.includes('/')) throw new Error(`type rule pattern must not contain "/": ${re}`);
+    return [
+      { selector: `Literal[value=/${re}/]`, message },
+      { selector: `TemplateElement[value.raw=/${re}/]`, message },
+    ];
+  }).concat({
     selector: "JSXAttribute[name.name='style'] Property[key.name=/^(fontSize|fontWeight|fontFamily|lineHeight|letterSpacing)$/]",
     message: 'Text is set by the 8 text styles, not inline style. Use a text-* class.',
   });
