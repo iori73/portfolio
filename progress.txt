@@ -2837,3 +2837,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 ## 2026-12-19 夜: iPhone レビュー 19:48（#332）本番済み
 - main e602be9。ホーム SP の凡例は3列を等幅（帯のタイルの列の下に1つずつ、長い名前は折り返す）／Reading Log は凡例と図の間を広く（SP 64px・PC 80px、近接の原則）。本番で PC/SP を確認、エラー0。
 - Figma v6 Site — JP の Home SP（1030:1939）・Reading Log（1030:1942/1944）を本番から撮り直し済み。
+
+## 2026-12-20 深夜 区切り（河野さん就寝前）
+- 本番: main e602be9（#332）。iPhone レビュー 2 回分（#331・#332）は本番・Figma v6 取り込み済み。
+- Figma portfolio_v7（BjTDU2ZbgZehIHuE1SkX6m）を新規作成: デザインシステムの土台（変数62・文字スタイル16・Cover/Foundations の見本）。コードと同名同値、lean。以後 DS の Figma は v7。
+- 文字の案 type v2（branch worktree-design-system-v2 3986786、見本 /en/proto/type）: 河野さんの FB 2 点を反映済み（名前など英語だけの文字は lang="en" で EN と同じ見た目／JP 本文 300→400）。※本番の JP 本文は今 300（src/cv/fontClasses.ts の font-light）。
+- 河野さん「本番反映して」（12-20）→ 移行は DS セッション（portfolio-design-system）に依頼済み。サイトの文字を 8 スタイルへ、qa:responsive・PC/SP・jp/en を確認して main へ。このセッションは手を出さない。
+- 残り（河野さん）: ローカル ~/dev/portfolio が main から約 300 遅れ（git -C ~/dev/portfolio pull）／v6 の重複（v2/* 文字スタイル・type/* 変数・Sandbox 1022:20/1022:158）を消すか（DS セッションが質問中）／v6 の Switzer 5 フレームを ②③ へ手で移す／EN リンク文言・Notion row 4373・LinkedIn Reading Log ページは未決。
