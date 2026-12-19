@@ -668,9 +668,16 @@ export function Mini({ genre, also = [], status = 'Read', days: days0, Rmax = 20
 /** the genres, each as its crown and name. Shared by the home hero (BooksField) and the Reading Log.
  *  Every row holds the same number (16 → one row, 8 + 8, or 4 × 4), never 13 + 3 (owner 12-19: genre 下段3つだけなの見栄え悪い):
  *  measure each genre, see how many fit, then share them out evenly. */
-export function GenreKey({ en }: { en: boolean }) {
-  const legend = useMemo(() => ORDER.filter((k) => bookData().books.some((b) => b.category === k || b.also.includes(k)))
+export function GenreKey({ en, view = null }: {
+  en: boolean;
+  /** the home strip: only the genres that show, each with how strongly it shows (it fades as the garden does), and on phones
+   *  as many columns as the strip (0 = work it out as usual) */
+  view?: { items: { genre: Genre; opacity: number }[]; cols: number } | null;
+}) {
+  const all = useMemo(() => ORDER.filter((k) => bookData().books.some((b) => b.category === k || b.also.includes(k)))
     .sort((a, b) => bookData().books.filter((x) => x.category === b || x.also.includes(b)).length - bookData().books.filter((x) => x.category === a || x.also.includes(a)).length), []);
+  const legend = view ? view.items.map((v) => v.genre) : all;
+  const fade = new Map(view?.items.map((v) => [v.genre, v.opacity]) ?? []);
   const legendRef = useRef<HTMLUListElement>(null);
   const [legendCols, setLegendCols] = useState<{ cols: number; phone: boolean } | null>(null);
   useEffect(() => {
@@ -679,28 +686,31 @@ export function GenreKey({ en }: { en: boolean }) {
     const n = legend.length, GAP = 16;
     const fit = () => {
       const W = box.clientWidth;
+      if (W < 640 && view?.cols) { setLegendCols({ cols: view.cols, phone: true }); return; }
+      // the home strip on PC: the key may run on to the screen's right edge, as the garden does
+      const room = view && !view.cols && W >= 640 ? window.innerWidth - box.getBoundingClientRect().left : W;
       if (W < 640) { const empty = (c: number) => (c - (n % c)) % c; setLegendCols({ cols: empty(4) < empty(3) ? 4 : 3, phone: true }); return; }
       const nat = Array.from(ul.children).map((li) => Math.max(68, ...Array.from(li.children).map((c) => Math.ceil(c.getBoundingClientRect().width))));
       for (let rows = 1; rows <= n; rows++) {
         const cols = Math.ceil(n / rows);
         let need = (cols - 1) * GAP;
         for (let j = 0; j < cols; j++) { let m = 0; for (let i = j; i < n; i += cols) m = Math.max(m, nat[i]); need += m; }
-        if (need <= W || cols === 1) { setLegendCols({ cols, phone: false }); return; }
+        if (need <= room || cols === 1) { setLegendCols({ cols, phone: false }); return; }
       }
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(box);
     return () => ro.disconnect();
-  }, [legend.length]);
+  }, [legend.length, view?.cols]);
   return (
     // each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる)
-    <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'}`} style={legendCols ? (legendCols.phone
+    <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'} ${view && !view.cols ? 'sm:mr-[calc(50%-50vw)]' : ''}`} style={legendCols ? (legendCols.phone
       // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
       ? { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
       : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }) : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
       {legend.map((k) => (
-        <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]">
+        <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]" style={fade.has(k) && fade.get(k) !== 1 ? { opacity: fade.get(k) } : undefined} aria-hidden={(fade.get(k) ?? 1) < 0.3 || undefined}>
           <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
           <span className="text-[14px] leading-tight text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
         </li>
@@ -719,14 +729,15 @@ function Legend({ en }: { en: boolean }) {
   return (
     // no card: it read as an indent, narrower than the text above. Each part is its own block under a hairline, with room between,
     // so the key reads as separate parts (owner 12-19, iPhone: それぞれの間にスペースが十分無いため、全て繋がって見えてしまう / legend の幅を上のテキストと同じに)
+    // each part's heading is the same size as a plot's name (text-body, medium), so it reads as a heading (owner 12-19: heading 感無い)
     <div className="grid min-w-0 items-start gap-x-8 gap-y-8 text-body-sm text-ink md:grid-cols-3 [&>div]:border-t [&>div]:border-line-subtle [&>div]:pt-4">
       {/* the first thing the text explains is the crown: shape and colour = genre, so the same genre key as the home hero leads (owner 12-19) */}
       <div className="grid gap-3 md:col-span-3">
-        <p className="font-medium">{en ? 'Crown shape and colour = genre' : <>樹冠の形と色＝ジャンル<span className="block font-normal text-ink-tertiary">Crown shape and colour = genre</span></>}</p>
+        <p className="text-body font-medium">{en ? 'Crown shape and colour = genre' : <>樹冠の形と色＝ジャンル<span className="block text-body-sm font-normal text-ink-tertiary">Crown shape and colour = genre</span></>}</p>
         <GenreKey en={en} />
       </div>
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
+        <p className="text-body font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block text-body-sm font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
         {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
             (owner 12-19: → で直感的にわかりやすい). The last tree is the oldest book, so the key ends where the garden does */}
         <div className="grid w-full max-w-[19.5rem] grid-cols-3 items-end justify-items-center gap-y-1">
@@ -739,7 +750,7 @@ function Legend({ en }: { en: boolean }) {
         </div>
       </div>
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Painting = status' : <>塗り方＝状態<span className="block font-normal text-ink-tertiary">Painting = status</span></>}</p>
+        <p className="text-body font-medium">{en ? 'Painting = status' : <>塗り方＝状態<span className="block text-body-sm font-normal text-ink-tertiary">Painting = status</span></>}</p>
         {ring && <p className="text-ink-secondary">{en ? 'For a book in progress, the ring shows how far I have read: half a ring = halfway.' : '読書中の本は、周りの輪が読んだところまでを表す（半分の輪＝半分まで）'}</p>}
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
           {(['Read', 'Reading', 'To Read', 'Paused', 'Archived'] as BookStatus[]).map((s) => (
@@ -749,7 +760,7 @@ function Legend({ en }: { en: boolean }) {
       </div>
       {/* three equal columns, each a heading and then its key, all aligned to the top (owner: 3つ目だけtop alignedじゃない / 幅がそれぞれ異なる) */}
       <div className="grid gap-1.5">
-        <p className="font-medium">{en ? 'Mixed paint = more than one genre' : <>絵の具が混ざる＝2つ以上のジャンル<span className="block font-normal text-ink-tertiary">Mixed paint = more than one genre</span></>}</p>
+        <p className="text-body font-medium">{en ? 'Mixed paint = more than one genre' : <>絵の具が混ざる＝2つ以上のジャンル<span className="block text-body-sm font-normal text-ink-tertiary">Mixed paint = more than one genre</span></>}</p>
         <div className="flex items-center gap-2">
           <Mini genre="design" also={['psychology']} label="Two genres" />
           <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in several genres is planted in each of their plots.' : <>複数のジャンルにまたがる本はそれぞれの区画に植えてある</>}</p>

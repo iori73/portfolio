@@ -255,6 +255,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
   const hoverRef = useRef<string | null>(null);
   const drawRef = useRef<() => void>(() => {});
   const [tip, setTip] = useState<{ t: Tree; W: number; H: number } | null>(null);
+  const [keyView, setKeyView] = useState<{ items: { genre: Genre; opacity: number }[]; cols: number } | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
   const [cardH, setCardH] = useState(150); // the tooltip's height as last measured
 
@@ -364,6 +365,42 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         trees.push({ bed: genre, book, R, x, y, spr: s.c, half: s.half, delay: Math.max(0.3, delay), dur: 0.5 + 0.4 * Math.min(1, R / Rmax), ph: rr() * Math.PI * 2, lobes: 5 + Math.floor(rr() * 3), clip: p.clip });
       }
       state.current = { bg, trees, W, H, dpr };
+      // the strip's key holds only the genres that show, and fades as the garden does (owner 12-19, Figma: legend を canvas 同様に、
+      // 見えている genres だけにして fadeout): on PC, a tile cut by the screen's right edge fades in the key; on phones, the key has
+      // as many columns as the strip and its rows fade like the strip's rows into the fade at the foot (one more row, very faint)
+      if (layout === 'strip' && !thumb) {
+        const win = wrap.parentElement, W0 = VW, H0 = win ? (win.clientHeight * VW) / win.clientWidth : VH, clear = H0 - (zoom > 1 ? 160 : 0);
+        const box = new Map<Genre, { x0: number; x1: number; y0: number; y1: number }>();
+        for (const t of trees) {
+          const b = box.get(t.bed) ?? { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+          box.set(t.bed, { x0: Math.min(b.x0, t.x - t.R), x1: Math.max(b.x1, t.x + t.R), y0: Math.min(b.y0, t.y - t.R), y1: Math.max(b.y1, t.y + t.R) });
+        }
+        const order = currentBeds().map((b) => b.genre).filter((g) => box.has(g));
+        const tops = [...new Set(order.map((g) => Math.round((box.get(g) as { y0: number }).y0 / 20)))].sort((a, b) => a - b);
+        const rowOf = (g: Genre) => tops.indexOf(Math.round((box.get(g) as { y0: number }).y0 / 20));
+        const cols = order.filter((g) => rowOf(g) === 0).length;
+        const keyItems: { genre: Genre; opacity: number }[] = [];
+        let lastShown = -1;
+        for (const g of order) {
+          const b = box.get(g) as { x0: number; x1: number; y0: number; y1: number };
+          if (wide) {
+            if (b.y0 >= H0 || b.x0 >= W0) continue;
+            keyItems.push({ genre: g, opacity: 1 });
+          } else {
+            const r = rowOf(g);
+            // a row counts as clear when at least a third of it is above the fade (the eye reads it as a whole row)
+            if ((clear - b.y0) / (b.y1 - b.y0) >= 0.35) { keyItems.push({ genre: g, opacity: 1 }); lastShown = Math.max(lastShown, r); }
+            else if (b.y0 < H0) { keyItems.push({ genre: g, opacity: 0.5 }); lastShown = Math.max(lastShown, r); }
+          }
+        }
+        // PC: the row runs to the screen edge, and its last genre fades there, as the band does (owner's Figma 12-19)
+        if (wide && keyItems.length) keyItems[keyItems.length - 1].opacity = 0.4;
+        if (!wide) { // one more row, very faint: there is more than you see
+          const next = lastShown + 1;
+          for (const g of order) if (rowOf(g) === next) keyItems.push({ genre: g, opacity: 0.16 });
+        }
+        setKeyView({ items: keyItems, cols: wide ? 0 : cols });
+      }
       if (vec) {
         // vectors for Figma, as named layers: Paper, then one group per bed (its ground, then its trees by title)
         const v = new VecCanvas(W, H), vg = v.getContext(), sv = v.ctx;
@@ -530,9 +567,9 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       </div>
 
       {!thumb && (
-      <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:justify-end">
+      <div className={keyView && !keyView.cols ? 'flex min-w-0 flex-col items-end gap-y-4' /* strip on PC: the key runs to the screen edge, the link under it (owner 12-19, Figma) */ : 'flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:justify-end'}>
         {/* the legend and its link sit at the right on PC (owner 12-19: このlegendsのグループは右寄りにしたい) */}
-        <GenreKey en={en} />
+        <GenreKey en={en} view={keyView} />
         {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
         <a href={href} className={`max-w-full shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
           {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
