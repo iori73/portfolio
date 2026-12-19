@@ -679,14 +679,14 @@ export function GenreKey({ en, view = null }: {
   const legend = view ? view.items.map((v) => v.genre) : all;
   const fade = new Map(view?.items.map((v) => [v.genre, v.opacity]) ?? []);
   const legendRef = useRef<HTMLUListElement>(null);
-  const [legendCols, setLegendCols] = useState<{ cols: number; phone: boolean } | null>(null);
+  const [legendCols, setLegendCols] = useState<{ cols: number; phone: boolean; even?: boolean } | null>(null);
   useEffect(() => {
     const ul = legendRef.current, box = ul?.parentElement;
     if (!ul || !box) return;
     const n = legend.length, GAP = 16;
     const fit = () => {
       const W = box.clientWidth;
-      if (W < 640 && view?.cols) { setLegendCols({ cols: view.cols, phone: true }); return; }
+      if (W < 640 && view?.cols) { setLegendCols({ cols: view.cols, phone: true, even: true }); return; }
       // the home strip on PC: the key may run on to the screen's right edge, as the garden does
       const room = view && !view.cols && W >= 640 ? window.innerWidth - box.getBoundingClientRect().left : W;
       if (W < 640) { const empty = (c: number) => (c - (n % c)) % c; setLegendCols({ cols: empty(4) < empty(3) ? 4 : 3, phone: true }); return; }
@@ -726,7 +726,9 @@ export function GenreKey({ en, view = null }: {
     // each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる)
     <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'} ${view && !view.cols ? 'sm:mr-[calc(50%-50vw)]' : ''}`} style={legendCols ? { ...(legendCols.phone
       // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
-      ? { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
+      // the home strip on phones: equal columns, one under each column of tiles (owner 12-19 19:48: 右が他より幅がある…違和感); a long name wraps
+      ? legendCols.even ? { gridTemplateColumns: `repeat(${legendCols.cols}, minmax(0, 1fr))`, width: '100%', columnGap: 8 }
+      : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)`, justifyContent: 'space-between', width: '100%', columnGap: 8 }
       : { gridTemplateColumns: `repeat(${legendCols.cols}, auto)` }), ...(mask ? { maskImage: mask, WebkitMaskImage: mask } : {}) } : undefined} aria-label={en ? 'Genres' : 'ジャンル'}>
       {legend.map((k) => (
         <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]" aria-hidden={(fade.get(k) ?? 1) < 0.3 || undefined}>
@@ -877,7 +879,8 @@ export default function BooksPlots() {
       {/* how to read it comes first, then the genres to wander through (owner: レジェンドはページの上のほうに) */}
       <Legend en={en} />
 
-      <div ref={plotsRef} data-plots className={unit ? 'flex flex-wrap items-start gap-x-5 gap-y-7' : 'grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4'}>
+      {/* the plots are a new section: more room above them than inside the key (owner 12-19 19:50: 近接の原則) */}
+      <div ref={plotsRef} data-plots className={`mt-10 md:mt-14 ${unit ? 'flex flex-wrap items-start gap-x-5 gap-y-7' : 'grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4'}`}>
         {plots.map((p) => <Plot key={p.genre} genre={p.genre} books={p.books} hover={hover} setHover={setHover} en={en} unit={unit} />)}
       </div>
 
