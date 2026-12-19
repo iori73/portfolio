@@ -208,7 +208,10 @@ function tilesPlan(VW: number, VH: number, wide: boolean, strip = false): Plan {
   let cols: number, tile: number, gap: number, x0: number, y0: number;
   if (strip) {
     gap = VW * (wide ? 0.018 : 0.03); tile = (VW - gap * (wide ? 5 : 2)) / (wide ? 5.6 : 2.6);
-    cols = Math.ceil(VW / (tile + gap)); x0 = 0; y0 = 0;
+    // branches and progress rings reach a little past a crown, and the outer crowns touch the tile's edge: start the band
+    // a little in from the canvas's top and left, so nothing is cut flat there (owner 12-19: 切れているように見えている)
+    const edge = Math.max(14, tile * 0.07);
+    cols = Math.ceil((VW - edge) / (tile + gap)); x0 = edge; y0 = edge;
   } else {
     cols = Math.ceil(Math.sqrt(n)); const rows = Math.ceil(n / cols);
     const side = Math.min(VH, VW) * (wide ? 0.86 : 0.92); gap = side * 0.03; tile = (side - gap * (cols - 1)) / Math.max(cols, rows);
