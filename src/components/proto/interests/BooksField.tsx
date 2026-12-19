@@ -555,7 +555,8 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       </div>
 
       {!thumb && (
-      <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:justify-end">
+        {/* the legend and its link sit at the right on PC (owner 12-19: このlegendsのグループは右寄りにしたい) */}
         {/* each genre is as wide as its label (at least 68px), so English names never run into each other (owner 12-16: enでかぶってる) */}
         <ul ref={legendRef} className={`grid min-w-0 gap-y-3 sm:gap-x-4 sm:gap-y-2 ${legendCols ? '' : 'grid-cols-3 sm:flex sm:flex-wrap'}`} style={legendCols ? (legendCols.phone
           // phones: each column as wide as its own words, the spare room shared out between them (Philosophy and Relationships touched in equal columns)
