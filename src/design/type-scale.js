@@ -12,8 +12,9 @@
 // (the old body-lg-jp ratio, 0.857, rounded to 7/8) so EN and JP look the same size;
 // body sizes stay equal for legibility. JP gets more leading and no negative tracking.
 // JP headings are 500: CJK strokes read heavier, so Noto 500 pairs with SF 600 (and
-// Figma's Noto Sans JP has no 600). JP body is 400: 300 read faint on the #EFF1F1 ground
-// next to EN 400 (owner, 2026-12-19).
+// Figma's Noto Sans JP has no 600). body-lg/body are 300 in both languages (SF / Segoe UI /
+// Roboto Light, Noto Sans JP Light), in ink: at ~18px, 400 in dark ink read heavy
+// (owner, 2026-12-20; 12-19 had tried 400). body-sm and label stay 400.
 // Latin-only strings (the name "Iori Kawano", English labels like "Timeline") are English
 // on JP pages too: mark them lang="en" so they keep the EN style. Mixed lines ("Figmaで")
 // stay in the page language.
@@ -59,14 +60,14 @@ const STYLES = {
   'body-lg': {
     use: 'Lead and long reading text (case study paragraphs, hero lines)',
     family: 'sans',
-    en: { sp: step(0), pc: step(1), lh: 1.55, ls: '0', weight: 400 },
-    jp: { sp: 17, pc: 18, lh: 1.9, ls: '0.02em', weight: 400 },
+    en: { sp: step(0), pc: step(1), lh: 1.55, ls: '0', weight: 300 },
+    jp: { sp: 17, pc: 18, lh: 1.9, ls: '0.02em', weight: 300 },
   },
   body: {
     use: 'Default text: UI copy, short paragraphs, list items',
     family: 'sans',
-    en: { sp: step(0), pc: step(0), lh: 1.6, ls: '0', weight: 400 },
-    jp: { sp: 17, pc: 17, lh: 1.85, ls: '0.02em', weight: 400 },
+    en: { sp: step(0), pc: step(0), lh: 1.6, ls: '0', weight: 300 },
+    jp: { sp: 17, pc: 17, lh: 1.85, ls: '0.02em', weight: 300 },
   },
   'body-sm': {
     use: 'Secondary text: summaries under a title, notes',

@@ -261,6 +261,7 @@ body {
     font-size: 1rem;
     line-height: 1.5;
     letter-spacing: normal;
+    font-weight: 400;
   }
 
   /* Focus indication uses the browser default (no custom ring). */
