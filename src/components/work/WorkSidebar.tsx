@@ -96,7 +96,7 @@ export default function WorkSidebar({ items, ariaLabel }: { items: SidebarItem[]
   );
 }
 
-/** 1280px 未満の目次: 左下の小さな札（今の節・何番目か・読んだ分の線）と、押すと開く全節の一覧。
+/** 1280px 未満の目次: 左下の小さな札（右下の「上へ戻る」と同じ高さ 48px・端から 32px・半透明の灰とぼかし。2026-12-20 河野さん）（今の節・何番目か・読んだ分の線）と、押すと開く全節の一覧。
  *  一覧は、項目を押す・× ・外側を押す・Esc で閉じる。「動きを減らす」では動かさない。 */
 function MobileToc({ items, activeId, activeSub, go, ariaLabel }: {
   items: SidebarItem[]; activeId: string; activeSub: string; go: (id: string) => void; ariaLabel: string;
@@ -137,11 +137,11 @@ function MobileToc({ items, activeId, activeSub, go, ariaLabel }: {
   const pick = (id: string) => { setOpen(false); go(id); };
 
   return (
-    <div className={`fixed bottom-4 left-4 z-40 max-w-[calc(100vw-6.5rem)] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none xl:hidden ${shown || open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}>
+    <div className={`fixed bottom-8 left-8 z-40 max-w-[calc(100vw-7.5rem)] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none xl:hidden ${shown || open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}>
       {open && (
-        <div ref={panelRef} id="work-toc-panel" role="dialog" aria-label={ariaLabel} className="mb-2 max-h-[60vh] w-[min(20rem,calc(100vw-6.5rem))] overflow-y-auto rounded-2xl border border-line-subtle bg-white p-4 shadow-lg">
+        <div ref={panelRef} id="work-toc-panel" role="dialog" aria-label={ariaLabel} className="mb-2 max-h-[60vh] w-[min(20rem,calc(100vw-7.5rem))] overflow-y-auto rounded-3xl bg-white/95 p-4 shadow-[0_8px_32px_rgb(0_0_0/0.10)] backdrop-blur-[8px]">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="text-body-sm text-ink-secondary">{en ? `Contents · ${items.length} sections` : `目次 · ${items.length}節`}</p>
+            <p className="text-body-sm text-ink-secondary">{en ? 'Contents' : '目次'}</p>
             <button type="button" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} aria-label={en ? 'Close' : '閉じる'} className="-m-2 grid h-11 w-11 place-items-center text-ink-secondary">
               <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </button>
@@ -170,7 +170,7 @@ function MobileToc({ items, activeId, activeSub, go, ariaLabel }: {
         </div>
       )}
       <button ref={buttonRef} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="work-toc-panel"
-        className="relative flex min-h-11 max-w-full items-center gap-2 overflow-hidden rounded-full border border-line-subtle bg-white/95 py-2 pl-3 pr-4 text-left shadow-md backdrop-blur">
+        className="relative flex h-12 max-w-full items-center gap-2 overflow-hidden rounded-full bg-[#d2d2d780] pl-4 pr-5 text-left backdrop-blur-[8px]">
         <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-ink-secondary"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
         <span className="shrink-0 text-body-sm tabular-nums text-ink-secondary">{idx + 1} / {items.length}</span>
         <span className="min-w-0 truncate text-body-sm font-medium text-ink">{current?.label}</span>
