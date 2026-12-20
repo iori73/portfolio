@@ -2765,3 +2765,10 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 2026-12-20 午後 河野さん（別セッション経由）: 本文の太さを EN・JP とも 300 に（body-lg / body。色は ink のまま、灰にしない。約 18px の濃い ink で 400 は重い）。
   body-sm・label は 400。type-scale.js・docs・Figma v7（body-lg/en・body/en = SF Pro Light、*/jp = Noto Sans JP Light）を変更。PDF と図（type-exempt）は 400 のまま。commit 016aed0
   Windows（Segoe UI Light）・Android（Roboto Light）は同梱の書体から見て 300 が出る見込み。実機では未確認
+- 2026-12-20 夕 PR を全て片付け（河野さん「prは全部解決して」）: #333（文字 v2・本文 300）4f40832、#334（Reading Log の凡例 320/360 の横スクロール）4cdde66、
+  #337（スマホの目次: 上へ戻ると同じ 48px・端から 32px・半透明の灰、見出しは「目次」だけ）60c770c を merge。#336 は #333 に含まれていたので close、#301（試作）は close（ブランチは残す）。open の PR は 0。
+  本番確認（60c770c）: /work/ukiyoe 390・1440 jp/en で本文 300・h2 600(EN)/500(JP)・横スクロールなし・エラー 0。Reading Log 320/360/390 横スクロールなし。
+- 読書: Kindle の新しい本（サンプル含む）が Notion Books に入らない件は、書き込む仕組みがこの Mac に無い（進み具合を書いた元は不明）。~/dev/book-tracker/kindle-sync に作り直し中
+  （サンプルで読んでいる本は Reading＋サンプル、進み具合は Amazon のクラウド、Gmail はクラウドの定期実行・Amazon 以外の書店も対象、贈り物は除く）。
+  手で追加（物理）: 和食人類学 第二版・コンパスと定規で描く「紋」・日本人とユダヤ人・日本の家紋とデザイン・白百・はじめてのランドスケープ製図。ドラえもん一年生は姪への贈り物なのでゴミ箱へ。
+  メルカリの 2021〜2023 の教科書類 7 冊は河野さんの判断待ち。Figma v6 の SP 画面（目次の札）の撮り直しは未。
