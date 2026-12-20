@@ -43,7 +43,7 @@
 // // //   }, [activeSection, data.sections]);
 
 // // //   return (
-// // //     <div className="font-sans">
+// // //     <div className="">
 // // //       {/* Hero Section */}
 // // //       <section className="bg-white pt-32 scroll-mt-32">
 // // //         <div className="max-w-[896px] w-full mx-auto">
@@ -57,32 +57,32 @@
 // // //       <section id="project-info" className="bg-white pt-4 pb-8 scroll-mt-32">
 // // //         <div className="max-w-[896px] w-full mx-auto">
 // // //           <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
-// // //             <h1 className="text-heading-xl md:text-heading-2xl font-system">{data.projectTitle}</h1>
+// // //             <h1 className="text-headline">{data.projectTitle}</h1>
 // // //             <div className="flex gap-2">
 // // //               {data.tags.map(tag => (
-// // //                 <span key={tag} className="text-body-lg font-system px-4 py-1 rounded-full bg-[#e3e3e3]">{tag}</span>
+// // //                 <span key={tag} className="text-body-lg px-4 py-1 rounded-full bg-[#e3e3e3]">{tag}</span>
 // // //               ))}
 // // //             </div>
 // // //           </div>
-// // //           <p className="text-body-xl font-system text-gray-600 mb-8">
+// // //           <p className="text-body-lg text-gray-600 mb-8">
 // // //             {data.projectDescription}
 // // //           </p>
 // // //           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
 // // //             <div>
-// // //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Timeline</h3>
-// // //               <p className="text-body-lg font-system">{data.infoGrid.timeline}</p>
+// // //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Timeline</h3>
+// // //               <p className="text-body-lg ">{data.infoGrid.timeline}</p>
 // // //             </div>
 // // //             <div>
-// // //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">My Role</h3>
-// // //               <p className="text-body-lg font-system">{data.infoGrid.role}</p>
+// // //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">My Role</h3>
+// // //               <p className="text-body-lg ">{data.infoGrid.role}</p>
 // // //             </div>
 // // //             <div>
-// // //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Team</h3>
-// // //               <p className="text-body-lg font-system">{data.infoGrid.team}</p>
+// // //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Team</h3>
+// // //               <p className="text-body-lg ">{data.infoGrid.team}</p>
 // // //             </div>
 // // //             <div>
-// // //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Tool + Deliverables</h3>
-// // //               <p className="text-body-lg font-system">{data.infoGrid.deliverables}</p>
+// // //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Tool + Deliverables</h3>
+// // //               <p className="text-body-lg ">{data.infoGrid.deliverables}</p>
 // // //             </div>
 // // //           </div>
 // // //         </div>
@@ -93,9 +93,9 @@
 // // //         <div className="md:w-3/4">
 // // //           {data.sections.map(section => (
 // // //             <section key={section.id} id={section.id} className="py-4 scroll-mt-32">
-// // //               <h2 className="text-heading-xl md:text-heading-2xl font-system mb-4">{section.heading}</h2>
+// // //               <h2 className="text-headline mb-4">{section.heading}</h2>
 // // //               {section.description && (
-// // //                 <p className="text-body-xl font-system mb-4">{section.description}</p>
+// // //                 <p className="text-body-lg mb-4">{section.description}</p>
 // // //               )}
 // // //               {section.images.map((img, idx) => (
 // // //                 <img key={idx} src={img} alt={`${section.heading} placeholder`} className="w-full mb-8" />
@@ -113,8 +113,8 @@
 // // //                     onClick={() => scrollToSection(section.id)}
 // // //                     className={
 // // //                       activeSection === section.id
-// // //                         ? "text-left text-body-xl font-system transition-transform duration-900 scale-110"
-// // //                         : "text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50"
+// // //                         ? "text-left text-body-lg transition-transform duration-900 scale-110"
+// // //                         : "text-left text-body-lg transition-transform duration-900 scale-100 opacity-50"
 // // //                     }
 // // //                   >
 // // //                     {section.heading}
@@ -178,7 +178,7 @@
 // //   }, [activeSection, data.sections]);
 
 // //   return (
-// //     <div className="font-sans">
+// //     <div className="">
 // //       {/* Hero Section */}
 // //       <section className="bg-white pt-32 scroll-mt-32">
 // //         <div className="max-w-[896px] w-full mx-auto">
@@ -192,36 +192,36 @@
 // //       <section id="project-info" className="bg-white pt-4 pb-8 scroll-mt-32">
 // //         <div className="max-w-[896px] w-full mx-auto">
 // //           <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
-// //             <h1 className="text-heading-xl md:text-heading-2xl font-system">
+// //             <h1 className="text-headline">
 // //               {data.projectTitle}
 // //             </h1>
 // //             <div className="flex gap-2">
 // //               {data.tags.map((tag) => (
-// //                 <span key={tag} className="text-body-lg font-system px-4 py-1 rounded-full bg-[#e3e3e3]">
+// //                 <span key={tag} className="text-body-lg px-4 py-1 rounded-full bg-[#e3e3e3]">
 // //                   {tag}
 // //                 </span>
 // //               ))}
 // //             </div>
 // //           </div>
-// //           <p className="text-body-xl font-system text-gray-600 mb-8">
+// //           <p className="text-body-lg text-gray-600 mb-8">
 // //             {data.projectDescription}
 // //           </p>
 // //           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
 // //             <div>
-// //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Timeline</h3>
-// //               <p className="text-body-lg font-system">{data.infoGrid.timeline}</p>
+// //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Timeline</h3>
+// //               <p className="text-body-lg ">{data.infoGrid.timeline}</p>
 // //             </div>
 // //             <div>
-// //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">My Role</h3>
-// //               <p className="text-body-lg font-system">{data.infoGrid.role}</p>
+// //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">My Role</h3>
+// //               <p className="text-body-lg ">{data.infoGrid.role}</p>
 // //             </div>
 // //             <div>
-// //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Team</h3>
-// //               <p className="text-body-lg font-system">{data.infoGrid.team}</p>
+// //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Team</h3>
+// //               <p className="text-body-lg ">{data.infoGrid.team}</p>
 // //             </div>
 // //             <div>
-// //               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Tool + Deliverables</h3>
-// //               <p className="text-body-lg font-system">{data.infoGrid.deliverables}</p>
+// //               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Tool + Deliverables</h3>
+// //               <p className="text-body-lg ">{data.infoGrid.deliverables}</p>
 // //             </div>
 // //           </div>
 // //         </div>
@@ -232,11 +232,11 @@
 // //         <div className="md:w-3/4">
 // //           {data.sections.map((section) => (
 // //             <section key={section.id} id={section.id} className="py-4 scroll-mt-32">
-// //               <h2 className="text-heading-xl md:text-heading-2xl font-system mb-4">
+// //               <h2 className="text-headline mb-4">
 // //                 {section.heading}
 // //               </h2>
 // //               {section.description && (
-// //                 <p className="text-body-xl font-system mb-4">{section.description}</p>
+// //                 <p className="text-body-lg mb-4">{section.description}</p>
 // //               )}
 // //               {section.images.map((img, idx) => (
 // //                 <img key={idx} src={img} alt={`${section.heading} placeholder`} className="w-full mb-8" />
@@ -253,8 +253,8 @@
 // //                     onClick={() => scrollToSection(section.id)}
 // //                     className={
 // //                       activeSection === section.id
-// //                         ? "text-left text-body-xl font-system transition-transform duration-900 scale-110"
-// //                         : "text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50"
+// //                         ? "text-left text-body-lg transition-transform duration-900 scale-110"
+// //                         : "text-left text-body-lg transition-transform duration-900 scale-100 opacity-50"
 // //                     }
 // //                   >
 // //                     {section.heading}
@@ -310,7 +310,7 @@
 
 // export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
 //   return (
-//     <div className="font-sans">
+//     <div className="">
 //       {/* Hero Section */}
 //       <section className="bg-white pt-32 scroll-mt-32">
 //         <div className="max-w-[896px] w-full mx-auto">
@@ -328,47 +328,47 @@
 //       <section id="project-info" className="bg-white pt-4 pb-8 scroll-mt-32">
 //         <div className="max-w-[896px] w-full mx-auto">
 //           <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
-//             <h1 className="text-heading-xl md:text-heading-2xl font-system">
+//             <h1 className="text-headline">
 //               {data.projectTitle}
 //             </h1>
 //             <div className="flex gap-2">
 //               {data.tags.map((tag, index) => (
 //                 <span
 //                   key={index}
-//                   className="text-body-lg font-system px-4 py-1 rounded-full bg-[#e3e3e3]"
+//                   className="text-body-lg px-4 py-1 rounded-full bg-[#e3e3e3]"
 //                 >
 //                   {tag}
 //                 </span>
 //               ))}
 //             </div>
 //           </div>
-//           <p className="text-body-xl font-system text-gray-600 mb-8">
+//           <p className="text-body-lg text-gray-600 mb-8">
 //             {data.projectDescription}
 //           </p>
 //           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
 //             <div>
-//               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">
+//               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">
 //                 Timeline
 //               </h3>
-//               <p className="text-body-lg font-system">{data.infoGrid.timeline}</p>
+//               <p className="text-body-lg ">{data.infoGrid.timeline}</p>
 //             </div>
 //             <div>
-//               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">
+//               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">
 //                 My Role
 //               </h3>
-//               <p className="text-body-lg font-system">{data.infoGrid.role}</p>
+//               <p className="text-body-lg ">{data.infoGrid.role}</p>
 //             </div>
 //             <div>
-//               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">
+//               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">
 //                 Team
 //               </h3>
-//               <p className="text-body-lg font-system">{data.infoGrid.team}</p>
+//               <p className="text-body-lg ">{data.infoGrid.team}</p>
 //             </div>
 //             <div>
-//               <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">
+//               <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">
 //                 Tool + Deliverables
 //               </h3>
-//               <p className="text-body-lg font-system">{data.infoGrid.deliverables}</p>
+//               <p className="text-body-lg ">{data.infoGrid.deliverables}</p>
 //             </div>
 //           </div>
 //         </div>
@@ -416,7 +416,7 @@
 //                           el.scrollIntoView({ behavior: "smooth" });
 //                         }
 //                       }}
-//                       className="text-left text-body-xl font-system transition-transform duration-900"
+//                       className="text-left text-body-lg transition-transform duration-900"
 //                     >
 //                       {section.heading}
 //                     </button>
@@ -437,6 +437,7 @@ import React, { useState, useEffect } from 'react';
 import { DefaultSection } from './DefaultSection';
 import { SplitImageSection } from './SplitImageSection';
 import { CaseStudyData } from './CaseStudyTypes';
+import { latinLang } from '@/src/lib/locale';
 
 type CaseStudyLayoutProps = {
   data: CaseStudyData;
@@ -485,7 +486,7 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
   }, [activeSection, data.sections]);
 
   return (
-    <div className="font-sans">
+    <div className="">
       {/* Hero Section */}
       <section className="bg-white pt-32 scroll-mt-32">
         <div className="max-w-[896px] w-full mx-auto">
@@ -499,34 +500,34 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
       <section id="project-info" className="bg-surface pt-4 pb-8 scroll-mt-32">
         <div className="max-w-[896px] w-full mx-auto">
           <div className="flex items-center gap-6 mb-4 flex-wrap md:flex-nowrap">
-            <h1 className="text-title-lg font-system">{data.projectTitle}</h1>
+            <h1 lang={latinLang(data.projectTitle)} className="text-title">{data.projectTitle}</h1>
             <div className="flex gap-2">
               {data.tags.map((tag, index) => (
-                <span key={index} className="text-label font-system px-4 py-1 rounded-full bg-surface-muted text-ink-tertiary">
+                <span key={index} className="text-label px-4 py-1 rounded-full bg-surface-muted text-ink-tertiary">
                   {tag}
                 </span>
               ))}
             </div>
           </div>
 
-          <p className="text-body-lg font-system text-ink-tertiary mb-8">{data.projectDescription}</p>
+          <p lang={latinLang(data.projectDescription)} className="text-body-lg text-ink-tertiary mb-8">{data.projectDescription}</p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div>
-              <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Timeline</h3>
-              <p className="text-body-lg font-system">{data.infoGrid.timeline}</p>
+              <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Timeline</h3>
+              <p lang={latinLang(data.infoGrid.timeline)} className="text-body-lg">{data.infoGrid.timeline}</p>
             </div>
             <div>
-              <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">My Role</h3>
-              <p className="text-body-lg font-system">{data.infoGrid.role}</p>
+              <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">My Role</h3>
+              <p lang={latinLang(data.infoGrid.role)} className="text-body-lg">{data.infoGrid.role}</p>
             </div>
             <div>
-              <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Team</h3>
-              <p className="text-body-lg font-system">{data.infoGrid.team}</p>
+              <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Team</h3>
+              <p lang={latinLang(data.infoGrid.team)} className="text-body-lg">{data.infoGrid.team}</p>
             </div>
             <div>
-              <h3 className="text-caption-2xl font-jetbrains-mono text-gray-500 mb-2">Tool + Deliverables</h3>
-              <p className="text-body-lg font-system">{data.infoGrid.deliverables}</p>
+              <h3 className="text-label font-jetbrains-mono text-gray-500 mb-2">Tool + Deliverables</h3>
+              <p lang={latinLang(data.infoGrid.deliverables)} className="text-body-lg">{data.infoGrid.deliverables}</p>
             </div>
           </div>
         </div>
@@ -577,9 +578,9 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
                         className={
                           activeSection === section.id
                             ? // アクティブ時
-                              'text-left text-body-xl font-system transition-transform duration-900 scale-110'
+                              'text-left text-body-lg transition-transform duration-900 scale-110'
                             : // 非アクティブ時
-                              'text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50'
+                              'text-left text-body-lg transition-transform duration-900 scale-100 opacity-50'
                         }
                       >
                         {section.heading}
@@ -601,8 +602,8 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
                     // アクティブ:   scale-110, opacity-100
                     className={
                       activeSection === 'overview'
-                        ? 'text-left text-body-xl font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110'
+                        : 'text-left text-body-lg transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Overview
@@ -613,8 +614,8 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
                     onClick={() => scrollToSection('design-process')}
                     className={
                       activeSection === 'design-process'
-                        ? 'text-left text-body-xl font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110'
+                        : 'text-left text-body-lg transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Design Process
@@ -625,8 +626,8 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
                     onClick={() => scrollToSection('solution')}
                     className={
                       activeSection === 'solution'
-                        ? 'text-left text-body-xl font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110'
+                        : 'text-left text-body-lg transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Solution
@@ -637,8 +638,8 @@ export default function CaseStudyLayout({ data }: CaseStudyLayoutProps) {
                     onClick={() => scrollToSection('reflection')}
                     className={
                       activeSection === 'reflection'
-                        ? 'text-left text-body-xl font-system transition-transform duration-900 scale-110'
-                        : 'text-left text-body-xl font-system transition-transform duration-900 scale-100 opacity-50'
+                        ? 'text-left text-body-lg transition-transform duration-900 scale-110'
+                        : 'text-left text-body-lg transition-transform duration-900 scale-100 opacity-50'
                     }
                   >
                     Reflection

@@ -255,7 +255,7 @@ const GymSystemDiagram: React.FC = () => {
 
               {/* アイコン */}
               <foreignObject x={textPos.x - 12} y={textPos.y - 34} width="24" height="24">
-                <div className="text-gray-800 flex items-center justify-center w-full h-full text-body-xs">
+                <div className="text-gray-800 flex items-center justify-center w-full h-full text-[13px] leading-[1.5]">
                   {section.icon}
                 </div>
               </foreignObject>
@@ -265,13 +265,13 @@ const GymSystemDiagram: React.FC = () => {
                 x={textPos.x}
                 y={textPos.y + 6}
                 textAnchor="middle"
-                className="text-body-sm font-semibold fill-gray-800"
+                className="text-[length:var(--text-size-sm)] leading-[1.5] font-semibold fill-gray-800"
               >
                 {section.id}. {section.title}
               </text>
 
               {/* サブタイトル */}
-              <text x={textPos.x} y={textPos.y + 24} textAnchor="middle" className="text-caption-sm fill-gray-600">
+              <text x={textPos.x} y={textPos.y + 24} textAnchor="middle" className="text-[12px] leading-[1.3] fill-gray-600">
                 {section.subtitle}
               </text>
             </g>

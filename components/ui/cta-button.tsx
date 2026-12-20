@@ -18,7 +18,7 @@ interface CTAButtonProps {
 
 const CTA_CLASS =
   'inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-white ' +
-  'text-body-lg font-medium whitespace-nowrap transition-colors duration-200 hover:bg-ink-secondary';
+  'text-body-lg font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-ink-secondary';
 
 export function CTAButton({ href, children, external, className, ...rest }: CTAButtonProps) {
   const cls = cn(CTA_CLASS, className);

@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { MoveUpRight } from 'lucide-react';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -16,6 +15,7 @@ import {
 import ProcessDiagram from '@/components/article-pipeline/ProcessDiagram';
 import ThumbnailExample from '@/components/article-pipeline/ThumbnailExample';
 import type { Bi } from '@/src/data/bilingualBooks';
+import { latinLang } from '@/src/lib/locale';
 import {
   AP_LEARNINGS,
   AP_LINKS,
@@ -59,15 +59,13 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 export default function ArticlePipelinePage() {
   const locale = useLocale();
   const lang: keyof Bi = locale === 'jp' ? 'jp' : 'en';
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
-  const body = getBodyFontClass();
-  const heading = getHeadingFontClass();
+  const body = '';
+  const heading = '';
 
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-mono">
+        <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
@@ -90,7 +88,7 @@ export default function ArticlePipelinePage() {
           {AP_TAGS.map((tag) => (
             <li
               key={tag}
-              className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+              className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
             >
               {tag}
             </li>
@@ -100,7 +98,7 @@ export default function ArticlePipelinePage() {
 
       {/* Overview */}
       <section className="py-12 md:py-16 border-t border-line-subtle">
-        <h2 className={`text-title-lg mb-6 ${heading}`}>{UI.overview[lang]}</h2>
+        <h2 className={`text-title mb-6 ${heading}`}>{UI.overview[lang]}</h2>
         <div className="flex flex-col gap-4">
           {AP_OVERVIEW.map((p, i) => (
             <p key={i} className={`text-body-lg ${body}`}>
@@ -112,16 +110,16 @@ export default function ArticlePipelinePage() {
 
       {/* How it works */}
       <section className="py-12 md:py-16 border-t border-line-subtle">
-        <h2 className={`text-title-lg mb-4 ${heading}`}>{UI.process[lang]}</h2>
+        <h2 className={`text-title mb-4 ${heading}`}>{UI.process[lang]}</h2>
         <p className={`text-body-lg text-ink-secondary mb-12 ${body}`}>{UI.processLead[lang]}</p>
         <ProcessDiagram steps={AP_STEPS} lang={lang} />
         <ol className="mt-12 md:mt-16 flex flex-col gap-10">
           {AP_STEPS.map((step, i) => (
             <li key={step.icon} className="grid grid-cols-[2.5rem_1fr] gap-x-2">
-              <span className="font-space-mono text-title-sm text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
               <div className="min-w-0">
-                <h3 className={`text-title mb-2 ${heading}`}>{step.title[lang]}</h3>
-                <p className={`text-body-lg ${body}`}>{step.body[lang]}</p>
+                <h3 lang={latinLang(step.title[lang])} className={`text-subtitle mb-2 ${heading}`}>{step.title[lang]}</h3>
+                <p lang={latinLang(step.body[lang])} className={`text-body-lg ${body}`}>{step.body[lang]}</p>
               </div>
             </li>
           ))}
@@ -130,18 +128,18 @@ export default function ArticlePipelinePage() {
 
       {/* Example: a thumbnail */}
       <section className="py-12 md:py-16 border-t border-line-subtle">
-        <h2 className={`text-title-lg mb-4 ${heading}`}>{AP_THUMB.heading[lang]}</h2>
+        <h2 className={`text-title mb-4 ${heading}`}>{AP_THUMB.heading[lang]}</h2>
         <p className={`text-body-lg text-ink-secondary mb-12 ${body}`}>{AP_THUMB.lead[lang]}</p>
         <ThumbnailExample lang={lang} body={body} heading={heading} />
       </section>
 
       {/* Who decides what */}
       <section className="py-12 md:py-16 border-t border-line-subtle">
-        <h2 className={`text-title-lg mb-8 ${heading}`}>{UI.roles[lang]}</h2>
+        <h2 className={`text-title mb-8 ${heading}`}>{UI.roles[lang]}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {(['ai', 'me'] as const).map((who) => (
             <div key={who} className="min-w-0 rounded-media bg-surface-muted p-6 md:p-8">
-              <h3 className={`text-title mb-4 ${heading}`}>{UI[who][lang]}</h3>
+              <h3 className={`text-subtitle mb-4 ${heading}`}>{UI[who][lang]}</h3>
               <ul className={`flex flex-col gap-2 text-body-lg list-disc pl-5 ${body}`}>
                 {AP_ROLES[who].map((r) => (
                   <li key={r.en}>{r[lang]}</li>
@@ -154,12 +152,12 @@ export default function ArticlePipelinePage() {
 
       {/* What I learned */}
       <section className="py-12 md:py-16 border-t border-line-subtle">
-        <h2 className={`text-title-lg mb-8 ${heading}`}>{UI.learnings[lang]}</h2>
+        <h2 className={`text-title mb-8 ${heading}`}>{UI.learnings[lang]}</h2>
         <ul className="flex flex-col gap-10">
           {AP_LEARNINGS.map((l) => (
             <li key={l.title.en} className="min-w-0">
-              <h3 className={`text-title mb-2 ${heading}`}>{l.title[lang]}</h3>
-              <p className={`text-body-lg ${body}`}>{l.body[lang]}</p>
+              <h3 lang={latinLang(l.title[lang])} className={`text-subtitle mb-2 ${heading}`}>{l.title[lang]}</h3>
+              <p lang={latinLang(l.body[lang])} className={`text-body-lg ${body}`}>{l.body[lang]}</p>
             </li>
           ))}
         </ul>
@@ -167,7 +165,7 @@ export default function ArticlePipelinePage() {
 
       {/* Read the articles */}
       <section className="py-12 md:py-16 border-t border-line-subtle">
-        <h2 className={`text-title-lg mb-6 ${heading}`}>{UI.read[lang]}</h2>
+        <h2 className={`text-title mb-6 ${heading}`}>{UI.read[lang]}</h2>
         <div className="flex flex-wrap gap-3">
           {AP_LINKS.map((l) => (
             <ExternalLink key={l.href} href={l.href}>

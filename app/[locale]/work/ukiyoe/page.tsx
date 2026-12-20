@@ -4,7 +4,6 @@ import Image from 'next/image';
 import BackToTopButton from '@/src/compositions/BackToTopButton';
 import { useTranslations, useLocale } from 'next-intl';
 import WorkMetaGrid from '@/src/components/work/WorkMetaGrid';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { MoveUpRight } from 'lucide-react';
 import { CTAButton } from '@/components/ui/cta-button';
 import ColorAnalysisGrid from '@/components/work/ukiyoe/ColorAnalysisGrid';
@@ -39,8 +38,6 @@ const SUBSECTIONS: Record<string, { id: string; key: string }[]> = {
 const UkiyoePage: React.FC = () => {
   const t = useTranslations();
   const language = useLocale();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
 
   const { state: transitionState, endTransition } = usePageTransition();
 
@@ -66,10 +63,10 @@ const UkiyoePage: React.FC = () => {
     subs: SUBSECTIONS[it.id]?.map((sub) => ({ id: sub.id, label: t(sub.key) })),
   }));
 
-  const bodyTextClass = `${getBodyFontClass()} tracking-[0.2px] text-body-lg`;
+  const bodyTextClass = ` text-body-lg`;
 
   return (
-    <div className="font-sans mt-[var(--site-header-height)] mb-24 md:mb-16">
+    <div className="mt-[var(--site-header-height)] mb-24 md:mb-16">
       <BackToTopButton />
 
       {/* Hero */}
@@ -98,12 +95,12 @@ const UkiyoePage: React.FC = () => {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6">
               <div className="flex-1">
                 <h1
-                  className={`text-headline text-ink mb-3 md:mb-2 ${getHeadingFontClass()}`}
+                  className={`text-headline text-ink mb-3 md:mb-2`}
                 >
                   {t('ukiyoe.title')}
                 </h1>
                 <p
-                  className={`text-body-lg ${getBodyFontClass()} text-ink-secondary tracking-[0.2px]`}
+                  className={`text-body-lg text-ink-secondary `}
                 >
                   {t('ukiyoe.subtitle')}
                 </p>
@@ -117,7 +114,6 @@ const UkiyoePage: React.FC = () => {
           </div>
 
           <WorkMetaGrid
-            labelClassName="text-body"
             items={[
               { label: 'Timeline', value: t('projects.ukiyoe.timeline') },
               { label: 'My Skills', value: t('projects.ukiyoe.skills') },
@@ -133,7 +129,7 @@ const UkiyoePage: React.FC = () => {
 
             {/* 1. Overview */}
             <section id="overview" className="w-full mx-auto py-12 md:py-16 text-ink-secondary scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.overview')}
               </h2>
               <p className={`mb-4 ${bodyTextClass}`}>{t('ukiyoe.overviewText1')}</p>
@@ -155,13 +151,13 @@ const UkiyoePage: React.FC = () => {
                     </svg>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="text-body leading-[1.25] font-normal text-ink-tertiary">
+                    <span className="text-body text-ink-tertiary">
                       iori73
                     </span>
-                    <span className="text-body leading-[1.25] font-normal text-ink-tertiary">
+                    <span className="text-body text-ink-tertiary">
                       /
                     </span>
-                    <span className="text-body leading-[1.25] font-semibold text-ink">
+                    <span className="text-body text-ink">
                       ukiyoe-timeline
                     </span>
                   </div>
@@ -172,7 +168,7 @@ const UkiyoePage: React.FC = () => {
 
             {/* 2. Research & Discovery */}
             <section id="research" className="py-12 md:py-20 scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('ukiyoe.sectionResearch')}
               </h2>
               <p className={`mb-10 md:mb-14 text-ink-secondary ${bodyTextClass}`}>
@@ -181,7 +177,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Cultural Immersion */}
               <div className="mb-10 md:mb-14">
-                <h3 id="cultural-immersion" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="cultural-immersion" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.culturalResearchTitle')}
                 </h3>
                 <p className={`mb-6 text-ink-secondary ${bodyTextClass}`}>
@@ -195,7 +191,7 @@ const UkiyoePage: React.FC = () => {
                     height={1914}
                     className="w-full h-auto rounded-lg border border-line-section overflow-hidden"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionResearch')}
                   </figcaption>
                 </figure>
@@ -203,7 +199,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Color Extraction & Analysis */}
               <div className="mb-10 md:mb-14">
-                <h3 id="color-analysis" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="color-analysis" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.colorAnalysisTitle')}
                 </h3>
                 <p className={`mb-6 text-ink-secondary ${bodyTextClass}`}>
@@ -213,7 +209,7 @@ const UkiyoePage: React.FC = () => {
                   <div className="rounded-lg border border-line-section overflow-hidden">
                     <ColorAnalysisGrid locale={language} />
                   </div>
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionColorAnalysis')}
                   </figcaption>
                 </figure>
@@ -221,7 +217,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Printing Process Study */}
               <div>
-                <h3 id="printing-process" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="printing-process" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.printingProcessTitle')}
                 </h3>
                 <p className={`mb-6 text-ink-secondary ${bodyTextClass}`}>
@@ -235,7 +231,7 @@ const UkiyoePage: React.FC = () => {
 
             {/* 3. Hand-Coloring the Layers — first on the live site, so first here */}
             <section id="hand-coloring" className="py-12 md:py-20 scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('ukiyoe.handColoringTitle')}
               </h2>
               <div className={`mb-10 md:mb-14 text-ink-secondary ${bodyTextClass} space-y-4`}>
@@ -252,7 +248,7 @@ const UkiyoePage: React.FC = () => {
                   loop
                   className="w-full md:w-[56%] md:mx-auto h-auto rounded-lg border border-line-section bg-black"
                 />
-                <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                <figcaption className="mt-3 text-label text-ink-tertiary">
                   {t('ukiyoe.captionHandColoring')}
                 </figcaption>
               </figure>
@@ -260,7 +256,7 @@ const UkiyoePage: React.FC = () => {
 
             {/* 4. Design Process */}
             <section id="design-process" className="py-12 md:py-20 scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.designProcess')}
               </h2>
               <p className={`mb-10 md:mb-14 text-ink-secondary ${bodyTextClass}`}>
@@ -269,7 +265,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Top Page: Layer Animation */}
               <div className="mb-12 md:mb-20">
-                <h3 id="top-page-design" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="top-page-design" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.topPageDesignTitle')}
                 </h3>
                 <div className={`mb-6 text-ink-secondary ${bodyTextClass} space-y-4`}>
@@ -277,7 +273,7 @@ const UkiyoePage: React.FC = () => {
                 </div>
                 <figure className="mb-6 md:mb-8">
                   <TopPageProcessShowcase />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionTopPage')}
                   </figcaption>
                 </figure>
@@ -287,7 +283,7 @@ const UkiyoePage: React.FC = () => {
                 </div>
                 <figure>
                   <TopPageEvolutionGrid />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.topPageDesignHeroCaption')}
                   </figcaption>
                 </figure>
@@ -295,7 +291,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Timeline: Artwork Gallery */}
               <div className="mb-12 md:mb-20">
-                <h3 id="timeline-design" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="timeline-design" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.timelineDesignTitle')}
                 </h3>
                 <div className={`mb-6 text-ink-secondary ${bodyTextClass} space-y-4`}>
@@ -310,7 +306,7 @@ const UkiyoePage: React.FC = () => {
                     height={language === 'jp' ? 2101 : 2230}
                     className="w-full h-auto rounded-lg"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionTimeline')}
                   </figcaption>
                 </figure>
@@ -326,7 +322,7 @@ const UkiyoePage: React.FC = () => {
                     before={{ src: `/work/ukiyoe/timeline-before-${language === 'jp' ? 'jp' : 'en'}.webp`, width: 1000, height: 625, label: t('ukiyoe.timelineBefore') }}
                     after={{ src: `/work/ukiyoe/timeline-after-${language === 'jp' ? 'jp' : 'en'}.webp`, width: 1000, height: 625, label: t('ukiyoe.timelineAfter') }}
                   />
-                  <p className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <p className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionTimelineV2')}
                   </p>
                 </div>
@@ -334,7 +330,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Color System & Period Ratios */}
               <div className="mb-12 md:mb-20">
-                <h3 id="color-system" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="color-system" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.colorSystemTitle')}
                 </h3>
                 <div className={`mb-6 text-ink-secondary ${bodyTextClass} space-y-4`}>
@@ -352,7 +348,7 @@ const UkiyoePage: React.FC = () => {
                     height={845}
                     className="w-full md:w-[75%] md:mx-auto h-auto rounded-lg"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionColorSystem')}
                   </figcaption>
                 </figure>
@@ -360,7 +356,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Logo Design */}
               <div>
-                <h3 id="logo-design" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="logo-design" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.logoDesignTitle')}
                 </h3>
                 <p className={`mb-6 text-ink-secondary ${bodyTextClass}`}>
@@ -368,7 +364,7 @@ const UkiyoePage: React.FC = () => {
                 </p>
                 <figure className="mb-8">
                   <LogoProcessFigure locale={language} />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionLogoProcess')}
                   </figcaption>
                 </figure>
@@ -383,7 +379,7 @@ const UkiyoePage: React.FC = () => {
                     height={675}
                     className="w-full h-auto rounded-lg border border-line-section overflow-hidden"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionLogo')}
                   </figcaption>
                 </figure>
@@ -391,7 +387,7 @@ const UkiyoePage: React.FC = () => {
 
               {/* Language toggle: Japanese eyes / foreign eyes (2026-11) */}
               <div className="mt-12 md:mt-20">
-                <h3 id="language-toggle" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="language-toggle" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.langToggleTitle')}
                 </h3>
                 <div className={`mb-6 text-ink-secondary ${bodyTextClass} space-y-4`}>
@@ -405,7 +401,7 @@ const UkiyoePage: React.FC = () => {
                       ['now', 'new', 'ukiyoe.langToggleNow'],
                     ] as const).map(([key, file, label]) => (
                       <div key={key} className="flex flex-col gap-3 md:gap-4">
-                        <span className="text-caption-lg font-space-mono font-semibold text-ink-tertiary">
+                        <span className="text-label text-ink-tertiary">
                           {t(label)}
                         </span>
                         {(['ja', 'en'] as const).map((l) => (
@@ -425,7 +421,7 @@ const UkiyoePage: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <figcaption className="mt-3 md:w-[75%] md:mx-auto text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 md:w-[75%] md:mx-auto text-label text-ink-tertiary">
                     {t('ukiyoe.captionLangToggleBefore')}
                   </figcaption>
                 </figure>
@@ -442,7 +438,7 @@ const UkiyoePage: React.FC = () => {
                     height={1204}
                     className="w-full h-auto rounded-lg"
                   />
-                  <figcaption className="mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono">
+                  <figcaption className="mt-3 text-label text-ink-tertiary">
                     {t('ukiyoe.captionLangToggle')}
                   </figcaption>
                 </figure>
@@ -451,7 +447,7 @@ const UkiyoePage: React.FC = () => {
 
             {/* 5. AI Can Create, But It Can't Craft */}
             <section id="ai-craft" className="py-12 md:py-20 scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('ukiyoe.aiCraftTitle')}
               </h2>
               <div className={`text-ink-secondary ${bodyTextClass} space-y-4`}>
@@ -463,7 +459,7 @@ const UkiyoePage: React.FC = () => {
 
             {/* 6. Technical Highlights */}
             <section id="technical" className="py-12 md:py-20 scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('ukiyoe.sectionTechnical')}
               </h2>
               <p className={`mb-10 md:mb-14 text-ink-secondary ${bodyTextClass}`}>
@@ -472,34 +468,34 @@ const UkiyoePage: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
                 <div className="p-5 md:p-6 rounded-xl bg-surface-raised border border-line-section flex flex-col">
-                  <h4 className={`text-title text-ink mb-4 ${getHeadingFontClass()}`}>
+                  <h4 className={`text-subtitle text-ink mb-4`}>
                     {t('ukiyoe.techFeature1Title')}
                   </h4>
-                  <p className={`text-ink-secondary ${getBodyFontClass()} text-body-base tracking-[0.2px]`}>
+                  <p className={`text-ink-secondary text-body`}>
                     {t('ukiyoe.techFeature1Text')}
                   </p>
                 </div>
                 <div className="p-5 md:p-6 rounded-xl bg-surface-raised border border-line-section flex flex-col">
-                  <h4 className={`text-title text-ink mb-4 ${getHeadingFontClass()}`}>
+                  <h4 className={`text-subtitle text-ink mb-4`}>
                     {t('ukiyoe.techFeature2Title')}
                   </h4>
-                  <p className={`text-ink-secondary ${getBodyFontClass()} text-body-base tracking-[0.2px]`}>
+                  <p className={`text-ink-secondary text-body`}>
                     {t('ukiyoe.techFeature2Text')}
                   </p>
                 </div>
                 <div className="p-5 md:p-6 rounded-xl bg-surface-raised border border-line-section flex flex-col">
-                  <h4 className={`text-title text-ink mb-4 ${getHeadingFontClass()}`}>
+                  <h4 className={`text-subtitle text-ink mb-4`}>
                     {t('ukiyoe.techFeature3Title')}
                   </h4>
-                  <p className={`text-ink-secondary ${getBodyFontClass()} text-body-base tracking-[0.2px]`}>
+                  <p className={`text-ink-secondary text-body`}>
                     {t('ukiyoe.techFeature3Text')}
                   </p>
                 </div>
                 <div className="p-5 md:p-6 rounded-xl bg-surface-raised border border-line-section flex flex-col">
-                  <h4 className={`text-title text-ink mb-4 ${getHeadingFontClass()}`}>
+                  <h4 className={`text-subtitle text-ink mb-4`}>
                     {t('ukiyoe.techFeature4Title')}
                   </h4>
-                  <p className={`text-ink-secondary ${getBodyFontClass()} text-body-base tracking-[0.2px]`}>
+                  <p className={`text-ink-secondary text-body`}>
                     {t('ukiyoe.techFeature4Text')}
                   </p>
                 </div>
@@ -508,11 +504,11 @@ const UkiyoePage: React.FC = () => {
 
             {/* 7. Reflection */}
             <section id="reflection" className="py-12 md:py-20 scroll-mt-32">
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.reflection')}
               </h2>
               <div>
-                <h3 id="learnings" className={`scroll-mt-32 text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 id="learnings" className={`scroll-mt-32 text-subtitle mb-4`}>
                   {t('ukiyoe.learningsTitle')}
                 </h3>
                 <div className={`text-ink-secondary ${bodyTextClass} space-y-4`}>

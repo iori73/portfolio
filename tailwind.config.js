@@ -1,3 +1,6 @@
+const plugin = require('tailwindcss/plugin');
+const typeScale = require('./src/design/type-scale.js');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ['class'],
@@ -86,13 +89,6 @@ module.exports = {
         card: 'var(--radius-card)', // cards / large surfaces (was rounded-[16px])
         pill: 'var(--radius-pill)', // tags / CTAs (was rounded-full / rounded-[100px])
       },
-      /* ═══ Letter-spacing — Apple HIG optical tracking (tight large, wide small) ═══ */
-      letterSpacing: {
-        display: '-0.021em', // Large Title / display headings
-        heading: '-0.014em', // Headline / title
-        label: '0.02em', // labels / meta (≈ the ad-hoc tracking-[0.2px])
-        caps: '0.06em', // uppercase tags / captions
-      },
       /* ═══ Elevation — soft, low-contrast shadows (Depth) ═══ */
       boxShadow: {
         'elevation-1': '0 2px 8px rgba(0, 0, 0, 0.10)', // media default (was inline)
@@ -121,57 +117,30 @@ module.exports = {
         // PDF tree only (app/print, src/print) — overridden by app/print/print-fonts.css
         'space-grotesk': ['var(--font-space-grotesk)', 'sans-serif'],
       },
+      /* Site text styles come from src/design/type-scale.js (plugin below): text-display,
+         text-headline, text-title, text-subtitle, text-body-lg, text-body, text-body-sm,
+         text-label. Tailwind's default sizes (text-sm…) stay only for components/ui;
+         eslint forbids them elsewhere. The pdf-* sizes are the PDF tree's own scale
+         (app/print, src/print): print.css re-points --text-size-* to pt values. */
       fontSize: {
-        /* ═══ New semantic scale (Spotify Encore-inspired) ═══ */
-        /* Responsive sizes via CSS variables — no md: prefix needed */
-        'display': ['var(--text-size-4xl)', { lineHeight: '1.1' }],
-        'headline': ['var(--text-size-3xl)', { lineHeight: '1.2' }],
-        'title-lg': ['var(--text-size-2xl)', { lineHeight: '1.2' }],
-        'title': ['var(--text-size-xl)', { lineHeight: '1.25' }],
-        'title-sm': ['var(--text-size-lg)', { lineHeight: '1.3' }],
-        'body-lg': ['var(--text-size-lg)', { lineHeight: '1.6' }],
-        /* Japanese set alongside body-lg English at the same rank (the bilingual
-           hero). At an identical px size the CJK glyph body is ~1.76x the Latin
-           x-height, so the Japanese reads noticeably larger and its leading reads
-           wider. 0.857 pulls the two to equal optical mass; the extra leading
-           keeps the block bottom aligned with the English column. Derived from
-           --text-size-lg rather than a fixed px so the ratio holds at every
-           breakpoint. */
-        'body-lg-jp': ['calc(var(--text-size-lg) * 0.857)', { lineHeight: '1.9' }],
-        'body': ['var(--text-size-base)', { lineHeight: '1.6' }],
-        'body-sm': ['var(--text-size-sm)', { lineHeight: '1.5' }],
-        'label': ['var(--text-size-sm)', { lineHeight: '1.3' }],
-        'caption': ['var(--text-size-xs)', { lineHeight: '1.3' }],
-
-        /* ═══ Legacy scale (kept for backward compatibility) ═══ */
-
-        /* Body Scale — 本文・説明文 */
-        /* NOTE: body-sm and body-lg are defined in the new semantic scale above */
-        'body-xs': ['13px', { lineHeight: '1.5' }],
-        'body-base': ['16px', { lineHeight: '1.6' }],
-        'body-xl': ['20px', { lineHeight: '1.5' }],
-        'body-2xl': ['24px', { lineHeight: '1.4' }],
-        'body-3xl': ['28px', { lineHeight: '1.4' }],
-        'body-4xl': ['32px', { lineHeight: '1.3' }],
-
-        /* Heading Scale — 見出し（変更なし） */
-        'heading-sm': ['21px', { lineHeight: '1.2' }],
-        'heading-base': ['24px', { lineHeight: '1.2' }],
-        'heading-lg': ['28px', { lineHeight: '1.2' }],
-        'heading-xl': ['32px', { lineHeight: '1.2' }],
-        'heading-2xl': ['40px', { lineHeight: '1.2' }],
-        'heading-3xl': ['48px', { lineHeight: '1.2' }],
-        'heading-4xl': ['56px', { lineHeight: '1.2' }],
-
-        /* Caption Scale — ラベル・タグ・メタ */
-        'caption-xs': ['11px', { lineHeight: '1.3' }],
-        'caption-sm': ['12px', { lineHeight: '1.3' }],
-        'caption-base': ['14px', { lineHeight: '1.3' }],
-        'caption-lg': ['16px', { lineHeight: '1.3' }],
-        'caption-xl': ['18px', { lineHeight: '1.3' }],
-        'caption-2xl': ['20px', { lineHeight: '1.3' }],
+        'pdf-display': ['var(--text-size-4xl)', { lineHeight: '1.1' }],
+        'pdf-headline': ['var(--text-size-3xl)', { lineHeight: '1.2' }],
+        'pdf-title': ['var(--text-size-xl)', { lineHeight: '1.25' }],
+        'pdf-body': ['var(--text-size-base)', { lineHeight: '1.6' }],
+        'pdf-body-sm': ['var(--text-size-sm)', { lineHeight: '1.5' }],
+        'pdf-label': ['var(--text-size-sm)', { lineHeight: '1.3' }],
+        'pdf-caption': ['var(--text-size-xs)', { lineHeight: '1.3' }],
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [
+    require('tailwindcss-animate'),
+    // The 8 text styles go in the components layer (before utilities), so
+    // font-semibold for emphasis / a selected state overrides the style's weight.
+    plugin(({ addBase, addComponents }) => {
+      const { base, utilities } = typeScale.toTailwind();
+      addBase(base);
+      addComponents(utilities);
+    }),
+  ],
 };

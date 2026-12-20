@@ -191,7 +191,7 @@ const SystemArchitectureDiagram: React.FC = () => {
                   x={getTextPosition(section.angle).x}
                   y={getTextPosition(section.angle).y + 15}
                   textAnchor="middle"
-                  className="text-lg font-bold fill-gray-800"
+                  className="text-body-lg fill-gray-800"
                 >
                   {section.id}.
                 </text>
@@ -201,7 +201,7 @@ const SystemArchitectureDiagram: React.FC = () => {
                   x={getTextPosition(section.angle).x}
                   y={getTextPosition(section.angle).y + 35}
                   textAnchor="middle"
-                  className="text-sm font-semibold fill-gray-800"
+                  className="text-body-sm fill-gray-800"
                 >
                   {section.title}
                 </text>
@@ -211,7 +211,7 @@ const SystemArchitectureDiagram: React.FC = () => {
                   x={getTextPosition(section.angle).x}
                   y={getTextPosition(section.angle).y + 50}
                   textAnchor="middle"
-                  className="text-xs fill-gray-600"
+                  className="text-body-sm fill-gray-600"
                 >
                   {section.subtitle}
                 </text>
@@ -232,11 +232,11 @@ const SystemArchitectureDiagram: React.FC = () => {
         {clickedSection && (
           <div className="absolute top-4 right-4 bg-white border border-gray-200 rounded-lg shadow-lg p-4 max-w-xs">
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center px-2 py-1 bg-blue-500 text-white text-xs rounded">
+              <span className="inline-flex items-center px-2 py-1 bg-blue-500 text-white text-body-sm rounded">
                 Interaction
               </span>
             </div>
-            <p className="text-sm text-gray-700">
+            <p className="text-body-sm text-gray-700">
               {sections.find(s => s.id === clickedSection)?.tooltip}
             </p>
           </div>
@@ -244,7 +244,7 @@ const SystemArchitectureDiagram: React.FC = () => {
         
         {/* 下部テキスト */}
         <div className="text-center mt-4">
-          <p className="text-sm text-gray-500">クリックで詳細表示</p>
+          <p className="text-body-sm text-gray-500">クリックで詳細表示</p>
         </div>
       </div>
     </div>

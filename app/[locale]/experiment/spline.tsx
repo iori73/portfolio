@@ -2,13 +2,12 @@
 
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { useBodyFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
+import { latinLang } from '@/src/lib/locale';
 
 const FavoriteVisuals: React.FC = () => {
   const t = useTranslations('experiment');
   const tCommon = useTranslations('common');
-  const { getBodyFontClass } = useBodyFont();
 
   return (
     <section className="w-full py-12">
@@ -28,11 +27,11 @@ const FavoriteVisuals: React.FC = () => {
 
         {/* 右カラム：テキストなど */}
         <div className="lg:col-span-6 flex flex-col gap-6">
-          <h2 className="text-headline">{t('favoriteVisuals')}</h2>
-          <p className={`text-body-lg ${getBodyFontClass()}`}>{t('favoriteVisualsDescription')}</p>
+          <h2 lang={latinLang(t('favoriteVisuals'))} className="text-headline">{t('favoriteVisuals')}</h2>
+          <p lang={latinLang(t('favoriteVisualsDescription'))} className={`text-body-lg`}>{t('favoriteVisualsDescription')}</p>
 
           <blockquote
-            className={`border-l-4 border-line-section pl-4 italic text-body-sm ${getBodyFontClass()} text-ink-tertiary`}
+            className={`border-l-4 border-line-section pl-4 italic text-body-sm text-ink-tertiary`}
           >
             {t('favoriteVisualsNote')}
           </blockquote>

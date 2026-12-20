@@ -107,8 +107,8 @@ export default function ConceptA() {
   return (
     <section id="concept-a" className="scroll-mt-20">
       <div className="mb-6 border-b border-line-section pb-4">
-        <span className="font-space-mono text-label text-ink-tertiary">Concept A</span>
-        <h2 className="text-title-lg text-ink mt-1">Growth from Grid</h2>
+        <span className="text-label text-ink-tertiary">Concept A</span>
+        <h2 lang="en" className="text-title text-ink mt-1">Growth from Grid</h2>
         <p className="text-body-sm text-ink-tertiary mt-1">
           Systematic soil — ideas bloom as seeds on Figma&apos;s canvas
         </p>
@@ -127,20 +127,20 @@ export default function ConceptA() {
         <OrganicStemsSVG />
 
         <div className="relative z-10 max-w-xl">
-          <p className="font-space-mono text-label tracking-wider uppercase text-[#A259FF]">
+          <p className="text-label text-[#A259FF]">
             Figma Plugins & Widgets
           </p>
           <h3 className="text-headline text-ink mt-3">
             Tools born from dialogue with AI
           </h3>
-          <p className="text-body-lg text-ink-secondary mt-4 leading-relaxed">
+          <p className="text-body-lg text-ink-secondary mt-4">
             18 plugins and widgets that extend Figma&apos;s capabilities — each one
             grown from a real workflow problem, shaped through conversation with
             AI, and rooted in the systematic grid of design systems.
           </p>
           <div className="mt-6 flex items-center gap-3">
             <span className="inline-block h-px w-8" style={{ backgroundColor: '#A259FF' }} />
-            <span className="font-space-mono text-caption text-ink-tertiary">
+            <span className="text-label text-ink-tertiary">
               5 Personal &middot; 13 Enterprise DS
             </span>
           </div>

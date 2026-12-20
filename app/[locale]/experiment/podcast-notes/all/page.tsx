@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import Link from 'next/link';
 import {
   Breadcrumb,
@@ -22,8 +21,6 @@ import BackToTopButton from '@/src/compositions/BackToTopButton';
 export default function AllEpisodesPage() {
   const t = useTranslations('podcastNotesPage');
   const locale = useLocale();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
 
   const [data, setData] = useState<PodcastData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -87,10 +84,10 @@ export default function AllEpisodesPage() {
 
   if (loading) {
     return (
-      <div className="font-sans my-24 md:mt-28 md:mb-16 flex items-center justify-center min-h-[60vh]">
+      <div className="my-24 md:mt-28 md:mb-16 flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-ink-tertiary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className={`text-body-lg text-ink-tertiary ${getBodyFontClass()}`}>
+          <p className={`text-body-lg text-ink-tertiary`}>
             Loading podcast data...
           </p>
         </div>
@@ -100,8 +97,8 @@ export default function AllEpisodesPage() {
 
   if (!data) {
     return (
-      <div className="font-sans my-24 md:mt-28 md:mb-16 text-center">
-        <p className={`text-body-lg text-ink-secondary ${getBodyFontClass()}`}>
+      <div className="my-24 md:mt-28 md:mb-16 text-center">
+        <p className={`text-body-lg text-ink-secondary`}>
           No data available. Run the data pipeline first.
         </p>
       </div>
@@ -109,11 +106,11 @@ export default function AllEpisodesPage() {
   }
 
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
       <BackToTopButton />
       {/* Breadcrumb */}
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-mono">
+        <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
@@ -138,10 +135,10 @@ export default function AllEpisodesPage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className={`text-display text-ink mb-2 ${getHeadingFontClass()}`}>
+      <h1 className={`text-display text-ink mb-2`}>
         {t('allEpisodesTitle')}
       </h1>
-      <p className={`text-body-lg text-ink-tertiary mb-8 ${getBodyFontClass()}`}>
+      <p className={`text-body-lg text-ink-tertiary mb-8`}>
         {filteredEpisodes.length} {t('episodesShown')}
       </p>
 
@@ -165,15 +162,15 @@ export default function AllEpisodesPage() {
                 key={ep.id}
                 episode={ep}
                 isHighlighted={false}
-                bodyFontClass={getBodyFontClass()}
-                headingFontClass={getHeadingFontClass()}
+                bodyFontClass={''}
+                headingFontClass={''}
               />
             ))}
           </div>
 
           {filteredEpisodes.length === 0 && (
             <div className="text-center py-12">
-              <p className={`text-body-lg text-ink-tertiary ${getBodyFontClass()}`}>
+              <p className={`text-body-lg text-ink-tertiary`}>
                 {t('noResults')}
               </p>
             </div>

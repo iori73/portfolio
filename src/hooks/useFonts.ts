@@ -1,71 +1,32 @@
 'use client';
 import { useLocale } from 'next-intl';
-// The locale → font-class rules live in src/cv/fontClasses.ts as pure functions
-// so the print/PDF tree (server components, no hooks) applies the same mapping.
-import { bodyFontClass, headingFontClass } from '@/src/cv/fontClasses';
 
-/**
- * Hook for responsive font sizing with optional language-specific sizes
- * @param mobileBaseClass - Font size class for mobile (English)
- * @param desktopBaseClass - Font size class for desktop (English)
- * @param mobileJpClass - Optional font size class for mobile (Japanese)
- * @param desktopJpClass - Optional font size class for desktop (Japanese)
- * @returns Tailwind classes string for responsive font sizing
+/*
+ * Type system v2 (src/design/type-scale.js): every text-* style sets its own family,
+ * weight, size, line-height and tracking, and switches to the Japanese pair through
+ * :lang(ja). So these hooks no longer add font classes on the site. They stay so that
+ * existing call sites compile; new code should not call them. The PDF tree uses
+ * src/cv/fontClasses.ts directly and is unchanged.
  */
+
+/** @deprecated the text-* style already carries the Japanese pair. Returns the EN class. */
 export const useJPFontSize = () => {
-  const locale = useLocale();
-
-  const jpFontSize = (
-    mobileBaseClass: string,
-    desktopBaseClass: string,
-    mobileJpClass?: string,
-    desktopJpClass?: string,
-  ) => {
-    if (locale === 'jp') {
-      // Use Japanese-specific classes if provided, otherwise fall back to English sizes
-      const jpMobile = mobileJpClass || mobileBaseClass;
-      const jpDesktop = desktopJpClass || desktopBaseClass;
-      return `${jpMobile} md:${jpDesktop}`;
-    }
-    return `${mobileBaseClass} md:${desktopBaseClass}`;
-  };
-
+  useLocale();
+  const jpFontSize = (mobileBaseClass: string, desktopBaseClass: string) =>
+    desktopBaseClass || mobileBaseClass;
   return { jpFontSize };
 };
 
-/**
- * Hook for getting language-appropriate body font classes
- * @returns Object with getBodyFontClass function
- */
+/** @deprecated the text-* style sets the family. Returns ''. */
 export const useBodyFont = () => {
-  const locale = useLocale();
-
-  // Body font class based on language (English: system UI font — SF Pro on Apple, Japanese: Noto Sans JP Light)
-  const getBodyFontClass = () => bodyFontClass(locale === 'jp' ? 'jp' : 'en');
-
-  // Deprecated: kept for backward compatibility
-  const getBodyFontStyle = () => {
-    return undefined;
-  };
-
+  const getBodyFontClass = () => '';
+  const getBodyFontStyle = () => undefined;
   return { getBodyFontClass, getBodyFontStyle };
 };
 
-/**
- * Hook for getting language-appropriate heading font classes
- * @returns Object with getHeadingFontClass function
- */
+/** @deprecated the text-* style sets the family. Returns ''. */
 export const useHeadingFont = () => {
-  const locale = useLocale();
-
-  // Heading font class based on language (English: default from @layer base, Japanese: Noto Sans JP Medium)
-  const getHeadingFontClass = () => headingFontClass(locale === 'jp' ? 'jp' : 'en');
-
-  // Deprecated: kept for backward compatibility
-  const getHeadingFontStyle = () => {
-    return undefined;
-  };
-
+  const getHeadingFontClass = () => '';
+  const getHeadingFontStyle = () => undefined;
   return { getHeadingFontClass, getHeadingFontStyle };
 };
-

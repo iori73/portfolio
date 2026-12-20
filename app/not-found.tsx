@@ -11,11 +11,11 @@ export default function RootNotFound() {
         <h1 className="text-display mb-4">404</h1>
         <div className="flex items-center justify-center gap-4 mb-8">
           <div className="w-px h-12 bg-ink" />
-          <p className="text-title-lg">This page could not be found.</p>
+          <p lang="en" className="text-title">This page could not be found.</p>
         </div>
         <Link
           href="/"
-          className="inline-block px-8 py-3 border-2 border-ink rounded-[40px] hover:border-transparent hover:bg-ink hover:text-white transition-all duration-300 text-body-lg font-system font-medium"
+          className="inline-block px-8 py-3 border-2 border-ink rounded-[40px] hover:border-transparent hover:bg-ink hover:text-white transition-all duration-300 text-body-lg"
         >
           Back to Home
         </Link>
