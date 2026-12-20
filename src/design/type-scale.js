@@ -15,6 +15,8 @@
 // Figma's Noto Sans JP has no 600). body-lg/body are 300 in both languages (SF / Segoe UI /
 // Roboto Light, Noto Sans JP Light), in ink: at ~18px, 400 in dark ink read heavy
 // (owner, 2026-12-20; 12-19 had tried 400). body-sm and label stay 400.
+// display and headline are 500 in both languages: at 52–81px SF 600 read too bold (owner, 2026-12-20).
+// title and below keep SF 600 in EN, so small headings still stand out from the 300 body.
 // Latin-only strings (the name "Iori Kawano", English labels like "Timeline") are English
 // on JP pages too: mark them lang="en" so they keep the EN style. Mixed lines ("Figmaで")
 // stay in the page language.
@@ -36,13 +38,13 @@ const STYLES = {
   display: {
     use: 'Home hero only — the one largest line on the site',
     family: 'sans',
-    en: { sp: step(4), pc: step(7), lh: 1.02, ls: '-0.025em', weight: 600 },
+    en: { sp: step(4), pc: step(7), lh: 1.02, ls: '-0.025em', weight: 500 },
     jp: { sp: 37, pc: 71, lh: 1.2, ls: '0', weight: 500 },
   },
   headline: {
     use: 'Page title (h1): Work, CV, a case study name',
     family: 'sans',
-    en: { sp: step(3), pc: step(5), lh: 1.08, ls: '-0.02em', weight: 600 },
+    en: { sp: step(3), pc: step(5), lh: 1.08, ls: '-0.02em', weight: 500 },
     jp: { sp: 29, pc: 46, lh: 1.3, ls: '0', weight: 500 },
   },
   title: {
