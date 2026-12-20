@@ -7,6 +7,7 @@ import { PluginData, formatUsers } from './pluginData';
 import { MoveUpRight } from 'lucide-react';
 import PluginArticleLinks from './PluginArticleLinks';
 import { readableTextColor, tint } from '@/src/lib/contrast';
+import { latinLang } from '@/src/lib/locale';
 
 interface PluginCardProps {
   plugin: PluginData;
@@ -33,7 +34,7 @@ function PluginIcon({ plugin }: { plugin: PluginData }) {
   const initial = plugin.name.charAt(0);
   return (
     <div
-      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-2 bg-white text-sm font-semibold"
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-2 bg-white text-body-sm"
       style={{
         '--tw-ring-color': plugin.accentColor,
         color: plugin.accentColor,
@@ -86,17 +87,17 @@ export default function PluginCard({ plugin }: PluginCardProps) {
           <PluginIcon plugin={plugin} />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="text-title font-semibold text-ink truncate">{plugin.name}</h3>
+              <h3 lang={latinLang(plugin.name)} className="text-subtitle text-ink truncate">{plugin.name}</h3>
               {href && (
                 <MoveUpRight className="h-4 w-4 shrink-0 text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100" />
               )}
             </div>
-            <div className="mt-0.5 flex items-center gap-1.5 font-space-mono text-caption text-ink-tertiary">
+            <div className="mt-0.5 flex items-center gap-1.5 text-label text-ink-tertiary">
               <span>{plugin.type}</span>
               {isComingSoon && (
                 <>
                   <span>·</span>
-                  <span className="rounded-full border border-line-section px-2 py-px uppercase tracking-wider">
+                  <span className="rounded-full border border-line-section px-2 py-px uppercase ">
                     {t('inReview')}
                   </span>
                 </>
@@ -117,7 +118,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
           </div>
         </div>
 
-        <p className="mt-3 text-body-sm text-ink-secondary leading-relaxed">
+        <p className="mt-3 text-body-sm text-ink-secondary">
           {plugin.description}
         </p>
 
@@ -125,7 +126,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
           {plugin.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md px-2 py-0.5 font-space-mono text-caption"
+              className="rounded-md px-2 py-0.5 text-label"
               style={{ backgroundColor: tagBg, color: tagText }}
             >
               {tag}
@@ -136,7 +137,7 @@ export default function PluginCard({ plugin }: PluginCardProps) {
         {plugin.category === 'client-ds' && (
           <div className="mt-3 flex items-center gap-1.5">
             <div className="h-px flex-1" style={{ backgroundColor: `${accent}30` }} />
-            <span className="font-space-mono text-caption text-ink-tertiary">
+            <span className="text-label text-ink-tertiary">
               {t('enterpriseDS')}
             </span>
             <div className="h-px flex-1" style={{ backgroundColor: `${accent}30` }} />

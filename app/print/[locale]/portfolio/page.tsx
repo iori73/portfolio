@@ -34,7 +34,7 @@ const TOTAL = 8;
 /** Section label in the shared caps style. */
 function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <div className="font-space-grotesk text-label font-semibold text-ink-tertiary uppercase tracking-[0.06em] mb-2">
+    <div className="font-space-grotesk text-pdf-label font-semibold text-ink-tertiary uppercase tracking-[0.06em] mb-2">
       {children}
     </div>
   );
@@ -80,16 +80,16 @@ export default async function PrintPortfolioPage({
       <PdfPage n={1} total={TOTAL} lang={lang} kicker="">
         <div className="h-full flex flex-col">
           <Kicker>{lang === 'jp' ? 'ポートフォリオ' : 'Portfolio'}</Kicker>
-          <h1 className="text-display leading-[1.05] mb-3">{personalInfo.name[lang]}</h1>
-          <p className={`text-title ${body} text-ink-secondary mb-8`}>{personalInfo.title[lang]}</p>
+          <h1 className="text-pdf-display leading-[1.05] mb-3">{personalInfo.name[lang]}</h1>
+          <p className={`text-pdf-title ${body} text-ink-secondary mb-8`}>{personalInfo.title[lang]}</p>
 
           <div className="max-w-[150mm]">
-            <p className={`text-body ${body} text-ink-secondary leading-[1.7]`}>
+            <p className={`text-pdf-body ${body} text-ink-secondary leading-[1.7]`}>
               {personalInfo.summary[lang]}
             </p>
           </div>
 
-          <div className={`text-body-sm ${body} text-ink-tertiary mt-auto`}>
+          <div className={`text-pdf-body-sm ${body} text-ink-tertiary mt-auto`}>
             <p>{personalInfo.location[lang]}</p>
             <p>
               <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>

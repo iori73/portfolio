@@ -59,7 +59,7 @@ export default function WorkSidebar({ items, ariaLabel }: { items: SidebarItem[]
               type="button"
               onClick={() => go(it.id)}
               aria-current={activeId === it.id ? 'true' : undefined}
-              className={`text-left text-body font-medium leading-snug text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeId === it.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
+              className={`text-left text-body text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeId === it.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
             >
               {it.label}
             </button>
@@ -78,7 +78,7 @@ export default function WorkSidebar({ items, ariaLabel }: { items: SidebarItem[]
                           type="button"
                           onClick={() => go(s.id)}
                           aria-current={activeSub === s.id ? 'true' : undefined}
-                          className={`text-left text-body-sm leading-snug text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeSub === s.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
+                          className={`text-left text-body-sm text-ink transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${activeSub === s.id ? 'translate-x-[3px] opacity-100' : 'opacity-50 hover:opacity-80'}`}
                         >
                           {s.label}
                         </button>
@@ -150,7 +150,7 @@ function MobileToc({ items, activeId, activeSub, go, ariaLabel }: {
             {items.map((it, i) => (
               <li key={it.id}>
                 <button type="button" onClick={() => pick(it.id)} aria-current={it.id === activeId ? 'true' : undefined}
-                  className={`flex min-h-11 w-full items-baseline gap-3 py-2 text-left text-body leading-snug text-ink ${it.id === activeId ? 'font-medium' : 'opacity-60'}`}>
+                  className={`flex min-h-11 w-full items-baseline gap-3 py-2 text-left text-body text-ink ${it.id === activeId ? 'font-semibold' : 'opacity-60'}`}>
                   <span className="w-5 shrink-0 text-body-sm tabular-nums text-ink-tertiary">{i + 1}</span>
                   <span className="min-w-0">{it.label}</span>
                 </button>
@@ -159,7 +159,7 @@ function MobileToc({ items, activeId, activeSub, go, ariaLabel }: {
                     {it.subs.map((s) => (
                       <li key={s.id}>
                         <button type="button" onClick={() => pick(s.id)} aria-current={activeSub === s.id ? 'true' : undefined}
-                          className={`min-h-11 w-full py-2 text-left text-body-sm leading-snug text-ink ${activeSub === s.id ? 'font-medium' : 'opacity-60'}`}>{s.label}</button>
+                          className={`min-h-11 w-full py-2 text-left text-body-sm text-ink ${activeSub === s.id ? 'font-semibold' : 'opacity-60'}`}>{s.label}</button>
                       </li>
                     ))}
                   </ul>
@@ -173,7 +173,7 @@ function MobileToc({ items, activeId, activeSub, go, ariaLabel }: {
         className="relative flex min-h-11 max-w-full items-center gap-2 overflow-hidden rounded-full border border-line-subtle bg-white/95 py-2 pl-3 pr-4 text-left shadow-md backdrop-blur">
         <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-ink-secondary"><path d="M2 4h12M2 8h9M2 12h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
         <span className="shrink-0 text-body-sm tabular-nums text-ink-secondary">{idx + 1} / {items.length}</span>
-        <span className="min-w-0 truncate text-body-sm font-medium text-ink">{current?.label}</span>
+        <span className="min-w-0 truncate text-body-sm font-semibold text-ink">{current?.label}</span>
         {/* how far down the page: a thin line along the bottom of the pill */}
         <span aria-hidden className="absolute bottom-0 left-0 h-[2px] bg-ink/70" style={{ width: `${progress * 100}%` }} />
       </button>

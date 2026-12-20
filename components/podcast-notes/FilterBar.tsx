@@ -37,14 +37,14 @@ export default function FilterBar({
     <>
       {/* ── Desktop sidebar ── */}
       <div className="hidden md:flex flex-col gap-1 w-[180px] shrink-0 sticky top-[calc(var(--site-header-height)+2rem)] self-start">
-        <p className="text-label text-ink-tertiary font-space-mono px-2 mb-1">Filter</p>
+        <p className="text-label text-ink-tertiary px-2 mb-1">Filter</p>
 
         {/* All */}
         <button
           onClick={() => { onTagChange(null); onClusterChange(null); }}
-          className={`flex items-center gap-2 w-full px-2 py-1.5 rounded-lg text-body font-space-mono transition-colors ${
+          className={`flex items-center gap-2 w-full px-2 py-1.5 rounded-lg text-label transition-colors ${
             isAllActive
-              ? 'bg-surface-muted font-medium text-ink'
+              ? 'bg-surface-muted font-semibold text-ink'
               : 'text-ink-tertiary hover:text-ink-secondary hover:bg-surface-muted'
           }`}
         >
@@ -63,9 +63,9 @@ export default function FilterBar({
             <button
               key={tag}
               onClick={() => onTagChange(isActive ? null : tag)}
-              className={`flex items-center gap-2 w-full px-2 py-1.5 rounded-lg text-body font-space-mono transition-colors ${
+              className={`flex items-center gap-2 w-full px-2 py-1.5 rounded-lg text-label transition-colors ${
                 isActive
-                  ? 'bg-surface-muted font-medium text-ink'
+                  ? 'bg-surface-muted font-semibold text-ink'
                   : 'text-ink-tertiary hover:text-ink-secondary hover:bg-surface-muted'
               }`}
             >
@@ -79,12 +79,12 @@ export default function FilterBar({
         })}
 
         {/* Podcast select */}
-        <p className="text-label text-ink-tertiary font-space-mono px-2 mt-4 mb-1">Podcast</p>
+        <p className="text-label text-ink-tertiary px-2 mt-4 mb-1">Podcast</p>
         <Select value={activePodcast || '__all__'} onValueChange={(v) => onPodcastChange(v === '__all__' ? null : v)}>
-          <SelectTrigger className="w-full h-auto px-2 py-1.5 rounded-lg text-body font-space-mono bg-surface-muted text-ink-secondary border-none shadow-none focus:ring-0 focus:ring-offset-0">
+          <SelectTrigger className="w-full h-auto px-2 py-1.5 rounded-lg text-label bg-surface-muted text-ink-secondary border-none shadow-none focus:ring-0 focus:ring-offset-0">
             <SelectValue placeholder="All Podcasts" />
           </SelectTrigger>
-          <SelectContent className="font-space-mono text-body border-line-subtle bg-surface shadow-sm max-w-[360px]">
+          <SelectContent className="text-label border-line-subtle bg-surface shadow-sm max-w-[360px]">
             <SelectItem value="__all__" className="text-ink-secondary focus:bg-surface-muted focus:text-ink whitespace-normal">All Podcasts</SelectItem>
             {allPodcasts.map((pod) => (
               <SelectItem key={pod} value={pod} className="text-ink-secondary focus:bg-surface-muted focus:text-ink whitespace-normal">
@@ -102,7 +102,7 @@ export default function FilterBar({
           <div className="flex flex-nowrap gap-1.5 overflow-x-auto scrollbar-hide flex-1 min-w-0">
             <button
               onClick={() => { onTagChange(null); onClusterChange(null); }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-body font-space-mono transition-colors shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-label transition-colors shrink-0 ${
                 isAllActive
                   ? 'bg-ink text-white'
                   : 'bg-surface-muted text-ink-tertiary hover:text-ink-secondary'
@@ -117,7 +117,7 @@ export default function FilterBar({
                 <button
                   key={tag}
                   onClick={() => onTagChange(isActive ? null : tag)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-body font-space-mono transition-colors shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-label transition-colors shrink-0 ${
                     isActive
                       ? 'text-white'
                       : 'bg-surface-muted text-ink-tertiary hover:text-ink-secondary'
@@ -135,10 +135,10 @@ export default function FilterBar({
           </div>
         </div>
         <Select value={activePodcast || '__all__'} onValueChange={(v) => onPodcastChange(v === '__all__' ? null : v)}>
-          <SelectTrigger className="h-auto w-full px-3 py-1.5 rounded-lg text-body font-space-mono bg-surface-muted text-ink-secondary border-none shadow-none focus:ring-0 focus:ring-offset-0">
+          <SelectTrigger className="h-auto w-full px-3 py-1.5 rounded-lg text-label bg-surface-muted text-ink-secondary border-none shadow-none focus:ring-0 focus:ring-offset-0">
             <SelectValue placeholder="All Podcasts" />
           </SelectTrigger>
-          <SelectContent className="font-space-mono text-body border-line-subtle bg-surface shadow-sm max-w-[calc(100vw-2rem)]">
+          <SelectContent className="text-label border-line-subtle bg-surface shadow-sm max-w-[calc(100vw-2rem)]">
             <SelectItem value="__all__" className="text-ink-secondary focus:bg-surface-muted focus:text-ink whitespace-normal">All Podcasts</SelectItem>
             {allPodcasts.map((pod) => (
               <SelectItem key={pod} value={pod} className="text-ink-secondary focus:bg-surface-muted focus:text-ink whitespace-normal">

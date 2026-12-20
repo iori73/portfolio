@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Clock } from 'lucide-react';
 import { useParams } from 'next/navigation';
@@ -57,10 +56,8 @@ export default function EpisodeDetailPage() {
   const locale = useLocale();
   const params = useParams();
   const episodeId = params?.id as string;
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
-  const bodyFontClass = getBodyFontClass();
-  const headingFontClass = getHeadingFontClass();
+  const bodyFontClass = '';
+  const headingFontClass = '';
 
   const [detail, setDetail] = useState<EpisodeDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -135,7 +132,7 @@ export default function EpisodeDetailPage() {
 
   if (loading) {
     return (
-      <div className="font-sans my-24 md:mt-28 md:mb-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
+      <div className="my-24 md:mt-28 md:mb-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
         <div className="text-center">
           <div className="w-8 h-8 border-2 border-ink-tertiary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className={`text-body-lg text-ink-tertiary ${bodyFontClass}`}>
@@ -148,13 +145,13 @@ export default function EpisodeDetailPage() {
 
   if (!detail) {
     return (
-      <div className="font-sans my-24 md:mt-28 md:mb-16 text-center">
+      <div className="my-24 md:mt-28 md:mb-16 text-center">
         <p className={`text-body-lg text-ink-secondary mb-4 ${bodyFontClass}`}>
           {t('episodeNotFound')}
         </p>
         <Link
           href={`/${locale}/experiment/podcast-notes/all`}
-          className="text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors"
+          className="text-label text-ink-tertiary hover:text-ink-secondary transition-colors"
         >
           {t('backToAllEpisodes')}
         </Link>
@@ -163,12 +160,12 @@ export default function EpisodeDetailPage() {
   }
 
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
       <BackToTopButton />
 
       {/* Breadcrumb */}
       <Breadcrumb className="mb-8">
-        <BreadcrumbList className="text-body font-space-mono">
+        <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
@@ -196,7 +193,7 @@ export default function EpisodeDetailPage() {
       {/* Back link */}
       <Link
         href={`/${locale}/experiment/podcast-notes/all`}
-        className="inline-flex items-center gap-1.5 text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors mb-8"
+        className="inline-flex items-center gap-1.5 text-label text-ink-tertiary hover:text-ink-secondary transition-colors mb-8"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         {t('backToAllEpisodes')}
@@ -216,7 +213,7 @@ export default function EpisodeDetailPage() {
             style={{ backgroundColor: getCategoryTagStyle(detail.category, detail.categoryColor).backgroundColor }}
           >
             <span
-              className="text-title-lg"
+              className="text-title"
               style={{ color: getCategoryTagStyle(detail.category, detail.categoryColor).color }}
             >
               {detail.podcast.charAt(0)}
@@ -224,17 +221,17 @@ export default function EpisodeDetailPage() {
           </div>
         )}
         <div className="flex-1 min-w-0">
-          <h1 className={`text-title-lg md:text-headline text-ink mb-2 ${headingFontClass}`}>
+          <h1 className={`text-headline text-ink mb-2 ${headingFontClass}`}>
             {detail.title}
           </h1>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-space-mono text-body-sm text-ink-tertiary">
+            <span className="text-label text-ink-tertiary">
               {detail.podcast}
             </span>
             {detail.date && (
               <>
                 <span className="text-ink-tertiary">·</span>
-                <span className="font-space-mono text-body-sm text-ink-tertiary">
+                <span className="text-label text-ink-tertiary">
                   {detail.date}
                 </span>
               </>
@@ -242,7 +239,7 @@ export default function EpisodeDetailPage() {
             {detail.durationMinutes > 0 && (
               <>
                 <span className="text-ink-tertiary">·</span>
-                <span className="inline-flex items-center gap-1 font-space-mono text-body-sm text-ink-tertiary">
+                <span className="inline-flex items-center gap-1 text-label text-ink-tertiary">
                   <Clock className="w-3.5 h-3.5" />
                   {formatDuration(detail.durationMinutes)}
                 </span>
@@ -262,7 +259,7 @@ export default function EpisodeDetailPage() {
                 href={detail.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-body-sm font-space-mono text-ink-tertiary hover:text-ink-secondary transition-colors"
+                className="inline-flex items-center gap-1.5 text-label text-ink-tertiary hover:text-ink-secondary transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 Listen on Spotify
@@ -286,14 +283,14 @@ export default function EpisodeDetailPage() {
       {detail.summary && (
         <section className="mb-8">
           <div className="flex items-baseline gap-3 mb-4">
-            <h2 className={`text-title-lg text-ink ${headingFontClass}`}>
+            <h2 className={`text-title text-ink ${headingFontClass}`}>
               {t('summarySection')}
             </h2>
-            <span className="font-space-mono text-caption text-ink-tertiary">
+            <span className="text-label text-ink-tertiary">
               {t('autoSummarizedLabel')}
             </span>
           </div>
-          <p className={`text-body-lg text-ink-secondary leading-relaxed ${bodyFontClass}`}>
+          <p className={`text-body-lg text-ink-secondary ${bodyFontClass}`}>
             {detail.summary}
           </p>
         </section>
@@ -303,10 +300,10 @@ export default function EpisodeDetailPage() {
       {detail.keyLearnings.length > 0 && (
         <section className="mb-8">
           <div className="flex items-baseline gap-3 mb-4">
-            <h2 className={`text-title-lg text-ink ${headingFontClass}`}>
+            <h2 className={`text-title text-ink ${headingFontClass}`}>
               {t('keyPointsSection')}
             </h2>
-            <span className="font-space-mono text-caption text-ink-tertiary">
+            <span className="text-label text-ink-tertiary">
               {t('autoSummarizedLabel')}
             </span>
           </div>
@@ -330,7 +327,7 @@ export default function EpisodeDetailPage() {
       {/* Chapters */}
       {detail.chapters.length > 0 && (
         <section className="mb-8">
-          <h2 className={`text-title-lg text-ink mb-4 ${headingFontClass}`}>
+          <h2 className={`text-title text-ink mb-4 ${headingFontClass}`}>
             {t('chaptersSection')}
           </h2>
           <div className="space-y-0">
@@ -341,7 +338,7 @@ export default function EpisodeDetailPage() {
                   i < detail.chapters.length - 1 ? 'border-b border-line-subtle' : ''
                 }`}
               >
-                <span className="font-space-mono text-body-sm text-ink-tertiary shrink-0 w-14 tabular-nums">
+                <span className="text-label text-ink-tertiary shrink-0 w-14 tabular-nums">
                   {chapter.timestamp}
                 </span>
                 <span className={`text-body text-ink-secondary ${bodyFontClass}`}>
@@ -357,7 +354,7 @@ export default function EpisodeDetailPage() {
       {relatedEpisodes.length > 0 && (
         <section className="mt-12">
           <hr className="border-line-section mb-8" />
-          <h2 className={`text-title-lg text-ink mb-6 ${headingFontClass}`}>
+          <h2 className={`text-title text-ink mb-6 ${headingFontClass}`}>
             {t('relatedEpisodesSection')}
           </h2>
           <div className="flex flex-col gap-3">

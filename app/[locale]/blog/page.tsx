@@ -2,8 +2,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { useJPFontSize, useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
+import { latinLang } from '@/src/lib/locale';
 
 // RSS の本文から HTML タグを除く。1回の置換では `<scr<b>ipt>` のような入れ子が残るので、
 // 変化がなくなるまで繰り返し、最後に残った < > も落とす（CodeQL js/incomplete-multi-character-sanitization）。
@@ -38,9 +38,6 @@ interface MediumStory {
 
 export default function BlogPage() {
   const t = useTranslations('common');
-  const { jpFontSize } = useJPFontSize();
-  const { getBodyFontClass, getBodyFontStyle } = useBodyFont();
-  const { getHeadingFontClass, getHeadingFontStyle } = useHeadingFont();
 
   // ----------------------
   // note記事
@@ -131,23 +128,20 @@ export default function BlogPage() {
           <img src={thumbnail} alt={title} className="w-full aspect-video object-cover" />
         ) : (
           <div className="w-full aspect-video bg-surface-muted flex items-center justify-center rounded-sm">
-            <span className="font-space-mono text-caption-lg text-ink-tertiary px-4 text-center line-clamp-3">
+            <span className="text-label text-ink-tertiary px-4 text-center line-clamp-3">
               {title}
             </span>
           </div>
         )}
         <div className="article-text flex flex-col gap-1.5 md:gap-2 py-1">
-          <p className={`article-date ${jpFontSize('text-caption-lg', 'text-caption-xl')}`}>{formatDate(pubDate)}</p>
+          <p className={`article-date text-label`}>{formatDate(pubDate)}</p>
           <h3
-            className={`article-title text-body-lg ${getHeadingFontClass()} line-clamp-4 md:line-clamp-none`}
+            className={`article-title text-body-lg line-clamp-4 md:line-clamp-none`}
           >
             {title}
           </h3>
           <p
-            className={`article-desc ${getBodyFontClass()} tracking-[0.2px] ${jpFontSize(
-              'text-body-sm',
-              'text-body-base',
-            )} line-clamp-4`}
+            className={`article-desc text-body line-clamp-4`}
           >
             {stripTags(description).replace('続きをみる', '').trim()}
           </p>
@@ -183,13 +177,10 @@ export default function BlogPage() {
         )}
         {/* テキスト */}
         <div className="flex flex-col md:flex-1 gap-2 md:gap-4">
-          <p className={`text-ink ${jpFontSize('text-caption-xl', 'text-caption-2xl')}`}>{formatDate(pubDate)}</p>
-          <h3 className={`article-title text-ink text-title-sm ${getHeadingFontClass()}`}>{title}</h3>
+          <p className={`text-ink text-label`}>{formatDate(pubDate)}</p>
+          <h3 lang={latinLang(title)} className={`article-title text-ink text-subtitle`}>{title}</h3>
           <p
-            className={`text-ink ${getBodyFontClass()} tracking-[0.2px] ${jpFontSize(
-              'text-body-sm',
-              'text-body-base',
-            )}`}
+            className={`text-ink text-body`}
           >
             {summary}
           </p>
@@ -206,7 +197,7 @@ export default function BlogPage() {
       {/* -------------- noteセクション -------------- */}
       <div className="note__container">
         <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-          <h2 className="text-headline mb-2">note</h2>
+          <h2 lang="en" className="text-headline mb-2">note</h2>
         </section>
 
         {/* 記事一覧 */}
@@ -240,7 +231,7 @@ export default function BlogPage() {
         {/* コンテンツ */}
         <div className="medium__container relative pb-4 md:pb-16">
           <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-            <h2 className="text-ink text-headline mb-2">Medium</h2>
+            <h2 lang="en" className="text-ink text-headline mb-2">Medium</h2>
           </section>
 
           {/* medium記事一覧 */}

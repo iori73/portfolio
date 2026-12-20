@@ -1169,3 +1169,18 @@ JP で 16px、デッキで 138px あふれた。
 - Cause: the tooltip added the English line whenever an English entry existed. It never asked whether the title was already English.
 - Fix: one function decides what is shown (`titleLines`): an English title is shown once, clean; a Japanese title that already contains its English title shows only the English part on /en; the check script fails on a title shown twice or edition text in a shown title.
 - Next time: when adding a translation line, check the case where the original is already in the target language, and list every case in the data before showing the owner.
+
+### [2026-12-20] A plugin's text styles silently beat font-semibold
+- What happened: the 8 text styles were added with addUtilities. Plugin utilities come after Tailwind's own, so every `text-* font-semibold` rendered at the style's weight: emphasis and "selected" states vanished site-wide. The build, lint and tsc all passed.
+- Fix: add the styles with addComponents (before utilities) and write the JP pair as `:where(:lang(ja))` so it keeps the same specificity. Base rules that pair by language use `:where(h1…):lang(ja)` for the same reason.
+- Next time: after wiring any style system, measure a computed style where two classes compete (weight + style), not only the style alone.
+
+### [2026-12-20] A migration codemod that maps old names to new ones must not run twice
+- What happened: the old `text-title` (24px) maps to the new `subtitle`, and the old `title-lg` to the new `title`. Re-running the codemod to reach one more folder turned every new `text-title` into `subtitle` again (58 places), and dropped weight classes I had added by hand.
+- Fix: rebuilt the expected result from HEAD in a scratch copy, aligned the token sequences, restored them. The codemod now refuses to run once tailwind.config.js uses type-scale.js.
+- Next time: when old and new names overlap, make the codemod refuse a second run before the first run, and snapshot (commit) before any re-run.
+
+### [2026-12-20] Giving body a text style changes everything that inherits, including the PDF and illustrations
+- What happened: `body { @apply text-body }` made unstyled text 17px / 1.6 (JP 1.85, Noto). The PDF tree loads globals.css too, and the mini Figma cards overflowed on JP.
+- Fix: `.pdf-doc` resets what it inherits; global heading/strong rules skip `.pdf-doc *`; illustrations get `type-exempt`. Checked by building HEAD in a temp worktree and comparing the print routes (computed styles of 896 elements + every PDF page as pixels) and the illustration text (key-matched by page, class and text).
+- Next time: for a global type change, compare against a HEAD build, not production (print routes need ENABLE_PRINT_ROUTES=1), and match elements by key, not by index.

@@ -2,28 +2,27 @@
 import React, { useEffect, useState } from 'react';
 import { cvData, WorkExperience, WorkProject, Education, SkillCategory, Project } from '@/src/data/cvData';
 import { useLocale, useTranslations } from 'next-intl';
-import { useHeadingFont, useBodyFont } from '@/src/hooks/useFonts';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 // 日付整形と detail ブロックの組み立ては print（PDF）側と共有する。
 // ここで再定義すると両者がサイレントに乖離するため src/cv/* を参照すること。
 import { formatDateRange, formatProjectPeriod } from '@/src/cv/format';
 import { buildProjectBlocks } from '@/src/cv/selectors';
+import { latinLang } from '@/src/lib/locale';
 
 // 案件カード。detail があれば展開可能、なければ静的表示
 const WorkProjectCard: React.FC<{ project: WorkProject; lang: 'en' | 'jp' }> = ({ project, lang }) => {
   const t = useTranslations('cv');
-  const { getBodyFontClass } = useBodyFont();
   const [open, setOpen] = useState(false);
 
   // 案件カードの本文は職務サマリー（text-body）の一段下。実機で両者が同じ大きさに
   // 見えて入れ子が読めなかったため、サイズで従属関係を出す。
-  const bodyClass = `text-body-sm ${getBodyFontClass()} text-ink-secondary leading-[1.6]`;
+  const bodyClass = `text-body-sm text-ink-secondary `;
   const meta = (
     <div className="flex items-baseline gap-3">
-      <span className="font-space-mono text-label font-semibold text-ink uppercase tracking-caps">
+      <span className="text-label text-ink">
         {project.label[lang]}
       </span>
-      <span className="font-space-mono text-caption text-ink-tertiary">
+      <span className="text-label text-ink-tertiary">
         {formatProjectPeriod(project.period, lang)}
       </span>
     </div>
@@ -66,7 +65,7 @@ const WorkProjectCard: React.FC<{ project: WorkProject; lang: 'en' | 'jp' }> = (
         <div className="flex flex-col gap-4 pt-4 pb-2">
           {blocks.map(({ labelKey, items }) => (
             <div key={labelKey} className="flex flex-col gap-1.5">
-              <h4 className="font-space-mono text-label font-semibold text-ink-tertiary uppercase tracking-[0.06em]">
+              <h4 className="text-label text-ink-tertiary">
                 {t(labelKey)}
               </h4>
               <ul className="flex flex-col gap-1.5">
@@ -89,29 +88,28 @@ const WorkProjectCard: React.FC<{ project: WorkProject; lang: 'en' | 'jp' }> = (
 
 // 職歴アイテムコンポーネント
 const WorkExperienceItem: React.FC<{ work: WorkExperience; lang: 'en' | 'jp' }> = ({ work, lang }) => {
-  const { getBodyFontClass } = useBodyFont();
 
   return (
     <div className="flex flex-col gap-6">
       {/* 会社ヘッダー */}
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
         <div className="flex-1">
-          <h3 className="text-title-lg">
+          <h3 className="text-title">
             {work.position[lang]}
             {work.employmentType && (
               <span className="text-ink-tertiary"> ({work.employmentType[lang]})</span>
             )}
           </h3>
-          <p className={`text-body-lg ${getBodyFontClass()} text-ink-secondary`}>{work.company[lang]}</p>
-          <p className={`text-body ${getBodyFontClass()} text-ink-tertiary`}>{work.location[lang]}</p>
+          <p lang={latinLang(work.company[lang])} className={`text-body-lg text-ink-secondary`}>{work.company[lang]}</p>
+          <p lang={latinLang(work.location[lang])} className={`text-body text-ink-tertiary`}>{work.location[lang]}</p>
         </div>
-        <p className="text-body-sm font-space-mono text-ink-tertiary shrink-0 pt-1">
+        <p className="text-label text-ink-tertiary shrink-0 pt-1">
           {formatDateRange(work.startDate, work.endDate, lang)}
         </p>
       </div>
 
       {/* サマリー */}
-      <p className={`text-body ${getBodyFontClass()} text-ink-secondary leading-[1.6]`}>{work.summary[lang]}</p>
+      <p lang={latinLang(work.summary[lang])} className={`text-body text-ink-secondary `}>{work.summary[lang]}</p>
 
       {/* プロジェクトカード一覧 */}
       {work.projects && work.projects.length > 0 && (
@@ -128,7 +126,7 @@ const WorkExperienceItem: React.FC<{ work: WorkExperience; lang: 'en' | 'jp' }> 
           {work.technologies.map((tech) => (
             <span
               key={tech}
-              className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+              className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
             >
               {tech}
             </span>
@@ -141,26 +139,25 @@ const WorkExperienceItem: React.FC<{ work: WorkExperience; lang: 'en' | 'jp' }> 
 
 // 学歴アイテムコンポーネント
 const EducationItem: React.FC<{ education: Education; lang: 'en' | 'jp' }> = ({ education, lang }) => {
-  const { getBodyFontClass } = useBodyFont();
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
         <div className="flex-1">
-          <h3 className="text-title-lg">
+          <h3 className="text-title">
             {lang === 'en'
               ? `${education.degree.en} in ${education.field.en}`
               : `${education.field.jp} 卒業（${education.degree.jp}）`}
           </h3>
-          <p className={`text-body-lg ${getBodyFontClass()}`}>
+          <p className={`text-body-lg`}>
             {education.institution[lang]}
           </p>
           {education.description && (
-            <p className={`text-body ${getBodyFontClass()}`}>
+            <p className={`text-body`}>
               {education.description[lang]}
             </p>
           )}
         </div>
-        <p className="text-body-sm font-space-mono">
+        <p className="text-label">
           {formatDateRange(education.startDate, education.endDate, lang)}
         </p>
       </div>
@@ -172,12 +169,12 @@ const EducationItem: React.FC<{ education: Education; lang: 'en' | 'jp' }> = ({ 
 const SkillCategoryItem: React.FC<{ category: SkillCategory; lang: 'en' | 'jp' }> = ({ category, lang }) => {
   return (
     <div className="flex flex-col gap-4">
-      <h3 className="text-title-lg">{category.category[lang]}</h3>
+      <h3 lang={latinLang(category.category[lang])} className="text-title">{category.category[lang]}</h3>
       <div className="flex flex-wrap gap-2">
         {category.items.map((item) => (
           <span
             key={item.en}
-            className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+            className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
           >
             {item[lang]}
           </span>
@@ -190,17 +187,16 @@ const SkillCategoryItem: React.FC<{ category: SkillCategory; lang: 'en' | 'jp' }
 // プロジェクトアイテムコンポーネント
 const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ project, lang }) => {
   const t = useTranslations('cv');
-  const { getBodyFontClass } = useBodyFont();
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
-        <h3 className="text-title-lg">{project.title[lang]}</h3>
-        <p className="text-body-sm font-space-mono">
+        <h3 lang={latinLang(project.title[lang])} className="text-title">{project.title[lang]}</h3>
+        <p className="text-label">
           {project.period[lang]}
         </p>
       </div>
-      <p className={`text-body ${getBodyFontClass()}`}>
+      <p className={`text-body`}>
         {project.description[lang]}
       </p>
       {project.technologies && (
@@ -208,7 +204,7 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+              className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
             >
               {tech}
             </span>
@@ -220,7 +216,7 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
-          className={`text-body ${getBodyFontClass()} hover:opacity-80`}
+          className={`text-body hover:opacity-80`}
         >
           {t('viewProject')} →
         </a>
@@ -257,24 +253,22 @@ export default function CVPage() {
   }, []);
 
   const lang = locale as 'en' | 'jp';
-  const { getHeadingFontClass } = useHeadingFont();
-  const { getBodyFontClass } = useBodyFont();
 
   return (
     <div className="w-full flex flex-col gap-16 my-24 md:mt-28 md:mb-16">
       {/* ========== 基本情報セクション ========== */}
       <section className="pt-4 md:pt-16 pb-4 md:pb-16">
         <div className="flex flex-col gap-4">
-          <h1 className={`text-display font-semibold ${getHeadingFontClass()}`}>
+          <h1 lang={latinLang(cvData.personalInfo.name[lang])} className="text-display">
             {cvData.personalInfo.name[lang]}
           </h1>
-          <p className={`text-body-lg ${getBodyFontClass()}`}>
+          <p className={`text-body-lg`}>
             {cvData.personalInfo.title[lang]}
           </p>
-          <p className={`text-body ${getBodyFontClass()}`}>
+          <p className={`text-body`}>
             {cvData.personalInfo.location[lang]}
           </p>
-          <p className={`text-body ${getBodyFontClass()}`}>
+          <p className={`text-body`}>
             {cvData.personalInfo.summary[lang]}
           </p>
           {/* The PDF is generated by `pnpm generate:pdf` from this same cvData and
@@ -286,7 +280,7 @@ export default function CVPage() {
             href={RESUME_DRIVE_URL[lang]}
             target="_blank"
             rel="noopener noreferrer"
-            className={`self-start mt-2 inline-flex items-center gap-2 rounded-lg border border-line-section px-4 py-2 text-body ${getBodyFontClass()} text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink`}
+            className={`self-start mt-2 inline-flex items-center gap-2 rounded-lg border border-line-section px-4 py-2 text-body text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink`}
           >
             {t('downloadPdf')}
             <span aria-hidden="true">↗</span>
@@ -296,7 +290,7 @@ export default function CVPage() {
 
       {/* ========== 職歴セクション ========== */}
       <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-        <h2 className="text-headline mb-8">{t('workExperience')}</h2>
+        <h2 lang={latinLang(t('workExperience'))} className="text-headline mb-8">{t('workExperience')}</h2>
         <div className="flex flex-col gap-12">
           {cvData.workExperience.map((work) => (
             <WorkExperienceItem key={work.id} work={work} lang={lang} />
@@ -306,7 +300,7 @@ export default function CVPage() {
 
       {/* ========== 学歴セクション ========== */}
       <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-        <h2 className="text-headline mb-8">{t('education')}</h2>
+        <h2 lang={latinLang(t('education'))} className="text-headline mb-8">{t('education')}</h2>
         <div className="flex flex-col gap-12">
           {cvData.education.map((edu) => (
             <EducationItem key={edu.id} education={edu} lang={lang} />
@@ -316,7 +310,7 @@ export default function CVPage() {
 
       {/* ========== スキルセクション ========== */}
       <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-        <h2 className="text-headline mb-8">{t('skills')}</h2>
+        <h2 lang={latinLang(t('skills'))} className="text-headline mb-8">{t('skills')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {cvData.skills.map((skillCategory, index) => (
             <SkillCategoryItem key={index} category={skillCategory} lang={lang} />
@@ -326,7 +320,7 @@ export default function CVPage() {
 
       {/* ========== プロジェクトセクション ========== */}
       <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-        <h2 className="text-headline mb-8">{t('projects')}</h2>
+        <h2 lang={latinLang(t('projects'))} className="text-headline mb-8">{t('projects')}</h2>
         <div className="flex flex-col gap-12">
           {cvData.projects
             .filter((project) => !project.hidden)
@@ -339,12 +333,12 @@ export default function CVPage() {
       {/* ========== LinkedInセクション（オプション） ========== */}
       {linkedInData && (
         <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-          <h2 className="text-headline mb-8">{t('linkedIn')}</h2>
+          <h2 lang={latinLang(t('linkedIn'))} className="text-headline mb-8">{t('linkedIn')}</h2>
           <a
             href={linkedInData.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-block py-3 break-all text-body ${getBodyFontClass()} hover:opacity-80`}
+            className={`inline-block py-3 break-all text-body hover:opacity-80`}
           >
             {linkedInData.profileUrl} →
           </a>

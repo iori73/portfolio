@@ -27,8 +27,8 @@ export default function ProcessDiagram({ steps, lang }: Props) {
               <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-surface-muted flex items-center justify-center mb-3 text-ink-secondary">
                 <Icon className="size-7 md:size-8 shrink-0" strokeWidth={1.5} aria-hidden />
               </div>
-              <span className="font-space-mono text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
-              <span className={`text-body text-ink whitespace-nowrap ${lang === 'jp' ? 'font-noto-sans-jp font-medium' : 'font-space-mono font-semibold'}`}>
+              <span className="text-label text-ink-tertiary">{String(i + 1).padStart(2, '0')}</span>
+              <span lang={lang === 'jp' ? 'ja' : 'en'} className="text-label text-ink whitespace-nowrap">
                 {step.label[lang]}
               </span>
             </li>

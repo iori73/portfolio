@@ -10,13 +10,13 @@ const InterestsVisualization = dynamic(() => import('./InterestsVisualization'),
   ssr: false,
   loading: () => <div className="w-4/5 mx-auto aspect-square" aria-hidden />,
 });
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
+import { latinLang } from '@/src/lib/locale';
 
 // Section label: Space Mono uppercase with top border
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="font-space-mono text-label font-semibold text-ink-tertiary uppercase tracking-[0.04em] mt-24 mb-6 border-t border-line-section pt-6">
+    <div className="text-label text-ink-tertiary mt-24 mb-6 border-t border-line-section pt-6">
       {children}
     </div>
   );
@@ -25,11 +25,9 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 const AboutPage: React.FC = () => {
   const t = useTranslations('about');
   const locale = useLocale() as 'en' | 'jp';
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
 
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
 
       {/* ── Hero ── */}
       <section className="pb-4">
@@ -49,10 +47,10 @@ const AboutPage: React.FC = () => {
 
           {/* Heading + bilingual description */}
           <div className="flex-1">
-            <h1 className={`text-headline mb-6 ${getHeadingFontClass()}`}>About</h1>
+            <h1 lang="en" className={`text-headline mb-6`}>About</h1>
             <div>
-              <p className={`text-body-lg ${getBodyFontClass()} mb-4`}>{t('description1')}</p>
-              <p className={`text-body-lg ${getBodyFontClass()}`}>{t('description2')}</p>
+              <p lang={latinLang(t('description1'))} className={`text-body-lg mb-4`}>{t('description1')}</p>
+              <p lang={latinLang(t('description2'))} className={`text-body-lg`}>{t('description2')}</p>
             </div>
 
             {/* 経歴・スキルは /cv が唯一のソース（cvData）。ここに同じものを並べると
@@ -66,7 +64,7 @@ const AboutPage: React.FC = () => {
 
       {/* ── My Interests ── */}
       <SectionLabel>{t('myInterests')}</SectionLabel>
-      <p className={`text-body-lg ${getBodyFontClass()} mb-8`}>
+      <p className={`text-body-lg mb-8`}>
         {t('interestsDescription')}
       </p>
       <InterestsVisualization />

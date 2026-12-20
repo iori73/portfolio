@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Slider } from '@/components/ui/slider';
 import { useTranslations } from 'next-intl';
+import { latinLang } from '@/src/lib/locale';
 
 interface BeforeAfterComparisonProps {
   beforeImage: string;
@@ -61,7 +62,7 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
     return (
       <div className="w-full">
         <div className="mb-4 text-center">
-          <p className="text-body-sm md:text-body-lg font-system text-gray-600 mb-2">
+          <p className="text-body-lg text-gray-600 mb-2">
             {t('beforeAfterComparison') || 'Drag the slider to compare'}
           </p>
         </div>
@@ -129,12 +130,12 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-caption-xs font-semibold mb-1">{defaultBeforeLabel}</p>
-                  <p className="text-caption-xs opacity-90">{beforeDescription}</p>
+                  <p className="text-label mb-1">{defaultBeforeLabel}</p>
+                  <p className="text-label opacity-90">{beforeDescription}</p>
                 </div>
                 <div>
-                  <p className="text-caption-xs font-semibold mb-1">{defaultAfterLabel}</p>
-                  <p className="text-caption-xs opacity-90">{afterDescription}</p>
+                  <p className="text-label mb-1">{defaultAfterLabel}</p>
+                  <p className="text-label opacity-90">{afterDescription}</p>
                 </div>
               </div>
             </div>
@@ -164,10 +165,10 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
       <div className="w-full">
         <Tabs defaultValue="before" className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-4">
-            <TabsTrigger value="before" className="text-body-sm md:text-body-sm">
+            <TabsTrigger value="before" className="text-body-sm">
               {defaultBeforeLabel}
             </TabsTrigger>
-            <TabsTrigger value="after" className="text-body-sm md:text-body-sm">
+            <TabsTrigger value="after" className="text-body-sm">
               {defaultAfterLabel}
             </TabsTrigger>
           </TabsList>
@@ -178,7 +179,7 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
               </div>
               {beforeDescription && (
                 <div className="p-4 bg-red-50 border-t border-red-200">
-                  <p className="text-body-xs text-gray-700">{beforeDescription}</p>
+                  <p lang={latinLang(beforeDescription)} className="text-body-sm text-gray-700">{beforeDescription}</p>
                 </div>
               )}
             </div>
@@ -190,7 +191,7 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
               </div>
               {afterDescription && (
                 <div className="p-4 bg-green-50 border-t border-green-200">
-                  <p className="text-body-xs text-gray-700">{afterDescription}</p>
+                  <p lang={latinLang(afterDescription)} className="text-body-sm text-gray-700">{afterDescription}</p>
                 </div>
               )}
             </div>
@@ -211,7 +212,7 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
           </div>
           {beforeDescription && (
             <div className="p-4 bg-red-50 border-t border-red-200">
-              <p className="text-body-xs text-gray-700">{beforeDescription}</p>
+              <p lang={latinLang(beforeDescription)} className="text-body-sm text-gray-700">{beforeDescription}</p>
             </div>
           )}
         </div>
@@ -223,7 +224,7 @@ const BeforeAfterComparison: React.FC<BeforeAfterComparisonProps> = ({
           </div>
           {afterDescription && (
             <div className="p-4 bg-green-50 border-t border-green-200">
-              <p className="text-body-xs text-gray-700">{afterDescription}</p>
+              <p lang={latinLang(afterDescription)} className="text-body-sm text-gray-700">{afterDescription}</p>
             </div>
           )}
         </div>
