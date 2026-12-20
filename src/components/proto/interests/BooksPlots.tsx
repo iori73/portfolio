@@ -19,6 +19,7 @@ import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
 import { layer, isVectorMode, makeCanvas, makePath, VecCanvas } from './vectorCanvas';
 import { BOOKS_ARE_SAMPLE, bookData, type Book, type BookData, type BookStatus, type Genre } from './data/books';
+import { latinLang } from '@/src/lib/locale';
 
 /* ------------------------------------------------------------------ vocabulary */
 
@@ -593,7 +594,7 @@ function Plot({ genre, books, hover, setHover, en, unit }: {
       {/* one line: the genre and how many books it holds; read / reading show in the trees themselves (owner: 数字が多すぎ…冊数はジャンルの右横に) */}
       <figcaption className="flex min-w-0 items-baseline gap-2">
         {/* the name may wrap in a narrow column (e.g. "Relationships" at 320px), so the count never pushes the page sideways */}
-        <span className="min-w-0 break-words text-body font-medium text-ink">{en ? G.en : G.jp}</span>
+        <span lang={latinLang(en ? G.en : G.jp)} className="min-w-0 break-words text-body text-ink">{en ? G.en : G.jp}</span>
         {/* on a phone the column is too narrow for the English name too: show the name and the count only */}
         {!en && <span className="hidden truncate text-body-sm text-ink-tertiary sm:inline">{G.en}</span>}
         <span className="shrink-0 text-body-sm tabular-nums text-ink-secondary">{/* the number alone reads as the count here (one tree per book); the unit stays for screen readers (owner: 数字だけでも伝わる) */}{books.length}<span className="sr-only">{en ? (books.length === 1 ? ' book' : ' books') : '冊'}</span></span>
@@ -623,11 +624,11 @@ function Plot({ genre, books, hover, setHover, en, unit }: {
               {(() => {
                 const tl = titleLines(b, en);
                 return (<>
-                  <p className="text-body-sm font-medium leading-relaxed">{tl.main}</p>
-                  {tl.sub && <p className="text-body-sm leading-relaxed text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
+                  <p lang={latinLang(tl.main)} className="text-body-sm">{tl.main}</p>
+                  {tl.sub && <p className="text-body-sm text-white/80">{tl.label && <span className="text-white/60">{tl.label}: </span>}<i>{tl.sub}</i></p>}
                 </>);
               })()}
-              {b.author && <p className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
+              {b.author && <p lang={latinLang(en ? enAuthorFor(b.author) : b.author)} className="text-body-sm text-white/80">{en ? enAuthorFor(b.author) : b.author}</p>}
               <p className="mt-1 text-body-sm text-white/80">{genres}{b.pages ? (en ? ` · ${b.pages} pages` : ` · ${b.pages}ページ`) : ''} · {en ? STATUS[b.status].en : STATUS[b.status].jp}{progressFor(b) !== null && b.status !== 'Read' ? ` ${Math.round((progressFor(b) as number) * 100)}%` : ''}</p>
               <p className="text-body-sm text-white/60">{b.status === 'Read' && b.date !== b.added ? `${en ? 'Finished' : '読了'} ${b.date}` : `${en ? 'Added' : '追加'} ${b.added}`}</p>
             </Bubble>
@@ -733,7 +734,7 @@ export function GenreKey({ en, view = null }: {
       {legend.map((k) => (
         <li key={k} className="grid justify-items-center gap-0.5 text-center sm:min-w-[68px]" aria-hidden={(fade.get(k) ?? 1) < 0.3 || undefined}>
           <Mini genre={k} days={maxDays()} Rmax={18} size={40} label={GENRES[k].en} />
-          <span className="text-[14px] leading-tight text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
+          <span lang={latinLang(en ? GENRES[k].en : GENRES[k].jp)} className="text-body-sm text-ink-secondary sm:whitespace-nowrap">{en ? GENRES[k].en : GENRES[k].jp}</span>
         </li>
       ))}
     </ul>
@@ -754,14 +755,15 @@ function Legend({ en }: { en: boolean }) {
     <div className="grid min-w-0 items-start gap-x-8 gap-y-8 text-body-sm text-ink md:grid-cols-3 [&>div]:border-t [&>div]:border-line-subtle [&>div]:pt-4">
       {/* the first thing the text explains is the crown: shape and colour = genre, so the same genre key as the home hero leads (owner 12-19) */}
       <div className="grid gap-3 md:col-span-3">
-        <p className="text-body font-medium">{en ? 'Crown shape and colour = genre' : <>樹冠の形と色＝ジャンル<span className="block text-body-sm font-normal text-ink-tertiary">Crown shape and colour = genre</span></>}</p>
+        <p className="text-body font-semibold">{en ? 'Crown shape and colour = genre' : <>樹冠の形と色＝ジャンル<span lang="en" className="block text-body-sm font-normal text-ink-tertiary">Crown shape and colour = genre</span></>}</p>
         <GenreKey en={en} />
       </div>
       <div className="grid gap-1.5">
-        <p className="text-body font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block text-body-sm font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
+        <p className="text-body font-semibold">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span lang="en" className="block text-body-sm font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
+        {/* full width of its column, like the Painting key below (owner 12-20: sizeの幅が中途半端なので、painting=...のように幅いっぱいにして) */}
         {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
             (owner 12-19: → で直感的にわかりやすい). The last tree is the oldest book, so the key ends where the garden does */}
-        <div className="grid w-full max-w-[19.5rem] grid-cols-3 items-end justify-items-center gap-y-1">
+        <div className="grid w-full grid-cols-3 items-end justify-items-center gap-y-1">
           {([30, 365, oldest] as const).map((d) => <Mini key={d} genre="design" days={Math.min(d, oldest)} label={d === 30 ? '1 month' : d === 365 ? '1 year' : `about ${years} years`} />)}
           <span className="text-center text-ink-secondary">{en ? '1 month' : '1か月'}</span>
           <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="h-2.5 w-full self-center overflow-visible text-ink-secondary">
@@ -771,20 +773,20 @@ function Legend({ en }: { en: boolean }) {
         </div>
       </div>
       <div className="grid gap-1.5">
-        <p className="text-body font-medium">{en ? 'Painting = status' : <>塗り方＝状態<span className="block text-body-sm font-normal text-ink-tertiary">Painting = status</span></>}</p>
+        <p className="text-body font-semibold">{en ? 'Painting = status' : <>塗り方＝状態<span lang="en" className="block text-body-sm font-normal text-ink-tertiary">Painting = status</span></>}</p>
         {ring && <p className="text-ink-secondary">{en ? 'For a book in progress, the ring shows how far I have read: half a ring = halfway.' : '読書中の本は、周りの輪が読んだところまでを表す（半分の輪＝半分まで）'}</p>}
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
           {(['Read', 'Reading', 'To Read', 'Paused', 'Archived'] as BookStatus[]).map((s) => (
-            <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} progress={ring && (s === 'Reading' || s === 'Paused') ? 0.5 : null} /><span className="leading-tight">{en ? STATUS[s].en : <>{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></>}</span></li>
+            <li key={s} className="flex items-center gap-1"><Mini genre="design" status={s} size={38} Rmax={16} label={STATUS[s].en} progress={ring && (s === 'Reading' || s === 'Paused') ? 0.5 : null} /><span>{en ? STATUS[s].en : <>{STATUS[s].jp}<br /><span className="text-ink-tertiary">{STATUS[s].en}</span></>}</span></li>
           ))}
         </ul>
       </div>
       {/* three equal columns, each a heading and then its key, all aligned to the top (owner: 3つ目だけtop alignedじゃない / 幅がそれぞれ異なる) */}
       <div className="grid gap-1.5">
-        <p className="text-body font-medium">{en ? 'Mixed paint = more than one genre' : <>絵の具が混ざる＝2つ以上のジャンル<span className="block text-body-sm font-normal text-ink-tertiary">Mixed paint = more than one genre</span></>}</p>
+        <p className="text-body font-semibold">{en ? 'Mixed paint = more than one genre' : <>絵の具が混ざる＝2つ以上のジャンル<span lang="en" className="block text-body-sm font-normal text-ink-tertiary">Mixed paint = more than one genre</span></>}</p>
         <div className="flex items-center gap-2">
           <Mini genre="design" also={['psychology']} label="Two genres" />
-          <p className="leading-[1.6] text-ink-secondary">{en ? 'A book in several genres is planted in each of their plots.' : <>複数のジャンルにまたがる本はそれぞれの区画に植えてある</>}</p>
+          <p className="text-ink-secondary">{en ? 'A book in several genres is planted in each of their plots.' : <>複数のジャンルにまたがる本はそれぞれの区画に植えてある</>}</p>
         </div>
       </div>
     </div>
@@ -862,13 +864,13 @@ export default function BooksPlots() {
       {/* JP page: English stays only beside headings and labels; body text is Japanese only (owner: 本文の英語は冗長なので削除) */}
       <header className="grid gap-3">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h1 id="books-plots-title" className={`text-headline ${getHeadingFontClass()}`}>Reading Log</h1>
+          <h1 lang="en" id="books-plots-title" className={`text-headline ${getHeadingFontClass()}`}>Reading Log</h1>
           {BOOKS_ARE_SAMPLE && (
             <span className="rounded-pill border border-[#d9a441] bg-[#fff6df] px-2.5 py-0.5 text-body-sm text-[#7a5413]">サンプルデータ · Sample data</span>
           )}
         </div>
         {en ? (
-          <p className={`text-body text-ink ${getBodyFontClass()}`}>An experiment in data visualisation that treats reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
+          <p lang="en" className="text-body text-ink">An experiment in data visualisation that treats reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
             読書を森として捉えたデータ可視化の実験です。Notionに記録している読書リストを、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>

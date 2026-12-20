@@ -1,11 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { useBodyFont } from '@/src/hooks/useFonts';
+import { latinLang } from '@/src/lib/locale';
 
 export default function NotFound() {
   const t = useTranslations('notFound');
-  const { getBodyFontClass, getBodyFontStyle } = useBodyFont();
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] mt-24 md:mt-28">
@@ -17,11 +16,11 @@ export default function NotFound() {
         </h1>
         <div className="flex items-center justify-center gap-4 mb-8">
           <div className="w-px h-12 bg-ink"></div>
-          <p className={`text-title-lg ${getBodyFontClass()}`}>{t('message')}</p>
+          <p lang={latinLang(t('message'))} className={`text-title`}>{t('message')}</p>
         </div>
         <Link
           href="/"
-          className="inline-block px-8 py-3 border-2 border-ink rounded-[40px] hover:border-transparent hover:bg-ink hover:text-white transition-all duration-300 text-body-lg font-system font-medium"
+          className="inline-block px-8 py-3 border-2 border-ink rounded-[40px] hover:border-transparent hover:bg-ink hover:text-white transition-all duration-300 text-body-lg"
         >
           {t('backToHome')}
         </Link>

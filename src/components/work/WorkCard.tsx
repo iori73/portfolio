@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import type { MouseEvent, ReactNode, RefObject } from 'react';
-import { useBodyFont, useHeadingFont, useJPFontSize } from '@/src/hooks/useFonts';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * トップページの Work カード。**3枚とも、必ずこの1つを通す。**
@@ -60,9 +60,6 @@ export default function WorkCard({
   description1,
   description2,
 }: Props) {
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
-  const { jpFontSize } = useJPFontSize();
 
   return (
     <a data-work-card href={href} className="block mb-16 cursor-pointer rounded-card hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
@@ -78,12 +75,12 @@ export default function WorkCard({
         </div>
 
         <div className={`flex items-center gap-6 ${meta ? 'mb-2' : 'mb-4'} flex-wrap md:flex-nowrap`}>
-          <h3 className={`text-title-lg ${getHeadingFontClass()}`}>{title}</h3>
+          <h3 lang={latinLang(title)} className={`text-title`}>{title}</h3>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="font-space-mono text-body leading-[1.3] px-3.5 py-1.5 rounded-lg bg-surface-muted text-ink-tertiary"
+                className="text-label px-3.5 py-1.5 rounded-lg bg-surface-muted text-ink-tertiary"
               >
                 {tag}
               </span>
@@ -92,19 +89,14 @@ export default function WorkCard({
         </div>
 
         {meta && (
-          <p data-work-meta className={`mb-4 text-body-sm text-ink-secondary ${getBodyFontClass()}`}>
+          <p data-work-meta className={`mb-4 text-body-sm text-ink-secondary`}>
             {meta}
           </p>
         )}
 
-        <p className={`mb-2 text-body-lg ${getBodyFontClass()}`}>{description1}</p>
+        <p lang={latinLang(description1)} className={`mb-2 text-body-lg`}>{description1}</p>
         <p
-          className={`${getBodyFontClass()} ${jpFontSize(
-            'text-body',
-            'text-body-lg',
-            'text-body-sm',
-            'text-body',
-          )}`}
+          className={` text-body-lg`}
         >
           {description2}
         </p>

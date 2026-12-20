@@ -1,4 +1,5 @@
 import { Shippori_Mincho, Noto_Serif_JP, Roboto } from 'next/font/google';
+import { latinLang } from '@/src/lib/locale';
 
 // 先方サイトのテーマが使う3書体。この図の見本の表示にだけ読み込む（他のページには影響しない）。
 const shippori = Shippori_Mincho({ weight: '400', preload: false, display: 'swap' });
@@ -27,18 +28,18 @@ export type DesignSystemData = {
  */
 export default function DesignSystemFigure({ f, label }: { f: DesignSystemData; label: string }) {
   const fontClass = [shippori.className, notoSerif.className, roboto.className];
-  const section = 'text-body-lg font-medium text-ink';
+  const section = 'text-body-lg text-ink';
   return (
     <figure aria-label={label} className="grid w-full grid-cols-1 gap-12 md:grid-cols-2 md:gap-10">
       <div className="flex flex-col gap-10">
         <p className={section}>{f.fontsTitle}</p>
         {f.fonts.map((ft, i) => (
           <div key={ft.name} className="flex flex-col gap-3">
-            <p className="text-body text-ink-tertiary">{ft.role}</p>
-            <p className={`${fontClass[i]} text-[32px] leading-[1.4] text-ink`}>{ft.name}</p>
+            <p lang={latinLang(ft.role)} className="text-body text-ink-tertiary">{ft.role}</p>
+            <p lang={latinLang(ft.name)} className={`${fontClass[i]} text-title text-ink`}>{ft.name}</p>
             <div className="flex flex-col gap-3">
               {ft.text.map((p) => (
-                <p key={p} className="text-body text-ink-secondary">{p}</p>
+                <p lang={latinLang(p)} key={p} className="text-body text-ink-secondary">{p}</p>
               ))}
             </div>
           </div>
@@ -49,7 +50,7 @@ export default function DesignSystemFigure({ f, label }: { f: DesignSystemData; 
           <p className={section}>{f.sizesTitle}</p>
           <ul className="flex flex-col gap-3">
             {f.sizes.map((s) => (
-              <li key={s} className="text-body text-ink">{s}</li>
+              <li lang={latinLang(s)} key={s} className="text-body text-ink">{s}</li>
             ))}
           </ul>
         </div>
@@ -60,8 +61,8 @@ export default function DesignSystemFigure({ f, label }: { f: DesignSystemData; 
               <li key={hex} className="flex items-center gap-4">
                 <span aria-hidden="true" className="h-14 w-14 shrink-0 border border-[#dad6ce]" style={{ backgroundColor: hex }} />
                 <span className="flex flex-col gap-1">
-                  <span className="text-body text-ink">{name}</span>
-                  <span className={`${roboto.className} text-body text-ink-tertiary`}>{hex}</span>
+                  <span lang={latinLang(name)} className="text-body text-ink">{name}</span>
+                  <span lang={latinLang(hex)} className={`${roboto.className} text-body text-ink-tertiary`}>{hex}</span>
                 </span>
               </li>
             ))}
@@ -74,7 +75,7 @@ export default function DesignSystemFigure({ f, label }: { f: DesignSystemData; 
               {f.spacing.map((n) => (
                 <li key={n} className="flex flex-col items-center gap-3">
                   <span aria-hidden="true" className="block bg-ink" style={{ width: n, height: n }} />
-                  <span className={`${roboto.className} text-body text-ink-tertiary`}>{n}</span>
+                  <span lang={latinLang(n)} className={`${roboto.className} text-body text-ink-tertiary`}>{n}</span>
                 </li>
               ))}
             </ul>
@@ -85,7 +86,7 @@ export default function DesignSystemFigure({ f, label }: { f: DesignSystemData; 
                 <span className="absolute inset-y-0 left-[6px] right-[6px] border-x border-dashed border-[#21272a]" />
               </span>
               <span className="block h-2 w-32 border-x border-b border-[#6b665c]" />
-              <span className="text-body text-ink-tertiary">{f.maxWidth}</span>
+              <span lang={latinLang(f.maxWidth)} className="text-body text-ink-tertiary">{f.maxWidth}</span>
             </div>
           </div>
         </div>

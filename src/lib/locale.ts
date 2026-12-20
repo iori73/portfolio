@@ -15,3 +15,14 @@ export const LOCALE_TO_LANG: Record<string, string> = {
 };
 
 export const toLangTag = (locale: string): string => LOCALE_TO_LANG[locale] ?? locale;
+
+/**
+ * Text with no CJK characters is English wherever it appears (a name, "Timeline",
+ * "Figma"). Put the result on the element as `lang` so it keeps the EN text style on
+ * JP pages; the type system pairs JP styles by :lang(ja) (src/design/type-scale.js).
+ * Returns undefined for text that holds any CJK, so it stays in the page language.
+ */
+export const latinLang = (text: unknown): 'en' | undefined =>
+  typeof text === 'string' && /[A-Za-z]/.test(text) && !/[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(text)
+    ? 'en'
+    : undefined;

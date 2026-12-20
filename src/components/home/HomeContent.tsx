@@ -10,6 +10,7 @@ import PluginCardDeckThumb, { PLUGIN_DECK_HERO_MAX_SCALE } from '@/components/wo
 // The hero headline is English on both locales, so it reads the EN messages directly
 // instead of useTranslations (which resolves to the active locale).
 import enMessages from '@/messages/en.json';
+import { latinLang } from '@/src/lib/locale';
 
 const enHero = enMessages.hero;
 
@@ -41,9 +42,9 @@ export default function HomeContent({ hero }: { hero: React.ReactNode }) {
               Proximity: the two subtitle lines sit closer to each other than to the name,
               so they read as one group under it (tighter leading, no gap between them; more room below the name). */}
           <div className="flex-1">
-            <h1 className="text-display mb-4">{enHero.name}</h1>
-            <p className="text-body-lg font-system leading-snug">{enHero.description1}</p>
-            <p className="text-body-lg font-system leading-snug">{enHero.description2}</p>
+            <h1 lang={latinLang(enHero.name)} className="text-display mb-4">{enHero.name}</h1>
+            <p lang={latinLang(enHero.description1)} className="text-body-lg">{enHero.description1}</p>
+            <p lang={latinLang(enHero.description2)} className="text-body-lg">{enHero.description2}</p>
           </div>
           {/* The Japanese column (jpHero.description1/2) was removed for the hero-patterns prototype
               at the owner's request (2026-11-28). The copy stays in messages/jp.json. */}
@@ -56,7 +57,7 @@ export default function HomeContent({ hero }: { hero: React.ReactNode }) {
       {/* Work Section */}
       <section className="py-8">
         {/* h2: Heading/L_M_120 - 常に英語 */}
-        <h2 className="text-headline mb-16">Work</h2>
+        <h2 lang="en" className="text-headline mb-16">Work</h2>
 
         {/* Work カード。3枚とも WorkCard を通す（比率・枠・角丸・タグを1か所で決める） */}
         <WorkCard

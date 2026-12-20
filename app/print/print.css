@@ -18,6 +18,15 @@
 }
 
 .pdf-doc {
+  /* globals.css gives body the site's text-body style (17px / 1.6, and a JP pair
+     under :lang(ja)). The PDF keeps its own type: reset what children inherit to
+     the values the PDF was designed on (16px / 1.5 / system stack / 400). */
+  font-family: -apple-system, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  font-weight: 400;
+
   --pdf-page-w: 210mm;
   /* NOT 297mm: a box exactly equal to the sheet height plus `break-after: page`
      makes Chromium emit a spurious blank page from sub-pixel rounding. */

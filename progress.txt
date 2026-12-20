@@ -2719,3 +2719,49 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - **自己紹介スライドの現在地（2026-12-09、ここが最新）**: 採用は A（EN 141:3・JP 141:43、Section 140:2）。①〜⑤ すべて文面あり。③ は河野さん案を整えた文。事例1 の結果は面接キット（~/dev/_loose/career-private/interview-prep/）の記録の範囲、事例2 は業務PC が エンタメ・電機メーカーの調査案件の記録から書き直し。残り（河野さん）: 事例2 の文面の確認、書体を YuGothic に戻すか（今は Noto Sans JP）。Claude の作業は残りなし
 - 面接キット（internal_only）は公開リポジトリに入れず ~/dev/_loose/career-private/interview-prep/interview-kit-transit-app-sanitized.md へ移動（Downloads から削除）
 - 2026-12-11: 河野さんの加筆（取り消し線）を A の JP/EN に反映。② は「制約の中で最善を探し、チームと積極的に議論して、より良い解決策につなげます。」に短縮。④ は「現在はAccenture SongでUI/UXデザインに従事／これまでに交通、金融、小売など7つ以上の業界のクライアント案件を担当」（業界の数は cvData.ts の業界ラベルから。インターンを除いて 7、含めると 9 なので控えめに 7）。資格の行（Figma Certified・OOUI）を削除し、ラベルを「経歴」に。はみ出し 0
+
+## 2026-12-19 デザインシステムの作り直し — 段階 1（監査）
+- 対象: origin/main fda19d1（#328）。手元の main は origin より 295 コミット遅れていたので、worktree-design-system-v2 を origin/main から切った
+- 監査の結果と基準値: docs/architecture/design-system-audit-2026-12.md。報告（承認用）は Artifact「デザインシステム監査 2026-12」
+  https://claude.ai/artifact/Nq4V7FEBaKNJY8YKH9qQfx
+- 要点: 本番で描かれた文字スタイルは 68〜82 種類（名前つきは 11）。文字サイズの指定の 28% が段の外。font-sans が 10 ファイルに残る。
+  影の elevation は 0 回。Figma の書体の変数は #306 前のまま、caption はコード 14 / Figma・docs 13
+- 測るスクリプト: scripts/design-audit/（count-classes・measure-rendered・summarize-rendered）
+- 提案した順番: 文字 → 色 → 余白 → 角丸・影 → 動き・重なり順。各要素で /proto の見本 + Figma の見本 → 承認 → 本番 → lint・docs
+- 河野さんの承認待ち: (1) 結論と順番 (2) 名前はコードの ink/surface/line に寄せて Figma を変える (3) PDF と components/ui は文字の対象外 (4) 大きさの幅を広げる（×1.25 / ×1.333 の2案）
+
+## 2026-12-19 段階 2-1 文字（案）— 河野さんが段階1を承認（「lean に無駄のない simple なシステムに」「任せる」）
+- 仕様の唯一の置き場: src/design/type-scale.js（CommonJS。tailwind.config からも読める）。toCSS() で CSS を作る
+- 8 スタイル: display / headline / title / subtitle / body-lg / body / body-sm / label（caption は label に統合）
+- 段は1本: 基準 17px × 1.25 → 14 17 21 27 33 42 52 65 81。各スタイルが SP と PC で1段ずつ選ぶ
+  PC EN: 81 / 52 / 33 / 27 / 21 / 17 / 14 / 14、SP EN: 42 / 33 / 27 / 21 / 17 / 17 / 14 / 14
+- JP は :lang(ja) で自動の対。display〜body-lg は EN × 0.875（本文より小さくしない）、行の高さを広げ、字間 0.02em（本文）
+  JP の見出しは 500（Figma の Noto Sans JP に 600 が無い。CJK は太く見えるので SF 600 と釣り合う）
+- 見本: /en/proto/type（noindex、未リンク）。本物の内容（ヒーロー・浮世絵・CV）を EN/JP 横並びで。計算値が仕様どおりを PC/SP で確認
+- Figma portfolio_v6: Typography コレクションに type/*（16変数、Mobile/Desktop）、文字スタイル v2/<名前>/<en|jp>（16、大きさを変数に結合）
+  見本フレーム Sandbox: PC 1022:20（Desktop モード）、SP 1022:158（Mobile モード）
+- 河野さんの確認待ち: 見本の見た目。OK なら本番へ移す（Tailwind をこの仕様から生成、古い段・直書きの置き換え、lint で text-[..] 等を止める、docs と Figma の旧スタイル整理）
+- 追記（同日）: 別セッション organize-figma-page-ia が河野さんの依頼で Figma portfolio_v7（BjTDU2ZbgZehIHuE1SkX6m）を作成。
+  今後のデザインシステムの Figma 側は v7（変数 62・文字スタイル 16 = type-scale.js と同じ名前・値。照合して全一致）。
+  v6 に足した v2/* スタイル・type/* 変数・Sandbox の見本 1022:20 / 1022:158 は v7 と重複。消すかは河野さんの判断待ち
+- 2026-12-19 深夜 河野さんの FB（別セッション経由）を反映: (1) 英字だけの文字列（名前・英語ラベル）は JP のページでも lang="en" で EN のスタイルに
+  （ヒーローの名前が JP の列で Noto 500 になり、太さが違って見えた）。本番へ移すときもヒーローの名前・英語ラベルに付ける。混ざった行（Figmaで）はそのまま
+  (2) JP の body-lg / body を 300→400（#EFF1F1 の上で薄く見えた）。Figma v7 の body-lg/jp・body/jp、v6 の v2/* も Regular に
+  手元で計算値を確認（名前は両列 SF 600 81px、JP 本文 400）
+
+## 2026-12-20 デザインシステム v2 — 文字を本番へ移す（PR 作成。merge は河野さんの OK 待ち）
+- 河野さんの「本番反映して」（別セッション経由）を受けて、文字の 8 スタイルをサイト全体に移した。main への merge は本人の OK を直接もらってから
+- 定義は src/design/type-scale.js の1か所 → Tailwind のプラグインが text-display … text-label と --type-* を作る（components 層。font-semibold が勝つ）
+  JP は :where(:lang(ja)) で自動。英字だけの文字は lang="en"（latinLang、src/lib/locale.ts）
+- 置き換え: 旧クラス（heading-*, body-xs…4xl, caption-*, title-lg/sm, text-sm 等、text-[..]、leading/tracking/太さ/書体の直書き）を全部 8 つの名前へ
+  （scripts/design-audit/migrate-type-v2.mjs。2回目を走らせると text-title を subtitle に落とすので、もう走らないようにした）
+- lint: eslint.config.mjs の no-restricted-syntax で error（直書きの大きさ・Tailwind の大きさ・leading/tracking・太さ/書体・md:text-*・style の fontSize 等）
+  対象外: components/ui、app/print・src/print、app/preview、app/[locale]/proto、縮小して描く図 6 つ（理由は design-system.md §1.3）
+- docs: design-system.md §1 を書き直し、CLAUDE.md のスタイリング規約・見出し・サイドバーの記述を新しい名前に
+- 確認: lint 0 error・tsc 0・build OK。計測で描画される文字の種類 68〜82 → EN 21〜23 / JP 30〜32（残りは図・書体見本・lang="en" の英語）
+  qa:responsive の警告は本番と完全に同じ。失敗は手元だけの /api/podcast-notes 503（秘密の鍵が無い）と、本番にもある /experiment/reading-forest の 320・360px の横スクロール（BooksPlots のジャンルの凡例。main の #331/#332 由来で、この変更とは別）
+  PDF（レジュメ・ポートフォリオ EN/JP、19 ページ）は HEAD のビルドと計算値 896 要素・画素とも完全に同じ
+- 残り: 河野さんの merge OK → 本番で PC/SP・jp/en を確認 → organize-figma-page-ia に知らせる。Figma v6 の重複（v2/*・type/*・Sandbox 1022:20/1022:158）を消すかは河野さんの判断待ち
+- 2026-12-20 午後 河野さん（別セッション経由）: 本文の太さを EN・JP とも 300 に（body-lg / body。色は ink のまま、灰にしない。約 18px の濃い ink で 400 は重い）。
+  body-sm・label は 400。type-scale.js・docs・Figma v7（body-lg/en・body/en = SF Pro Light、*/jp = Noto Sans JP Light）を変更。PDF と図（type-exempt）は 400 のまま。commit 016aed0
+  Windows（Segoe UI Light）・Android（Roboto Light）は同梱の書体から見て 300 が出る見込み。実機では未確認

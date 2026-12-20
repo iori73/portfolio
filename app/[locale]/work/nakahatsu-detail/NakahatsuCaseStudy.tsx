@@ -4,9 +4,9 @@ import Image from 'next/image';
 import BackToTopButton from '@/src/compositions/BackToTopButton';
 import { useTranslations, useLocale } from 'next-intl';
 import WorkMetaGrid from '@/src/components/work/WorkMetaGrid';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { CTAButton } from '@/components/ui/cta-button';
 import { usePageTransition } from '@/src/contexts/TransitionContext';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * 公開先。移行が完了すると nakahatsu.jp が新サイトになる。
@@ -77,7 +77,7 @@ function FullSizeImage({
       className="group relative block w-full overflow-hidden rounded-media focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
     >
       <Image src={src} alt={alt} width={width} height={height} className="w-full h-auto" />
-      <span className="pointer-events-none absolute bottom-2 right-3 font-space-mono text-body-sm text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100">
+      <span className="pointer-events-none absolute bottom-2 right-3 text-label text-ink-tertiary opacity-0 transition-opacity group-hover:opacity-100">
         {visibleLabel} ↗
       </span>
     </a>
@@ -98,8 +98,8 @@ function ColorStop({ hex, label }: { hex: string; label: string }) {
         style={{ backgroundColor: hex }}
       />
       <div className="min-w-0">
-        <p className="text-body-sm text-ink">{label}</p>
-        <p className="font-space-mono text-caption-lg text-ink-tertiary">{hex}</p>
+        <p lang={latinLang(label)} className="text-body-sm text-ink">{label}</p>
+        <p className="text-label text-ink-tertiary">{hex}</p>
       </div>
     </div>
   );
@@ -127,8 +127,6 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
   const [activeSection, setActiveSection] = useState<string>('overview');
   const t = useTranslations();
   const language = useLocale();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
 
   const { state: transitionState, endTransition } = usePageTransition();
 
@@ -173,14 +171,14 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
   const sidebarButtonClass = (sectionId: string) =>
     activeSection === sectionId
-      ? 'text-left text-title font-system transition-transform duration-900 scale-110'
-      : 'text-left text-title-sm font-system transition-transform duration-900 scale-100 opacity-50';
+      ? 'text-left text-subtitle transition-transform duration-900 scale-110'
+      : 'text-left text-subtitle transition-transform duration-900 scale-100 opacity-50';
 
-  const bodyTextClass = `${getBodyFontClass()} tracking-[0.2px] text-body-lg`;
-  const captionClass = 'mt-3 text-body-sm md:text-body-base text-ink-tertiary font-space-mono';
+  const bodyTextClass = ` text-body-lg`;
+  const captionClass = 'mt-3 text-label text-ink-tertiary';
 
   return (
-    <div className="font-sans mt-[var(--site-header-height)] mb-24 md:mb-16">
+    <div className="mt-[var(--site-header-height)] mb-24 md:mb-16">
       <BackToTopButton />
 
       {/* Hero. aspect-[8/5] は TransitionOverlay 側にハードコードされた比率と
@@ -208,12 +206,12 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6">
               <div className="flex-1">
                 <h1
-                  className={`text-headline text-ink mb-3 md:mb-2 ${getHeadingFontClass()}`}
+                  className={`text-headline text-ink mb-3 md:mb-2`}
                 >
                   {t('nakahatsu.title')}
                 </h1>
                 <p
-                  className={`text-body-lg ${getBodyFontClass()} text-ink-secondary tracking-[0.2px]`}
+                  className={`text-body-lg text-ink-secondary `}
                 >
                   {t('nakahatsu.subtitle')}
                 </p>
@@ -226,7 +224,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
                     {t('common.goToSite')}
                   </CTAButton>
                 ) : (
-                  <span className={`inline-block text-body ${getBodyFontClass()} leading-[1.3] px-4 py-1.5 rounded-lg bg-surface-muted text-ink-secondary`}>
+                  <span className={`inline-block text-body px-4 py-1.5 rounded-lg bg-surface-muted text-ink-secondary`}>
                     {t('nakahatsu.statusBadge')}
                   </span>
                 )}
@@ -235,7 +233,6 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
           </div>
 
           <WorkMetaGrid
-            labelClassName="text-body"
             items={[
               { label: t('common.timeline'), value: t('projects.nakahatsu.timeline') },
               { label: t('common.mySkills'), value: t('projects.nakahatsu.skills') },
@@ -256,7 +253,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               id="overview"
               className="w-full mx-auto py-12 md:py-16 text-ink-secondary scroll-mt-32"
             >
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.overview')}
               </h2>
               <p className={`mb-4 ${bodyTextClass}`}>
@@ -267,7 +264,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               </p>
 
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.challengeTitle')}
                 </h3>
                 <ul className={`list-disc list-inside space-y-2 ${bodyTextClass}`}>
@@ -295,7 +292,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               </div>
 
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.contextTitle')}
                 </h3>
                 <p className={bodyTextClass}>
@@ -304,7 +301,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               </div>
 
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.roleTitle')}
                 </h3>
                 <p className={`mb-4 ${bodyTextClass}`}>
@@ -347,7 +344,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               id="design-process"
               className="py-12 md:py-20 scroll-mt-32"
             >
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.designProcess')}
               </h2>
               <p className={`mb-10 md:mb-14 text-ink-secondary ${bodyTextClass}`}>
@@ -356,7 +353,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* Research */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.researchTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -366,7 +363,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* Two directions */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.twoDirectionsTitle')}
                 </h3>
                 {/* v1 の図版は載せない。v1 のビジュアルはクライアントの既存デザインであり
@@ -380,7 +377,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* 判断の事例: 実在しない写真を載せない（2026-10-12） */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.photosTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -390,7 +387,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* 8月以降のデザインの動き（About F 案・天祐の縦書き） */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.aboutTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -413,7 +410,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* おいでまっし: 円から四角へのアニメーション */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.motionTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -423,7 +420,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* Design system */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.dsTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -455,7 +452,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               id="solution"
               className="py-12 md:py-20 scroll-mt-32"
             >
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.solution')}
               </h2>
               <p className={`mb-10 md:mb-14 text-ink-secondary ${bodyTextClass}`}>
@@ -464,7 +461,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* What was built */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.buildTitle')}
                 </h3>
                 <p className={`mb-4 text-ink-secondary ${bodyTextClass}`}>
@@ -504,7 +501,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* Checkout accent */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.checkoutTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -518,7 +515,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
 
               {/* Quality */}
               <div className="mb-10 md:mb-14">
-                <h3 className={`text-title mb-4 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-4`}>
                   {t('nakahatsu.qualityTitle')}
                 </h3>
                 <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -532,7 +529,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               id="reflection"
               className="py-12 md:py-20 scroll-mt-32"
             >
-              <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+              <h2 className={`text-title mb-6`}>
                 {t('work.reflection')}
               </h2>
               {/* 振り返りは、技術的な武勇伝ではなく「この案件で何を学んだか」を書く場所。
@@ -553,7 +550,7 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
                   ] as ReadonlyArray<readonly [string, string]>
                 ).map(([titleKey, textKey]) => (
                   <div key={titleKey}>
-                    <h3 className={`text-title mb-3 ${getHeadingFontClass()}`}>
+                    <h3 className={`text-subtitle mb-3`}>
                       {t(`nakahatsu.${titleKey}`)}
                     </h3>
                     <p className={`text-ink-secondary ${bodyTextClass}`}>
@@ -566,16 +563,16 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
               {/* 参考文献。「市場の前提」で触れた同業10サイトを、本の巻末注のように
                   ページの最後にまとめる。本文の流れを切らずに出典を示すため。 */}
               <div className="mt-14 md:mt-20 border-t border-line-section pt-8">
-                <h3 className={`text-title-sm mb-2 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mb-2`}>
                   {t('nakahatsu.referencesTitle')}
                 </h3>
-                <p className={`mb-5 text-body-sm text-ink-tertiary ${getBodyFontClass()}`}>
+                <p className={`mb-5 text-body-sm text-ink-tertiary`}>
                   {t('nakahatsu.referencesNote')}
                 </p>
                 <ol className="grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                   {SURVEYED_SITES.map((site, i) => (
                     <li key={site.url} className="flex gap-2 text-body-sm">
-                      <span className="font-space-mono text-ink-tertiary tabular-nums">
+                      <span className="text-ink-tertiary tabular-nums">
                         {i + 1}.
                       </span>
                       <a
@@ -589,10 +586,10 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
                     </li>
                   ))}
                 </ol>
-                <h3 className={`text-title-sm mt-8 mb-2 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mt-8 mb-2`}>
                   {t('nakahatsu.heritageTitle')}
                 </h3>
-                <p className={`mb-3 text-body-sm text-ink-tertiary ${getBodyFontClass()}`}>
+                <p className={`mb-3 text-body-sm text-ink-tertiary`}>
                   {t('nakahatsu.heritageNote')}
                 </p>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body-sm text-ink-secondary">
@@ -600,10 +597,10 @@ const NakahatsuCaseStudy: React.FC<{ launched: boolean }> = ({ launched }) => {
                     <li key={name}>{name}</li>
                   ))}
                 </ul>
-                <h3 className={`text-title-sm mt-8 mb-2 ${getHeadingFontClass()}`}>
+                <h3 className={`text-subtitle mt-8 mb-2`}>
                   {t('nakahatsu.moodboardTitle')}
                 </h3>
-                <p className={`mb-3 text-body-sm text-ink-tertiary ${getBodyFontClass()}`}>
+                <p className={`mb-3 text-body-sm text-ink-tertiary`}>
                   {t('nakahatsu.moodboardNote')}
                 </p>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body-sm text-ink-secondary">

@@ -7,6 +7,7 @@ import { useTransition } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import Image from 'next/image';
 import { useMenu } from '@/src/contexts/MenuContext';
+import { latinLang } from '@/src/lib/locale';
 
 export default function Header() {
   const { isMenuOpen, setIsMenuOpen } = useMenu();
@@ -123,7 +124,8 @@ export default function Header() {
                 }}
                 href={item.path}
                 aria-current={isActive(item.path) ? 'page' : undefined}
-                className={`font-system text-title transition-colors duration-200 ${
+                lang={latinLang(item.name)}
+                className={`text-subtitle transition-colors duration-200 ${
                   isActive(item.path) ? 'font-semibold text-ink' : 'font-normal text-ink-secondary'
                 }`}
               >
@@ -152,18 +154,20 @@ export default function Header() {
                 onClick={() => toggleLanguage('en')}
                 disabled={isPending}
                 aria-pressed={locale === 'en'}
-                className={`font-system text-title text-center transition-colors duration-200 ${
+                lang="en"
+                className={`text-subtitle text-center transition-colors duration-200 ${
                   locale === 'en' ? 'font-semibold text-ink' : 'font-normal text-ink-secondary'
                 }`}
               >
                 EN
               </button>
-              <span className="mx-2 text-body-sm leading-6 text-ink-tertiary">|</span>
+              <span className="mx-2 text-body-sm text-ink-tertiary">|</span>
               <button
                 onClick={() => toggleLanguage('jp')}
                 disabled={isPending}
                 aria-pressed={locale === 'jp'}
-                className={`font-system text-title text-center transition-colors duration-200 ${
+                lang="en"
+                className={`text-subtitle text-center transition-colors duration-200 ${
                   locale === 'jp' ? 'font-semibold text-ink' : 'font-normal text-ink-secondary'
                 }`}
               >
@@ -220,7 +224,8 @@ export default function Header() {
                   <Link
                     href={item.path}
                     aria-current={isActive(item.path) ? 'page' : undefined}
-                    className={`text-body-3xl font-system ${
+                    lang={latinLang(item.name)}
+                    className={`text-subtitle ${
                       isActive(item.path) ? 'font-semibold' : 'font-normal'
                     }`}
                     style={{
@@ -262,7 +267,8 @@ export default function Header() {
                   onClick={() => toggleLanguage('en')}
                   disabled={isPending}
                   aria-pressed={locale === 'en'}
-                  className={`text-title font-system ${locale === 'en' ? 'font-semibold' : 'font-normal'}`}
+                  lang="en"
+                  className={`text-subtitle ${locale === 'en' ? 'font-semibold' : 'font-normal'}`}
                 >
                   EN
                 </button>
@@ -271,7 +277,8 @@ export default function Header() {
                   onClick={() => toggleLanguage('jp')}
                   disabled={isPending}
                   aria-pressed={locale === 'jp'}
-                  className={`text-title font-system ${locale === 'jp' ? 'font-semibold' : 'font-normal'}`}
+                  lang="en"
+                  className={`text-subtitle ${locale === 'jp' ? 'font-semibold' : 'font-normal'}`}
                 >
                   JP
                 </button>

@@ -302,7 +302,7 @@ export default function KnowledgeConstellation({
             backdropFilter: 'blur(8px)',
           }}
         >
-          <p className="text-white text-body font-medium leading-tight mb-1">
+          <p className="text-white text-body mb-1">
             {shown.episode.title}
           </p>
           <p className="text-label text-white/75">
@@ -311,14 +311,14 @@ export default function KnowledgeConstellation({
           {pinned ? (
             <Link
               href={`/${locale}/experiment/podcast-notes/${shown.episode.id}`}
-              className="mt-2 -mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-body-sm font-space-mono text-white hover:text-white/80 underline-offset-4 hover:underline"
+              className="mt-2 -mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-label text-white hover:text-white/80 underline-offset-4 hover:underline"
             >
               {t('viewFullEpisode')}
               <span aria-hidden="true">→</span>
             </Link>
           ) : (
             // PC: the hover preview says how to open it
-            <p className="mt-1 text-caption text-white/60">{t('constellationClickHint')}</p>
+            <p className="mt-1 text-label text-white/60">{t('constellationClickHint')}</p>
           )}
         </div>
       )}
@@ -327,7 +327,7 @@ export default function KnowledgeConstellation({
       <div className="absolute bottom-4 left-4 right-4 flex flex-nowrap overflow-x-auto md:flex-wrap md:overflow-visible gap-1 md:gap-1.5 justify-start md:justify-center scrollbar-hide">
         <button
           onClick={() => { onClusterClick(null); onTagChange(null); }}
-          className={`px-2 py-1 md:px-3 md:py-1.5 rounded-full text-caption md:text-body font-space-mono transition-all shrink-0 ${
+          className={`px-2 py-1 md:px-3 md:py-1.5 rounded-full text-label transition-all shrink-0 ${
             activeCluster === null && activeTag === null
               ? 'bg-white/20 text-white'
               : 'bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
@@ -341,7 +341,7 @@ export default function KnowledgeConstellation({
             <button
               key={c.id}
               onClick={() => onTagChange(isActive ? null : c.label)}
-              className={`inline-flex items-center gap-1.5 px-2 py-1 md:px-3 md:py-1.5 rounded-full text-caption md:text-body font-space-mono transition-all shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-2 py-1 md:px-3 md:py-1.5 rounded-full text-label transition-all shrink-0 ${
                 isActive ? 'text-white' : 'text-white/75 hover:text-white'
               }`}
               style={{

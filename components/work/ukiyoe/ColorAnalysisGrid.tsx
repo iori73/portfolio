@@ -107,7 +107,7 @@ function Swatches({ era, prev, jp }: { era: Era; prev?: Era; jp: boolean }) {
         const label = jp ? s.ja : s.en;
         return (
           <div key={s.id} role="listitem" className="relative flex flex-col items-center" aria-label={`${label}${on ? '' : jp ? '（なし）' : ' (not used)'}`}>
-            <span aria-hidden className={`mb-0.5 text-[8px] leading-none ${fresh ? 'text-ink' : 'text-transparent'}`}>◆</span>
+            <span aria-hidden className={`type-exempt mb-0.5 font-sans text-[8px] leading-none ${fresh ? 'text-ink' : 'text-transparent'}`}>◆</span>
             <span
               aria-hidden
               className="block h-3.5 w-3.5 border"
@@ -141,11 +141,11 @@ export default function ColorAnalysisGrid({ locale }: { locale: string }) {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-body-sm text-ink-secondary tabular-nums leading-snug">
-                <span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center border border-ink/40 text-caption leading-none align-[-3px]">{era.num}</span>
+              <p className="mt-3 text-[length:var(--text-size-sm)] text-ink-secondary tabular-nums leading-snug">
+                <span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center border border-ink/40 text-[length:var(--text-size-xs)] leading-none align-[-3px]">{era.num}</span>
                 {era.years}
               </p>
-              <p className="mt-1 mb-2 text-body leading-snug text-ink md:min-h-[2lh]">{jp ? era.ja : era.en}</p>
+              <p className="mt-1 mb-2 text-[length:var(--text-size-base)] leading-snug text-ink md:min-h-[2lh]">{jp ? era.ja : era.en}</p>
               <Swatches era={era} prev={ERAS[i - 1]} jp={jp} />
             </li>
           ))}
@@ -156,13 +156,13 @@ export default function ColorAnalysisGrid({ locale }: { locale: string }) {
       <div className="mt-6 border-t border-black/10 pt-4">
         <ul className="grid grid-cols-2 sm:grid-cols-5 gap-x-3 gap-y-2 max-w-[680px]">
           {SLOTS.map((s) => (
-            <li key={s.id} className="flex items-center gap-1.5 text-body-sm text-ink-secondary whitespace-nowrap">
+            <li key={s.id} className="flex items-center gap-1.5 text-[length:var(--text-size-sm)] leading-[1.5] text-ink-secondary whitespace-nowrap">
               <span aria-hidden className="block h-3.5 w-3.5 shrink-0 border border-black/25" style={{ backgroundColor: s.hex }} />
               {jp ? s.ja : s.en}
             </li>
           ))}
         </ul>
-        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-body-sm text-ink-tertiary">
+        <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[length:var(--text-size-sm)] leading-[1.5] text-ink-tertiary">
           <span>{jp ? '◆ その時代に新しく加わった色' : '◆ a colour new in that era'}</span>
           <span>{jp ? '□ まだ使われていない色' : '□ not yet in use'}</span>
         </p>

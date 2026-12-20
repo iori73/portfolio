@@ -4,18 +4,15 @@ import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { MoveUpRight } from 'lucide-react';
 import BackToTopButton from '@/src/compositions/BackToTopButton';
-import { useJPFontSize, useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import ConceptC from '@/components/work/figma-plugins/ConceptC';
 import PluginCardDeckThumb, { PLUGIN_DECK_HERO_MAX_SCALE } from '@/components/work/figma-plugins/PluginCardDeckThumb';
 import { usePageTransition } from '@/src/contexts/TransitionContext';
 import { publishedPlugins, formatUsers } from '@/components/work/figma-plugins/pluginData';
+import { latinLang } from '@/src/lib/locale';
 
 export default function FigmaPluginsPage() {
   const t = useTranslations('figmaPlugins');
   const tWork = useTranslations('work');
-  const { jpFontSize } = useJPFontSize();
-  const { getBodyFontClass } = useBodyFont();
-  const { getHeadingFontClass } = useHeadingFont();
 
   const { state: transitionState, endTransition } = usePageTransition();
 
@@ -26,11 +23,11 @@ export default function FigmaPluginsPage() {
     }
   }, [transitionState.phase, endTransition]);
 
-  const bodyTextClass = `${getBodyFontClass()} tracking-[0.2px] ${jpFontSize('text-body-base', 'text-body-lg')}`;
+  const bodyTextClass = ` text-body-lg`;
   const totalUsers = publishedPlugins.reduce((sum, p) => sum + (p.users ?? 0), 0);
 
   return (
-    <div className={`mt-[var(--site-header-height)] mb-24 md:mb-16 ${getBodyFontClass()}`}>
+    <div className={`mt-[var(--site-header-height)] mb-24 md:mb-16`}>
       <BackToTopButton />
 
       {/* Hero */}
@@ -46,35 +43,35 @@ export default function FigmaPluginsPage() {
 
         {/* Project Header */}
         <div className="mb-12 mt-6 md:mt-12">
-          <span className="font-space-mono text-label text-ink-tertiary">
+          <span className="text-label text-ink-tertiary">
             Work
           </span>
-          <h1 className={`text-headline text-ink mt-2 ${getHeadingFontClass()}`}>
+          <h1 className={`text-headline text-ink mt-2`}>
             {t('title')}
           </h1>
-          <p className={`text-body-lg text-ink-secondary mt-3 max-w-2xl ${getBodyFontClass()} tracking-[0.2px]`}>
+          <p className={`text-body-lg text-ink-secondary mt-3 max-w-2xl `}>
             {t('subtitle')}
           </p>
 
           <div className="grid grid-cols-2 gap-6 mt-8 max-w-md">
             <div>
-              <span className="text-body font-space-mono font-semibold text-ink-tertiary mb-2 block">
+              <span className="text-label text-ink-tertiary mb-2 block">
                 Total tools
               </span>
-              <p className="text-body-lg tracking-[0.2px]">{publishedPlugins.length}</p>
+              <p lang={latinLang(publishedPlugins.length)} className="text-body-lg">{publishedPlugins.length}</p>
             </div>
             <div>
-              <span className="text-body font-space-mono font-semibold text-ink-tertiary mb-2 block">
+              <span className="text-label text-ink-tertiary mb-2 block">
                 Users
               </span>
-              <p className="text-body-lg tracking-[0.2px]">{formatUsers(totalUsers)}+</p>
+              <p className="text-body-lg">{formatUsers(totalUsers)}+</p>
             </div>
           </div>
         </div>
 
         {/* Overview */}
         <section className="mb-16">
-          <h2 className={`text-title-lg mb-6 ${getHeadingFontClass()}`}>
+          <h2 className={`text-title mb-6`}>
             {tWork('overview')}
           </h2>
           <p className={`mb-4 text-ink-secondary ${bodyTextClass}`}>
@@ -101,13 +98,13 @@ export default function FigmaPluginsPage() {
                 </svg>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-body-sm md:text-body-lg leading-[1.25] font-normal text-ink-tertiary">
+                <span className="text-body-lg text-ink-tertiary">
                   Figma Community
                 </span>
-                <span className="text-body-sm md:text-body-lg leading-[1.25] font-normal text-ink-tertiary">
+                <span className="text-body-lg text-ink-tertiary">
                   /
                 </span>
-                <span className="text-body-sm md:text-body-lg leading-[1.25] font-semibold text-ink">
+                <span className="text-body-lg text-ink">
                   @io_73
                 </span>
               </div>

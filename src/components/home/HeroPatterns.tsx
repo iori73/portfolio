@@ -2,8 +2,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { useTranslations } from 'next-intl';
-import { useBodyFont } from '@/src/hooks/useFonts';
 import { mountHeroPatterns, drawSpecimen, HERO_PATTERN_IDS } from './heroPatterns/engine';
+import { latinLang } from '@/src/lib/locale';
 
 /**
  * The home hero's moving area: slime-mold particles spread under the headline, fill the area,
@@ -46,7 +46,7 @@ function Swatch({ id, size }: { id: string; size: number }) {
 
 function Glyph() {
   return (
-    <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-current text-[12px] font-medium leading-none">
+    <span aria-hidden="true" className="inline-grid h-[22px] w-[22px] flex-none place-items-center rounded-full border-[1.25px] border-current text-label font-semibold leading-none">
       ?
     </span>
   );
@@ -119,7 +119,6 @@ function layout(a: DOMRect, vw: number, vh: number, header: number, need = 0): G
 
 export default function HeroPatterns() {
   const t = useTranslations('heroPatterns');
-  const { getBodyFontClass } = useBodyFont();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -323,16 +322,16 @@ export default function HeroPatterns() {
       <div className="grid gap-2">
         <div className="flex items-center gap-2.5 pr-12">
           <Glyph />
-          <h2 id="hero-patterns-title" className="text-[20px] font-medium leading-[1.5]">{t('title')}</h2>
+          <h2 lang={latinLang(t('title'))} id="hero-patterns-title" className="text-body-lg">{t('title')}</h2>
         </div>
-        <p className={`${big ? 'text-[16px]' : 'text-[15px]'} leading-[1.5] text-white/[0.92] [word-break:auto-phrase]`}>{t('body')}</p>
+        <p lang={latinLang(t('body'))} className={`${big ? 'text-body' : 'text-body-sm'} text-white/[0.92] [word-break:auto-phrase]`}>{t('body')}</p>
         <ol className={`flex flex-wrap items-center ${big ? 'gap-2' : 'gap-1.5'}`}>
           {[t('step1'), t('step2'), t('step3')].map((label, i) => (
             <li key={label} className="contents">
-              {i > 0 && <span aria-hidden="true" className={`font-space-mono leading-none text-white/70 ${big ? 'text-[20px]' : 'text-[15px]'}`}>→</span>}
+              {i > 0 && <span aria-hidden="true" className={`leading-none text-white/70 ${big ? 'text-label' : 'text-body-sm'}`}>→</span>}
               {/* the current stage is full white; the others fade (and screen readers hear which is current) */}
               <span className={`inline-flex items-center gap-2 transition-opacity duration-300 motion-reduce:transition-none ${phase === i + 1 ? 'opacity-100' : 'opacity-60'}`}>
-                <span className={`leading-[1.2] ${big ? 'text-[15px]' : 'text-[13px]'}`}>
+                <span className={`${big ? 'text-body-sm' : 'text-body-sm'}`}>
                   {label}
                   {phase === i + 1 && <span className="sr-only"> ({t('current')})</span>}
                 </span>
@@ -351,11 +350,11 @@ export default function HeroPatterns() {
             {/* the reading sits to the right of the name (owner, 12-05: the specimen is beside it, so the line has room,
                 and the description comes up a line); a long English gloss wraps under the name */}
             <div className="mb-1 flex flex-wrap items-baseline gap-x-2">
-              <b className={`font-medium leading-[1.2] [overflow-wrap:anywhere] ${big ? 'text-[32px]' : 'text-[26px]'}`}>{name}</b>
+              <b lang={latinLang(name)} className={`font-semibold [overflow-wrap:anywhere] ${big ? 'text-title' : 'text-subtitle'}`}>{name}</b>
               {/* without this, a visitor who doesn't read Japanese only hears the name as a sound (Shippō = 七宝, seven treasures) */}
-              <span className="text-[14px] leading-[1.4] text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
+              <span className="text-body-sm text-white/70">{t(`patterns.${patternId}.gloss`)}</span>
             </div>
-            <p className={`${big ? 'text-[16px]' : 'text-[15px]'} leading-[1.3] text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
+            <p className={`${big ? 'text-body' : 'text-body-sm'} text-white/[0.92] [word-break:auto-phrase]`}>{t(`patterns.${patternId}.desc`)}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -365,7 +364,7 @@ export default function HeroPatterns() {
             ref={anotherRef}
             type="button"
             onClick={() => engineRef.current?.next()}
-            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3 pr-4 text-[15px] font-medium text-white ring-1 ring-inset ring-white/35 after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/[0.26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.18] pl-3 pr-4 text-body-sm font-semibold text-white ring-1 ring-inset ring-white/35 after:absolute after:-inset-x-0 after:-inset-y-1.5 after:content-[''] hover:bg-white/[0.26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white touch-manipulation [-webkit-tap-highlight-color:transparent]"
           >
             <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
@@ -373,7 +372,7 @@ export default function HeroPatterns() {
             </svg>
             {t('another')}
           </button>
-          <p className="font-space-mono text-[12px] leading-[1.5] text-white/70">
+          <p className="text-label text-white/70">
             {/* one verb per device (owner, 12-01): "click" with a mouse, "tap" on a touch screen */}
             <span className="[@media(hover:none)]:hidden">{t('orCircle')}</span>
             <span className="hidden [@media(hover:none)]:inline">{t('orCircleTap')}</span>
@@ -383,7 +382,7 @@ export default function HeroPatterns() {
             to see the rest). Seen ones show their stencil, the rest are faint; the current one has a white ring.
             A tap shows that pattern. Large enough to see each stencil (owner, 12-01: older eyes): 44px on phones (7 a row), 52px beside the window on large screens; 4px gap. */}
         <div className="grid gap-2">
-          <p data-hero-seen id="hero-palette-label" className="font-space-mono text-[12px] leading-[1.5] text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
+          <p data-hero-seen id="hero-palette-label" className="text-label text-white/70">{t('seen', { n: seen.size, total: TOTAL })}</p>
           <ul aria-labelledby="hero-palette-label" className="flex flex-wrap gap-1">
             {HERO_PATTERN_IDS.map((id: string) => {
               const isCurrent = id === patternId;
@@ -410,14 +409,14 @@ export default function HeroPatterns() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-white/20 pt-2 font-space-mono text-[12px] leading-[1.5] text-white/65">{t('foot')}</p>
+      <p className="border-t border-white/20 pt-2 text-label text-white/65">{t('foot')}</p>
     </div>
   );
 
   // The dimmed screen with a round window over the pattern. The dim is an SVG path with a hole (even-odd),
   // so clicks inside the window reach the area underneath; clicks on the dim do nothing (owner's rule).
   const windowLayer = open && geo && typeof document !== 'undefined' && createPortal(
-    <div ref={overlayRef} className={`fixed inset-0 z-[60] ${getBodyFontClass()}`} style={{ pointerEvents: 'none' }}>
+    <div ref={overlayRef} className={`fixed inset-0 z-[60]`} style={{ pointerEvents: 'none' }}>
       <svg data-hero-window data-hero-fade aria-hidden="true" className="absolute inset-0 h-full w-full" width={geo.vw} height={geo.vh}>
         <path
           fillRule="evenodd"
@@ -502,7 +501,7 @@ export default function HeroPatterns() {
   );
 
   return (
-    <div className={getBodyFontClass()}>
+    <div className={''}>
       <div className="relative">
         <canvas
           ref={canvasRef}
@@ -568,7 +567,7 @@ export default function HeroPatterns() {
           )}
         </button>
         {/* 14px (owner, 12-05: 12px was too small to read) */}
-        <p className="font-space-mono text-[14px] leading-[1.5] text-ink-tertiary">
+        <p className="text-label text-ink-tertiary">
           <span className="[@media(hover:none)]:hidden">{t('hint')}</span>
           <span className="hidden [@media(hover:none)]:inline">{t('hintTap')}</span>
         </p>

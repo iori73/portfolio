@@ -8,9 +8,9 @@
 //       {/* Hero Section */}
 //       <section className="py-20">
 //         {/* h1: Heading/L_M_120 */}
-//         <h1 className="text-heading-3xl  mb-2">Hi, I'm Iori!</h1>
+//         <h1 className="text-headline mb-2">Hi, I'm Iori!</h1>
 //         {/* Hero テキスト: Body/XXL_140 */}
-//         <p className="max-w-full text-body-2xl ">
+//         <p className="max-w-full text-subtitle ">
 //           A interface designer who loves crafting design to the next level.
 //           <br />
 //           Especially curious about the integration of data and design.
@@ -25,63 +25,63 @@
 
 //           <ul className="space-y-2 mb-6 text-body-lg">
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 <span className="text-[#ff6b6b] font-medium">A</span> needed a new meeting time after the first
+//                 <span className="text-[#ff6b6b] font-semibold">A</span> needed a new meeting time after the first
 //                 consultation.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 <span className="text-[#ff6b6b] font-medium">A</span> required{' '}
-//                 <span className="text-[#6b88ff] font-medium">B</span>'s presence.
+//                 <span className="text-[#ff6b6b] font-semibold">A</span> required{' '}
+//                 <span className="text-[#6b88ff] font-semibold">B</span>'s presence.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 <span className="text-[#ff6b6b] font-medium">A</span> and{' '}
-//                 <span className="text-[#6b88ff] font-medium">B</span> sought a 1‑hour slot.
+//                 <span className="text-[#ff6b6b] font-semibold">A</span> and{' '}
+//                 <span className="text-[#6b88ff] font-semibold">B</span> sought a 1‑hour slot.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 Before proposing times to <span className="text-[#6b88ff] font-medium">C</span> and{' '}
-//                 <span className="text-[#6b88ff] font-medium">D</span>,{' '}
-//                 <span className="text-[#ff6b6b] font-medium">A</span> confirmed availability with{' '}
-//                 <span className="text-[#6b88ff] font-medium">B</span>.
+//                 Before proposing times to <span className="text-[#6b88ff] font-semibold">C</span> and{' '}
+//                 <span className="text-[#6b88ff] font-semibold">D</span>,{' '}
+//                 <span className="text-[#ff6b6b] font-semibold">A</span> confirmed availability with{' '}
+//                 <span className="text-[#6b88ff] font-semibold">B</span>.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 <span className="text-[#ff6b6b] font-medium">A</span> then presented the options to{' '}
-//                 <span className="text-[#6b88ff] font-medium">C</span> and{' '}
-//                 <span className="text-[#6b88ff] font-medium">D</span>.
+//                 <span className="text-[#ff6b6b] font-semibold">A</span> then presented the options to{' '}
+//                 <span className="text-[#6b88ff] font-semibold">C</span> and{' '}
+//                 <span className="text-[#6b88ff] font-semibold">D</span>.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 <span className="text-[#6b88ff] font-medium">C</span> coordinated with{' '}
-//                 <span className="text-[#6b88ff] font-medium">D</span> for a common time.
+//                 <span className="text-[#6b88ff] font-semibold">C</span> coordinated with{' '}
+//                 <span className="text-[#6b88ff] font-semibold">D</span> for a common time.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 <span className="text-[#6b88ff] font-medium">C</span> confirmed{' '}
-//                 <span className="text-[#6b88ff] font-medium">D</span>'s availability before replying to{' '}
-//                 <span className="text-[#ff6b6b] font-medium">A</span>.
+//                 <span className="text-[#6b88ff] font-semibold">C</span> confirmed{' '}
+//                 <span className="text-[#6b88ff] font-semibold">D</span>'s availability before replying to{' '}
+//                 <span className="text-[#ff6b6b] font-semibold">A</span>.
 //               </div>
 //             </li>
 //             <li className="flex gap-2">
-//               <span className="text-lg">•</span>
+//               <span className="text-body-lg">•</span>
 //               <div>
-//                 Finally, <span className="text-[#6b88ff] font-medium">C</span> provided a mutually agreed time to{' '}
-//                 <span className="text-[#ff6b6b] font-medium">A</span>.
+//                 Finally, <span className="text-[#6b88ff] font-semibold">C</span> provided a mutually agreed time to{' '}
+//                 <span className="text-[#ff6b6b] font-semibold">A</span>.
 //               </div>
 //             </li>
 //           </ul>
@@ -109,11 +109,11 @@ import NextLink from 'next/link';
 import { CTAButton } from '@/components/ui/cta-button';
 import React, { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { useBodyFont, useHeadingFont } from '@/src/hooks/useFonts';
 import { BB_IMG, BB_SEASONS, BB_TAGS } from '@/src/data/bilingualBooks';
 import { AP_STEPS, AP_TAGS } from '@/src/data/articlePipeline';
 import ArticlePipelineDiagram from '@/components/article-pipeline/ProcessDiagram';
 import BooksField from '@/src/components/proto/interests/BooksField';
+import { latinLang } from '@/src/lib/locale';
 
 // Reading Log: tags shown under the title, like the other experiments
 const RF_TAGS = ['Data Visualization', 'Canvas', 'Notion API'] as const;
@@ -122,8 +122,6 @@ const ExperimentPage: React.FC = () => {
   const t = useTranslations('experiment');
   const tCommon = useTranslations('common');
   const locale = useLocale();
-  const { getBodyFontClass, getBodyFontStyle } = useBodyFont();
-  const { getHeadingFontClass, getHeadingFontStyle } = useHeadingFont();
   const [activeSection, setActiveSection] = useState<string>('overview');
 
   // 5 most-recent podcast episodes — dynamic (covers are Spotify URLs already
@@ -218,11 +216,11 @@ const ExperimentPage: React.FC = () => {
   }, [activeSection]);
 
   return (
-    <div className="font-sans my-24 md:mt-28 md:mb-16">
+    <div className="my-24 md:mt-28 md:mb-16">
       {/* Hero Section */}
       <section className="pt-4 md:pt-16 pb-4 md:pb-16">
-        <h1 className="text-display mb-2">Experiment</h1>
-        <p className={`max-w-full text-body-lg ${getBodyFontClass()}`}>{t('description')}</p>
+        <h1 lang="en" className="text-display mb-2">Experiment</h1>
+        <p lang={latinLang(t('description'))} className={`max-w-full text-body-lg`}>{t('description')}</p>
       </section>
       {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
       {/* Reading Log (2026-12), made by treating reading as a forest: the reading list as a garden. Square thumbnail = the garden at 1.3x, top-left crop (owner: デザインだけがドミネート→スケールダウン); the button opens the full page */}
@@ -235,18 +233,18 @@ const ExperimentPage: React.FC = () => {
         <div className="lg:col-span-6">
           <div className="flex flex-col items-start gap-10">
             <div className="flex flex-col items-start gap-4 self-stretch w-full">
-              <h2 className="text-headline">{t('readingForest')}</h2>
+              <h2 lang={latinLang(t('readingForest'))} className="text-headline">{t('readingForest')}</h2>
               <div className="flex gap-2 items-start flex-wrap">
                 {RF_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+                    className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-              <p className={`text-body-base md:text-body-lg ${getBodyFontClass()}`}>{t('readingForestDescription')}</p>
+              <p lang={latinLang(t('readingForestDescription'))} className={`text-body-lg`}>{t('readingForestDescription')}</p>
             </div>
 
             <CTAButton href={`/${locale}/experiment/reading-forest`} className="w-full md:w-auto">
@@ -265,18 +263,18 @@ const ExperimentPage: React.FC = () => {
         <div className="lg:col-span-6 min-w-0">
           <div className="flex flex-col items-start gap-10">
             <div className="flex flex-col items-start gap-4 self-stretch w-full">
-              <h2 className="text-headline">{t('articlePipeline')}</h2>
+              <h2 lang={latinLang(t('articlePipeline'))} className="text-headline">{t('articlePipeline')}</h2>
               <div className="flex gap-2 items-start flex-wrap">
                 {AP_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+                    className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-              <p className={`text-body-base md:text-body-lg ${getBodyFontClass()}`}>{t('articlePipelineDescription')}</p>
+              <p lang={latinLang(t('articlePipelineDescription'))} className={`text-body-lg`}>{t('articlePipelineDescription')}</p>
             </div>
 
             <CTAButton href={`/${locale}/experiment/article-pipeline`} className="w-full md:w-auto">
@@ -299,18 +297,18 @@ const ExperimentPage: React.FC = () => {
         <div className="lg:col-span-6">
           <div className="flex flex-col items-start gap-10">
             <div className="flex flex-col items-start gap-4 self-stretch w-full">
-              <h2 className="text-headline">{t('bilingualBooks')}</h2>
+              <h2 lang={latinLang(t('bilingualBooks'))} className="text-headline">{t('bilingualBooks')}</h2>
               <div className="flex gap-2 items-start flex-wrap">
                 {BB_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+                    className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-              <p className={`text-body-base md:text-body-lg ${getBodyFontClass()}`}>{t('bilingualBooksDescription')}</p>
+              <p lang={latinLang(t('bilingualBooksDescription'))} className={`text-body-lg`}>{t('bilingualBooksDescription')}</p>
             </div>
 
             <div className="flex flex-wrap items-end gap-[16px_24px] self-stretch w-full">
@@ -350,39 +348,39 @@ const ExperimentPage: React.FC = () => {
             <div className="flex flex-col items-start gap-4 relative self-stretch w-full flex-[0_0_auto]">
               <div className="inline-flex items-center gap-2 relative flex-[0_0_auto]">
                 {/* <img className="relative w-14 h-14" alt="S" src="/experiment/podcast_notes_icon.svg" /> */}
-                <h2 className="text-headline">Podcast Notes</h2>
+                <h2 lang="en" className="text-headline">Podcast Notes</h2>
               </div>
 
               <div className="flex gap-2 items-start flex-wrap">
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Al
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Biology/Nature
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Business
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Career
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Design & Art
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Liberal Arts
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Science
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Startup/VC
                 </span>
-                <span className="font-space-mono text-label leading-[1.3] px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
+                <span className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
                   Technology
                 </span>
               </div>
-              <p className={`text-body-base md:text-body-lg ${getBodyFontClass()}`}>{t('podcastNotesDescription')}</p>
+              <p lang={latinLang(t('podcastNotesDescription'))} className={`text-body-lg`}>{t('podcastNotesDescription')}</p>
             </div>
 
             <div className="flex flex-wrap items-end gap-[16px_24px] relative self-stretch w-full flex-[0_0_auto]">
@@ -404,7 +402,7 @@ const ExperimentPage: React.FC = () => {
                     />
                   ))}
               {!episodesLoading && hasMoreEpisodes && (
-                <div className="relative self-center text-body-base text-ink-tertiary">and more!</div>
+                <div lang="en" className="relative self-center text-body text-ink-tertiary">and more!</div>
               )}
             </div>
 
