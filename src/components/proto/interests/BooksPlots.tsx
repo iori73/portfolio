@@ -759,9 +759,10 @@ function Legend({ en }: { en: boolean }) {
       </div>
       <div className="grid gap-1.5">
         <p className="text-body font-medium">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span className="block text-body-sm font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
+        {/* full width of its column, like the Painting key below (owner 12-20: sizeの幅が中途半端なので、painting=...のように幅いっぱいにして) */}
         {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
             (owner 12-19: → で直感的にわかりやすい). The last tree is the oldest book, so the key ends where the garden does */}
-        <div className="grid w-full max-w-[19.5rem] grid-cols-3 items-end justify-items-center gap-y-1">
+        <div className="grid w-full grid-cols-3 items-end justify-items-center gap-y-1">
           {([30, 365, oldest] as const).map((d) => <Mini key={d} genre="design" days={Math.min(d, oldest)} label={d === 30 ? '1 month' : d === 365 ? '1 year' : `about ${years} years`} />)}
           <span className="text-center text-ink-secondary">{en ? '1 month' : '1か月'}</span>
           <svg aria-hidden viewBox="0 0 100 10" preserveAspectRatio="none" className="h-2.5 w-full self-center overflow-visible text-ink-secondary">
