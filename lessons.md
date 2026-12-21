@@ -1194,3 +1194,9 @@ JP で 16px、デッキで 138px あふれた。
 - What happened: making the tile row taller stretched every tile (constraints were SCALE); cloning a frame of 68k vectors or resizing 16 tiles in one `use_figma` call hit the plugin timeout (the clone still happened).
 - Fix: set children's constraints to MIN before resizing the parent; after a timeout, read the canvas first, then work in batches of 4 tiles.
 - Next time: check `constraints` before `resize()` on a frame with content, and split heavy vector work into small idempotent calls (set exact sizes, not relative ones).
+
+## 2026-12-21 デモ動画は「人が読める速さ」で、カーソルは何も無い所を通す
+- 起きたこと: Reading Log のデモで、カーソルが目的の木まで他の木の上を通ったため、ツールチップが次々に出ては消え、河野さんに「変化が早すぎて読めない」と言われた。最後の数秒がただの静止画になっているとも言われた
+- 直し方: カーソルは木の無い所（区画の上の見出しの行）を移動し、真上から目的の 1 本に降りる。1 冊ごとに 2.4〜3.5 秒止める。1 冊で終わらせず、状態の違う本（読了・読書中・読みたい）を順に巡る
+- 録画の注意: CDP の screencast は画面が変わったときしかコマを出さない。止まっている時間を残すには、コマの時刻ではなく実時間（Date.now）で区切りを記録して、最後のコマを伸ばす
+- ズーム・終わりのカードは「デザインの会社らしさ」のつもりで足したが不要と言われた。見せたいもの（育つ動きとツールチップ）以外は足さない（feedback_motion_ndc_bar と同じ）

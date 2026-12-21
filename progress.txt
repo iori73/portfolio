@@ -2789,3 +2789,15 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
   - 4 ジャンル（言語・哲学・人間関係・小説）のタイルは本番 /jp?vector の SVG から切り出した（他の 12 は以前のもの）
 - 読書の同期（Kindle・Gmail・メルカリ）は別セッションに移した（book-tracker）。メルカリの 2021〜2023 の 7 冊は河野さんの判断待ち
 - 残り: Figma v6 の SP 画面（目次の札 #337）の撮り直し、中初の EN サムネに同じ線が出ていないかの確認、Figma v6 の重複スタイルを消すかは河野さんの判断待ち
+
+## 2026-12-21 夜 LinkedIn「Reading Log」の投稿と動画（本番 = main。サイトのコードは変えていない）
+- 本番: #344（ホームの Figma Plugins サムネをスマホで大きく・傾けて端からはみ出す）と #343（記録）は 12-21 に merge 済み
+- LinkedIn: Reading Log の投稿を 2026-12-22(火) 17:00 JST に予約済み（河野さんが操作）。動画 1 本だけ（LinkedIn は動画と画像を同じ投稿に入れられない）
+  - 本文の正は Notion「LinkedIn 投稿: Reading Log（2026-12-15）」。画像 1・2 は 12-21 に本番から撮り直し。AI の節（How I built it…）を足した版も入れたが、河野さんは自分の版で予約した
+  - 時刻の根拠: Buffer（480 万件）・Sprout Social・Iconosquare とも、平日の火〜木の午後（14〜17 時）が強く、朝は弱い。日本のデータは無い。12 月下旬は海外が休みで反応が落ちる
+- 動画: ~/dev/_loose/linkedin-reading-log-video/reading-log-demo.mp4（21 秒・1920x1080・リポジトリの外）
+  - 中身: トップの読書の庭が育つ → 1 冊にホバー（3.5 秒）→ Reading Log のページの区画が育つ → 3 冊（読了・読書中・読みたい）を順にホバー（各 2.4 秒）
+  - 河野さんの判断: 終わりのカードなし、ズームなし、ツールチップは読み切れるまで止める、カーソルは木の無い所（ジャンルの見出しの行）を通る、最後を静止画にしない、キャプションは本文 46px・ラベル 24px
+  - 作り直し: record.mjs（本番を Playwright の CDP screencast で録る。playwright のある portfolio の worktree から実行）→ captions.html を render-captions.mjs で PNG に → build.py
+  - 表紙用 cover.png（森が育ち切ったホーム）も同じ場所。予約一覧のサムネが最初のコマ（木が無い画面）のままなので、差し替えは河野さん
+- 残り（河野さん）: 表紙の差し替え（できれば）、本文に「I decided what to make. Claude Code wrote the code.」と #ClaudeCode を足すか、投稿後に反応の時間帯をアナリティクスで見る
