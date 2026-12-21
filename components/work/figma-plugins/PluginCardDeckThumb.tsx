@@ -160,12 +160,24 @@ interface PluginCardDeckThumbProps {
   // full-bleed hero). Home keeps the default of 1 (shrink-to-fit only, never
   // enlarge); pass PLUGIN_DECK_HERO_MAX_SCALE for hero usage.
   maxScale?: number;
+  // Below this container width (px), the deck stops shrinking to fit: the cards
+  // are sized from the width, the fan is tilted, and the outer cards run off the
+  // edges (cropped). On a phone, fit-to-width made each card ~60px wide and
+  // unreadable; showing a part invites a tap (owner, 2026-12-21, Figma v7 39:69880).
+  // Home only. The detail hero and the transition overlay keep fit-to-width.
+  bleedBelow?: number;
 }
 
-export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThumbProps) {
+// Bleed mode (see bleedBelow): one card is this share of the container width,
+// and the whole fan is tilted by BLEED_TILT_DEG.
+const BLEED_CARD_SHARE = 0.46;
+const BLEED_TILT_DEG = -8;
+
+export default function PluginCardDeckThumb({ maxScale = 1, bleedBelow = 0 }: PluginCardDeckThumbProps) {
   const [active, setActive] = useState<number | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const [bleed, setBleed] = useState(false);
 
   const visibleCount = Math.min(plugins.length, MAX_VISIBLE);
   // Most users first; plugins without numbers (e.g. coming soon) go last.
@@ -243,13 +255,22 @@ export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThum
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const update = () =>
-      setScale(Math.min(maxScale, el.clientWidth / CLUSTER_W, el.clientHeight / CLUSTER_H));
+    const update = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && w < bleedBelow) {
+        setBleed(true);
+        setScale(Math.min((w * BLEED_CARD_SHARE) / CARD_W, (h * 0.98) / CARD_H));
+      } else {
+        setBleed(false);
+        setScale(Math.min(maxScale, w / CLUSTER_W, h / CLUSTER_H));
+      }
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [maxScale, CLUSTER_W, CLUSTER_H]);
+  }, [maxScale, bleedBelow, CLUSTER_W, CLUSTER_H]);
 
   return (
     <div
@@ -265,8 +286,11 @@ export default function PluginCardDeckThumb({ maxScale = 1 }: PluginCardDeckThum
         style={{
           width: CLUSTER_W,
           height: CLUSTER_H,
-          transform: `scale(${scale})`,
+          transform: bleed ? `rotate(${BLEED_TILT_DEG}deg) scale(${scale})` : `scale(${scale})`,
           transformOrigin: 'center',
+          // Keep the fixed-size cluster from widening the flex row when it is
+          // larger than the container (bleed mode); the wrapper crops it.
+          flexShrink: 0,
           pointerEvents: canHover ? undefined : 'none',
         }}
       >

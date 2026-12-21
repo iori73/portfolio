@@ -87,7 +87,7 @@ export default function HomeContent({ hero }: { hero: React.ReactNode }) {
             key: 'figmaPluginsDeck',
           })}
           thumbRef={figmaPluginsImageRef}
-          thumb={<PluginCardDeckThumb maxScale={PLUGIN_DECK_HERO_MAX_SCALE} />}
+          thumb={<PluginCardDeckThumb maxScale={PLUGIN_DECK_HERO_MAX_SCALE} bleedBelow={640} />}
           thumbClassName="bg-surface-raised"
           title={t('projects.figmaPlugins.title')}
           tags={['Figma Plugin', 'AI Vibe Coding']}
