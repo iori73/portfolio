@@ -6,9 +6,9 @@
 // genre's crown in full growth, and a small link to the full explanation (an Experiment entry, like the podcast DB).
 // Hover or tap a tree for the book; the same book lights up in its other plots. Painting is shared with BooksPlots.
 
+import ArrowLink from '@/src/components/ArrowLink';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { useBodyFont } from '@/src/hooks/useFonts';
 import { bookData, type Book, type BookData, type Genre } from './data/books';
 import { titleLines } from './data/books-en';
 import { enAuthorFor } from './data/authors-en';
@@ -510,7 +510,6 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
     return () => document.removeEventListener('pointerdown', close);
   }, [tip, leave]);
   const BOOKS = bookData().books, BEDS = currentBeds();
-  const { getBodyFontClass } = useBodyFont();
   // the fade ends in the page's own colour (the body's, which is not the --background token)
   const [pageBg, setPageBg] = useState('rgb(239, 241, 241)');
   // an eased fade (no visible starting line), shorter, so the last row of plots still reads (owner 12-17: Figma の方が良い)
@@ -571,11 +570,11 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
       <div className={keyView && !keyView.cols ? 'flex min-w-0 flex-col items-end gap-y-4' /* strip on PC: the key runs to the screen edge, the link under it (owner 12-19, Figma) */ : 'flex min-w-0 flex-wrap items-end justify-between gap-x-6 gap-y-3 sm:justify-end'}>
         {/* the legend and its link sit at the right on PC (owner 12-19: このlegendsのグループは右寄りにしたい) */}
         <GenreKey en={en} view={keyView} />
-        {/* same link style as the site's other "… →" links (CV: プロジェクトを見る →): body text, body font, no underline, fades on hover */}
-        <a href={href} className={`max-w-full shrink-0 text-body ${getBodyFontClass()} hover:opacity-80`}>
-          {/* plain words: what the picture is, and what the link opens (owner: 詩的すぎて初めて見た人はわかりにくい) */}
-          {en ? `Each tree is a book — see all ${BOOKS.length} on my reading list →` : `1本の木が1冊の本。読書リストの${BOOKS.length}冊をすべて見る →`}
-        </a>
+        {/* the explanation is plain text; only the action is the link (ArrowLink: underlined, so it reads as a link without hover. owner 12-20) */}
+        <p className="max-w-full shrink-0 text-body text-ink">
+          {en ? 'Each tree is a book. ' : '1本の木が1冊の本。'}
+          <ArrowLink href={href}>{en ? `See all ${BOOKS.length} on my reading list` : `読書リストの${BOOKS.length}冊をすべて見る`}</ArrowLink>
+        </p>
       </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 'use client';
+import ArrowLink from '@/src/components/ArrowLink';
 import React, { useEffect, useState } from 'react';
 import { cvData, WorkExperience, WorkProject, Education, SkillCategory, Project } from '@/src/data/cvData';
 import { useLocale, useTranslations } from 'next-intl';
@@ -212,14 +213,7 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
         </div>
       )}
       {project.link && (
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`text-body hover:opacity-80`}
-        >
-          {t('viewProject')} →
-        </a>
+        <ArrowLink href={project.link} external>{t('viewProject')}</ArrowLink>
       )}
     </div>
   );
@@ -334,14 +328,9 @@ export default function CVPage() {
       {linkedInData && (
         <section className="pt-4 md:pt-16 pb-4 md:pb-16">
           <h2 lang={latinLang(t('linkedIn'))} className="text-headline mb-8">{t('linkedIn')}</h2>
-          <a
-            href={linkedInData.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-block py-3 break-all text-body hover:opacity-80`}
-          >
-            {linkedInData.profileUrl} →
-          </a>
+          <p className="py-3 break-all">
+            <ArrowLink href={linkedInData.profileUrl} external>{linkedInData.profileUrl}</ArrowLink>
+          </p>
         </section>
       )}
     </div>
