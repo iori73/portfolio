@@ -1184,3 +1184,13 @@ JP で 16px、デッキで 138px あふれた。
 - What happened: `body { @apply text-body }` made unstyled text 17px / 1.6 (JP 1.85, Noto). The PDF tree loads globals.css too, and the mini Figma cards overflowed on JP.
 - Fix: `.pdf-doc` resets what it inherits; global heading/strong rules skip `.pdf-doc *`; illustrations get `type-exempt`. Checked by building HEAD in a temp worktree and comparing the print routes (computed styles of 896 elements + every PDF page as pixels) and the illustration text (key-matched by page, class and text).
 - Next time: for a global type change, compare against a HEAD build, not production (print routes need ENABLE_PRINT_ROUTES=1), and match elements by key, not by index.
+
+### [2026-12-21] note resizes header images to 1920px, so a bigger export does not make it sharper
+- What happened: the note header (fine vector trees, 115px tiles) looked blurry. Exporting at 3x did not help: note serves every header as `width=1920&quality=90`, then a 2x screen stretches it.
+- Fix: made the trees bigger inside the 1920px canvas (150px tiles in two rows) instead of raising the export scale.
+- Next time: before re-exporting for a platform, read the served image URL and its natural size (`img.naturalWidth`, query params) to learn the platform's cap; design for that size.
+
+### [2026-12-21] Figma: resizing a frame scales children set to SCALE, and big vector tiles time out in one script
+- What happened: making the tile row taller stretched every tile (constraints were SCALE); cloning a frame of 68k vectors or resizing 16 tiles in one `use_figma` call hit the plugin timeout (the clone still happened).
+- Fix: set children's constraints to MIN before resizing the parent; after a timeout, read the canvas first, then work in batches of 4 tiles.
+- Next time: check `constraints` before `resize()` on a frame with content, and split heavy vector work into small idempotent calls (set exact sizes, not relative ones).
