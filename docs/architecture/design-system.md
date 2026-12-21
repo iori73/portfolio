@@ -224,6 +224,23 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 </a>
 ```
 
+### 5.3.1 矢印リンク（ArrowLink）— 別のページへ移る「… →」
+
+`src/components/ArrowLink.tsx`。本文の中の「〜を見る →」は全てこれを使う（2026-12-20）。
+
+```tsx
+<p className="text-body">
+  1本の木が1冊の本。<ArrowLink href={href}>読書リストの278冊をすべて見る</ArrowLink>
+</p>
+<ArrowLink href={url} external>{t('viewProject')}</ArrowLink>
+```
+
+- 細い灰色の下線（`decoration-line-section`、文字から 4px 下）。hover で下線が ink になる。スマホには hover が無いので、下線で「押せる」と分かるようにする
+- 矢印は下線の外、読み上げでは読まない
+- 押せるのは動作（「〜を見る」）だけ。説明文はリンクの外に普通の文字で置く
+- `external` で新しいタブ（他のサイト）。サイト内は next/link
+- 文字の大きさと色は外側の文字スタイルに従う（既定 `text-body`、`text-ink`）
+
 ### 5.4 GitHub リポジトリリンク
 
 ```tsx
