@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import * as d3 from 'd3';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
@@ -310,7 +311,7 @@ export default function KnowledgeConstellation({
           </p>
           {pinned ? (
             <Link
-              href={`/${locale}/experiment/podcast-notes/${shown.episode.id}`}
+              href={localePath(`/experiment/podcast-notes/${shown.episode.id}`, locale)}
               className="mt-2 -mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-label text-white hover:text-white/80 underline-offset-4 hover:underline"
             >
               {t('viewFullEpisode')}

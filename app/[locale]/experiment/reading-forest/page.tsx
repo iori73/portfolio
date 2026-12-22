@@ -2,6 +2,7 @@
 // Linked from /experiment. Same frame and breadcrumb as the other experiment pages (article-pipeline, bilingual-books).
 // Draws the snapshot in src/components/proto/interests/data/books.ts, or the live Notion list (read once a day) when NOTION_BOOKS_TOKEN is set.
 import Link from 'next/link';
+import { localePath } from '@/src/data/siteRoutes';
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -23,7 +24,7 @@ export default async function ReadingLogPage({ params }: { params: Promise<{ loc
         <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 Experiment
               </Link>
             </BreadcrumbLink>

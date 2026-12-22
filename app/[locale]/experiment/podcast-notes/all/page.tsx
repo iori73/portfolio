@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
 import {
@@ -113,7 +114,7 @@ export default function AllEpisodesPage() {
         <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 {t('breadcrumbExperiment')}
               </Link>
             </BreadcrumbLink>
@@ -121,7 +122,7 @@ export default function AllEpisodesPage() {
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment/podcast-notes`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment/podcast-notes', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 {t('title')}
               </Link>
             </BreadcrumbLink>

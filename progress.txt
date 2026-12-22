@@ -2810,3 +2810,8 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 決定（12-22）: 河野さん「最も安全で完全性が高いものを」→ nonce（A+ 見込み）で進める。静的化はしない
 - CI の Responsive QA に WebKit（390・1024px）を追加
 - merge 後: 本番で再スキャンし、PC/SP・jp/en でコンソールの CSP エラーを確かめる
+
+## 2026-12-22 英語ページのリンクの転送をなくす（PR。merge は河野さんの OK 待ち）
+- `/${locale}/...` の直書き 20 か所を localePath()（src/data/siteRoutes.ts）に。EN は /en/... → /... の 307 を挟み、本番で先読みが ERR_ABORTED になっていた。
+- 日本語の CV の作品リンク 4 件は逆に /jp が無く、Cookie 頼みで転送されていた。cvData の link を表示時に localePath() へ通す
+- リンクを足すときは localePath() か i18n/routing の Link を使う
