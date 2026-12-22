@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { formatDateRange, formatProjectPeriod } from '@/src/cv/format';
 import { buildProjectBlocks } from '@/src/cv/selectors';
 import { latinLang } from '@/src/lib/locale';
+import { localePath } from '@/src/data/siteRoutes';
 
 // 案件カード。detail があれば展開可能、なければ静的表示
 const WorkProjectCard: React.FC<{ project: WorkProject; lang: 'en' | 'jp' }> = ({ project, lang }) => {
@@ -213,7 +214,7 @@ const ProjectItem: React.FC<{ project: Project; lang: 'en' | 'jp' }> = ({ projec
         </div>
       )}
       {project.link && (
-        <ArrowLink href={project.link} external>{t('viewProject')}</ArrowLink>
+        <ArrowLink href={project.link.startsWith('/') ? localePath(project.link, lang) : project.link} external>{t('viewProject')}</ArrowLink>
       )}
     </div>
   );

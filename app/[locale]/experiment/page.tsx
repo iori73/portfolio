@@ -105,6 +105,7 @@
 // /app/experiment/page.tsx
 'use client';
 import { MoveUpRight } from 'lucide-react';
+import { localePath } from '@/src/data/siteRoutes';
 import NextLink from 'next/link';
 import { CTAButton } from '@/components/ui/cta-button';
 import React, { useState, useEffect } from 'react';
@@ -227,7 +228,7 @@ const ExperimentPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
         <div className="lg:col-span-6">
           <div className="mx-auto w-full max-w-[240px] md:max-w-sm">
-            <BooksField thumb zoom={1.3} href={`/${locale}/experiment/reading-forest`} />
+            <BooksField thumb zoom={1.3} href={localePath('/experiment/reading-forest', locale)} />
           </div>
         </div>
         <div className="lg:col-span-6">
@@ -247,7 +248,7 @@ const ExperimentPage: React.FC = () => {
               <p lang={latinLang(t('readingForestDescription'))} className={`text-body-lg`}>{t('readingForestDescription')}</p>
             </div>
 
-            <CTAButton href={`/${locale}/experiment/reading-forest`} className="w-full md:w-auto">
+            <CTAButton href={localePath('/experiment/reading-forest', locale)} className="w-full md:w-auto">
               {tCommon('goToPage')}
             </CTAButton>
           </div>
@@ -277,7 +278,7 @@ const ExperimentPage: React.FC = () => {
               <p lang={latinLang(t('articlePipelineDescription'))} className={`text-body-lg`}>{t('articlePipelineDescription')}</p>
             </div>
 
-            <CTAButton href={`/${locale}/experiment/article-pipeline`} className="w-full md:w-auto">
+            <CTAButton href={localePath('/experiment/article-pipeline', locale)} className="w-full md:w-auto">
               {tCommon('goToPage')}
             </CTAButton>
           </div>
@@ -324,7 +325,7 @@ const ExperimentPage: React.FC = () => {
               ))}
             </div>
 
-            <CTAButton href={`/${locale}/experiment/bilingual-books`} className="w-full md:w-auto">
+            <CTAButton href={localePath('/experiment/bilingual-books', locale)} className="w-full md:w-auto">
               {tCommon('goToPage')}
             </CTAButton>
           </div>
@@ -406,7 +407,7 @@ const ExperimentPage: React.FC = () => {
               )}
             </div>
 
-            <CTAButton href={`/${locale}/experiment/podcast-notes`} className="w-full md:w-auto">
+            <CTAButton href={localePath('/experiment/podcast-notes', locale)} className="w-full md:w-auto">
               {tCommon('goToPage')}
             </CTAButton>
           </div>

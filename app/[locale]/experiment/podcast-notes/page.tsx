@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import { useTranslations, useLocale } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -146,7 +147,7 @@ export default function PodcastNotesPage() {
         <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 {t('breadcrumbExperiment')}
               </Link>
             </BreadcrumbLink>
@@ -234,7 +235,7 @@ export default function PodcastNotesPage() {
 
             {filteredEpisodes.length > INITIAL_DISPLAY_COUNT && (
               <Link
-                href={`/${locale}/experiment/podcast-notes/all`}
+                href={localePath('/experiment/podcast-notes/all', locale)}
                 className={`w-full py-3 rounded-xl border border-line-subtle hover:border-line-section text-body-lg text-ink-tertiary hover:text-ink-secondary transition-colors flex items-center justify-center gap-1.5`}
               >
                 {t('showAll', { count: filteredEpisodes.length })}

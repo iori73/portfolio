@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { MoveUpRight } from 'lucide-react';
@@ -68,7 +69,7 @@ export default function ArticlePipelinePage() {
         <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 Experiment
               </Link>
             </BreadcrumbLink>
