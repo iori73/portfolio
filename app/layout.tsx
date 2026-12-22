@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Noto_Sans_JP, Space_Grotesk, Space_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
+import { headers } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { toLangTag } from '@/src/lib/locale';
 
@@ -66,6 +67,9 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // CSP の nonce はリクエストごとに変わるので、ページは必ず動的に描画する。
+  // 静的にすると nonce が合わず、全スクリプトがブロックされる（proxy.ts / src/lib/csp.mjs）。
+  await headers();
   const locale = await getLocale();
 
   return (
