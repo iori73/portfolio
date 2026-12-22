@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useTranslations, useLocale } from 'next-intl';
@@ -56,7 +57,7 @@ const AboutPage: React.FC = () => {
             {/* 経歴・スキルは /cv が唯一のソース（cvData）。ここに同じものを並べると
                 二重管理になるため、導線だけ置く。 */}
             <div className="mt-8">
-              <CTAButton href={`/${locale}/cv`}>{t('viewFullCv')}</CTAButton>
+              <CTAButton href={localePath('/cv', locale)}>{t('viewFullCv')}</CTAButton>
             </div>
           </div>
         </div>

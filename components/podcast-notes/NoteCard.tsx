@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import { ChevronDown, ExternalLink, Clock, ArrowRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -210,7 +211,7 @@ export default function NoteCard({ episode, isHighlighted, bodyFontClass, headin
           {/* Action links */}
           <div className="flex items-center gap-4 flex-wrap">
             <Link
-              href={`/${locale}/experiment/podcast-notes/${episode.id}`}
+              href={localePath(`/experiment/podcast-notes/${episode.id}`, locale)}
               className="inline-flex items-center gap-1.5 py-2 text-label text-ink-tertiary hover:text-ink-secondary transition-colors"
             >
               <ArrowRight className="w-3.5 h-3.5" />

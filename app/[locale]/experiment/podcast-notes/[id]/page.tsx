@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { localePath } from '@/src/data/siteRoutes';
 import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Clock } from 'lucide-react';
@@ -150,7 +151,7 @@ export default function EpisodeDetailPage() {
           {t('episodeNotFound')}
         </p>
         <Link
-          href={`/${locale}/experiment/podcast-notes/all`}
+          href={localePath('/experiment/podcast-notes/all', locale)}
           className="text-label text-ink-tertiary hover:text-ink-secondary transition-colors"
         >
           {t('backToAllEpisodes')}
@@ -168,7 +169,7 @@ export default function EpisodeDetailPage() {
         <BreadcrumbList className="text-label">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 {t('breadcrumbExperiment')}
               </Link>
             </BreadcrumbLink>
@@ -176,7 +177,7 @@ export default function EpisodeDetailPage() {
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/${locale}/experiment/podcast-notes`} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+              <Link href={localePath('/experiment/podcast-notes', locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
                 {t('title')}
               </Link>
             </BreadcrumbLink>
@@ -192,7 +193,7 @@ export default function EpisodeDetailPage() {
 
       {/* Back link */}
       <Link
-        href={`/${locale}/experiment/podcast-notes/all`}
+        href={localePath('/experiment/podcast-notes/all', locale)}
         className="inline-flex items-center gap-1.5 text-label text-ink-tertiary hover:text-ink-secondary transition-colors mb-8"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
