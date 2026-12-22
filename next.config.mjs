@@ -1,4 +1,5 @@
 import createNextIntlPlugin from 'next-intl/plugin';
+import { buildCsp } from './src/lib/csp.mjs';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -10,8 +11,6 @@ try {
 }
 
 /** @type {import('next').NextConfig} */
-const isDev = process.env.NODE_ENV !== 'production';
-
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
@@ -58,26 +57,14 @@ const nextConfig = {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
           },
-          {
-            key: 'Content-Security-Policy',
-            value: [
-              "default-src 'self'",
-              // 'unsafe-eval' は dev（React の差分表示）だけ。本番は不要なので外す。
-              // 'unsafe-inline' は Next のインライン hydration スクリプトのため当面残す
-              // （外すには nonce 方式にしてページを動的化する必要がある。別途検討）。
-              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://va.vercel-scripts.com`,
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' https://fonts.gstatic.com",
-              "img-src 'self' data: https:",
-              // ブラウザから直接呼ぶのは Medium 用の rss2json のみ（Notion / note は server 経由）
-              "connect-src 'self' https://api.rss2json.com",
-              "object-src 'none'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "frame-ancestors 'none'",
-            ].join('; '),
-          },
         ],
+      },
+      {
+        // ページの CSP は nonce つきで proxy.ts が付ける。ここは proxy.ts の matcher が
+        // 外している URL だけ（headers() は proxy の同じヘッダーを上書きするので、重ねない）。
+        // matcher を変えたら、ここも合わせる。
+        source: '/((?:api|print|preview|_next|_vercel).*|.*\\..*)',
+        headers: [{ key: 'Content-Security-Policy', value: buildCsp() }],
       },
     ];
   },

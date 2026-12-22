@@ -27,8 +27,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Playwright Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium webkit
 
       - name: Build
         run: pnpm build
@@ -45,5 +45,14 @@ jobs:
         # podcast-notes は Notion の環境変数が要るので CI では除く
         env:
           BASE: http://localhost:3000
+          ROUTES: ',/about,/blog,/cv,/experiment,/work/nakahatsu,/work/figma-plugins,/work/ukiyoe,/work/google_ux_design_certificate_project'
+        run: pnpm qa:responsive
+
+      - name: Responsive QA (WebKit)
+        # iOS Safari に近いエンジン。CSP（nonce）でスクリプトが止まっていないかもここで分かる
+        env:
+          BASE: http://localhost:3000
+          BROWSER: webkit
+          WIDTHS: '390,1024'
           ROUTES: ',/about,/blog,/cv,/experiment,/work/nakahatsu,/work/figma-plugins,/work/ukiyoe,/work/google_ux_design_certificate_project'
         run: pnpm qa:responsive
