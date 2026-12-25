@@ -83,23 +83,25 @@ async function withRetry(fn, maxRetries = 3) {
 }
 
 async function fetchAllPages() {
+  // Resolve the data source from the database ID, so moving the DB only needs new env values.
+  const db = await withRetry(() => notion.databases.retrieve({ database_id: NOTION_DB_ID }));
+  const dataSourceId = db.data_sources?.[0]?.id;
+  if (!dataSourceId) throw new Error('No data source found for NOTION_PODCAST_DB_ID');
+
   const pages = [];
   let cursor = undefined;
   let hasMore = true;
 
   while (hasMore) {
     const response = await withRetry(() =>
-      notion.search({
-        filter: { property: 'object', value: 'page' },
+      notion.dataSources.query({
+        data_source_id: dataSourceId,
         start_cursor: cursor,
         page_size: 100,
       })
     );
 
-    const dbPages = response.results.filter(
-      (p) => p.parent?.data_source_id === '1db26482-6e0c-8160-ad77-000b12e41365'
-    );
-    pages.push(...dbPages);
+    pages.push(...response.results);
     hasMore = response.has_more;
     cursor = response.next_cursor;
     await sleep(500);
@@ -127,6 +129,15 @@ function normalizeCategoryName(name) {
   return name;
 }
 
+// Same rule as src/lib/podcastPageDate.ts (this script is plain CommonJS and cannot import it).
+function podcastPageDate(props, createdTime) {
+  const release = props['Release Date']?.date?.start;
+  if (release) return release;
+  const added = props['追加日']?.date?.start;
+  if (added) return new Date(added).toISOString().split('T')[0];
+  return createdTime?.split('T')[0] || '';
+}
+
 function extractPageMetadata(page) {
   const props = page.properties;
   const rawCategory = props.Category?.select?.name || null;
@@ -141,7 +152,7 @@ function extractPageMetadata(page) {
     category,
     categoryColor,
     tags: [category].filter(Boolean),
-    date: props['Release Date']?.date?.start || page.created_time?.split('T')[0] || '',
+    date: podcastPageDate(props, page.created_time),
     url: props.URL?.url || '',
     durationMinutes: props['1. Duration']?.number || 0,
   };
