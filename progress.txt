@@ -2833,4 +2833,8 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - 日付は Release Date → 追加日 → created_time の順（src/lib/podcastPageDate.ts。Release Date が空の回が 261 件ある）
 - scripts/generate-podcast-data.js のデータソース ID の直書きをやめ、NOTION_PODCAST_DB_ID から引く
 - 本番に出すには Vercel と GitHub の NOTION_API_KEY / NOTION_PODCAST_DB_ID を新しい値にしてから、この PR を merge する（順番が逆だと、一覧とエピソードが元の DB を読み続けて ID が合わない）
+- 12-25 23:39 に本番まで切り替え済み（#363）。新しい DB の公開 URL は elite-kite-224.notion.site/33933d06cce383e1b4a701200b0c8305。X のリンクも差し替え、元の DB のタイトルに ✅ を付けた
+- 12-26 00:01 に切り替え後の最初の回（「243. 良い戦略、悪い戦略」）を通しで登録。新しい DB に 1 件、追加日も入り、本番の一覧の先頭に出た（429 件。en/jp、PC/SP で確認）
+- 文字起こしも音声も公開されていない回は登録できない（Notion に書く前に止まる）。DB の不具合ではない
+- 地図などが使う public/data/podcast-notes.json は、毎日 9:00 の Update Podcast Data が更新する。切り替え後の初回は 12-26 9:00
 - 中初の EN サムネ（#352）は 12-25 に本番済み（en/jp、PC/SP で確認）
