@@ -2826,3 +2826,11 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
   - 未: 文字 v2（#333）のあとの PC と、ほかのページは撮り直していない
 - Figma v6 の重複（文字スタイル v2/* 16・変数 type/* 16）は、Sandbox の見本 1022:20 / 1022:158 だけで使用。消しても画面に影響なし。消すかは河野さんの返事待ち
 - LinkedIn プロフィールと CV の比較: Accenture Song の欄は 12-06 の最終版と完全に一致。違いは LinkedIn 側だけ（YUMEMI 正社員の欄に beauty とデザインシステムがあるが、CV ではインターン期間／インターンの職名が Designer／資格 1 件が 2026-12 で期限）。直すかは河野さんの判断
+
+## 2026-12-25 Podcast Notes の Notion DB の切り替え（別ワークスペースへ）
+- 新しい DB は 33933d06cce383e1b4a701200b0c8305（428 件。元と 1 対 1 で一致、項目の違い 0）。元の DB は残してある
+- 写すとページ ID が全部変わる。public/data/podcast-notes.json と podcast-show-aliases.json の ID を置き換え、古いエピソード URL は src/data/podcast-moved-ids.json で新しいページへ 308 転送
+- 日付は Release Date → 追加日 → created_time の順（src/lib/podcastPageDate.ts。Release Date が空の回が 261 件ある）
+- scripts/generate-podcast-data.js のデータソース ID の直書きをやめ、NOTION_PODCAST_DB_ID から引く
+- 本番に出すには Vercel と GitHub の NOTION_API_KEY / NOTION_PODCAST_DB_ID を新しい値にしてから、この PR を merge する（順番が逆だと、一覧とエピソードが元の DB を読み続けて ID が合わない）
+- 中初の EN サムネ（#352）は 12-25 に本番済み（en/jp、PC/SP で確認）
