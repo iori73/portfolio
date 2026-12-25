@@ -1205,3 +1205,8 @@ JP で 16px、デッキで 138px あふれた。
 - nonce はリクエストごとに変わる。ページを静的にすると、HTML の中の nonce とヘッダーが合わず、全スクリプトが止まる。app/layout.tsx の `await headers()` は動的に保つためのもの。静的化するときは nonce も同時に外す。
 - next.config の headers() は proxy が付けた同じキーを上書きするので、CSP は proxy.ts の matcher の外の URL だけに付ける。matcher を変えたら両方直す。
 - [locale]/layout.tsx に setRequestLocale があっても、その外側の app/layout.tsx が getLocale() を呼ぶと全ページが動的になる。静的かどうかは build の表（●／ƒ）と本番の x-vercel-cache で確かめる。
+
+## 2026-12-22 固定表示の部品（目次の札）を「1 画面」で Figma に取り込む
+- 起きたこと: 画面を固定するために本文を margin で上へずらすと、scroll が発火して「今の節」が別の節に変わり、札の表示が実際と違った
+- 直し方: ずらす前に window の scroll を capture で stopImmediatePropagation し、position: fixed の要素の opacity / transform を計算値で固定する。固定の前後のスクリーンショットを並べて同じか確かめる
+- captureForDesign の送信は、Playwright の waitForResponse に出てこない。待たずに Figma 側にフレームが入ったかで判断する
