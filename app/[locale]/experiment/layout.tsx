@@ -13,7 +13,7 @@ export async function generateMetadata({
     title: { en: 'Experiment', jp: 'Experiment' },
     description: {
       en: 'Side experiments: my reading list drawn as a forest, podcast notes parsed and mapped by meaning, a bilingual podcast of classics built as one pipeline, a multi-agent setup for writing articles, and other things built to find out whether they work.',
-      jp: '読書リストを森として描いたものや、ポッドキャストの内容を解析して意味で配置する実験や、古典を日英で聴くポッドキャストの仕組み、役割を分けた AI で記事を書く仕組みなど、成立するかを確かめるために作ったもの。',
+      jp: '読書記録を森として描いたものや、ポッドキャストの内容を解析して意味で配置する実験や、古典を日英で聴くポッドキャストの仕組み、役割を分けた AI で記事を書く仕組みなど、成立するかを確かめるために作ったもの。',
     },
   });
 }

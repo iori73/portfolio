@@ -538,7 +538,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         <canvas
           ref={cvRef}
           role="img"
-          aria-label={en ? `My reading list as a garden: ${BOOKS.length} books, one tree each, in ${BEDS.length} beds by genre.` : `読書リストを庭として：${BOOKS.length}冊を1冊1本の木で、ジャンルごとの ${BEDS.length} の区画に。`}
+          aria-label={en ? `My reading list as a garden: ${BOOKS.length} books, one tree each, in ${BEDS.length} beds by genre.` : `読書記録を庭として：${BOOKS.length}冊を1冊1本の木で、ジャンルごとの ${BEDS.length} の区画に。`}
           className={`absolute inset-0 h-full w-full touch-manipulation select-none ${bleed ? '' : 'rounded-media'} [-webkit-tap-highlight-color:transparent] ${svg ? 'opacity-0' : ''}`}
           style={{ background: PAPER }}
         />
@@ -573,7 +573,7 @@ export default function BooksField({ href, bleed = false, zoom = 1, thumb = fals
         {/* the explanation is plain text; only the action is the link (ArrowLink: underlined, so it reads as a link without hover. owner 12-20) */}
         <p className="max-w-full shrink-0 text-body text-ink">
           {en ? 'Each tree is a book. ' : '1本の木が1冊の本。'}
-          <ArrowLink href={href}>{en ? `See all ${BOOKS.length} on my reading list` : `読書リストの${BOOKS.length}冊をすべて見る`}</ArrowLink>
+          <ArrowLink href={href}>{en ? `See all ${BOOKS.length} on my reading list` : `読書記録の${BOOKS.length}冊をすべて見る`}</ArrowLink>
         </p>
       </div>
       )}

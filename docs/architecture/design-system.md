@@ -230,7 +230,7 @@ Tailwind デフォルトスペーシングを使用。カスタム変数は定�
 
 ```tsx
 <p className="text-body">
-  1本の木が1冊の本。<ArrowLink href={href}>読書リストの278冊をすべて見る</ArrowLink>
+  1本の木が1冊の本。<ArrowLink href={href}>読書記録の278冊をすべて見る</ArrowLink>
 </p>
 <ArrowLink href={url} external>{t('viewProject')}</ArrowLink>
 ```
