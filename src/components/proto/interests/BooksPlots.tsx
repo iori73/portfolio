@@ -774,7 +774,7 @@ function Legend({ en }: { en: boolean }) {
         <GenreKey en={en} />
       </div>
       <div className="grid gap-1.5">
-        <p className="text-body font-semibold">{en ? 'Size = time since it joined the list' : <>大きさ＝リストに加えてからの年月<span lang="en" className="block text-body-sm font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
+        <p className="text-body font-semibold">{en ? 'Size = time since it joined the list' : <>大きさ＝記録してからの年月<span lang="en" className="block text-body-sm font-normal text-ink-tertiary">Size = time since it joined the list</span></>}</p>
         {/* full width of its column, like the Painting key below (owner 12-20: sizeの幅が中途半端なので、painting=...のように幅いっぱいにして) */}
         {/* three trees growing, and one arrow from the youngest to the oldest under them: the scale reads at a glance
             (owner 12-19: → で直感的にわかりやすい). The last tree is the oldest book, so the key ends where the garden does */}
@@ -888,7 +888,7 @@ export default function BooksPlots() {
           <p lang="en" className="text-body text-ink">An experiment in data visualisation that treats reading as a forest. My Notion reading list, one plot per genre, one tree per book, seen from above. Crown shape and colour show the genre, size the time since the book joined the list, and the painting its status: a finished book is a crown of layered paint, a book I want to read only faint rings of colour, like growth rings. Oldest first, from the top left.</p>
         ) : (
           <p className={`text-body text-ink ${getBodyFontClass()}`}>
-            読書を森として捉えたデータ可視化の実験です。Notionにつけている読書記録を、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさはリストに加えてからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
+            読書を森として捉えたデータ可視化の実験です。Notionにつけている読書記録を、ジャンルごとの区画に1冊1本の木として植えました。上から見た樹冠の形と色がジャンル、大きさは記録してからの年月、塗り方が読書の状態です。読み終えた本は絵の具を塗り重ねた樹冠、読みたい本は年輪のように薄い色を輪に重ねただけの樹冠になります。<span className="inline-block">左上から古い順。</span>
           </p>
         )}
       </header>
