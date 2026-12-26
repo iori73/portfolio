@@ -2825,3 +2825,29 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
   - Figma のタイルを最新にするときの手順: 本番 /jp?vector → `[data-books-field] svg` の `g[id^="タイル"]` を 1 枚ずつ SVG に（全体は約 32MB で upload_assets の上限 10MB を超えるため）
 - 落とし穴: タイルを入れた枠を resize すると中の木が制約で伸びる。グリッドで横を Fill にすると、縦長のタイルが横に伸びる
 - 残り（河野さん）: 書き出すフレームを決めて PNG 1x（1920×1006）で note に上げる。両フレームに 1px の枠線（stroke）があるので、要らなければ外す。手元の .playwright-mcp/tiles-all.txt（約 32MB、git 対象外）は不要なら削除
+
+## 2026-12-22 夜 残りの片付け（LinkedIn・中初 EN サムネ・Figma の同期）
+- LinkedIn「Reading Log」は 12-22 17:00 に公開済み。サムネと本文は変えない（河野さん。動画が最初に流れるほうがよい）。23:30 ごろで 70 impressions・反応 2
+- 中初の EN サムネ（public/work/nakahatsu/thumbnail-en.webp）にも、#342 で直した JP と同じ細い線・破線があった → JP（v7 36:7）を複製した v7 45:5 に EN の画面を入れて書き出し直し（PR #352）。EN の元は今後 45:5
+- コピー用 Figma（cOQENVBn0c3tmjCZkKMQyx）の 2057:751 / 2057:760 も同じ見た目にし、名前に「元は v7」と書いた
+- Figma v6: 目次の札（#337）が出る 2 ページの SP を本番から撮り直し。Site — JP: 浮世絵 1045:1936・中初 1044:1936・目次を閉じた 1043:1936・開いた 1049:1936。Site — EN: 浮世絵 1048:30・中初 1050:30（新設）。古いものは「旧／Old」にして列の上へ
+  - 12-19 の JP の 6 枚（1030:*）が y -64817 に置かれていたので y 0 に戻した
+  - 未: 文字 v2（#333）のあとの PC と、ほかのページは撮り直していない
+- Figma v6 の重複（文字スタイル v2/* 16・変数 type/* 16）は、Sandbox の見本 1022:20 / 1022:158 だけで使用。消しても画面に影響なし。消すかは河野さんの返事待ち
+- LinkedIn プロフィールと CV の比較: Accenture Song の欄は 12-06 の最終版と完全に一致。違いは LinkedIn 側だけ（YUMEMI 正社員の欄に beauty とデザインシステムがあるが、CV ではインターン期間／インターンの職名が Designer／資格 1 件が 2026-12 で期限）。直すかは河野さんの判断
+
+## 2026-12-25 Podcast Notes の Notion DB の切り替え（別ワークスペースへ）
+- 新しい DB は 33933d06cce383e1b4a701200b0c8305（428 件。元と 1 対 1 で一致、項目の違い 0）。元の DB は残してある
+- 写すとページ ID が全部変わる。public/data/podcast-notes.json と podcast-show-aliases.json の ID を置き換え、古いエピソード URL は src/data/podcast-moved-ids.json で新しいページへ 308 転送
+- 日付は Release Date → 追加日 → created_time の順（src/lib/podcastPageDate.ts。Release Date が空の回が 261 件ある）
+- scripts/generate-podcast-data.js のデータソース ID の直書きをやめ、NOTION_PODCAST_DB_ID から引く
+- 本番に出すには Vercel と GitHub の NOTION_API_KEY / NOTION_PODCAST_DB_ID を新しい値にしてから、この PR を merge する（順番が逆だと、一覧とエピソードが元の DB を読み続けて ID が合わない）
+- 12-25 23:39 に本番まで切り替え済み（#363）。新しい DB の公開 URL は elite-kite-224.notion.site/33933d06cce383e1b4a701200b0c8305。X のリンクも差し替え、元の DB のタイトルに ✅ を付けた
+- 12-26 00:01 に切り替え後の最初の回（「243. 良い戦略、悪い戦略」）を通しで登録。新しい DB に 1 件、追加日も入り、本番の一覧の先頭に出た（429 件。en/jp、PC/SP で確認）
+- 文字起こしも音声も公開されていない回は登録できない（Notion に書く前に止まる）。DB の不具合ではない
+- 地図などが使う public/data/podcast-notes.json は、毎日 9:00 の Update Podcast Data が更新する。切り替え後の初回は 12-26 9:00
+- 中初の EN サムネ（#352）は 12-25 に本番済み（en/jp、PC/SP で確認）
+
+## 2026-12-26 日本語の「読書リスト」→「読書記録」（河野さんの指示、note の記事と同時）
+- トップのリンク（読書記録の◯冊をすべて見る）、Reading Log の説明文、Experiment の説明、OG の説明文。「Notionに記録している」は重なるので「Notionにつけている読書記録」に
+- 続けて「リストに加えてからの年月」も「記録してからの年月」に（「読書リスト」が無くなり、何のリストか分からなくなったため）。英語の reading list はそのまま

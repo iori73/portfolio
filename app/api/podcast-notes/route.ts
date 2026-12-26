@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Client } from '@notionhq/client';
 import { rateLimit } from '@/src/lib/rate-limit';
 import { canonicalShowName } from '@/src/lib/podcastShowName';
+import { podcastPageDate } from '@/src/lib/podcastPageDate';
 import type { PodcastData, Episode, Cluster } from '@/components/podcast-notes/types';
 import {
   getCategoryColor,
@@ -66,7 +67,6 @@ function extractPageMetadata(page: {
   const category = rawCategory ? normalizeCategoryName(rawCategory) : null;
   const nameProp = props.Name as { title?: { plain_text?: string }[] } | undefined;
   const podcastProp = props.Podcast as { select?: { name?: string } } | undefined;
-  const releaseProp = props['Release Date'] as { date?: { start?: string } } | undefined;
   const urlProp = props.URL as { url?: string } | undefined;
   const durationProp = props['1. Duration'] as { number?: number } | undefined;
   const podcastName = canonicalShowName(podcastProp?.select?.name, page.id);
@@ -83,7 +83,7 @@ function extractPageMetadata(page: {
     // Notion color name of the option — the site's category colors follow it.
     categoryColor: categorySelect?.color ?? null,
     tags: [category].filter((t): t is string => Boolean(t)),
-    date: releaseProp?.date?.start || (page.created_time?.split('T')[0] ?? ''),
+    date: podcastPageDate(props, page.created_time),
     url: urlProp?.url || '',
     durationMinutes: durationProp?.number ?? 0,
     summary: '',
