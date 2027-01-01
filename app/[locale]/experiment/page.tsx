@@ -111,6 +111,7 @@ import { CTAButton } from '@/components/ui/cta-button';
 import React, { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { BB_IMG, BB_SEASONS, BB_TAGS } from '@/src/data/bilingualBooks';
+import { SS_IMG, SS_PATH, SS_SUBTITLE, SS_TAGS, SS_TITLE } from '@/src/data/salmonSea';
 import { AP_STEPS, AP_TAGS } from '@/src/data/articlePipeline';
 import ArticlePipelineDiagram from '@/components/article-pipeline/ProcessDiagram';
 import BooksField from '@/src/components/proto/interests/BooksField';
@@ -223,9 +224,43 @@ const ExperimentPage: React.FC = () => {
         <h1 lang="en" className="text-display mb-2">Experiment</h1>
         <p lang={latinLang(t('description'))} className={`max-w-full text-body-lg`}>{t('description')}</p>
       </section>
-      {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
-      {/* Reading Log (2026-12), made by treating reading as a forest: the reading list as a garden. Square thumbnail = the garden at 1.3x, top-left crop (owner: デザインだけがドミネート→スケールダウン); the button opens the full page */}
+      {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Salmon's sea (2027-01) → Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+        <div className="lg:col-span-6">
+          <img
+            src={`${SS_IMG}/slice.webp`}
+            alt={locale === 'jp' ? '絵で描いた鮭の切り身' : 'A painted slice of salmon'}
+            width={1000}
+            height={1000}
+            className="w-full max-w-[240px] md:max-w-sm mx-auto rounded-media"
+          />
+        </div>
+        <div className="lg:col-span-6">
+          <div className="flex flex-col items-start gap-10">
+            <div className="flex flex-col items-start gap-4 self-stretch w-full">
+              <h2 className="text-headline">{locale === 'jp' ? SS_TITLE.jp : SS_TITLE.en}</h2>
+              <div className="flex gap-2 items-start flex-wrap">
+                {SS_TAGS.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p className="text-body-lg">{locale === 'jp' ? SS_SUBTITLE.jp : SS_SUBTITLE.en}</p>
+            </div>
+
+            <CTAButton href={localePath(SS_PATH, locale)} className="w-full md:w-auto">
+              {tCommon('goToPage')}
+            </CTAButton>
+          </div>
+        </div>
+      </div>
+
+      {/* Reading Log (2026-12), made by treating reading as a forest: the reading list as a garden. Square thumbnail = the garden at 1.3x, top-left crop (owner: デザインだけがドミネート→スケールダウン); the button opens the full page */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 pt-12 border-t border-line-subtle">
         <div className="lg:col-span-6">
           <div className="mx-auto w-full max-w-[240px] md:max-w-sm">
             <BooksField thumb zoom={1.3} href={localePath('/experiment/reading-forest', locale)} />

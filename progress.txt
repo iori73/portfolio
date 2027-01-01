@@ -2851,3 +2851,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 ## 2026-12-26 日本語の「読書リスト」→「読書記録」（河野さんの指示、note の記事と同時）
 - トップのリンク（読書記録の◯冊をすべて見る）、Reading Log の説明文、Experiment の説明、OG の説明文。「Notionに記録している」は重なるので「Notionにつけている読書記録」に
 - 続けて「リストに加えてからの年月」も「記録してからの年月」に（「読書リスト」が無くなり、何のリストか分からなくなったため）。英語の reading list はそのまま
+
+## 2027-01-01 Experiment に「鮭の海はまだ同じ場所にあるか」を追加（河野さんの依頼、PR で確認待ち）
+- 場所は Experiment の先頭。紹介ページ /experiment/salmon-sea と、全画面の作品 /experiment/salmon-sea/piece/index.html
+- 作品は素の HTML。直すときは public の中を触らず `node scripts/import-salmon-piece.mjs <新しい版のフォルダ>` で丸ごと入れ替える。紹介ページの画像（public/experiment/salmon-sea/*.webp、public/og/salmon-sea.jpg）は別に撮り直す
+- 文言と出典は src/data/salmonSea.ts。note / Medium の記事を公開したら SS_ARTICLES に足す（空のあいだは何も表示しない）
+- 線は水温 15.6℃ の境目。鮭の位置とも、減った原因とも書かない

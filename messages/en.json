@@ -213,6 +213,7 @@
   },
   "common": {
     "goToPage": "Go to Page",
+    "viewPiece": "Open the piece",
     "goToSite": "Go to site",
     "goToNote": "Go to note",
     "goToMedium": "Go to Medium",
