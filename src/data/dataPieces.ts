@@ -25,7 +25,7 @@ export const DV_DESCRIPTION: Bi = {
   jp: '身近な疑問を、データと絵でたどる作品です。スクロールして読みます。',
 };
 
-export const DV_TAGS = ['Data Visualization', 'Scrollytelling', 'Canvas', 'Claude Code'] as const;
+export const DV_TAGS = ['Data Visualization', 'Scrollytelling'] as const;
 
 export type DataPiece = {
   slug: string;
