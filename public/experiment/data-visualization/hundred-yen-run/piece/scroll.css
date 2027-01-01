@@ -183,3 +183,8 @@ h1{font-size:calc(clamp(33px,2.75vw,44px)*var(--hs))}.say{font-size:calc(clamp(2
 .pay b{font-size:18px}
 @media(max-width:859px){.step{min-height:165svh}#s-title{min-height:78svh}#s-coin,#s-ones,#s-up{min-height:140svh}#s-sea,#s-all{min-height:175svh}.pay{margin-top:14px}
  #c-all{display:block;padding:0}#s-all .in{position:sticky;min-height:46svh;padding:0 0 16svh}}
+
+/* Safariは auto-phrase に対応していない。文節の切れ目（wbr）だけで改行させる / Safari has no auto-phrase, so lines break only at the phrase marks (wbr) */
+@supports not (word-break:auto-phrase){#c-notes :lang(ja){word-break:keep-all;overflow-wrap:anywhere}}
+/* 狭い画面では、「選んだこと」の文字が言語の切り替えの下へ来たら切り替えを隠す。上へ戻ると現れる / narrow screens: the language switch steps aside while the notes run under it, and returns on the way back up */
+@media(max-width:859px){#lang{transition:opacity .25s,visibility .25s}#lang.away{opacity:0;visibility:hidden}}

@@ -97,7 +97,7 @@ div.pick button:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}d
  h1,h1:lang(en){font-size:clamp(28px,7.6vw,44px)}h1:lang(ja){line-height:1.4}.say{font-size:clamp(21px,5.6vw,28px)}.say:lang(ja){line-height:1.5}.say+.say{margin-top:.3em}
  .note{margin-top:4px;font-size:14px;line-height:1.6}
  #small{margin-top:8px}#big{font-size:29px}.pick{margin-top:14px}
- #s-title{min-height:36svh}#s-title .in{min-height:0;padding-bottom:0}
+ #s-title{min-height:calc(46svh - 50px - 56px)}#s-title .in{min-height:0;padding-bottom:0}
  #rail{top:auto;bottom:0;width:100%;height:50px;padding:0 24px;background:var(--paper)}
  #track::before{top:33px;bottom:auto;width:100%;height:1px}
  #done{top:32px;left:0;height:3px;width:calc(var(--now,0)*100%)}
@@ -172,3 +172,9 @@ h1{font-size:calc(clamp(33px,2.75vw,44px)*var(--hs))}.say{font-size:calc(clamp(2
 #places{position:relative;display:grid}#c-next #places nav{grid-area:1/1;align-content:start;transition:opacity .25s,visibility .25s}#c-next nav[data-off]{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){#c-next #places nav{transition:none}}
 #c-next .who i{display:inline-block;font-style:normal;word-break:keep-all}
+/* 狭い画面では、文字のページに入ったら上にも紙の帯を敷き、言語の切り替えの下を文字が通らないようにする。下の目盛りの帯と対になる
+   Narrow: on the pages of text a strip of paper backs the language switch, matching the rail's strip below, so no words pass behind it */
+@media(max-width:859px){.sheets #lang{inset:0 0 auto;padding:8px 11px;border-radius:0;box-shadow:0 -80px 0 var(--paper)}
+ .sheet{padding-top:84px}#s-all .in{padding-top:76px}#c-next{padding-top:84px}}
+/* 文節の区切りを自分で入れたとき / when the break points are marked by hand */
+.phrase :is(main,#why9) [lang=ja]{word-break:keep-all;overflow-wrap:break-word}

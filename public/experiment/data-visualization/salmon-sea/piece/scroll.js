@@ -125,7 +125,7 @@ function drawSea() {
   // 名前 / Names
   const pm = since('s-map'), name = you ? .9 : ease(part(pm, -.5, -.1)), put = (s, lon, lat, o) => { const [x, y] = geo(lon, lat); label(s, X(x), Yy(y), { size: fs, a: name, ...o }); };
   put(T('カムチャツカ半島', 'Kamchatka'), 155, 55.6, { align: 'right', a: name * clamp((S - 112) / 8) }); if (X(geo(144.6, 36.3)[0]) > 14) put(T('日本', 'Japan'), 144.6, 36.3, { align: 'left' });
-  if (!you) { const b = 1 - ease(part(pe, 0, .1)); put(T('ベーリング海', 'Bering Sea'), 181, 57.6, { a: name * b }); put(T('アラスカ湾', 'Gulf of Alaska'), small ? 219 : 216, small ? 55.4 : 56, { a: name * b }); }   // 文に出てくる海の名前 / the seas named in the text
+  if (!you) { const b = 1 - ease(part(pe, 0, .1)); put(T('ベーリング海', 'Bering Sea'), 181, 57.6, { a: name * b }); put(T('アラスカ湾', 'Gulf of Alaska'), small ? T(219, 224) : 216, small ? T(55.4, 54.8) : 56, { a: name * b }); }   // 文に出てくる海の名前 / the seas named in the text
   if (!you) put(T('北太平洋', 'North Pacific'), 184, 36.5, { size: small ? T(22, 20) : T(40, 34), font: HEADF, space: small ? T(10, 2) : T(26, 5), a: name * (1 - ease(part(pe, 0, .1))) });
   // 最初の線の名前 / Name the first line
   if (!you) { const u = ease(part(pe, .36, .46)) * (1 - ease(part(py, .02, .05))), x = small ? .2 : .3; label(T('水温15.6℃の境目 1982年9月', 'The 15.6 °C edge, September 1982'), X(x), Yy(atX(Y[0].line, x)) + (small ? 20 : 28), { a: u, size: small ? 13 : 16 }); }
@@ -225,6 +225,7 @@ let allZoom = 0, allBusy = false;
 function drawAll() {
   const sec = $('c-all').getBoundingClientRect(), box = $('all'), wide = innerWidth > 859; if (sec.top > innerHeight * 2 || sec.bottom < 0) return;
   // 始まりと同じように、1枚から離れると全部が見える / as at the start, stepping back from one picture shows them all
+  if (!art) makeArt();   // 大きさや言語が変わった後、始まりの場面を通らずに来たとき / after a resize or language switch, when the opening has not been on screen since
   const mid = all[4], W = box.clientWidth, H = box.clientHeight, top = wide && !calm ? Math.max(W / mid.cv.clientWidth, H / mid.cv.clientHeight) * 1.08 : 1, p = ease(part(-sec.top, innerHeight * .04, (sec.height - innerHeight) * .86)), z = top ** (1 - p);
   const x = mid.cv.offsetLeft + mid.cv.clientWidth / 2, y = mid.cv.offsetTop + mid.cv.clientHeight / 2, go = 1 - part(1 / z, 1 / top, 1); box.style.transform = z > 1.0005 ? `translate(${(W / 2 - x) * go}px,${(H / 2 - y) * go}px) scale(${z})` : ''; box.style.transformOrigin = `${x}px ${y}px`; box.style.setProperty('--name', wide ? part(p, .86, 1) : 1);
   if (mid.old || z !== allZoom) { still(mid, z); mid.old = false; allZoom = z; }
@@ -238,11 +239,13 @@ function drawNext() {
   if (clothSize !== w + 'x' + h) { clothSize = w + 'x' + h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); const g = cv.getContext('2d'); g.drawImage(DISHES.ground(w / 2, h / 2, C.table, { a: .9, seedy: 5 }), 0, 0, cv.width, cv.height); if (innerWidth > 859) brushed(g, cv.width, cv.height, d * 1.6, 6); }
   const todo = [...document.querySelectorAll('#c-next canvas[data-pic]')].find((c) => c.clientWidth && c.size !== c.clientWidth + 'x' + c.clientHeight); if (todo && !nextBusy) { nextBusy = true; later(() => { nextBusy = false; todo.size = todo.clientWidth + 'x' + todo.clientHeight; LINKS.paint(todo); drawNext(); }); }
 }
+// 狭い画面では絵の段が紙で地図を覆うので、地図をその上に重ねて現す / on narrow screens the picture band is paper and would hide the map, so the map fades in on top of it
+function liftSea(slice) { const f = slice && innerWidth < 860 ? ease(part(at('s-but'), .08, .5)) : 0, s = $('sea').style; s.zIndex = f ? 4 : ''; s.opacity = f && f < 1 ? f : ''; }
 // ---- 動かす / Run ----
 function frame(t) {
   const dt = Math.min(60, t - last || 16); last = t; const gap = scrollY - sy; sy = calm || !GLIDE || Math.abs(gap) < .4 ? scrollY : sy + gap * (1 - Math.exp(-dt / GLIDE));
   const vis = (e) => { const b = e.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
-  if (vis($('c-slice'))) drawPlates(); if (vis($('c-unseen'))) drawLife();
+  const slice = vis($('c-slice')); if (slice) drawPlates(); liftSea(slice); document.body.classList.toggle('sheets', $('c-notes').getBoundingClientRect().top < 30); if (vis($('c-unseen'))) drawLife();
   // 最後の2章は紙が地図をすべて覆う / the last two chapters cover the map completely
   if (scrollY > L.at['s-but'][0] - 9 && $('c-notes').getBoundingClientRect().top > 0) drawSea(); drawAll(); drawNext(); document.body.classList.toggle('pick', since('s-you') > -.3); rail();
   if (sy !== scrollY) requestAnimationFrame(frame); else awake = false;
@@ -297,5 +300,16 @@ function speak(to) {
   settle(); choose(picked); if (here) { measure(); const [a, n] = stop(here); scrollTo({ top: Math.round(a + f * n), behavior: 'instant' }); measure(); sy = scrollY; wake(); }
 }
 $('lang').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.lang === lang) return; speak(b.lang); try { localStorage.setItem('salmon-lang', lang); } catch { /* 今回だけ / this visit only */ } };
+// 文節で折り返せないブラウザ（Safariなど）では、語の途中で切れないよう区切りを入れる / where the browser cannot break Japanese by phrase (Safari), mark the places where a line may break
+if (!CSS.supports('word-break', 'auto-phrase') && Intl.Segmenter) {
+  const cut = new Intl.Segmenter('ja', { granularity: 'word' }), ok = (a, b) => /[ぁ-ん、。・　）」〜]$/.test(a) && (!/^[ぁ-ん、。・　）」〜ー？]/.test(b) || (/^[はがをにへとでもの]$/.test(a) && b.length > 1 && /^[ぁ-ん]+$/.test(b))) || /^[（「]/.test(b);
+  document.documentElement.classList.add('phrase');
+  for (const q of document.querySelectorAll('main [lang=ja],#why9 [lang=ja]')) {
+    const walk = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), list = []; while (walk.nextNode()) list.push(walk.currentNode); let prev = '';
+    for (const t of list) { const glued = t.parentElement.closest('.n'), out = document.createDocumentFragment(); let first = true;
+      for (const { segment: s } of cut.segment(t.data)) { if (prev && ok(prev, s)) { if (!glued) out.append(document.createElement('wbr')); else if (first) glued.before(document.createElement('wbr')); } out.append(s); prev = s; first = false; }
+      t.replaceWith(out); }
+  }
+}
 speak(lang); resize();
 Promise.all([400, 700].map((w) => document.fonts.load(`${w} 20px ${SANS}`, '北太平洋最近はじめの平均約0123456789km水温境目年月 Aa'))).then(resize, () => {});

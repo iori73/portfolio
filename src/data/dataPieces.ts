@@ -32,6 +32,8 @@ export type DataPiece = {
   /** YYYY-MM */
   date: string;
   title: Bi;
+  /** 日本語の題名を改行してよい切れ目。つなげると title.jp になること（1行に収まる題名なら要らない） */
+  titlePartsJp?: readonly string[];
   subtitle: Bi;
   heroAlt: Bi;
   overview: Bi[];
@@ -114,6 +116,7 @@ export const DATA_PIECES: DataPiece[] = [
       en: 'Is the Salmon’s Sea Still Where It Was?',
       jp: '鮭の海はまだ同じ場所にあるか',
     },
+    titlePartsJp: ['鮭の海は', 'まだ同じ場所に', 'あるか'],
     subtitle: {
       en: 'A scroll-driven piece that starts from a slice of salmon and arrives at 45 years of sea temperature in the North Pacific.',
       jp: '1枚の切り身から始まり、北太平洋の45年分の水温へたどり着く、スクロールで読む作品です。',
@@ -192,3 +195,7 @@ export const pieceUrl = (slug: string, locale: string): string =>
 
 export const pieceImage = (slug: string, name: string, locale: string): string =>
   `${DV_PATH}/${slug}/${name}-${locale === 'jp' ? 'jp' : 'en'}.webp`;
+
+/** 見出しに出す題名の切れ目。Safari は日本語を語の途中で折るので、切れ目を決めておく */
+export const titleParts = (piece: DataPiece, lang: 'en' | 'jp'): readonly string[] =>
+  (lang === 'jp' && piece.titlePartsJp) || [piece.title[lang]];

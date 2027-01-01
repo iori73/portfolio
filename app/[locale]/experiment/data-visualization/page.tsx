@@ -14,7 +14,7 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import type { Bi } from '@/src/data/bilingualBooks';
-import { DATA_PIECES, DV_DESCRIPTION, DV_PATH, DV_TITLE, DV_TITLE_PARTS, pieceImage, piecePath, pieceUrl } from '@/src/data/dataPieces';
+import { DATA_PIECES, DV_DESCRIPTION, DV_PATH, DV_TITLE, DV_TITLE_PARTS, pieceImage, piecePath, pieceUrl, titleParts } from '@/src/data/dataPieces';
 
 type Params = Promise<{ locale: string }>;
 
@@ -82,7 +82,11 @@ export default async function DataVisualizationPage({ params }: { params: Params
             </div>
             <div className="lg:col-span-5 min-w-0 flex flex-col gap-8">
               <div className="flex flex-col gap-4">
-                <h2 className="text-title">{piece.title[lang]}</h2>
+                <h2 className="text-title">
+                  {titleParts(piece, lang).map((part) => (
+                    <span key={part} className="inline-block">{part}</span>
+                  ))}
+                </h2>
                 <p className="text-body-lg">{piece.subtitle[lang]}</p>
               </div>
               <div className="flex flex-wrap gap-3">

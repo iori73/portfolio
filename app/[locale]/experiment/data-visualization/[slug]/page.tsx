@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import type { Bi } from '@/src/data/bilingualBooks';
 import { latinLang } from '@/src/lib/locale';
-import { DV_PATH, DV_TAGS, DV_TITLE, getDataPiece, pieceImage, pieceUrl } from '@/src/data/dataPieces';
+import { DV_PATH, DV_TAGS, DV_TITLE, getDataPiece, pieceImage, pieceUrl, titleParts } from '@/src/data/dataPieces';
 
 const UI: Record<string, Bi> = {
   overview: { en: 'Overview', jp: '概要' },
@@ -62,7 +62,11 @@ export default async function DataPiecePage({ params }: { params: Promise<{ loca
       </Breadcrumb>
 
       <section className="flex flex-col gap-6 mb-16 md:mb-24">
-        <h1 className="text-headline">{piece.title[lang]}</h1>
+        <h1 className="text-headline">
+          {titleParts(piece, lang).map((part) => (
+            <span key={part} className="inline-block">{part}</span>
+          ))}
+        </h1>
         <p className="text-body-lg text-ink-secondary">{piece.subtitle[lang]}</p>
         <ul className="flex gap-2 items-start flex-wrap">
           {DV_TAGS.map((tag) => (
