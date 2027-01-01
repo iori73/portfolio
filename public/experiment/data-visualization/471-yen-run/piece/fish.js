@@ -1,0 +1,92 @@
+// 魚の絵。料理と同じ筆（dishes.js）で描く。輪郭線なし、影はほぼなし / Fish, painted with the same brushes as the dishes: no outlines, hardly any shadow
+// 2種類ある。店の氷に横たわる9品目と、川を真上から見た鮭 / Two kinds: the nine fish on the shop's ice, and the salmon in the river seen from straight above
+const FISH = (() => {
+  const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const prof = (P, x) => { let i = 1; while (i < P.length - 1 && P[i][0] < x) i++; const [a, b] = P[i - 1], [c, d] = P[i], t = clamp((x - a) / (c - a)), e = t * t * (3 - 2 * t); return mix(b, d, mix(t, e, .55)); };
+  // ---- 横たわる魚 / Fish lying on their side. 口先が x=0、尾のつけ根が x=1 ----
+  const SP = {
+    saba: { len: 1.9, u: [[0, 0], [.06, .05], [.2, .1], [.42, .125], [.7, .085], [.92, .03], [1, .022]], d: [[0, 0], [.07, .05], [.2, .095], [.42, .115], [.7, .08], [.92, .028], [1, .022]], back: ['#2f6a72', '#3d7f80', '#285a68'], side: ['#c3cfc9', '#d6ddd3', '#a9bdb9'], belly: ['#eef0e6', '#f7f5ea'], tail: '#6f7f74', fork: .17, line: .25 },
+    aji: { len: 1.5, u: [[0, 0], [.07, .06], [.22, .125], [.42, .145], [.7, .085], [.92, .026], [1, .02]], d: [[0, 0], [.07, .05], [.22, .11], [.42, .13], [.7, .075], [.92, .024], [1, .02]], back: ['#6c8570', '#7f9678', '#58756c'], side: ['#cfd2bd', '#dedcc6', '#b6c0b0'], belly: ['#f4f1e4', '#fbf8ee'], tail: '#c9a94c', fork: .17, line: .22 },
+    sanma: { len: 2.5, u: [[0, .004], [.06, .018], [.16, .042], [.4, .052], [.72, .046], [.93, .018], [1, .014]], d: [[0, .004], [.06, .02], [.16, .045], [.4, .056], [.72, .048], [.93, .018], [1, .014]], back: ['#22476a', '#2d587a', '#1b3a5a'], side: ['#c2d0d6', '#dbe3e3', '#a4b9c4'], belly: ['#eff2ee', '#fafaf4'], tail: '#3c5666', fork: .085, line: .18 },
+    iwashi: { len: 1.15, u: [[0, 0], [.07, .045], [.22, .085], [.45, .095], [.75, .06], [.94, .022], [1, .018]], d: [[0, 0], [.07, .05], [.22, .1], [.45, .11], [.75, .065], [.94, .022], [1, .018]], back: ['#2c5d74', '#3a7084', '#244d66'], side: ['#c9d3d2', '#dfe4df', '#adc0c4'], belly: ['#f3f3ea', '#fcfaf2'], tail: '#6d8488', fork: .12, line: .18 },
+    tai: { len: 1.65, u: [[0, 0], [.05, .07], [.16, .19], [.34, .25], [.62, .175], [.88, .055], [1, .042]], d: [[0, 0], [.07, .06], [.2, .14], [.38, .165], [.62, .125], [.88, .05], [1, .042]], back: ['#c9503f', '#d9654f', '#b8443a'], side: ['#ea9179', '#f2a68c', '#dd7a66'], belly: ['#f9dccb', '#fdebdd'], tail: '#d2604c', fork: .2, line: .2 },
+    buri: { len: 3, u: [[0, 0], [.06, .045], [.2, .092], [.42, .11], [.7, .075], [.93, .024], [1, .018]], d: [[0, 0], [.06, .05], [.2, .095], [.42, .112], [.7, .075], [.93, .024], [1, .018]], back: ['#3c6675', '#4a7783', '#305767'], side: ['#c8d1cb', '#dde0d6', '#afbfbb'], belly: ['#f2f1e7', '#fbf9ef'], tail: '#b39a4d', fork: .17, line: .22 },
+    katsuo: { len: 2.2, u: [[0, 0], [.06, .055], [.2, .115], [.4, .135], [.68, .085], [.9, .024], [1, .016]], d: [[0, 0], [.06, .055], [.2, .12], [.4, .145], [.68, .09], [.9, .024], [1, .016]], back: ['#2b3c5c', '#394d6e', '#22314d'], side: ['#b9c4c8', '#d2d9d6', '#9fb0b8'], belly: ['#eceee6', '#f8f6ec'], tail: '#3a4a5e', fork: .2, line: .1 },
+  };
+  function lay(K, key) {
+    const { R, many, pick, dry, curve, fill, inside, vein, oval, at, rnd, edge } = K, s = SP[key], L = s.len, U = (x) => -prof(s.u, x) * L, D = (x) => prof(s.d, x) * L, X = (x) => x * L, at2 = (x, v) => [X(x), v < 0 ? U(x) * -v : D(x) * v];   // v=-1 背、1 腹 / v: -1 back, 1 belly
+    // ひれ。すじは付け根から開く / fins, with rays opening from the base
+    const fin = (P, col, n, base, tip, ray = '#00000022') => { const p = curve(P); fill(p, col, .92); inside(p, () => many(n, (i, k) => vein([base(k), [(base(k)[0] + tip(k)[0]) / 2, (base(k)[1] + tip(k)[1]) / 2], tip(k)], .008 * Math.sqrt(L), ray, .55))); };
+    const t = s.fork * L, tb = X(1), fk = [[tb - .03 * L, -.02 * L], [tb + t * .45, -t * .62], [tb + t * 1.02, -t * 1.08], [tb + t * .86, -t * .6], [tb + t * .56, 0], [tb + t * .86, t * .6], [tb + t * 1.02, t * 1.08], [tb + t * .45, t * .62], [tb - .03 * L, .02 * L]];
+    fin(fk, s.tail, 16, () => [tb - .02 * L, 0], (k) => [tb + t * (.6 + .5 * Math.abs(k - .5) * 2), mix(-t, t, k)], key === 'aji' || key === 'buri' ? '#8a6f2a' : '#1f2e33');
+    const spiny = key === 'tai', dor = spiny ? [.2, .78, .07] : key === 'sanma' ? [.66, .82, .022] : key === 'saba' ? [.3, .44, .05] : key === 'aji' ? [.3, .82, .05] : key === 'iwashi' ? [.42, .56, .05] : key === 'buri' ? [.36, .88, .035] : [.28, .46, .055];
+    const strip = (a, b, h, up, n = 14) => { const v = (x) => (up ? U(x) : D(x)), g = up ? -1 : 1, P = [[X(a), v(a) * .8], ...Array.from({ length: 7 }, (_, i) => { const k = i / 6, x = mix(a, b, k); return [X(x) + .012 * L, v(x) + g * h * L * (k < .12 ? .5 : 1 - k * .6) * R(.9, 1.1)]; }), [X(b), v(b) * .8]]; fin(P, s.tail, n, (k) => [X(mix(a, b, k)), v(mix(a, b, k)) * .85], (k) => [X(mix(a, b, k)) + .02 * L, v(mix(a, b, k)) + g * h * L * 1.1], '#22303a'); };
+    strip(...dor, true); strip(...(spiny ? [.62, .8, .05] : key === 'sanma' ? [.66, .82, .022] : [.6, .84, key === 'buri' || key === 'aji' ? .035 : .025]), false, 9);
+    if (['saba', 'sanma', 'katsuo'].includes(key)) for (const g of [-1, 1]) many(5, (i, k) => { const x = mix(.8, .95, k), y = g < 0 ? U(x) : D(x); fill(curve([[X(x), y * .8], [X(x) + .012 * L, y + g * .014 * L], [X(x) + .026 * L, y * 1.02]]), s.tail); });
+    const N = 26, body = curve([...Array.from({ length: N }, (_, i) => [X(i / (N - 1)), U(i / (N - 1)) + R(-.003, .003)]), ...Array.from({ length: N - 1 }, (_, i) => { const x = 1 - (i + .5) / (N - 1); return [X(x), D(x) + R(-.003, .003)]; })]);
+    fill(body, s.side[0]); inside(body, () => {
+      const area = L * L;
+      many(Math.round(70 * area), () => { const x = R(.02, 1); dry(...at2(x, R(.45, 1.05)), L * R(.06, .16), .045, 0, pick(s.belly), .6); }); many(Math.round(60 * area), () => { const x = R(.02, 1); dry(...at2(x, R(-.2, .5)), L * R(.06, .16), .04, 0, pick(s.side), .5); });
+      // 背の色は、体の線に沿って下の端がゆれる / the back colour ends in an uneven line along the body
+      fill(curve([...Array.from({ length: 16 }, (_, i) => [X(i / 15), U(i / 15) - .05]), ...Array.from({ length: 16 }, (_, i) => { const x = 1 - i / 15; return [X(x), U(x) * (s.line + R(-.05, .05))]; })]), s.back[0], .92);
+      many(Math.round(120 * area), () => { const x = R(0, 1); dry(...at2(x, R(-1.05, -s.line - .05)), L * R(.05, .13), .04, 0, pick(s.back), .55); }); many(Math.round(50 * area), () => { const x = R(.05, 1); dry(...at2(x, -s.line + R(-.12, .1)), L * R(.05, .1), .03, 0, pick([s.back[1], s.side[2]]), .4); });
+      // うろこは列をずらす。光の当たるところだけ / scales in offset rows, only where the light finds them
+      const sc = key === 'tai' ? .034 : key === 'katsuo' ? 0 : .02; if (sc) for (let r = -9; r < 9; r++) for (let x = .25; x < .95; x += sc * .9 / L) { if (rnd() < (key === 'tai' ? .35 : .74)) continue; const v = (r + .5) / 9, [a, b] = at2(x + (r & 1 ? .45 * sc / L : 0), v); vein([[a + sc * .2, b - sc * .42], [a - sc * .18, b], [a + sc * .2, b + sc * .42]], .006, v < -s.line ? s.back[1] : s.belly[1], .7); }
+      PAT[key]?.(K, { at2, X, U, D, L });
+      // えらぶた、目、口 / gill cover, eye, mouth
+      const hx = key === 'tai' ? .25 : key === 'sanma' ? .17 : .22; vein([at2(hx - .035, -.72), at2(hx, -.2), at2(hx - .004, .3), at2(hx - .05, .86)], .016 * Math.sqrt(L), key === 'tai' ? '#b8443a' : '#61757a', .75); vein([at2(hx - .075, -.3), at2(hx - .05, .1), at2(hx - .09, .6)], .008 * Math.sqrt(L), s.side[2], .8);
+      vein([at2(.0, .1), at2(.03, .3), at2(.055, .42)], .01 * Math.sqrt(L), key === 'tai' ? '#a63d36' : '#4b5e63', .8); edge(body, .0, -.016, s.belly[1], .35);
+    });
+    const e = at2(key === 'tai' ? .12 : key === 'sanma' ? .095 : .085, key === 'tai' ? -.52 : -.28), er = (key === 'tai' ? .03 : key === 'sanma' ? .0145 : .0235) * L; fill(oval(er, er, ...e), key === 'katsuo' || key === 'tai' ? '#f3ead0' : '#f1e6bd'); fill(oval(er * .62, er * .62, ...e), '#18222a'); fill(oval(er * .17, er * .15, e[0] - er * .22, e[1] - er * .26), '#fffdf4');
+    // 胸びれ / pectoral fin
+    const px = key === 'tai' ? .27 : .235, [fx, fy] = at2(px, .22), fl = (key === 'tai' ? .24 : key === 'aji' ? .17 : .1) * L; fin([[fx, fy - .018 * L], [fx + fl * .5, fy - .012 * L], [fx + fl, fy + .03 * L], [fx + fl * .55, fy + .04 * L], [fx, fy + .016 * L]], key === 'tai' ? '#e07f69' : s.tail, 7, () => [fx, fy], (k) => [fx + fl, fy + mix(-.01, .05, k) * L], '#33444a');
+  }
+  const PAT = {   // 種類ごとの模様 / what tells one species from another
+    saba(K, { at2 }) { const { many, vein, R, fill, oval } = K; many(25, (i, k) => { const x = mix(.2, .95, k), q = R(0, 6); vein(Array.from({ length: 7 }, (_, j) => at2(x + .011 * Math.sin(j * 1.9 + q) + .006 * j / 6, mix(-1, -.22, j / 6))), R(.016, .026), '#163f4a', .85, .2); }); many(70, () => { const [x, y] = at2(R(.25, .85), R(.0, .6)); fill(oval(.008, .005, x, y), '#8fa39f', .6); }); },
+    aji(K, { at2, X }) { const { many, vein, curve, fill } = K; vein([at2(.2, -.45), at2(.38, -.38), at2(.5, -.1), at2(.62, .0), at2(1, 0)], .01, '#8d8f6c', .8); many(26, (i, k) => { const x = mix(.52, .985, k), h = .024 * (1 - Math.abs(k - .55) * .9), [a, b] = at2(x, 0); fill(curve([[a - .011, b - h], [a + .016, b - h * .3], [a + .02, b], [a + .016, b + h * .3], [a - .011, b + h]]), i % 2 ? '#a79f72' : '#e9e3c6', .95); }); fill(K.oval(.03, .034, ...at2(.215, -.34)), '#30403e', .75); },
+    sanma(K, { at2 }) { const { fill, curve, many, R, oval } = K; fill(curve([at2(-.012, -.5), at2(.014, -.9), at2(.02, .6), at2(-.014, 1)]), '#e3b53e'); many(18, () => fill(oval(.01, .007, ...at2(R(.25, .8), R(-.15, .25))), '#7fa2b4', .55)); },
+    iwashi(K, { at2 }) { const { many, fill, oval, R } = K; many(8, (i, k) => fill(oval(.017, .019, ...at2(mix(.26, .84, k), -.06 + R(-.05, .05))), '#26404f', .85)); },
+    tai(K, { at2 }) { const { many, fill, oval, R } = K; many(46, () => fill(oval(.011, .011, ...at2(R(.27, .9), R(-.92, .05))), '#6fb7c4', .9)); K.wash([0, -.2, .4, .2], ['#c9503f', '#d9654f'], 9, .16, .05, 1, .3); },
+    buri(K, { at2 }) { const { many, dry, R, pick } = K; many(60, (i, k) => dry(...at2(mix(.1, .99, k), -.14 + R(-.05, .05)), .24, .034, 0, pick(['#d2ac45', '#dcbb5c', '#bd9a3c']), .6)); },
+    katsuo(K, { at2 }) { const { many, vein } = K; many(4, (j) => vein(Array.from({ length: 9 }, (_, i) => at2(mix(.27, .9 - j * .07, i / 8), .2 + j * .2 - .05 * Math.sin(i / 8 * 3))), .026, '#33445f', .82)); },
+  };
+  // 平目：真上から見た片側の体 / a flounder, its one visible side
+  function hirame(K) { const { R, many, pick, dry, curve, fill, inside, vein, oval, blob } = K, L = 1.7, w = (x) => .36 * Math.sin(Math.PI * clamp(x * .93 + .03) ** .8) ** .8, ring = (k) => [...Array.from({ length: 16 }, (_, i) => [i / 15 * L, -w(i / 15) * k]), ...Array.from({ length: 15 }, (_, i) => [(1 - (i + .5) / 15) * L, w(1 - (i + .5) / 15) * k])];
+    fill(curve([[L * .96, -.06], [L * 1.06, -.11], [L * 1.18, -.13], [L * 1.21, 0], [L * 1.18, .13], [L * 1.06, .11], [L * .96, .06]]), '#8a7349'); const fr = curve(ring(1.27)); fill(fr, '#a58d5e'); inside(fr, () => many(110, (i) => { const x = (i % 55) / 54, s = i < 55 ? -1 : 1; vein([[x * L, s * w(x) * .9], [x * L + .03, s * (w(x) * 1.3 + .02)]], .009, '#75603a', .7); }));
+    const p = curve(ring(1)); fill(p, '#87704a'); inside(p, () => { many(150, () => dry(R(0, L), R(-.36, .36), .2, .06, R(-.3, .3), pick(['#9c8457', '#75603c', '#8d7850', '#a8925f']), .5)); many(60, () => { const x = R(.1, .95); K.at(x * L, R(-.9, .9) * w(x), R(0, 3), () => fill(blob(R(.014, .04), R(.012, .028), .4, 8), pick(['#5e4b2d', '#b9a473', '#6a5534', '#cdbb8b']), .75)); }); vein([[.3, -.1], [.45, -.16], [.62, -.02], [L * .97, 0]], .012, '#5e4b2d', .6); vein([[.34, -.25], [.4, -.05], [.38, .2], [.3, .27]], .015, '#5e4b2d', .6); });
+    for (const [x, y] of [[.19, -.09], [.2, .06]]) { fill(oval(.045, .04, x, y), '#b9a473'); fill(oval(.022, .025, x, y), '#171c1f'); } }
+  // いか。胴、えんぺら、目、10本の足 / squid: mantle, fins, eyes, ten arms
+  function ika(K) { const { R, many, pick, dry, curve, fill, inside, vein, oval } = K, c = ['#d98f78', '#e6a68f', '#c5725e'];
+    many(10, (i, k) => { const long = i === 2 || i === 7, l = long ? 1.05 : R(.5, .66), q = R(0, 6), P = Array.from({ length: 9 }, (_, j) => { const t = j / 8; return [1.3 + l * t, mix(-.08, .08, k) + (k - .5) * .3 * t + .035 * Math.sin(t * 4 + q)]; }); vein(P, long ? .028 : .046, c[i % 2], 1); vein(P.map(([x, y]) => [x, y + .008]), .012, '#f4cdbd', .7); });
+    fill(curve([[1.0, -.1], [1.18, -.13], [1.36, -.085], [1.36, .085], [1.18, .13], [1.0, .1]]), '#e0a08b'); for (const s of [-1, 1]) { fill(oval(.045, .04, 1.17, s * .115), '#e9e0cc'); fill(oval(.026, .026, 1.17, s * .12), '#1c2529'); }
+    const f = curve([[-.03, 0], [.12, -.17], [.34, -.33], [.44, -.27], [.5, -.1], [.5, .1], [.44, .27], [.34, .33], [.12, .17]]); fill(f, '#dd9883'); inside(f, () => many(40, () => dry(R(0, .5), R(-.3, .3), .2, .05, R(-1, 1), pick(c), .4)));
+    const m = curve([[-.05, 0], [.06, -.07], [.3, -.145], [.7, -.17], [1.02, -.15], [1.09, -.05], [1.09, .05], [1.02, .15], [.7, .17], [.3, .145], [.06, .07]]); fill(m, '#eab7a3'); inside(m, () => { many(60, () => dry(R(0, 1.05), R(-.17, .17), .3, .05, 0, pick(['#f3cfbf', '#e0a08b', '#f7ddd0']), .45)); many(34, () => dry(R(0, 1.05), R(-.05, .05), .3, .05, 0, pick(['#c5725e', '#b5604f']), .3)); many(420, () => { const y = R(-1, 1); fill(oval(R(.004, .009), R(.004, .008), R(0, 1.07), y * .165), pick(['#a04b3e', '#8c3e36', '#bb6a58']), .5 + .35 * (1 - Math.abs(y))); }); }); }
+  const LIE = { ...Object.fromEntries(Object.keys(SP).map((k) => [k, (K) => lay(K, k)])), hirame, ika };
+
+  // ---- 真上から見た鮭 / A salmon seen from above ----
+  // 川に入った鮭の色：背は黒っぽい緑、わきに赤むらさきの帯。頭が +x、長さ1 / river colours: dark olive back, purple-red bars along the flanks. Nose at +x, length 1
+  const TOP = [[-.47, .006], [-.4, .016], [-.28, .036], [-.1, .066], [.08, .081], [.24, .079], [.36, .064], [.45, .036], [.49, .012]];
+  function above(K, v) {
+    const { R, many, pick, dry, curve, fill, inside, vein, oval, at } = K, w = (x) => prof(TOP, x) * [1, 1.06, .95, 1.02][v], back = [['#454b38', '#555a42', '#363d30'], ['#4f4c36', '#625c41', '#3e3c2c'], ['#3f4a40', '#4f5a4c', '#323b35'], ['#4b4a3c', '#5c5845', '#3a3a31']][v];
+    for (const s of [-1, 1]) { at(.27, s * .066, s * (2.55 + R(-.15, .15)), () => { const p = curve([[0, -.02], [.06, -.03], [.135, -.01], [.12, .018], [.05, .022], [0, .016]]); fill(p, '#77765a', .9); many(4, (i, k) => vein([[.01, 0], [.12, mix(-.018, .016, k)]], .005, '#4b4c3a', .6)); }, 1, s); at(-.06, s * .058, s * 2.6, () => fill(curve([[0, -.012], [.05, -.016], [.075, 0], [.045, .014], [0, .01]]), '#77765a', .85), 1, s); }
+    fill(curve([[-.43, -.012], [-.5, -.022], [-.56, -.034], [-.575, -.012], [-.565, .01], [-.575, .026], [-.5, .017], [-.43, .012]]), '#4d4f3c');
+    const p = curve([...TOP.map(([x]) => [x, -w(x)]), [.5, 0], ...[...TOP].reverse().map(([x]) => [x, w(x)])]); fill(p, '#8d8760');
+    inside(p, () => { many(44, () => { const x = R(-.45, .45), s = R(0, 1) < .5 ? -1 : 1; dry(x, s * w(x) * R(.6, 1), .12, .02, 0, pick(['#a39c6f', '#7f7c57', '#b4a877']), .6); });
+      for (const s of [-1, 1]) many(8, (i) => { const x = .27 - i * .078 + R(-.014, .014), h = w(x); vein([[x + .012, s * h * 1.05], [x - .004, s * h * .72], [x + .006, s * h * .46]], R(.019, .03), pick(['#8d3f45', '#7c3a45', '#a04c48']), .92); });
+      fill(curve([...TOP.map(([x]) => [x, -w(x) * (x > .36 ? .8 : .56) + R(-.003, .003)]), [.49, 0], ...[...TOP].reverse().map(([x]) => [x, w(x) * (x > .36 ? .8 : .56) + R(-.003, .003)])]), back[0], .95);
+      many(46, () => { const x = R(-.45, .44); dry(x, R(-.5, .5) * w(x), .13, .022, 0, pick(back), .6); }); many(16, () => { const x = R(-.35, .3); dry(x, R(-.16, .12) * w(x), .1, .011, 0, '#7d8163', .5); });
+      for (const s of [-1, 1]) { vein([[.33, s * .07], [.3, s * .045], [.315, s * .018]], .008, '#2c3229', .7); fill(oval(.0085, .006, .425, s * .037), '#e2cf95'); fill(oval(.0055, .004, .425, s * .038), '#14181a'); } });
+    vein([[.085, .002], [.03, -.003], [-.035, .002]], .013, '#2b3027', .95); }
+  const BEND = 20, VAR = 4, BW = 1.24, BH = .5; let set = null;
+  // まっすぐな1匹を描き、尾へいくほど大きくしならせたコマを用意しておく / one straight fish, then frames bent like a swimming body: still head, sweeping tail
+  function school(px) {
+    const made = Array.from({ length: VAR }, (_, v) => { const o = document.createElement('canvas'), u = Math.max(px, 150); o.width = Math.ceil(BW * u); o.height = Math.ceil(BH * u); const g = o.getContext('2d', { willReadFrequently: true }); g.translate(.64 * u, BH / 2 * u); g.scale(u, u); DISHES.borrow(g, 31 + v * 17, (K) => above(K, v)); const f = DISHES.finish(o, u * .9, .9);
+      return Array.from({ length: BEND }, (_, b) => { const c = document.createElement('canvas'); c.width = f.width; c.height = f.height; const q = c.getContext('2d'), a = b / BEND * Math.PI * 2; for (let x = 0; x < f.width; x += 2) { const t = clamp(1 - x / f.width), y = .042 * u * t ** 1.7 * Math.sin(a - t * 3.9); q.drawImage(f, x, 0, 2, f.height, x, y, 2, f.height); } return c; }); });
+    // 川底に落ちる影。縮めて戻すだけのぼかし / the shadow on the riverbed, blurred by shrinking
+    const dark = made[0].map((c) => { const a = document.createElement('canvas'); a.width = Math.ceil(c.width / 5); a.height = Math.ceil(c.height / 5); const g = a.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, a.width, a.height); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#1f4a44'; g.fillRect(0, 0, a.width, a.height); return a; });
+    set = { made, dark }; return set;
+  }
+  // 1匹を置く。a は頭の向き、f はしなりの位相 / place one fish: a = heading, f = where it is in its stroke
+  const put = (g, x, y, l, a, f, v, shade = 0, alpha = 1) => { const b = ((Math.floor(f * BEND) % BEND) + BEND) % BEND; if (shade) { g.save(); g.globalAlpha = shade; g.translate(x + l * .07, y + l * .1); g.rotate(a); g.drawImage(set.dark[b], -.64 * l, -BH / 2 * l, BW * l, BH * l); g.restore(); } if (alpha <= 0) return; g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(a); g.drawImage(set.made[v % VAR][b], -.64 * l, -BH / 2 * l, BW * l, BH * l); g.restore(); };
+  return { LIE, lay, school, put, above, NAMES: { saba: ['サバ', 'Mackerel'], aji: ['アジ', 'Horse mackerel'], sanma: ['サンマ', 'Saury'], iwashi: ['イワシ', 'Sardine'], tai: ['タイ', 'Sea bream'], buri: ['ブリ', 'Yellowtail'], katsuo: ['カツオ', 'Skipjack'], hirame: ['ヒラメ', 'Flounder'], ika: ['イカ', 'Squid'] } };
+})();
