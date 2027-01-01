@@ -2852,8 +2852,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 - トップのリンク（読書記録の◯冊をすべて見る）、Reading Log の説明文、Experiment の説明、OG の説明文。「Notionに記録している」は重なるので「Notionにつけている読書記録」に
 - 続けて「リストに加えてからの年月」も「記録してからの年月」に（「読書リスト」が無くなり、何のリストか分からなくなったため）。英語の reading list はそのまま
 
-## 2027-01-01 Experiment に「鮭の海はまだ同じ場所にあるか」を追加（河野さんの依頼、PR で確認待ち）
-- 場所は Experiment の先頭。紹介ページ /experiment/salmon-sea と、全画面の作品 /experiment/salmon-sea/piece/index.html
-- 作品は素の HTML。直すときは public の中を触らず `node scripts/import-salmon-piece.mjs <新しい版のフォルダ>` で丸ごと入れ替える。紹介ページの画像（public/experiment/salmon-sea/*.webp、public/og/salmon-sea.jpg）は別に撮り直す
-- 文言と出典は src/data/salmonSea.ts。note / Medium の記事を公開したら SS_ARTICLES に足す（空のあいだは何も表示しない）
-- 線は水温 15.6℃ の境目。鮭の位置とも、減った原因とも書かない
+## 2027-01-01 Experiment に「データ可視化をやってみた」を追加（河野さんの依頼、PR #379 で確認待ち）
+- 3 階層: Experiment の看板カード → 一覧 /experiment/data-visualization → 作品ごとの詳細 /experiment/data-visualization/<slug>。作品は今後も増える（河野さん）。一覧から作品を直接開くボタンも置いた
+- 作品: 百円の遡上（hundred-yen-run）、鮭の海はまだ同じ場所にあるか（salmon-sea）。素の HTML で、public/experiment/data-visualization/<slug>/piece/ にある
+- 作品を直すときは public の中を触らず、`node scripts/import-data-piece.mjs <slug> <新しい版のフォルダ>` で丸ごと入れ替え、`node scripts/capture-data-piece.mjs <slug>` で画像を撮り直す
+- 文言・出典・記事のリンク（articles、空のあいだは表示しない）は src/data/dataPieces.ts
+- 鮭の海の線は水温 15.6℃ の境目。鮭の位置とも、減った原因とも書かない。百円の遡上は水産物全体の平均で、鮭の値段ではない

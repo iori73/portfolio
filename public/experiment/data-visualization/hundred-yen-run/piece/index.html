@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>百円の遡上</title>
+<meta name="description" content="A scroll-driven piece about where the money paid for fish in Japan goes: a hundred one-yen coins become a hundred salmon swimming upstream from the shop to the sea.">
+<meta property="og:title" content="百円の遡上 / The Hundred-Yen Run">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iori-kawano.vercel.app/experiment/data-visualization/hundred-yen-run/piece/index.html">
+<meta property="og:image" content="https://iori-kawano.vercel.app/og/hundred-yen-run.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="scroll.css">
+<link rel="stylesheet" href="entry.css">
+<script src="entry.js"></script>
+</head>
+<body>
+<div id="lang" role="group" aria-label="言語 Language"><button type="button" lang="ja">日本語</button><button type="button" lang="en">English</button></div>
+<nav id="rail" aria-label="全体の中の今の位置" data-en-label="Where you are in the whole piece"><div id="track"><div id="done" aria-hidden="true"></div><div id="here" aria-hidden="true"></div></div></nav>
+<canvas id="sea" role="img" aria-label="魚売り場の氷の台。100円玉が1円玉100枚に替わり、1枚が1匹の鮭になって川をさかのぼる。店に27匹、仲卸に9匹、町の市場に4匹、産地の出荷業者に12匹、港の市場に2匹が残り、46匹が海の漁船に着く。" data-en-label="A fish counter on ice. A 100-yen coin is changed into a hundred one-yen coins, and each becomes a salmon swimming up a river. 27 stay at the shop, 9 with the broker, 4 at the city market, 12 with the packer, 2 at the port market, and 46 reach a fishing boat at sea."></canvas>
+<main>
+
+<section class="ch" id="c-shop" data-name="売り場" data-en="Counter"><div class="text">
+<div class="step" id="s-title"><div class="in"><div lang="ja"><h1>百円の遡上</h1><p class="note">魚に払ったお金のゆくえ</p></div><div lang="en"><h1>The <span class="n">Hundred-Yen</span> Run</h1><p class="note">Where the money paid for fish goes</p></div></div></div>
+<div class="step" id="s-coin"><div class="in"><div lang="ja"><p class="say">魚に100円を払う</p></div><div lang="en"><p class="say">You pay 100 yen for fish</p></div></div></div>
+</div></section>
+
+<section class="ch" id="c-ones" data-name="1円玉" data-en="Change"><div class="text">
+<div class="step" id="s-ones"><div class="in"><div lang="ja"><p class="say">1円玉なら100枚</p><p class="note"><span class="s">ここから先は1円を<span class="n">鮭1匹で描く。</span></span><span class="s">鮭という魚の値段ではない。</span></p></div><div lang="en"><p class="say">That is a hundred one-yen coins</p><p class="note">From here on, one salmon stands for one yen. It is not the price of salmon.</p></div></div></div>
+<div class="step" id="s-up"><div class="in"><div lang="ja"><p class="say">お金は魚と<br>逆の向きに進む</p><p class="note"><span class="s">魚は海から店へ来る。</span><span class="s">代金は店から海へ<span class="n">さかのぼる。</span></span></p></div><div lang="en"><p class="say">Money travels the opposite way to fish</p><p class="note">Fish come from the sea to the shop. The payment goes from the shop up to the sea.</p></div></div></div>
+</div></section>
+
+<section class="ch" id="c-retail" data-name="店" data-en="Shop"><div class="text"><div class="step" id="s-shop"><div class="in"><div lang="ja"><p class="say">27匹は店に残る</p><p class="note"><span class="s">魚を仕入れて並べ<span class="n">客に売る仕事のお金。</span></span><span class="s">6つの行き先のうち<span class="n">2番目に多い。</span></span></p></div><div lang="en"><p class="say">27 stay at the shop</p><p class="note">They pay for buying fish in, setting it out and selling it. It is the second largest of the six shares.</p></div></div></div></div></section>
+<section class="ch" id="c-broker" data-name="仲卸" data-en="Broker"><div class="text"><div class="step" id="s-broker"><div class="in"><div lang="ja"><p class="say">9匹は仲卸に残る</p><p class="note"><span class="s">町の市場で買った魚を<span class="n">店へ売る仕事。</span></span><span class="s">大きな魚は切り分ける。</span></p></div><div lang="en"><p class="say">9 stay with the broker</p><p class="note">Brokers buy at the city market and sell to shops. They cut large fish into portions.</p></div></div></div></div></section>
+<section class="ch" id="c-auction" data-name="町の市場" data-en="City market"><div class="text"><div class="step" id="s-auction"><div class="in"><div lang="ja"><p class="say">4匹は<span class="n">町の市場に残る</span></p><p class="note"><span class="s">各地から届く魚を<span class="n">仲卸に売る卸売の仕事</span></span></p></div><div lang="en"><p class="say">4 stay at the city market</p><p class="note">Wholesalers here sell fish sent from ports all over the country</p></div></div></div></div></section>
+<section class="ch" id="c-packer" data-name="出荷" data-en="Packer"><div class="text"><div class="step" id="s-packer"><div class="in"><div lang="ja"><p class="say">12匹は<span class="n">産地の出荷業者に残る</span></p><p class="note"><span class="s">港で買った魚を<span class="n">町の市場へ送る仕事</span></span></p></div><div lang="en"><p class="say">12 stay with the packer at the port</p><p class="note">Packers buy landed fish and ship it to the city markets</p></div></div></div></div></section>
+<section class="ch" id="c-port" data-name="港の市場" data-en="Port market"><div class="text"><div class="step" id="s-port"><div class="in"><div lang="ja"><p class="say">2匹は<span class="n">港の市場に残る</span></p><p class="note"><span class="s">水揚げされた魚を<span class="n">最初に売る卸売の仕事</span></span></p></div><div lang="en"><p class="say">2 stay at the port market</p><p class="note">Its wholesalers make the first sale after the catch is landed</p></div></div></div></div></section>
+
+<section class="ch" id="c-sea" data-name="海" data-en="Sea"><div class="text">
+<div class="step" id="s-sea"><div class="in"><div lang="ja"><p class="say">46匹が海に着く</p><p class="note"><span class="s">魚を獲る人と<span class="n">育てる人が受け取る。</span></span><span class="s">船の燃料や<span class="n">餌の代金は</span><span class="n">ここから払う。</span></span></p></div><div lang="en"><p class="say">46 reach the sea</p><p class="note">They go to the people who catch and farm the fish, who pay for boat fuel and feed out of this share.</p></div></div></div>
+</div></section>
+
+<section class="ch" id="c-all" data-name="全体" data-en="Overview"><div class="text">
+<div class="step" id="s-all"><div class="in"><div lang="ja"><p class="say">100匹の行き先</p><p class="note">上ほど海に近い</p></div><div lang="en"><p class="say">Where the hundred went</p><p class="note">The higher the row, the nearer the sea</p></div>
+<label class="pay"><span lang="ja">払った値段</span><span lang="en">Price you paid</span><input id="price" type="text" inputmode="numeric" maxlength="6" value="100" autocomplete="off"><b><span lang="ja">円</span><span lang="en">yen</span></b></label></div></div>
+</div></section>
+
+<section id="c-notes" data-name="選んだこと" data-en="Choices"><div class="sheet">
+<header><h2><span lang="ja">この作品が<br>選んだこと</span><span lang="en">What this piece chose</span></h2></header>
+<div>
+<dl>
+<div class="choice"><dt>1<span lang="ja">円</span><span lang="en"> yen</span></dt><dd><b><span lang="ja">1円を鮭1匹にした</span><span lang="en">One yen became one salmon</span></b><span><span lang="ja">海から川へ帰る魚だから。匹数は合計が100になるように丸めた。調査が魚種ごとに調べた9品目に鮭は入っていない。</span><span lang="en">Because salmon return from the sea and swim upriver. Counts are rounded to add up to 100. Salmon is not among the nine kinds of fish the survey looked at one by one.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">平均</span><span lang="en">Average</span></dt><dd><b><span lang="ja">水産物全体の平均を使った</span><span lang="en">It uses the average for all fish and seafood</span></b><span><span lang="ja">2024年4月から2025年3月までの試算値。値段を入れると平均の割合を当てはめる。買った魚そのものの内訳ではない。</span><span lang="en">Official estimates for April 2024 to March 2025. Entering a price applies these average shares. It is not the breakdown of the very fish you bought.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">1本</span><span lang="en">One route</span></dt><dd><b><span lang="ja">市場を通る道だけを描いた</span><span lang="en">It shows only the route through markets</span></b><span><span lang="ja">港と町の市場を通って店で売られた場合の数字。直売や外食や加工品は別の道を通る。</span><span lang="en">The figures are for fish sold in shops after passing through a port market and a city market. Direct sales, restaurants and processed fish take other routes.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">残る</span><span lang="en">Stay</span></dt><dd><b><span lang="ja">途中に残るお金は仕事の代金</span><span lang="en">What stays on the way pays for work</span></b><span><span lang="ja">それぞれの売値と仕入れ値の差や手数料から計算された額で、人件費も店の利益も含む。受け取る額が多いか少ないかはこの数字だけでは言えない。</span><span lang="en">Each share is worked out from the gap between buying and selling prices, or from a commission, so it covers both costs such as wages and any profit. These figures alone cannot say whether a share is too large or too small.</span></span></dd></div>
+<div class="choice"><dt>46</dt><dd><b><span lang="ja">海に着く46匹は利益ではない</span><span lang="en">The 46 that reach the sea are not profit</span></b><span><span lang="ja">船や燃料や餌や氷の費用を引く前の受取額。</span><span lang="en">It is what producers receive before paying for boats, fuel, feed and ice.</span></span></dd></div>
+</dl>
+<h3><span lang="ja">描き方</span><span lang="en">How it was drawn</span></h3><div class="fine"><p lang="ja">川の幅は泳いでいる鮭の数に比例する。川の曲がり方と長さに意味はない。売り場の魚は調査の9品目。魚も人も道具もコードで描いた。人の数や魚の大きさの比は実際と違う。</p><p lang="en">The river is as wide as the number of salmon still swimming. Its bends and length carry no meaning. The fish on the counter are the nine kinds in the survey. Fish, people and tools are all drawn in code; the number of people and the relative size of the fish are not to scale.</p></div>
+<h3><span lang="ja">元データ</span><span lang="en">Source</span></h3><div class="fine"><p><span lang="ja">農林水産省 <a href="https://www.maff.go.jp/j/tokei/kouhyou/syokuhin_kakaku/pdf/dankai_suisan_24.pdf">令和6年度 食品流通段階別価格形成調査（水産物調査）</a> 2026年5月22日公表</span><span lang="en">Ministry of Agriculture, Forestry and Fisheries of Japan, <a href="https://www.maff.go.jp/j/tokei/kouhyou/syokuhin_kakaku/pdf/dankai_suisan_24.pdf">food price formation survey, fishery products, fiscal 2024</a> (in Japanese), published 22 May 2026</span></p><p><span lang="ja">試作 2027年1月1日</span><span lang="en">Study, 1 January 2027</span></p></div>
+<p id="site-back"><a lang="ja" href="/jp/experiment/data-visualization">ほかの作品を見る</a><a lang="en" href="/experiment/data-visualization">See the other pieces</a></p>
+</div></div></section>
+</main>
+<script src="dishes.js"></script><script src="fish.js"></script><script src="world.js"></script><script src="run.js"></script>
+</body>
+</html>

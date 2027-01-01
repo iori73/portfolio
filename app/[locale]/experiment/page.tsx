@@ -111,7 +111,7 @@ import { CTAButton } from '@/components/ui/cta-button';
 import React, { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { BB_IMG, BB_SEASONS, BB_TAGS } from '@/src/data/bilingualBooks';
-import { SS_IMG, SS_PATH, SS_SUBTITLE, SS_TAGS, SS_TITLE } from '@/src/data/salmonSea';
+import { DATA_PIECES, DV_DESCRIPTION, DV_PATH, DV_TAGS, DV_TITLE_PARTS } from '@/src/data/dataPieces';
 import { AP_STEPS, AP_TAGS } from '@/src/data/articlePipeline';
 import ArticlePipelineDiagram from '@/components/article-pipeline/ProcessDiagram';
 import BooksField from '@/src/components/proto/interests/BooksField';
@@ -224,23 +224,33 @@ const ExperimentPage: React.FC = () => {
         <h1 lang="en" className="text-display mb-2">Experiment</h1>
         <p lang={latinLang(t('description'))} className={`max-w-full text-body-lg`}>{t('description')}</p>
       </section>
-      {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Salmon's sea (2027-01) → Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
+      {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Trying Out Data Visualization (2027-01, a collection of its own) → Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
         <div className="lg:col-span-6">
-          <img
-            src={`${SS_IMG}/slice.webp`}
-            alt={locale === 'jp' ? '絵で描いた鮭の切り身' : 'A painted slice of salmon'}
-            width={1000}
-            height={1000}
-            className="w-full max-w-[240px] md:max-w-sm mx-auto rounded-media"
-          />
+          {/* an even number of the newest pieces, so the grid has no hole */}
+          <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
+            {DATA_PIECES.slice(0, DATA_PIECES.length < 4 ? 2 : 4).map((piece) => (
+              <img
+                key={piece.slug}
+                src={`${DV_PATH}/${piece.slug}/thumb.webp`}
+                alt={locale === 'jp' ? piece.title.jp : piece.title.en}
+                width={800}
+                height={800}
+                className="w-full h-auto rounded-media"
+              />
+            ))}
+          </div>
         </div>
         <div className="lg:col-span-6">
           <div className="flex flex-col items-start gap-10">
             <div className="flex flex-col items-start gap-4 self-stretch w-full">
-              <h2 className="text-headline">{locale === 'jp' ? SS_TITLE.jp : SS_TITLE.en}</h2>
+              <h2 className="text-headline">
+                {DV_TITLE_PARTS[locale === 'jp' ? 'jp' : 'en'].map((part) => (
+                  <span key={part} className="inline-block whitespace-pre-wrap">{part}</span>
+                ))}
+              </h2>
               <div className="flex gap-2 items-start flex-wrap">
-                {SS_TAGS.map((tag) => (
+                {DV_TAGS.map((tag) => (
                   <span
                     key={tag}
                     className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary"
@@ -249,10 +259,10 @@ const ExperimentPage: React.FC = () => {
                   </span>
                 ))}
               </div>
-              <p className="text-body-lg">{locale === 'jp' ? SS_SUBTITLE.jp : SS_SUBTITLE.en}</p>
+              <p className="text-body-lg">{locale === 'jp' ? DV_DESCRIPTION.jp : DV_DESCRIPTION.en}</p>
             </div>
 
-            <CTAButton href={localePath(SS_PATH, locale)} className="w-full md:w-auto">
+            <CTAButton href={localePath(DV_PATH, locale)} className="w-full md:w-auto">
               {tCommon('goToPage')}
             </CTAButton>
           </div>

@@ -1,5 +1,6 @@
-// The salmon piece: a short introduction. The piece itself is plain HTML in public/experiment/salmon-sea/piece,
-// so links to it are <a>, not next/link (it is outside the Next router).
+// One data piece: a short introduction (the collection is one level up). The piece itself is plain HTML in
+// public/experiment/data-visualization/<slug>/piece, so links to it are <a>, not next/link.
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MoveUpRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -14,19 +15,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import type { Bi } from '@/src/data/bilingualBooks';
 import { latinLang } from '@/src/lib/locale';
-import {
-  SS_ARTICLES,
-  SS_HERO_ALT,
-  SS_IMG,
-  SS_MAKING,
-  SS_OVERVIEW,
-  SS_SCENES,
-  SS_SOURCES,
-  SS_SUBTITLE,
-  SS_TAGS,
-  SS_TITLE,
-  salmonPieceUrl,
-} from '@/src/data/salmonSea';
+import { DV_PATH, DV_TAGS, DV_TITLE, getDataPiece, pieceImage, pieceUrl } from '@/src/data/dataPieces';
 
 const UI: Record<string, Bi> = {
   overview: { en: 'Overview', jp: '概要' },
@@ -38,11 +27,13 @@ const UI: Record<string, Bi> = {
 const PILL =
   'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-pill border border-line-section text-body text-ink hover:bg-surface-muted transition-colors';
 
-export default async function SalmonSeaPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function DataPiecePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  const piece = getDataPiece(slug);
+  if (!piece) notFound();
   const t = await getTranslations({ locale, namespace: 'common' });
   const lang: keyof Bi = locale === 'jp' ? 'jp' : 'en';
-  const piece = salmonPieceUrl(locale);
+  const open = pieceUrl(slug, locale);
 
   return (
     <div className="my-24 md:mt-28 md:mb-16">
@@ -57,27 +48,35 @@ export default async function SalmonSeaPage({ params }: { params: Promise<{ loca
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage className="text-ink-secondary">{SS_TITLE[lang]}</BreadcrumbPage>
+            <BreadcrumbLink asChild>
+              <Link href={localePath(DV_PATH, locale)} className="text-ink-tertiary hover:text-ink-secondary transition-colors">
+                {DV_TITLE[lang]}
+              </Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage className="text-ink-secondary">{piece.title[lang]}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       <section className="flex flex-col gap-6 mb-16 md:mb-24">
-        <h1 className="text-headline">{SS_TITLE[lang]}</h1>
-        <p className="text-body-lg text-ink-secondary">{SS_SUBTITLE[lang]}</p>
+        <h1 className="text-headline">{piece.title[lang]}</h1>
+        <p className="text-body-lg text-ink-secondary">{piece.subtitle[lang]}</p>
         <ul className="flex gap-2 items-start flex-wrap">
-          {SS_TAGS.map((tag) => (
+          {DV_TAGS.map((tag) => (
             <li key={tag} lang={latinLang(tag)} className="text-label px-3 py-1 rounded-lg bg-surface-muted text-ink-tertiary">
               {tag}
             </li>
           ))}
         </ul>
         {/* the button repeats this link for the keyboard and screen readers, so the picture is skipped there */}
-        <a href={piece} tabIndex={-1} aria-hidden="true" className="block mt-4 rounded-media overflow-hidden hover:opacity-90 transition-opacity">
-          <img src={`${SS_IMG}/hero-${lang}.webp`} alt={SS_HERO_ALT[lang]} width={1800} height={1125} className="w-full h-auto" />
+        <a href={open} tabIndex={-1} aria-hidden="true" className="block mt-4 rounded-media overflow-hidden hover:opacity-90 transition-opacity">
+          <img src={pieceImage(slug, 'hero', locale)} alt={piece.heroAlt[lang]} width={1800} height={1125} className="w-full h-auto" />
         </a>
         <a
-          href={piece}
+          href={open}
           className="inline-flex items-center justify-center self-stretch md:self-start px-6 py-3 rounded-pill bg-ink text-white text-body-lg font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-ink-secondary"
         >
           {t('viewPiece')}
@@ -87,16 +86,16 @@ export default async function SalmonSeaPage({ params }: { params: Promise<{ loca
       <section className="py-12 md:py-16 border-t border-line-subtle">
         <h2 className="text-title mb-6">{UI.overview[lang]}</h2>
         <div className="flex flex-col gap-4">
-          {SS_OVERVIEW.map((p) => (
+          {piece.overview.map((p) => (
             <p key={p.en} className="text-body-lg">{p[lang]}</p>
           ))}
         </div>
         <ul className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {SS_SCENES.map((s) => (
+          {piece.scenes.map((s) => (
             <li key={s.img} className="min-w-0">
               <figure>
                 <img
-                  src={`${SS_IMG}/${s.img}-${lang}.webp`}
+                  src={pieceImage(slug, s.img, locale)}
                   alt={s.alt[lang]}
                   width={1800}
                   height={1125}
@@ -112,13 +111,13 @@ export default async function SalmonSeaPage({ params }: { params: Promise<{ loca
 
       <section className="py-12 md:py-16 border-t border-line-subtle">
         <h2 className="text-title mb-6">{UI.making[lang]}</h2>
-        <p className="text-body-lg">{SS_MAKING[lang]}</p>
+        <p className="text-body-lg">{piece.making[lang]}</p>
       </section>
 
       <section className="py-12 md:py-16 border-t border-line-subtle">
         <h2 className="text-title mb-6">{UI.sources[lang]}</h2>
         <ul className="flex flex-col gap-4">
-          {SS_SOURCES.map((s) => (
+          {piece.sources.map((s) => (
             <li key={s.label.en} className="text-body-lg">
               {s.href ? (
                 <a
@@ -139,11 +138,11 @@ export default async function SalmonSeaPage({ params }: { params: Promise<{ loca
         </ul>
       </section>
 
-      {SS_ARTICLES.length > 0 && (
+      {piece.articles.length > 0 && (
         <section className="py-12 md:py-16 border-t border-line-subtle">
           <h2 className="text-title mb-6">{UI.read[lang]}</h2>
           <div className="flex flex-wrap gap-3">
-            {SS_ARTICLES.map((a) => (
+            {piece.articles.map((a) => (
               <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className={PILL}>
                 {a.label}
                 <MoveUpRight className="size-4 shrink-0 text-ink-tertiary" aria-hidden />

@@ -26,7 +26,7 @@ const WIDTHS = (process.env.WIDTHS || '320,360,390,430,768,1024').split(',').map
 const ROUTES = (
   process.env.ROUTES ||
   [
-    '', '/about', '/blog', '/cv', '/experiment', '/experiment/podcast-notes', '/experiment/reading-forest', '/experiment/salmon-sea',
+    '', '/about', '/blog', '/cv', '/experiment', '/experiment/podcast-notes', '/experiment/reading-forest', '/experiment/data-visualization', '/experiment/data-visualization/salmon-sea', '/experiment/data-visualization/hundred-yen-run',
     '/work/nakahatsu', '/work/figma-plugins', '/work/ukiyoe', '/work/google_ux_design_certificate_project',
   ].join(',')
 ).split(',');
