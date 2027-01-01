@@ -126,7 +126,6 @@ div.pick button:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}d
 h1{font-size:calc(clamp(33px,2.75vw,44px)*var(--hs))}.say{font-size:calc(clamp(23px,1.95vw,29px)*var(--hs))}#big{font-size:calc(clamp(32px,2.9vw,42px)*var(--hs))}.note{font-size:14px}
 @media(max-width:859px){h1{font-size:calc(clamp(28px,7.6vw,44px)*var(--hs))}.say{font-size:calc(clamp(21px,5.6vw,28px)*var(--hs))}#big{font-size:calc(29px*var(--hs))}}
 
-/* 試作 / study */
 #c-slice.page{background:none}#s-back{min-height:320svh}#s-but{min-height:165svh}
 /* 「選んだこと」 狭い画面では見出しの下に本文を置く。英語の Temperature は隣の文に触れない大きさにする / narrow screens: text under its heading; the English Temperature no longer touches the text beside it */
 .choice dt:lang(en),.choice dt [lang=en]{font-size:clamp(21px,1.8vw,24px)}

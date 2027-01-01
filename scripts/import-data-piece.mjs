@@ -29,8 +29,6 @@ const PIECES = {
     en: 'The Hundred-Yen Run',
     description:
       'A scroll-driven piece about where the money paid for fish in Japan goes: a hundred one-yen coins become a hundred salmon swimming upstream from the shop to the sea.',
-    // the title this piece sets itself when switched to English / 英語に切り替えたときに作品が自分で付ける題名
-    replace: [['run.js', 'Study: The Hundred-Yen Run', 'The Hundred-Yen Run']],
   },
 };
 
@@ -99,16 +97,9 @@ html = sheet.test(html)
   ? once(html, sheet, `${BACK}\n</div></div></section>\n</main>`, 'last sheet')
   : once(html, /<\/section>\s*<\/main>/, `${BACK}\n</section>\n</main>`, 'last section');
 
-const files = new Map();
-for (const [file, from, to] of piece.replace ?? []) {
-  const text = files.get(file) ?? (await readFile(path.join(src, file), 'utf8'));
-  if (text.split(from).length !== 2) throw new Error(`${file}: expected "${from}" once. The piece has changed; update this script.`);
-  files.set(file, text.replace(from, () => to));
-}
-
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
-for (const n of names) if (n !== 'index.html') await writeFile(path.join(OUT, n), files.get(n) ?? (await readFile(path.join(src, n))));
+for (const n of names) if (n !== 'index.html') await writeFile(path.join(OUT, n), await readFile(path.join(src, n)));
 await writeFile(path.join(OUT, 'index.html'), html);
 await writeFile(path.join(OUT, 'entry.js'), ENTRY);
 await writeFile(path.join(OUT, 'entry.css'), CSS);
