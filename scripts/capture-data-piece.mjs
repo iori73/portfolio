@@ -38,6 +38,11 @@ const url = (lang) =>
 const browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {});
 const open = async (lang, viewport, deviceScaleFactor) => {
   const page = await (await browser.newContext({ viewport, deviceScaleFactor })).newPage();
+  // 壊れた作品を撮って上書きしないように、エラーが出たら止まる
+  page.on('pageerror', (e) => {
+    console.error(`${slug} (${lang}): ${e.message}`);
+    process.exit(1);
+  });
   await page.goto(url(lang), { waitUntil: 'networkidle' });
   await page.waitForTimeout(2500);
   return page;

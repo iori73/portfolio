@@ -87,6 +87,8 @@ function once(html, pattern, to, what) {
 
 const names = (await readdir(src)).filter((n) => /\.(html|css|js|png|jpe?g|webp|svg|woff2)$/.test(n));
 let html = await readFile(path.join(src, 'index.html'), 'utf8');
+const missing = [...html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css|png|jpe?g|webp|svg))"/g)].map((m) => m[1]).filter((n) => !names.includes(n));
+if (missing.length) throw new Error(`index.html uses files that are not in the folder: ${missing.join(', ')}`);
 html = once(html, /<title>[^<]*<\/title>/, HEAD, 'title');
 html = html.replace(/<meta name="claude:[^>]*>\n?/g, '');
 html = once(html, /<\/head>/, '<link rel="stylesheet" href="entry.css">\n<script src="entry.js"></script>\n</head>', 'head');

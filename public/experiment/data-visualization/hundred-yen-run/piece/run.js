@@ -44,7 +44,7 @@ function build() { const cv = $('sea'), d = Math.min(2, devicePixelRatio || 1), 
   const r0 = q * Math.min(d, 1.6), P = Math.round(r0 * 352), r = P * 110 / 256 / WORLD.U, px = P * 2, span = px / r;
   V = { g, w, h, d, q, vh: h / q, r, span, strips: new Map(), art: {}, small: {}, ready: false }; FISH.school(Math.min(300, LEN * q * d * 1.15 * 1.1)); V.front = WORLD.counter(w, h, d);
   const cu = (px) => Math.round(px * q * d); V.coins = { big: WORLD.coin(Math.min(620, cu(300)), 100, 1), sm: WORLD.coin(cu(54) * 1.5, 100, 1), one: [WORLD.coin(cu(48) * 1.5, 1, 0), WORLD.coin(cu(48) * 1.5, 1, 1)] };
-  V.tray = DISHES.ground(w, h, TRAY, { a: .8, seedy: 3 }); V.paper = DISHES.ground(w, h, PAPER, { a: .5, seedy: 5 });
+  V.tray = DISHES.ground(w, h, TRAY, { a: .8, seedy: 3 }); V.paper = DISHES.ground(w, h, PAPER, { a: .5, seedy: 5 }); V.tide = [WORLD.tide(w, q, d, true), WORLD.tide(w, q, d, false)];
   const jobs = []; for (let n = Math.floor(WORLD.BASE / span); n * span < WORLD.TOP; n++) jobs.push(['strip', n]); for (const t of WORLD.STOPS) jobs.push(['art', t.key]); jobs.push(['art', 'boat']); V.jobs = jobs;
   const next = () => { if (mine !== turn) return; if (!jobs.length) { V.ready = true; wake(); return; } const cam = camera(); jobs.sort((a, b) => far(a, cam) - far(b, cam)); make(jobs.shift()); wake(); later(next); }; later(next); }
 const where = (k) => (k === 'boat' ? WORLD.BOAT[1] : ((t) => t.m + t.art[1])(WORLD.STOPS.find((t) => t.key === k))), far = ([k, n], cam) => (k === 'strip' ? Math.abs((n + .5) * V.span - cam) : Math.abs(where(n) - cam) + 1);
@@ -56,6 +56,15 @@ const WIPE = (() => { const W = 400, H = 300, order = [2, 0, 3, 1, 4], when = ne
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { when[y * W + x] = .5 * x / W + .42 * order[Math.min(4, Math.floor(y / H * 5))] / 4 + .05 * Math.sin(y * .95) + .05 * Math.sin(y * 2.35 + 1) + .04 * Math.sin(y * .31 + 2) + .04; }
   return (k, inv) => { I ||= g.createImageData(W, H); const t = k * 1.24 - .11; for (let i = 0; i < when.length; i++) { const a = clamp((t - when[i]) / .075 + .5); I.data[i * 4 + 3] = 255 * (inv ? 1 - a : a); } g.putImageData(I, 0, 0); return c; }; })();
 let pad = null; function wiped(im, k, inv) { const { g, w, h, d } = V; if (k <= 0 && !inv || k >= 1 && inv) return; if (k >= 1 && !inv || k <= 0 && inv) { g.drawImage(im, -2, -2, w + 4, h + 4); return; } pad ||= document.createElement('canvas'); const W = Math.round(w * d), H = Math.round(h * d); if (pad.width !== W || pad.height !== H) { pad.width = W; pad.height = H; } const p = pad.getContext('2d'); p.globalCompositeOperation = 'copy'; p.imageSmoothingQuality = 'high'; p.drawImage(im, -4, -4, W + 8, H + 8); p.globalCompositeOperation = 'destination-in'; p.save(); p.translate(W / 2, H / 2); p.rotate(-.055); p.drawImage(WIPE(k, inv), -W * .54, -H * .54, W * 1.08, H * 1.08); p.restore(); g.drawImage(pad, 0, 0, w, h); }
+
+// 海から紙へ：潮が上へ引いていき、あとに紙が残る。海は次の絵でも上にある / from sea to paper: the tide draws back up the picture, where the sea also sits in the next one
+// 波の端は丸い張り出しの連なり。寄せる息づかいはスクロールだけで進む / rounded lobes of water; they surge and slacken with the scroll alone
+const lobe = (x, f) => 34 * Math.sin(x / 88 + f) + 21 * Math.sin(x / 49 - f * 1.7 + 1.3) + 15 * Math.sin(x / 171 + f * .6 + 4);
+function band(t, y, f, a = 1) { const { g, w, q, d } = V, n = Math.max(1, Math.round(d)), H = t.im.height; g.globalAlpha = a; for (let x = 0; x < w * d; x += n) g.drawImage(t.im, x, 0, n, H, x / d, y + lobe(x / d / q, f) * q - t.top, n / d, H / d); g.globalAlpha = 1; }
+function ebb(k) { const { g, w, h, q } = V; if (k >= 1) { g.drawImage(V.paper, -2, -2, w + 4, h + 4); return; } const s = k - .03 * Math.sin(k * 6.283 * 3), y = mix(h + 240 * q, -170 * q, s), f = k * 5;
+  // 沖の波は少し先を行く / the wave behind runs a little ahead
+  band(V.tide[1], y - (150 + 70 * Math.sin(k * 9.4)) * q, f * .8 + 2, .8);
+  g.save(); g.beginPath(); g.moveTo(-4, h + 9); for (let x = -4; x <= w + 8; x += 4) g.lineTo(x, y + lobe(x / q, f) * q - 4 * q); g.lineTo(w + 8, h + 9); g.clip(); g.drawImage(V.paper, -2, -2, w + 4, h + 4); g.restore(); band(V.tide[0], y, f); }
 
 // ---- 描く / Drawing ----
 const yen = (k) => { const v = price * SHARE[k] / 100; return price === 100 ? v.toFixed(1) : v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'); };
@@ -81,7 +90,7 @@ function draw() { const { g, w, h, q } = V; g.setTransform(V.d, 0, 0, V.d, 0, 0)
       const big = 54 * zoom * q, a = 1 - ease(part(pO, .02, .08)); if (a > 0) { const im = zoom > 1.6 ? V.coins.big : V.coins.sm; g.globalAlpha = a * .25; g.fillStyle = '#31594f'; g.beginPath(); g.arc(w / 2 + big * .03, h / 2 + big * .05, big * .5, 0, 7); g.fill(); g.globalAlpha = a; g.drawImage(im, w / 2 - big * .58, h / 2 - big * .58, big * 1.16, big * 1.16); g.globalAlpha = 1; } }
     if (pO > 0 && pU < .32) for (const f of ORDER) { const k = f.rank, a = part(pO, .03 + k / 100 * .5, .07 + k / 100 * .5); if (!a) break; const gone = turned(f), al = ease(a) * (1 - gone), x = WORLD.laneX(f.lane, 0) * q, y = h / 2 - f.slot * q, z = 48 * q * mix(1.25, 1, ease(a)); if (al <= 0) continue; g.globalAlpha = al * .25; g.fillStyle = '#31594f'; g.beginPath(); g.arc(x + z * mix(.05, .1, water), y + z * mix(.06, .16, water), z * .49, 0, 7); g.fill(); g.globalAlpha = al; g.save(); g.translate(x, y); g.rotate(Math.sin(k * 7.7) * .9); g.drawImage(V.coins.one[k % 3 ? 1 : 0], -z * .58, -z * .58, z * 1.16, z * 1.16); g.restore(); g.globalAlpha = 1; }
     if (wipe < 1) wiped(V.front.im, wipe, true); }
-  if (paper > 0) { wiped(V.paper, paper, false); drawAll(ease(part(pA, .16, .32))); left = null; }
+  if (paper > 0) { ebb(paper); drawAll(ease(part(pA, .16, .32))); left = null; }
   return left; }
 // 全体：川と同じ向きに、上が海、下が店。鮭は2匹ずつ並ぶ / the whole: like the river, sea at the top and shop at the bottom, each group in pairs
 function drawAll(a) { if (!a) return; const { g, w, h, q } = V, rows = ['sea', 'port', 'packer', 'auction', 'broker', 'shop'], top = Math.max(56, h * .07), rh = (h - top - h * .02) / 6, small = w < 560, x0 = w * (small ? .4 : .345), step = (w * .975 - x0) / 46; g.globalAlpha = a;

@@ -138,8 +138,8 @@ const DISHES = (() => {
   const TILE = 256, noise = (f, s) => { seed = s; const n = TILE / f, v = Array.from({ length: n * n }, rnd), o = new Float32Array(TILE * TILE), e = (t) => t * t * (3 - 2 * t); for (let y = 0; y < TILE; y++) for (let x = 0; x < TILE; x++) { const i = x / f | 0, j = y / f | 0, a = e(x / f - i), b = e(y / f - j), q = (p, r) => v[(r % n) * n + p % n]; o[y * TILE + x] = mix(mix(q(i, j), q(i + 1, j), a), mix(q(i, j + 1), q(i + 1, j + 1), a), b) - .5; } return o; };
   const N1 = noise(1, 11), N2 = noise(2, 12), N8 = noise(8, 13), N9 = noise(8, 14), N32 = noise(32, 15), DX = N8.map((v, i) => v * 2 + N2[i] * .5), DY = N9.map((v, i) => v * 2 + N2[(i + 777) % N2.length] * .5);
   // 縁を少しゆらし、紙の目と絵の具のむらをのせる / loosen the edges, then add paper tooth and uneven pigment
-  function finish(o, u, m0 = 1) {
-    const c = o.getContext('2d'), W = o.width, H = o.height, A = c.getImageData(0, 0, W, H), B = c.createImageData(W, H), a = A.data, b = B.data, z = 110 / u, amp = Math.min(3.2, u * .0062), M = TILE - 1;
+  function finish(o, u, m0 = 1, wob = 1) {
+    const c = o.getContext('2d'), W = o.width, H = o.height, A = c.getImageData(0, 0, W, H), B = c.createImageData(W, H), a = A.data, b = B.data, z = 110 / u, amp = Math.min(3.2, u * .0062) * wob, M = TILE - 1;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const zx = x * z, zy = y * z, u0 = zx | 0, v0 = zy | 0, p0 = zx - u0, r0 = zy - v0, q = (v0 & M) * TILE + (u0 & M), q1 = (v0 & M) * TILE + (u0 + 1 & M), q2 = (v0 + 1 & M) * TILE + (u0 & M), q3 = (v0 + 1 & M) * TILE + (u0 + 1 & M), e0 = (1 - p0) * (1 - r0), e1 = p0 * (1 - r0), e2 = (1 - p0) * r0, e3 = p0 * r0, fx = x + (DX[q] * e0 + DX[q1] * e1 + DX[q2] * e2 + DX[q3] * e3) * amp, fy = y + (DY[q] * e0 + DY[q1] * e1 + DY[q2] * e2 + DY[q3] * e3) * amp, i = fx | 0, j = fy | 0; if (i < 0 || j < 0 || i >= W - 1 || j >= H - 1) continue;
       const p = (j * W + i) * 4, dx = fx - i, dy = fy - j, w0 = (1 - dx) * (1 - dy), w1 = dx * (1 - dy), w2 = (1 - dx) * dy, w3 = dx * dy, s = W * 4, a0 = a[p + 3] * w0, a1 = a[p + 7] * w1, a2 = a[p + s + 3] * w2, a3 = a[p + s + 7] * w3, al = a0 + a1 + a2 + a3; if (al < 1) continue;
