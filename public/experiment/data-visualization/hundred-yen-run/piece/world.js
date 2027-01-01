@@ -60,12 +60,15 @@ const WORLD = (() => {
     K.at(.66, -.36, .12, () => { fill(box(K, -.13, -.16, .28, .34, .02), '#a9a28c'); fill(box(K, -.15, -.18, .28, .34, .02), '#fbf7ea'); many(5, (i) => vein([[-.1, -.1 + i * .05], [0, -.103 + i * .05], [i % 2 ? .08 : .04, -.1 + i * .05]], .01, '#6d7a84', .8)); });
     K.at(.79, -.38, -.9, () => fill(box(K, -.09, -.01, .2, .024, .01), '#b23a33'));
     person(K, .62, -.86, .06, { wear: ['#3c6f5c', '#558d77', '#285141'], head: 'cap', cap: NAVY, to: [[.44, -.42], [.96, -.5]], pose: ['flat', 'grip'], turn: [-.35, .55] }); };
-  P.packer = (K) => { const { many, R, fill, curve } = K;   // 産地の出荷業者：氷と魚を箱に詰める / a shipper at the port packs fish and ice
-    const B = [[-.9, -.5, 'saba', 6, .26], [.02, -.52, 'aji', 7, .3], [-.92, .12, 'iwashi', 9, .36], [.0, .11, 'sanma', 9, .215], [-.9, .74, 'ika', 5, .24], [.02, .74, 'saba', 6, .26]];
-    for (const [x, y, k, n, s] of B) foam(K, x, y, .84, .54, R(-.025, .025), () => row(K, k, n, -.33, .33, -.21, s));
-    K.at(.97, .5, .1, () => { K.fill(box(K, -.25, -.4, .54, .86, .05), '#c9c6b6'); coat(K, box(K, -.27, -.43, .54, .86, .05), '#fbf9f0', '#ffffff', '#e3e0d2', [-.3, -.45, .3, .45], 14, 1.5); K.fill(box(K, -.19, -.35, .38, .7, .04), '#eeebde'); });
-    K.at(.36, -.27, 2.5, () => { fill(box(K, -.3, -.025, .2, .05, .02), '#5f6f78'); fill(curve([[-.1, -.06], [.06, -.1], [.17, -.07], [.18, .07], [.06, .1], [-.1, .06]]), '#aebbc0'); fill(curve([[-.05, -.03], [.06, -.07], [.15, -.05], [.16, .05], [.06, .07], [-.05, .03]]), '#eef5f5'); });   // 氷をすくうスコップ / an ice scoop
-    person(K, 1.02, -.42, 1.5, { wear: ['#4f8378', '#6c9f93', '#37635a'], head: 'hat', cap: WHITE, gear: 'bib', gearCol: OIL, to: [[.52, -.7], [.68, -.33]], skin: BLUE, glove: 1, pose: ['flat', 'grip'] }); };
+  // 産地の出荷業者：台の上、自分の正面に並べた箱へ氷を足す。魚の頭は詰める人から見て上 / a shipper at the port tops up the ice in boxes laid out on a table in front of them; fish heads point away from the packer
+  P.packer = (K) => { const { many, R, fill, curve, inside } = K;
+    K.fill(box(K, -1.34, -.58, 2.72, 1.66, .04), '#8d999b'); coat(K, box(K, -1.36, -.64, 2.72, 1.66, .04), '#b9c4c4', '#ced7d6', '#a3b0b1', [-1.4, -.65, 1.4, 1.05], 44, 0, .4);
+    const B = [[-1.27, -.55, 'saba', 6, .3], [-.42, -.55, 'aji', 7, .34], [.43, -.55, 'iwashi', 9, .41], [-1.27, .22, 'sanma', 9, .245], [-.42, .22, 'ika', 5, .28], [.43, .22, 'tai', 4, .25]];
+    for (const [x, y, k, n, s] of B) foam(K, x + .41, y + .35, .82, .7, R(-.02, .02), () => row(K, k, n, k === 'tai' ? -.27 : -.31, k === 'tai' ? .2 : .31, .27, s, -1.57));
+    // 空の箱の山 / a stack of empty boxes
+    for (const [x, y, r] of [[.98, -1.02, .1], [.95, -1.06, .04]]) K.at(x, y, r, () => { fill(box(K, -.33, -.25, .72, .58, .05), '#c0baa6'); coat(K, box(K, -.36, -.3, .72, .58, .05), '#fbf9f0', '#ffffff', '#e3e0d2', [-.36, -.3, .36, .3], 14); fill(box(K, -.29, -.23, .58, .44, .04), '#d9d6c8'); });
+    K.at(.16, -.3, 1.25, () => { fill(box(K, -.34, -.025, .24, .05, .02), '#5f6f78'); fill(curve([[-.1, -.07], [.06, -.12], [.2, -.085], [.21, .085], [.06, .12], [-.1, .07]]), '#aebbc0'); const q = curve([[-.06, -.04], [.06, -.085], [.18, -.06], [.19, .06], [.06, .085], [-.06, .04]]); ice(K, q, [-.06, -.1, .2, .1], 40); });   // 氷をすくうスコップ / an ice scoop
+    person(K, -.1, -1.02, 0, { wear: ['#4f8378', '#6c9f93', '#37635a'], head: 'cap', cap: WHITE, gear: 'bib', gearCol: OIL, to: [[-.43, -.58], [.12, -.66]], skin: BLUE, glove: 1, pose: ['flat', 'grip'], turn: [0, 0] }); };
   P.port = (K) => { const { many, R, pick, fill, curve, inside, vein, dry, oval } = K;   // 産地の卸売：水揚げした魚を槽に分ける / tubs of landed fish on the quay
     floor(K, -1.45, -.95, 1.45, 1.08, ['#c3c0b1', '#b8b5a6', '#cbc8b9', '#aeab9c']);
     const tub = (x, y, c, key, n, s) => K.at(x, y, R(-.03, .03), () => { fill(box(K, -.41, -.35, .84, .76, .12), '#8f8c7e'); coat(K, box(K, -.43, -.4, .84, .76, .12), c[0], c[1], c[2], [-.45, -.4, .45, .4], 16); const q = box(K, -.35, -.325, .68, .61, .09); fill(q, '#40616c'); inside(q, () => many(n, () => fishAt(K, key, R(-.36, .12), R(-.3, .26), s, R(-.5, .5) + (K.rnd() < .5 ? 0 : 3.14)))); });
@@ -176,8 +179,19 @@ const WORLD = (() => {
       const digit = (P, x, y, k, to) => { for (const q of P) { q.forEach(([a, b], i) => to[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k)); to.closePath(); } };
       if (v === 100) { const p = new Path2D(), k = .375; digit(ONE, -.645, -.57, k, p); digit(ZERO, -.17, -.56, k, p); digit(ZERO, .275, -.56, k, p); g.lineJoin = 'round'; raised(p);
         g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 .175px "BIZ UDPGothic",sans-serif'; [...'令和8年'].forEach((t, i) => { const a = (1.5 - i) * .36; g.save(); g.rotate(a); g.fillStyle = c[3]; g.fillText(t, .012, .685); g.fillStyle = '#ffffff'; g.fillText(t, -.008, .665); g.fillStyle = '#dde4e7'; g.fillText(t, 0, .673); g.restore(); }); }
-      else if (face) { vein([[0, .5], [.01, .1], [0, -.5]], .06, c[3], .9); for (const [x, y, r] of [[0, -.48, -1.57], [0, -.2, -.6], [0, -.16, -2.54], [0, .08, -.35], [0, .1, -2.8], [0, .3, -.15], [0, .32, -3]]) at(x, y, r, () => { const q = curve([[0, 0], [.2, -.11], [.45, 0], [.2, .11]]); fill(q, c[3], .75); vein([[.03, 0], [.4, 0]], .025, c[1], .8); }); }
-      else { hoop(.64, .035, c[3], .6); const p = new Path2D(); digit([[[-.3, .42], [.1, 0], [.36, 0], [.36, 1.9], [.02, 1.9], [.02, .56], [-.3, .78]]], -.03, -.46, .48, p); raised(p, 1.6); } });
+      else { const word = (t, x, y, r, z) => { g.save(); g.translate(x, y); g.rotate(r); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${z}px "BIZ UDPGothic",sans-serif`; g.fillStyle = c[3]; g.fillText(t, .014, .016); g.fillStyle = '#ffffff'; g.fillText(t, -.008, -.008); g.fillStyle = '#87949a'; g.fillText(t, 0, 0); g.restore(); };
+        if (face) { // 若木の面：まっすぐな幹、左に2本と右に1本の枝、葉が8枚。上に「日本国」、下に「一円」 / the young tree: an upright trunk, two branches on the left and one on the right, eight leaves; 日本国 above, 一円 below
+          const LEAF = [[-.26, -.15, -.57, -.36], [-.36, .12, -.67, -.02], [-.22, .28, -.47, .42], [-.28, .18, -.1, -.14], [.2, -.02, .0, -.36], [.32, -.12, .58, -.35], [.3, .08, .68, -.05], [.15, .17, .47, .42]];
+          const limb = (P) => { const L = [], Q = [], n = P.length - 1; P.forEach(([x, y], i) => { const A = P[Math.max(0, i - 1)], B = P[Math.min(n, i + 1)], d = Math.hypot(B[0] - A[0], B[1] - A[1]), a = -(B[1] - A[1]) / d * .026, b = (B[0] - A[0]) / d * .026; L.push([x + a, y + b]); Q.push([x - a, y - b]); }); return curve(L.concat(Q.reverse())); };
+          const leaf = ([x, y, X, Y], s = 0) => { const dx = X - x, dy = Y - y, m = .21, q = (t, v) => [x + dx * t - dy * v, y + dy * t + dx * v]; return curve(s ? [q(0, 0), q(.3, s * m * .85), q(.58, s * m), q(1, 0), q(.6, 0), q(.3, 0)] : [q(0, 0), q(.3, m * .85), q(.58, m), q(.85, m * .5), q(1, 0), q(.85, -m * .5), q(.58, -m), q(.3, -m * .85)]); };
+          for (const P of [[[-.03, .28], [-.2, .24], [-.33, .1], [-.39, -.1]], [[-.03, .06], [-.15, .02], [-.24, -.15], [-.27, -.39]], [[.02, .16], [.2, .1], [.3, -.05], [.33, -.38]]]) raised(limb(P), 1);
+          const t = new Path2D(); [[-.06, -.39], [.04, -.39], [.045, .41], [-.065, .41]].forEach((q) => t.lineTo(...q)); t.closePath(); raised(t, 1.2);
+          for (const q of LEAF) { raised(leaf(q), 1.2); fill(leaf(q, q[2] < q[0] ? -1 : 1), c[3], .62); fill(leaf(q, q[2] < q[0] ? 1 : -1), c[2], .6); }
+          [...'日本国'].forEach((t, i) => { const a = (i - 1) * .62; word(t, Math.sin(a) * .7, -Math.cos(a) * .7, a, .2); }); word('一', -.22, .63, 0, .23); word('円', .24, .63, 0, .23); }
+        else { // 「1」の面：二重の円に太い1、下に年号 / the "1" side: a heavy 1 over two circles, the year below
+          hoop(.6, .022, c[3], .8); hoop(.585, .012, '#ffffff', .7); fill(oval(.3), c[2], .5); hoop(.3, .016, c[3], .55);
+          const p = new Path2D(); [[-.21, -.33], [-.06, -.37], [-.02, -.47], [.13, -.47], [.13, .32], [.23, .36], [.23, .47], [-.21, .47], [-.21, .36], [-.1, .32], [-.1, -.2], [-.21, -.2]].forEach((q) => p.lineTo(...q)); p.closePath(); raised(p, 1.7);
+          [...'平成元年'].forEach((t, i) => { const a = (1.5 - i) * .3; word(t, Math.sin(-a) * .735, Math.cos(a) * .735, a, .18); }); } } });
     return DISHES.finish(o, u, .55, .25);
   }
   return { STOPS, REST, SEA, BOAT, M, dM, laneX, edgeL, edgeR, strip, place, counter, coin, tide, LW, U, TOP, BASE, mix, clamp, ease };
