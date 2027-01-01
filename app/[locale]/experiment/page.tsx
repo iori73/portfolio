@@ -227,8 +227,8 @@ const ExperimentPage: React.FC = () => {
       {/* newest first, the same rule as the top page (owner: トップページと同じく新しいものから上に): Trying Out Data Visualization (2027-01, a collection of its own) → Reading Log (2026-12) → Article Pipeline (2026-11-24) → Bilingual Books (11-23) → Podcast Notes (03-19) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
         <div className="lg:col-span-6">
-          {/* an even number of the newest pieces, so the grid has no hole */}
-          <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
+          {/* one large picture while there is one piece; after that an even number of the newest pieces, so the grid has no hole */}
+          <div className={`grid gap-4 max-w-md mx-auto ${DATA_PIECES.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {DATA_PIECES.slice(0, DATA_PIECES.length < 4 ? 2 : 4).map((piece) => (
               <img
                 key={piece.slug}

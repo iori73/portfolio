@@ -53,7 +53,6 @@ export const PUBLIC_PAGE_PATHS = [
   '/experiment/reading-forest',
   '/experiment/data-visualization',
   '/experiment/data-visualization/salmon-sea',
-  '/experiment/data-visualization/hundred-yen-run',
 ] as const;
 
 /**

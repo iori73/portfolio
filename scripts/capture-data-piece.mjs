@@ -18,10 +18,6 @@ const PIECES = {
     canvas: '#plates',
     scenes: [['dishes', 's-many', 0.3], ['lines', 'years', 0.9], ['unseen', 's-other', 0.35]],
   },
-  'hundred-yen-run': {
-    canvas: '#sea',
-    scenes: [['shop', 's-shop', 0.5], ['packer', 's-packer', 0.5], ['all', 's-all', 0.6]],
-  },
 };
 
 const slug = process.argv[2];
