@@ -72,14 +72,17 @@ export default async function DataPiecePage({ params }: { params: Promise<{ loca
           ))}
         </ul>
         {/* the button repeats this link for the keyboard and screen readers, so the picture is skipped there */}
-        <a href={open} tabIndex={-1} aria-hidden="true" className="block mt-4 rounded-media overflow-hidden hover:opacity-90 transition-opacity">
+        <a href={open} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" className="block mt-4 rounded-media overflow-hidden hover:opacity-90 transition-opacity">
           <img src={pieceImage(slug, 'hero', locale)} alt={piece.heroAlt[lang]} width={1800} height={1125} className="w-full h-auto" />
         </a>
         <a
           href={open}
+          target="_blank"
+          rel="noopener"
           className="inline-flex items-center justify-center self-stretch md:self-start px-6 py-3 rounded-pill bg-ink text-white text-body-lg font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-ink-secondary"
         >
           {t('viewPiece')}
+          <span className="sr-only">{t('opensNewTab')}</span>
         </a>
       </section>
 

@@ -86,9 +86,14 @@ export default async function DataVisualizationPage({ params }: { params: Params
                 <p className="text-body-lg">{piece.subtitle[lang]}</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <a href={pieceUrl(piece.slug, locale)} className={`${BUTTON} bg-ink text-white hover:bg-ink-secondary`}>
+                <a
+                  href={pieceUrl(piece.slug, locale)}
+                  target="_blank"
+                  rel="noopener"
+                  className={`${BUTTON} bg-ink text-white hover:bg-ink-secondary`}
+                >
                   {t('viewPiece')}
-                  <span className="sr-only">: {piece.title[lang]}</span>
+                  <span className="sr-only">: {piece.title[lang]}{t('opensNewTab')}</span>
                 </a>
                 <Link
                   href={localePath(piecePath(piece.slug), locale)}
