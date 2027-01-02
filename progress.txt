@@ -2854,7 +2854,7 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 
 ## 2027-01-01 Experiment に「データ可視化をやってみた」を追加（河野さんの依頼、PR #379 で確認待ち）
 - 3 階層: Experiment の看板カード → 一覧 /experiment/data-visualization → 作品ごとの詳細 /experiment/data-visualization/<slug>。作品は今後も増える（河野さん）。一覧から作品を直接開くボタンも置いた
-- 作品: 鮭の海はまだ同じ場所にあるか（salmon-sea）。471円の遡上（471-yen-run、2106版（2027-01-02、魚売り場を並べ直した版））は、この上に積んだ別の PR で足す。素の HTML で、public/experiment/data-visualization/<slug>/piece/ にある
+- 作品: 鮭の海はまだ同じ場所にあるか（salmon-sea）。471円の遡上（471-yen-run、2112版（2027-01-02、魚売り場を並べ直し、値札の字の位置を直した版））は、この上に積んだ別の PR で足す。素の HTML で、public/experiment/data-visualization/<slug>/piece/ にある
 - 作品を直すときは public の中を触らず、`node scripts/import-data-piece.mjs <slug> <新しい版のフォルダ>` で丸ごと入れ替え、`node scripts/capture-data-piece.mjs <slug>` で画像を撮り直す
 - 文言・出典・記事のリンク（articles、空のあいだは表示しない）は src/data/dataPieces.ts
 - 鮭の海の線は水温 15.6℃ の境目。鮭の位置とも、減った原因とも書かない
