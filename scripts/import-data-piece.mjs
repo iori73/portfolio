@@ -24,6 +24,12 @@ const PIECES = {
     description:
       'A scroll-driven piece about the sea chum salmon live in: where the 15.6 °C edge of the North Pacific lay each September from 1982 to 2026.',
   },
+  '471-yen-run': {
+    ja: '471円の遡上',
+    en: 'The 471-Yen Run',
+    description:
+      'A scroll-driven piece about where the money paid for fish in Japan goes: 471 yen for yellowtail becomes 47 salmon swimming upstream from the shop to the sea.',
+  },
 };
 
 const [slug, src] = process.argv.slice(2);

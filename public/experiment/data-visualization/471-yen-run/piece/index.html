@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>471円の遡上</title>
+<meta name="description" content="A scroll-driven piece about where the money paid for fish in Japan goes: 471 yen for yellowtail becomes 47 salmon swimming upstream from the shop to the sea.">
+<meta property="og:title" content="471円の遡上 / The 471-Yen Run">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iori-kawano.vercel.app/experiment/data-visualization/471-yen-run/piece/index.html">
+<meta property="og:image" content="https://iori-kawano.vercel.app/og/471-yen-run.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="scroll.css">
+<link rel="stylesheet" href="entry.css">
+<script src="entry.js"></script>
+</head>
+<body>
+<div id="lang" role="group" aria-label="言語 Language"><button type="button" lang="ja">日本語</button><button type="button" lang="en">English</button></div>
+<nav id="rail" aria-label="全体の中の今の位置" data-en-label="Where you are in the whole piece"><div id="track"><div id="done" aria-hidden="true"></div><div id="here" aria-hidden="true"></div></div></nav>
+<canvas id="sea" role="img" aria-label="魚売り場の氷の台。ぶりの切り身の代金471円が10円玉47枚と1円玉1枚に替わり、10円玉1枚が1匹の鮭になって川をさかのぼる。店に14匹、仲卸に5匹、町の市場に2匹、産地の出荷業者に4匹、港の市場に1匹が残り、21匹が海の漁船に着く。" data-en-label="A fish counter on ice. 471 yen paid for yellowtail is changed into forty-seven ten-yen coins and one yen, and each ten-yen coin becomes a salmon swimming up a river. 14 stay at the shop, 5 with the broker, 2 at the city market, 4 with the packer, 1 at the port market, and 21 reach a fishing boat at sea."></canvas>
+<main>
+
+<section class="ch" id="c-shop" data-name="売り場" data-en="Counter"><div class="text">
+<div class="step" id="s-title"><div class="in"><div lang="ja"><h1>471円の遡上</h1><p class="note">魚に払ったお金のゆくえ</p></div><div lang="en"><h1>The <span class="n">471-Yen</span> Run</h1><p class="note">Where the money paid for fish goes</p></div></div></div>
+<div class="step" id="s-coin"><div class="in"><div lang="ja"><p class="say">ぶりの切り身<br>100gで471円</p><p class="note"><span class="s">2026年12月の<span class="n">全国平均</span></span></p></div><div lang="en"><p class="say">471 yen for <span class="n">100 g</span> of yellowtail</p><p class="note">The average price in Japanese shops, December 2026</p></div></div></div>
+</div></section>
+
+<section class="ch" id="c-ones" data-name="10円玉" data-en="Change"><div class="text">
+<div class="step" id="s-ones"><div class="in"><div lang="ja"><p class="say">10円玉47枚と<br>1円に替える</p><p class="note"><span class="s">ここから先は<span class="n">10円玉1枚を</span><span class="n">鮭1匹で描く。</span></span><span class="s">買ったのはぶり。</span><span class="s">海へ向かうお金を<span class="n">鮭で表す。</span></span></p></div><div lang="en"><p class="say">Changed into 47 <span class="n">ten-yen</span> coins and a single yen</p><p class="note">From here on, one salmon stands for one <span class="n">ten-yen</span> coin. The fish you bought is yellowtail; the salmon is the money on its way.</p></div></div></div>
+<div class="step" id="s-up"><div class="in"><div lang="ja"><p class="say">お金は魚と<br>逆の向きに進む</p><p class="note"><span class="s">魚は海から店へ来る。</span><span class="s">代金は店から海へ<span class="n">さかのぼる。</span></span></p></div><div lang="en"><p class="say">Money travels the opposite way to fish</p><p class="note">Fish come from the sea to the shop. The payment goes from the shop up to the sea.</p></div></div></div>
+</div></section>
+
+<section class="ch" id="c-retail" data-name="店" data-en="Shop"><div class="text"><div class="step" id="s-shop"><div class="in"><div lang="ja"><p class="say">14匹は店に残る</p><p class="note"><span class="s">魚を仕入れて並べ<span class="n">客に売る仕事のお金。</span></span><span class="s">6つの行き先のうち<span class="n">2番目に多い。</span></span></p></div><div lang="en"><p class="say">14 stay at the shop</p><p class="note">They pay for buying fish in, setting it out and selling it. It is the second largest of the six shares.</p></div></div></div></div></section>
+<section class="ch" id="c-broker" data-name="仲卸" data-en="Broker"><div class="text"><div class="step" id="s-broker"><div class="in"><div lang="ja"><p class="say">5匹は仲卸に残る</p><p class="note"><span class="s">町の市場で買った魚を<span class="n">店へ売る仕事。</span></span><span class="s">大きな魚は切り分ける。</span></p></div><div lang="en"><p class="say">5 stay with the broker</p><p class="note">Brokers buy at the city market and sell to shops. They cut large fish into portions.</p></div></div></div></div></section>
+<section class="ch" id="c-auction" data-name="町の市場" data-en="City market"><div class="text"><div class="step" id="s-auction"><div class="in"><div lang="ja"><p class="say">2匹は<span class="n">町の市場に残る</span></p><p class="note"><span class="s">各地から届く魚を<span class="n">仲卸に売る卸売の仕事</span></span></p></div><div lang="en"><p class="say">2 stay at the city market</p><p class="note">Wholesalers here sell fish sent from ports all over the country</p></div></div></div></div></section>
+<section class="ch" id="c-packer" data-name="出荷" data-en="Packer"><div class="text"><div class="step" id="s-packer"><div class="in"><div lang="ja"><p class="say">4匹は<span class="n">産地の出荷業者に残る</span></p><p class="note"><span class="s">港で買った魚を<span class="n">町の市場へ送る仕事</span></span></p></div><div lang="en"><p class="say">4 stay with the packer at the port</p><p class="note">Packers buy landed fish and ship it to the city markets</p></div></div></div></div></section>
+<section class="ch" id="c-port" data-name="港の市場" data-en="Port market"><div class="text"><div class="step" id="s-port"><div class="in"><div lang="ja"><p class="say">1匹は<span class="n">港の市場に残る</span></p><p class="note"><span class="s">水揚げされた魚を<span class="n">最初に売る卸売の仕事</span></span></p></div><div lang="en"><p class="say">1 stays at the port market</p><p class="note">Its wholesalers make the first sale after the catch is landed</p></div></div></div></div></section>
+
+<section class="ch" id="c-sea" data-name="海" data-en="Sea"><div class="text">
+<div class="step" id="s-sea"><div class="in"><div lang="ja"><p class="say">21匹が海に着く</p><p class="note"><span class="s">魚を獲る人と<span class="n">育てる人が受け取る。</span></span><span class="s">船の燃料や<span class="n">餌の代金は</span><span class="n">ここから払う。</span></span></p></div><div lang="en"><p class="say">21 reach the sea</p><p class="note">They go to the people who catch and farm the fish, who pay for boat fuel and feed out of this share.</p></div></div></div>
+</div></section>
+
+<section class="ch" id="c-all" data-name="全体" data-en="Overview"><div class="text">
+<div class="step" id="s-all"><div class="in"><div lang="ja"><p class="say">47匹の行き先</p><p class="note">上ほど海に近い</p></div><div lang="en"><p class="say">Where the 47 went</p><p class="note">The higher the row, the nearer the sea</p></div>
+<label class="pay"><span lang="ja">ぶりに払った値段</span><span lang="en">Price you paid for yellowtail</span><input id="price" type="text" inputmode="numeric" maxlength="6" value="471" autocomplete="off"><b><span lang="ja">円</span><span lang="en">yen</span></b></label></div></div>
+</div></section>
+
+<section id="c-notes" data-name="選んだこと" data-en="Choices"><div class="sheet">
+<header><h2><span lang="ja">この作品が<br>選んだこと</span><span lang="en">What this piece chose</span></h2></header>
+<div>
+<dl>
+<div class="choice"><dt><span lang="ja">471円</span><span lang="en">471 yen</span></dt><dd><b><span lang="ja">ぶりの<wbr>値段に<wbr>した</span><span lang="en">The price is for yellowtail</span></b><span><span lang="ja">農林水産省が<wbr>2026年12月<wbr>7日から<wbr>9日に<wbr>全国<wbr>470店で<wbr>調べた<wbr>切り身<wbr>100gの<wbr>平均。<wbr>税込みで<wbr>特売は<wbr>含まない。<wbr>ぶりは<wbr>お金の<wbr>行き先の<wbr>調査でも<wbr>対象の<wbr>9品目に<wbr>入っている。<wbr>冬は<wbr>高く、<wbr>同じ<wbr>年の<wbr>7月は<wbr>385円だった。</span><span lang="en">The average for 100 g of fillet in 470 shops across Japan, surveyed by the agriculture ministry on 7 to 9 December 2026, with tax and without sale prices. Yellowtail is also one of the nine kinds in the survey of where the money goes. It costs more in winter: in July of the same year it was 385 yen.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">10円</span><span lang="en">10 yen</span></dt><dd><b><span lang="ja">10円玉<wbr>1枚を<wbr>鮭1匹に<wbr>した</span><span lang="en">One <span class="n">ten-yen</span> coin became one salmon</span></b><span><span lang="ja">お金は<wbr>店から<wbr>海へ<wbr>向かう。<wbr>川と<wbr>海を<wbr>行き来する<wbr>鮭を<wbr>その<wbr>姿に<wbr>借りた。<wbr>匹数は<wbr>合計が<wbr>47に<wbr>なるように<wbr>丸めた<wbr>ので、<wbr>絵の<wbr>中の<wbr>金額とは<wbr>少し<wbr>ずれる。</span><span lang="en">The money heads from the shop to the sea, so it borrows the shape of a fish that moves between river and sea. Counts are rounded to add up to 47, so they differ slightly from the amounts shown.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">平均</span><span lang="en">Average</span></dt><dd><b><span lang="ja">ぶり類の<wbr>平均の<wbr>内訳を<wbr>使った</span><span lang="en">It uses the average breakdown for yellowtail</span></b><span><span lang="ja">2024年4月から<wbr>2025年3月までの<wbr>試算値。<wbr>値段の<wbr>調査とは<wbr>時期が<wbr>違う。<wbr>471円に<wbr>割合を<wbr>掛けた<wbr>額で、<wbr>買った<wbr><span class="n">切り身そのものの</span><wbr>内訳ではない。</span><span lang="en">Official estimates for April 2024 to March 2025, an earlier period than the price. The amounts are 471 yen multiplied by these shares, not the breakdown of the very fillet you bought.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">1本</span><span lang="en">One route</span></dt><dd><b><span lang="ja">市場を<wbr>通る<wbr>道だけを<wbr>描いた</span><span lang="en">It shows only the route through markets</span></b><span><span lang="ja">港と<wbr>町の<wbr>市場を<wbr>通って<wbr>店で<wbr>売られた<wbr>場合の<wbr>数字。<wbr>直売や<wbr>外食や<wbr>加工品は<wbr>別の<wbr>道を<wbr>通る。</span><span lang="en">The figures are for fish sold in shops after passing through a port market and a city market. Direct sales, restaurants and processed fish take other routes.</span></span></dd></div>
+<div class="choice"><dt><span lang="ja">残る</span><span lang="en">Stay</span></dt><dd><b><span lang="ja">途中に<wbr>残る<wbr>お金は<wbr>仕事の<wbr>代金</span><span lang="en">What stays on the way pays for work</span></b><span><span lang="ja">それぞれの<wbr>売値と<wbr>仕入れ値の<wbr>差や<wbr>手数料から<wbr>計算された<wbr>額で、<wbr>人件費も<wbr>店の<wbr>利益も<wbr>含む。<wbr>受け取る<wbr>額が<wbr>多いか<wbr>少ないかは<wbr>この<wbr>数字だけでは<wbr>言えない。</span><span lang="en">Each share is worked out from the gap between buying and selling prices, or from a commission, so it covers both costs such as wages and any profit. These figures alone cannot say whether a share is too large or too small.</span></span></dd></div>
+<div class="choice"><dt>21<span lang="ja">匹</span></dt><dd><b><span lang="ja">海に<wbr>着く<wbr>21匹は<wbr>利益ではない</span><span lang="en">The 21 that reach the sea are not profit</span></b><span><span lang="ja">船や<wbr>燃料や<wbr>餌や<wbr>氷の<wbr>費用を<wbr>引く<wbr>前の<wbr>受取額。</span><span lang="en">It is what producers receive before paying for boats, fuel, feed and ice.</span></span></dd></div>
+</dl>
+<h3><span lang="ja">描き方</span><span lang="en">How it was drawn</span></h3><div class="fine"><p lang="ja">川の<wbr>幅は<wbr>泳いでいる<wbr>鮭の<wbr>数に<wbr>比例する。<wbr>川の<wbr>曲がり方と<wbr>長さに<wbr>意味は<wbr>ない。<wbr>売り場の<wbr>魚は<wbr>調査の<wbr>9品目。<wbr>魚も<wbr>人も<wbr>道具も<wbr>コードで<wbr>描いた。<wbr>人の<wbr>数や<wbr>魚の<wbr>大きさの<wbr>比は<wbr>実際と<wbr>違う。</p><p lang="en">The river is as wide as the number of salmon still swimming. Its bends and length carry no meaning. The fish on the counter are the nine kinds in the survey. Fish, people and tools are all drawn in code; the number of people and the relative size of the fish are not to scale.</p></div>
+<h3><span lang="ja">元データ</span><span lang="en">Source</span></h3><div class="fine"><p><span lang="ja">値段：農林水産省 <a href="https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_gyuniku/fish/index.html">食品価格<wbr>動向調査<wbr>（魚介類）</a> <span class="n">2026年12月</span></span><span lang="en">Price: Ministry of Agriculture, Forestry and Fisheries of Japan, <a href="https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_gyuniku/fish/index.html">food price trend survey, fish and seafood</a> (in Japanese), December 2026</span></p><p><span lang="ja">内訳：農林水産省 <a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;layout=datalist&amp;lid=000001490071">令和6年度 食品流通段階別<wbr>価格形成調査<wbr>（水産物調査）</a> 2026年9月18日公表の確報 図2</span><span lang="en">Breakdown: the same ministry, <a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;layout=datalist&amp;lid=000001490071">food price formation survey, fishery products, fiscal 2024</a> (in Japanese), final report of 18 September 2026, figure 2</span></p><p><span lang="ja">2027年1月1日</span><span lang="en">1 January 2027</span></p></div>
+<p id="site-back"><a lang="ja" href="/jp/experiment/data-visualization">作品一覧へ</a><a lang="en" href="/en/experiment/data-visualization">Back to the collection</a></p>
+</div></div></section>
+</main>
+<script src="dishes.js"></script><script src="fish.js"></script><script src="people.js"></script>
+<script src="world.js"></script><script src="run.js"></script>
+</body>
+</html>

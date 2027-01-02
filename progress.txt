@@ -2854,8 +2854,9 @@ variables / styles はデザインの統一と作業効率のため（現行サ�
 
 ## 2027-01-01 Experiment に「データ可視化をやってみた」を追加（河野さんの依頼、PR #379 で確認待ち）
 - 3 階層: Experiment の看板カード → 一覧 /experiment/data-visualization → 作品ごとの詳細 /experiment/data-visualization/<slug>。作品は今後も増える（河野さん）。一覧から作品を直接開くボタンも置いた
-- 作品: 鮭の海はまだ同じ場所にあるか（salmon-sea）。百円の遡上は「471円の遡上」に作り直し中なので、この PR から外し、別の PR で足す。素の HTML で、public/experiment/data-visualization/<slug>/piece/ にある
+- 作品: 鮭の海はまだ同じ場所にあるか（salmon-sea）。471円の遡上（471-yen-run、2112版（2027-01-02、魚売り場を並べ直し、値札の字の位置を直した版））は、この上に積んだ別の PR で足す。素の HTML で、public/experiment/data-visualization/<slug>/piece/ にある
 - 作品を直すときは public の中を触らず、`node scripts/import-data-piece.mjs <slug> <新しい版のフォルダ>` で丸ごと入れ替え、`node scripts/capture-data-piece.mjs <slug>` で画像を撮り直す
 - 文言・出典・記事のリンク（articles、空のあいだは表示しない）は src/data/dataPieces.ts
 - 鮭の海の線は水温 15.6℃ の境目。鮭の位置とも、減った原因とも書かない
+- 471円の遡上: 値段（2026年12月）と内訳（2024年度のぶり類の平均）は時期が違う。次の値段の公表は 2027-01-26
 - スマホ向けの修正版を取り込み（鮭の海 2235、最終は 2253）。iPhone 18 Pro のシミュレータで見つけたサイト側の2点も修正: 作品の英語の戻りリンクは /en 付きにする（付けないと、言語の記録で日本語の一覧に戻される）。題名の改行位置は dataPieces.ts の titlePartsJp で決める

@@ -6,6 +6,7 @@
  * 作品を足すとき: DATA_PIECES の先頭に足す（新しい順）、siteRoutes.ts に経路を足す、import-data-piece.mjs に題名を足す。
  * 数値と出典は、作品の中の「この作品が選んだこと」と同じものだけを使う。
  * - 鮭の海: 線は海面水温 15.6℃ の境目。鮭の位置や通り道ではない。鮭が減った原因とも書かない
+ * - 471円の遡上: 値段はぶりの切り身 100g の全国平均、内訳はぶり類の平均（時期が違う）。買った切り身そのものの内訳でも、鮭の値段でもない
  */
 import type { Bi } from '@/src/data/bilingualBooks';
 
@@ -46,6 +47,76 @@ export type DataPiece = {
 
 /** 新しいものから上に */
 export const DATA_PIECES: DataPiece[] = [
+  {
+    slug: '471-yen-run',
+    date: '2027-01',
+    title: { en: 'The 471-Yen Run', jp: '471円の遡上' },
+    subtitle: {
+      en: 'Where the money paid for fish goes. 471 yen for yellowtail becomes 47 salmon and swims from the shop up to the sea.',
+      jp: '魚に払ったお金のゆくえです。ぶりに払った471円が47匹の鮭になり、店から海へさかのぼります。',
+    },
+    heroAlt: {
+      en: 'The opening of the piece, with the title beside a fish counter on ice',
+      jp: '作品の冒頭。題名の横に、氷を敷いた魚売り場がある',
+    },
+    overview: [
+      {
+        jp: '魚は海から店へ来ます。代金は逆に、店から海へさかのぼります。作品では、ぶりの切り身100gの値段471円を10円玉47枚と1円玉1枚に替え、10円玉1枚を鮭1匹として、そのお金が誰に届くのかをたどります。',
+        en: 'Fish come from the sea to the shop. The payment goes the other way, from the shop up to the sea. The piece takes 471 yen, the price of 100 g of yellowtail fillet, and changes it into 47 ten-yen coins and a single yen. Each ten-yen coin becomes one salmon, and you follow who the money reaches.',
+      },
+      {
+        jp: '14匹は店に残り、仲卸に5匹、町の市場に2匹、産地の出荷業者に4匹、港の市場に1匹が残ります。海にいる漁業者と養殖業者に着くのは21匹です。',
+        en: '14 stay at the shop, 5 with the broker, 2 at the city market, 4 with the packer at the port and 1 at the port market. 21 reach the fishers and farmers at sea.',
+      },
+      {
+        jp: '471円は2026年12月の全国平均です。内訳には2024年度のぶり類の平均を使ったので、買った切り身そのものの内訳ではありません。21匹も利益ではなく、船や燃料や餌の費用を引く前の受取額です。受け取る額が多いか少ないかは、この数字だけでは言えません。',
+        en: 'The 471 yen is the average across Japan in December 2026. The breakdown uses the average for yellowtail in fiscal 2024, so it is not the breakdown of the very fillet you bought. The 21 are not profit either. They are what producers receive before paying for boats, fuel and feed. These figures alone cannot say whether a share is too large or too small.',
+      },
+    ],
+    scenes: [
+      {
+        img: 'shop',
+        alt: { en: 'Salmon swimming upstream past the shop', jp: '鮭の群れが店の横を通ってさかのぼる場面' },
+        caption: { en: 'One salmon is one ten-yen coin', jp: '鮭1匹が10円玉1枚です' },
+      },
+      {
+        img: 'packer',
+        alt: { en: 'Salmon passing the packer at the port', jp: '鮭の群れが産地の出荷業者を通る場面' },
+        caption: { en: 'The river is as wide as the number still swimming', jp: '川の幅は、まだ泳いでいる鮭の数に合わせました' },
+      },
+      {
+        img: 'all',
+        alt: { en: 'All 47 salmon lined up by where they stayed', jp: '47匹の鮭を、残った場所ごとに並べた場面' },
+        caption: { en: 'Where all 47 went', jp: '47匹の行き先' },
+      },
+    ],
+    making: {
+      jp: '何を問い、何を見せ、何を見せないかは私が決め、試作を見ては直すことを繰り返しました。コードを書いたのは Claude Code です。魚も人も道具も、画像生成ではなくコードで描いています。',
+      en: 'I decided what to ask, what to show and what to leave out, and kept reviewing and revising prototypes. Claude Code wrote the code. The fish, people and tools are also drawn by that code, not by an image generator.',
+    },
+    sources: [
+      {
+        label: { en: 'Food price trend survey, fish and seafood, December 2026', jp: '食品価格動向調査（魚介類）2026年12月' },
+        href: 'https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_gyuniku/fish/index.html',
+        note: {
+          en: 'Ministry of Agriculture, Forestry and Fisheries of Japan (in Japanese). The price of yellowtail, averaged over 470 shops',
+          jp: '農林水産省。ぶりの値段、全国470店の平均',
+        },
+      },
+      {
+        label: {
+          en: 'Food price formation survey, fishery products, fiscal 2024',
+          jp: '令和6年度 食品流通段階別価格形成調査（水産物調査）',
+        },
+        href: 'https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&lid=000001490071',
+        note: {
+          en: 'The same ministry (in Japanese). How the price is split, from figure 2 of the final report of 18 September 2026',
+          jp: '農林水産省。代金の内訳、2026年9月18日公表の確報 図2',
+        },
+      },
+    ],
+    articles: [],
+  },
   {
     slug: 'salmon-sea',
     date: '2027-01',
