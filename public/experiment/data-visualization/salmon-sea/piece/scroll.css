@@ -1,0 +1,180 @@
+/* 左の帯はいつも同じ場所：目盛り（全体の中の今）と文字。右はいつも絵。
+   The left strip never changes role: the rail (where you are) and the words. The right is always the picture. */
+:root{--paper:#efe5cf;--ink:#10224f;--serif:"Nunito Sans","BIZ UDPGothic","Hiragino Sans",sans-serif;--sans:"Nunito Sans","BIZ UDPGothic","Hiragino Sans",sans-serif;--hs:.88;--rail:142px;--left:clamp(440px,36vw,560px);--rest:34svh}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:16px/1.75 var(--sans);font-feature-settings:"palt";overflow-x:clip}
+p,h1,h2,h3,ul,dl,dd{margin:0}canvas{display:block}
+p,dd span,dd b,li{word-break:auto-phrase}
+/* 文はひとまとまりで折り返す。行の残りに収まらない文は次の行の頭から始まる / a sentence that does not fit the rest of a line starts the next one whole */
+.s{display:inline-block;max-width:100%}.n{white-space:nowrap}
+/* 言語は一度に1つだけ見せる / one language at a time */
+html[lang=ja] main [lang=en],html[lang=ja] #why9 [lang=en],html[lang=en] main [lang=ja],html[lang=en] #why9 [lang=ja]{display:none!important}
+[lang=en]{text-wrap:pretty}:lang(en) :is(h1,h2,.say){text-wrap:balance}
+a,button{color:inherit}
+:focus{outline:none}
+#sea{position:fixed;z-index:2;top:0;left:var(--left);width:calc(100vw - var(--left));height:100svh;touch-action:pan-y}
+body.pick #sea{cursor:crosshair}
+.ch{position:relative;display:grid;grid-template-columns:var(--left) minmax(0,1fr)}
+.text{grid-area:1/1;background:var(--paper);padding:0 34px 0 calc(var(--rail) + 18px)}
+.page{z-index:3;background:var(--paper)}
+.pic{grid-area:1/2;position:sticky;top:0;height:100svh}
+.pic canvas{width:100%;height:100%}
+.step{min-height:118svh}
+.in{position:sticky;top:var(--rest);padding-bottom:12svh}
+.y{min-height:112svh}#s-area{min-height:210svh}#s-other{min-height:145svh}
+#s-title{min-height:95svh}#s-you{min-height:150svh}
+h1{font:500 clamp(34px,2.9vw,46px)/1.5 var(--serif);letter-spacing:.02em;margin-right:-24px}
+.say{font:400 clamp(23px,1.95vw,29px)/1.6 var(--serif);letter-spacing:.02em}
+.say+.say{margin-top:.8em}
+/* 英語は字の並びが詰まるので行間も狭く / Latin letters need less leading */
+h1:lang(en){line-height:1.22;letter-spacing:0;font-size:clamp(33px,2.75vw,44px)}.say:lang(en){line-height:1.34;letter-spacing:0}.note:lang(en){margin-top:9px;line-height:1.6}
+/* 見出しと日本語と英語はひと組なので寄せ、操作はその倍以上あける / words are one group and sit close; controls stand at least twice as far away */
+.note{margin-top:4px;font-size:15px}.pick+.note{margin-top:14px}
+
+/* 目盛り。長さは実際のスクロール量と同じ比率。45本の横線は45年 / The rail, to true scroll scale; 45 ticks are 45 years */
+#rail{position:fixed;z-index:6;left:0;top:0;width:var(--rail);height:100svh;padding:28px 0 28px 26px}
+#track{position:relative;height:100%}
+#track::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--ink);opacity:.35}
+#done{position:absolute;left:-1px;top:0;width:3px;height:calc(var(--now,0)*100%);background:var(--ink)}
+#here{position:absolute;left:-7px;top:calc(var(--now,0)*100%);height:15px;min-width:15px;margin-top:-8px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:14px;line-height:25px;text-align:center;font-variant-numeric:tabular-nums}
+#here.year{height:26px;margin-top:-13px;border-radius:13px;padding:0 11px}
+#track a{position:absolute;left:0;top:calc(var(--a)*100%);height:calc((var(--b) - var(--a))*100%);width:calc(var(--rail) - 26px);text-decoration:none;font-size:14px;line-height:1.3;padding:1px 0 0 24px;opacity:.72;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+#track a:first-of-type{border-color:transparent}
+#track a.under{color:transparent}#track a:hover{opacity:1}#track a[aria-current]{opacity:1;font-weight:700}
+#track a:focus-visible,div.pick button:focus-visible,.sheet a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}div.pick button:focus-visible{border-radius:50%}
+#ticks i{position:absolute;left:0;top:calc(var(--p)*100%);width:9px;height:1px;background:var(--ink);opacity:.32}
+#ticks i.on{opacity:1;width:14px}
+
+#small{margin-top:26px}#big{font:400 clamp(32px,2.9vw,42px)/1.3 var(--serif)}
+#after{font-size:16px}#after:empty{display:none}#small:lang(en),#after:lang(en){line-height:1.5}
+.pick{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
+div.pick button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 9%,transparent);font:16px/1 inherit;cursor:pointer}
+div.pick button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+div.pick button:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}div.pick button:active{background:var(--ink);color:var(--paper)}
+.slide{flex:1}.slide p{display:flex;justify-content:space-between;font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums}
+#pick{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;cursor:ew-resize;touch-action:pan-y}
+#pick::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:32px;border-radius:7px;background:var(--ink)}
+#pick::-moz-range-thumb{width:14px;height:32px;border:0;border-radius:7px;background:var(--ink)}
+#pick:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+
+/* なぜ9月？ / Why September? */
+/* 絵と文字の間は、ふちまでの余白の半分。左の絵は見出しの左端にそろう / icon to text is half the padding; the icon lines up with the heading */
+.why{display:inline-flex;align-items:center;gap:7px;height:44px;margin:4px 0 0;padding:0 16px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ink) 9%,transparent);font:15px/1 var(--sans);cursor:pointer}
+.why svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}.why .dot{fill:currentColor;stroke:none}
+.why:hover,.why[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 18%,transparent)}.why:active{background:color-mix(in srgb,var(--ink) 26%,transparent)}.why:lang(en){margin-top:9px}   /* 地がいつも見えるので、左の端は字ではなく地でそろえる / the fill always shows, so the fill, not the icon, sits on the text edge */
+.why:focus-visible,#why9 button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#why9{position:fixed;inset:auto;width:min(340px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;margin:0;padding:20px 24px 20px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);font-size:14px;line-height:1.65}
+/* 現れるときはゆっくり、消えるときは少し早く。位置は動かさない / fades in slowly, out a little faster, and never slides */
+#why9{opacity:0;transition:opacity .22s ease-out,display .22s allow-discrete,overlay .22s allow-discrete}
+#why9:popover-open{opacity:1;transition-duration:.4s}
+@starting-style{#why9:popover-open{opacity:0}}
+@media(prefers-reduced-motion:reduce){#why9,#why9:popover-open{transition-duration:.01s}}
+#why9-t{font:400 21px/1.5 var(--serif)}#why9 .cap{margin-top:12px;font-size:13px;opacity:.8}#why9 ul{list-style:none;margin:4px 0 10px;padding:0}
+#why9 li{display:grid;grid-template-columns:3.2em 1fr 4em;align-items:center;height:20px;font-variant-numeric:tabular-nums}#why9 li b{font-weight:400}#why9 li span{text-align:right}
+#why9 li i{height:9px;width:calc(var(--v)*100%);border-radius:2px;background:#86b6d6}#why9 li.on i{background:#f27b4b}#why9 li.on b,#why9 li.on span{font-weight:700}
+#why9 button{position:absolute;right:6px;top:6px;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}#why9 button:hover{background:#efe5cf24}#why9 svg{display:block;width:14px;height:14px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+
+/* 作品についての説明は別の紙 / Notes sit on a separate sheet */
+#c-notes{position:relative;z-index:3;background:linear-gradient(90deg,var(--paper) var(--rail),var(--ink) 0);color:var(--paper);padding-left:var(--rail)}
+.sheet{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.2fr);gap:0 clamp(32px,5vw,88px);max-width:1240px;padding:clamp(48px,11svh,110px) clamp(24px,5vw,72px) 110px}
+.sheet header{position:sticky;top:clamp(48px,11svh,110px);align-self:start}
+.sheet h2{font:400 clamp(27px,2.6vw,38px)/1.45 var(--serif);letter-spacing:.03em}.sheet header p{margin-top:6px;max-width:24em}
+.choice{display:grid;grid-template-columns:minmax(104px,150px) 1fr;gap:0 24px;padding:22px 0 26px;border-top:1px solid #efe5cf4d}
+.choice dt{font:400 clamp(28px,3vw,42px)/1.15 var(--serif)}
+.choice b{display:block;font-size:17px;line-height:1.6;text-wrap:balance}.choice dd>span{display:block;margin-top:4px;opacity:.85}
+.sheet a{text-underline-offset:3px}
+.sheet h3{font-size:17px;margin:34px 0 8px;padding-top:22px;border-top:1px solid #efe5cf4d}
+.sheet ul{padding:0;list-style:none}.sheet li{padding:3px 0}
+.fine p{font-size:15px;opacity:.85;margin-bottom:8px;max-width:44em}
+
+/* 狭い画面：上に絵、下に文字、いちばん下に目盛り / Narrow: picture above, words below, rail along the bottom */
+@media(max-width:859px){
+ :root{--left:0px;--rail:0px;--rest:calc(54svh + 26px)}
+ #sea{width:100vw;height:54svh}
+ .ch{display:block}.pic{height:54svh;z-index:3;background:var(--paper)}.page{z-index:3}
+ .text{padding:0 max(22px,6vw)}
+ .in{max-width:560px;padding-bottom:16svh;min-height:46svh;background:var(--paper)}
+ h1,h1:lang(en){font-size:clamp(28px,7.6vw,44px)}h1:lang(ja){line-height:1.4}.say{font-size:clamp(21px,5.6vw,28px)}.say:lang(ja){line-height:1.5}.say+.say{margin-top:.3em}
+ .note{margin-top:4px;font-size:14px;line-height:1.6}
+ #small{margin-top:8px}#big{font-size:29px}.pick{margin-top:14px}
+ #s-title{min-height:calc(46svh - 50px - 56px)}#s-title .in{min-height:0;padding-bottom:0}
+ #rail{top:auto;bottom:0;width:100%;height:50px;padding:0 24px;background:var(--paper)}
+ #track::before{top:33px;bottom:auto;width:100%;height:1px}
+ #done{top:32px;left:0;height:3px;width:calc(var(--now,0)*100%)}
+ #here,#here.year{left:calc(var(--now,0)*100%);top:33px;transform:translateX(-50%)}
+ #ticks i{left:calc(var(--p)*100%);top:33px;width:1px;height:6px}#ticks i.on{width:1px;height:9px}
+ #track a{top:0;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);height:50px;padding:0;border:0;color:transparent;font-size:13px;white-space:nowrap}
+ #track a::after{content:"";position:absolute;left:0;top:28px;width:1px;height:11px;background:var(--ink)}
+ #track a[aria-current]{color:var(--ink);line-height:20px}#track a:last-of-type,#track a.far{direction:rtl}#track a:last-of-type::after,#track a.far::after{left:0;right:auto}
+ #c-notes{background:var(--ink)}.sheet{grid-template-columns:minmax(0,1fr)}.sheet header{position:static;margin-bottom:28px}.choice{gap:0 12px}
+}
+
+@media(min-width:860px) and (max-height:620px){:root{--rest:16svh}}
+
+/* 言語の切り替え。どの場面でも右上にある / the language switch, top right in every scene */
+#lang{position:fixed;z-index:7;top:12px;right:14px;display:flex;padding:0 6px;border-radius:22px;background:var(--paper)}
+#lang button{height:44px;padding:0 9px;border:0;background:none;font:14px/1 var(--sans);color:var(--ink);opacity:.72;cursor:pointer}
+#lang button:hover{opacity:1}#lang button[aria-pressed=true]{opacity:1;font-weight:700;cursor:default}
+#lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px;border-radius:12px}
+@media(max-width:859px){#lang{top:8px;left:8px;right:auto;padding:0 3px}#lang button{padding:0 7px;font-size:13px}}
+.choice dt:lang(en),.choice dt [lang=en]{font-size:clamp(21px,2.1vw,30px)}
+@media(min-width:860px) and (max-width:1420px){.sheet{padding-right:158px}}   /* 言語の切り替えと文字が重ならない / keep the text clear of the language switch */
+.why span:lang(ja){margin:0 -4px 0 -1.5px}   /* 「な」と「？」の字のまわりの空きを引く / trim the glyphs’ own side space */
+
+/* 書体：日本語はBIZ UDPゴシック、英数字はNunito Sans / Type: BIZ UDPGothic for Japanese, Nunito Sans for Latin and digits */
+:is(h1,h2,.say,#big,.choice dt,#why9-t){font-weight:700!important;letter-spacing:0!important}
+h1{font-size:calc(clamp(33px,2.75vw,44px)*var(--hs))}.say{font-size:calc(clamp(23px,1.95vw,29px)*var(--hs))}#big{font-size:calc(clamp(32px,2.9vw,42px)*var(--hs))}.note{font-size:14px}
+@media(max-width:859px){h1{font-size:calc(clamp(28px,7.6vw,44px)*var(--hs))}.say{font-size:calc(clamp(21px,5.6vw,28px)*var(--hs))}#big{font-size:calc(29px*var(--hs))}}
+
+/* 試作 / study */
+#c-slice.page{background:none}#s-back{min-height:320svh}#s-but{min-height:165svh}
+/* 「選んだこと」 狭い画面では見出しの下に本文を置く。英語の Temperature は隣の文に触れない大きさにする / narrow screens: text under its heading; the English Temperature no longer touches the text beside it */
+.choice dt:lang(en),.choice dt [lang=en]{font-size:clamp(21px,1.8vw,24px)}
+@media(max-width:600px){.choice{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* 見出しの行間は、大きさと場所によらず日本語1.4、英語1.22に統一。小さい太字だけ少し広い / one heading line height everywhere: 1.4 Japanese, 1.22 English; the small bold lines get slightly more */
+:is(h1,h2,.say,#why9-t):lang(ja){line-height:1.4}:is(h1,h2,.say,#why9-t):lang(en){line-height:1.22}
+.choice b:lang(ja){line-height:1.5}.choice b:lang(en){line-height:1.35}.choice dd>span{margin-top:6px}
+
+/* 全体。1枚の紙に描いた9枚の絵。枠も札もなく、地図の陸は紙の色のままつながる / Overview: nine pictures on one sheet of paper, no frames; the land in the maps runs on into the paper */
+#s-all{min-height:215svh}#c-all .pic{overflow:clip}
+#c-all h2{font-size:calc(clamp(27px,2.3vw,36px)*var(--hs))}
+#all{position:absolute;inset:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:10px clamp(16px,2vw,30px);padding:62px clamp(20px,2.4vw,40px) 22px}
+#all a{display:flex;flex-direction:column;color:inherit;text-decoration:none;border-radius:6px}
+#all canvas{flex:1;width:100%;height:0;min-height:0;transition:transform .35s ease-out}
+#all a>span{flex:none;height:44px;padding-top:5px;font-size:14px;line-height:1.35;opacity:var(--name,1)}#all a>span:lang(en){line-height:1.3}
+#all a:hover canvas{transform:scale(1.035)}#all a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#all canvas{transition:none}}
+@media(max-width:859px){
+ #s-all{min-height:0}#s-all .in{position:static;min-height:0;padding:44px 0 18px}#c-all{display:flex;flex-direction:column-reverse;padding-bottom:74px}#c-all .pic{position:static;height:auto;overflow:visible}
+ #all{position:static;grid-template:none/repeat(2,minmax(0,1fr));gap:18px 14px;padding:0 max(22px,6vw)}#all a:first-child{grid-column:1/-1}#all canvas{flex:none;height:auto;aspect-ratio:1.25}#all a:first-child canvas{aspect-ratio:1.9}#all a>span{height:auto}
+}
+#all a>span{word-break:auto-phrase}#all .s{display:inline}
+@media(min-width:860px) and (max-width:1180px){#all a>span{height:60px;font-size:13px}#all{gap:6px 16px}}
+/* 最後のページ。始まりと同じ食卓に、リンクの先にあるものを並べる / The last page: what lies behind each link, set on the table the piece opened on */
+#c-next{position:relative;z-index:3;min-height:100svh;box-sizing:border-box;background:var(--paper);padding:clamp(40px,7svh,76px) clamp(40px,5vw,84px) 30px calc(var(--rail) + clamp(40px,5vw,84px))}
+#cloth{position:absolute;left:var(--rail);top:0;width:calc(100% - var(--rail));height:100%}
+#c-next header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;max-width:1180px;margin-bottom:clamp(14px,2.6svh,28px);padding-right:130px}#c-next h2{font-size:clamp(27px,2.4vw,36px)}#c-next header .note{margin:0}
+#c-next nav{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3.4svh,40px) clamp(28px,3.4vw,60px);max-width:1180px}
+#c-next a{display:flex;flex-direction:column;color:inherit;text-decoration:none;line-height:1.5}
+#c-next canvas[data-pic]{width:100%;height:clamp(136px,24.5svh,250px);margin-bottom:8px;transition:transform .35s ease-out}
+#c-next b{font-size:24px;line-height:1.35}#c-next .to{align-self:start;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#c-next .who,#c-next .why1{font-size:14px}#c-next .who{margin-top:3px;opacity:.78}
+#c-next a:hover canvas{transform:translateY(-5px)}#c-next a:hover .to{text-decoration-thickness:2px}#c-next a:focus-visible{outline:2px solid var(--ink);outline-offset:8px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){#c-next canvas[data-pic]{transition:none}}
+@media(max-width:859px){#s-all .in{min-height:0}#c-next{padding:76px max(22px,6vw) 120px}#cloth{left:0;width:100%}#c-next header{padding:0;margin-bottom:22px}#c-next nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+ #c-next canvas[data-pic]{height:auto;aspect-ratio:1.45}#c-next b{font-size:21px}#c-next .to{font-size:15px}}
+#c-next a:lang(ja){word-break:auto-phrase}
+/* 国の切り替え。言語の切り替え（右上の紙色の札）と混ざらないよう、見出しの横に置き、選んだ側を墨で塗る。2組は同じ場所に重ね、切り替えても高さが変わらない
+   Country switch: sits by the heading, the chosen side filled with ink, unlike the paper-coloured language pill. Both sets share one grid cell, so nothing jumps */
+#place{display:flex;margin:0;padding:3px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 11%,transparent)}
+#place legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#place input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#place label{position:relative;cursor:pointer}#place label>span{display:block;padding:0 16px;border-radius:9px;font-size:15px;line-height:38px;white-space:nowrap}
+#place label:hover>span{background:color-mix(in srgb,var(--ink) 9%,transparent)}#place input:checked+span{background:var(--ink);color:var(--paper);font-weight:700}#place input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+#places{position:relative;display:grid}#c-next #places nav{grid-area:1/1;align-content:start;transition:opacity .25s,visibility .25s}#c-next nav[data-off]{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){#c-next #places nav{transition:none}}
+#c-next .who i{display:inline-block;font-style:normal;word-break:keep-all}
+/* 狭い画面では、文字のページに入ったら上にも紙の帯を敷き、言語の切り替えの下を文字が通らないようにする。下の目盛りの帯と対になる
+   Narrow: on the pages of text a strip of paper backs the language switch, matching the rail's strip below, so no words pass behind it */
+@media(max-width:859px){.sheets #lang{inset:0 0 auto;padding:8px 11px;border-radius:0;box-shadow:0 -80px 0 var(--paper)}
+ .sheet{padding-top:84px}#s-all .in{padding-top:76px}#c-next{padding-top:84px}}
+/* 文節の区切りを自分で入れたとき / when the break points are marked by hand */
+.phrase :is(main,#why9) [lang=ja]{word-break:keep-all;overflow-wrap:break-word}

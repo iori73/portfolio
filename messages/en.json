@@ -213,6 +213,9 @@
   },
   "common": {
     "goToPage": "Go to Page",
+    "viewPiece": "Open the piece",
+    "opensNewTab": " (opens in a new tab)",
+    "viewDetails": "Details",
     "goToSite": "Go to site",
     "goToNote": "Go to note",
     "goToMedium": "Go to Medium",

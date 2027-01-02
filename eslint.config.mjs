@@ -38,6 +38,8 @@ export default defineConfig([
     // Carried over from the old .eslintrc.json.
     '_archive/**',
     '.claude/**',
+    // Imported by scripts/import-data-piece.mjs; its source lives outside this repo.
+    'public/experiment/data-visualization/*/piece/**',
   ]),
   {
     rules: {
